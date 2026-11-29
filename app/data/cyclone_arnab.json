@@ -1,6 +1,6 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-28T12:12:27+00:00",
+ "generatedAt": "2026-11-29T12:22:49+00:00",
  "event": "Cyclone Arnab",
  "landfall": "2026-10-28",
  "rainWindow": {
@@ -273,7 +273,7 @@
  },
  "since": {
   "from": "2026-10-26",
-  "to": "2026-11-28",
+  "to": "2026-11-29",
   "days": [
    {
     "date": "2026-10-26",
@@ -506,15 +506,23 @@
     "soilMedian30": 86.6,
     "reservoirTmc": 604.4,
     "reservoirPct": 45.7
+   },
+   {
+    "date": "2026-11-29",
+    "rainTo": "2026-11-27",
+    "rainSinceTmc": 790.0,
+    "soilMedian30": 86.6,
+    "reservoirTmc": 602.9,
+    "reservoirPct": 45.5
    }
   ],
-  "gainTmc": 104.8,
+  "gainTmc": 103.2,
   "basins": [
    {
     "basin": "OTHERS",
     "beforePct": 18.5,
     "nowPct": 80.1,
-    "gainTmc": 155.5
+    "gainTmc": 155.4
    },
    {
     "basin": "GODAVARI",
@@ -525,14 +533,14 @@
    {
     "basin": "PENNAR",
     "beforePct": 37.0,
-    "nowPct": 34.3,
-    "gainTmc": -8.0
+    "nowPct": 34.2,
+    "gainTmc": -8.2
    },
    {
     "basin": "KRISHNA",
     "beforePct": 43.1,
-    "nowPct": 37.5,
-    "gainTmc": -42.0
+    "nowPct": 37.3,
+    "gainTmc": -43.4
    }
   ],
   "reservoirs": [
@@ -554,9 +562,9 @@
     "capacityTmc": 3.6,
     "beforeTmc": 0.96,
     "nowTmc": 3.27,
-    "gainTmc": 2.31,
+    "gainTmc": 2.32,
     "beforePct": 26.6,
-    "nowPct": 90.8
+    "nowPct": 90.9
    },
    {
     "name": "YERRAKALVA RESERVOIR",
@@ -575,10 +583,10 @@
     "district": "Y.S.R Kadapa",
     "capacityTmc": 6.5,
     "beforeTmc": 1.15,
-    "nowTmc": 2.94,
-    "gainTmc": 1.79,
+    "nowTmc": 2.87,
+    "gainTmc": 1.72,
     "beforePct": 17.7,
-    "nowPct": 45.3
+    "nowPct": 44.1
    },
    {
     "name": "THATIPUDI RESERVOIR",
@@ -608,21 +616,21 @@
     "district": "Alluri Sitharama Raju",
     "capacityTmc": 4.96,
     "beforeTmc": 2.63,
-    "nowTmc": 3.78,
-    "gainTmc": 1.15,
+    "nowTmc": 3.75,
+    "gainTmc": 1.12,
     "beforePct": 53.0,
-    "nowPct": 76.2
+    "nowPct": 75.7
    },
    {
-    "name": "GONELAVAGU RESERVOIR",
-    "basin": "OTHERS",
-    "district": "Eluru",
-    "capacityTmc": 1.77,
-    "beforeTmc": 0.25,
-    "nowTmc": 1.02,
-    "gainTmc": 0.77,
-    "beforePct": 14.2,
-    "nowPct": 57.6
+    "name": "BUGGAVAGU",
+    "basin": "KRISHNA",
+    "district": "Palnadu",
+    "capacityTmc": 3.46,
+    "beforeTmc": 1.7,
+    "nowTmc": 2.8,
+    "gainTmc": 1.1,
+    "beforePct": 49.1,
+    "nowPct": 80.9
    }
   ]
  },
@@ -10977,7 +10985,7 @@
    ]
   ]
  },
- "updatedAt": "2026-11-28",
+ "updatedAt": "2026-11-29",
  "map": [
   [
    0,
