@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-11-23T11:13:13+00:00",
+  "generatedAt": "2026-11-30T11:58:15+00:00",
   "label": "Modelled temporal nowcast; not an official APWRIMS result",
   "modelVersion": "phase0-nowcast-3.0.0",
   "trainingPeriod": {
@@ -76,8 +76,8 @@
     "district_centroid": 31
   },
   "inputHashes": {
-    "apwrimsHistory": "37b5666aea23f65ff7564432ac3cae6a42a9d1d90a41ab5ef642813696e7b649",
-    "rainfallHistory": "5d1fa0bbae67ea2a5ea6b7d0a987fb53f7ad78e9630fe2894fb8366e9bb98475",
+    "apwrimsHistory": "3b6a239c1c50a0ee2cc71ea722ec5843d8751c01afc9fdda9355368a260a2ad8",
+    "rainfallHistory": "07f936bb8e100502a35bd185cb14031c930dff23fb6167af7536ecf2fdd84541",
     "geometry": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc",
     "chirpsRainfallHistory": "2c9438e51201b6d98d0b865a25999e14f998994364bf07e51e84753a642b9320",
     "specificYield": "08c52f2fb5c73a0bda6dd095829098e80d5cfc07059e19f6f89b6737c60d146a",
@@ -97,49 +97,49 @@
       },
       "sampleCount": 23113,
       "model": {
-        "maeM": 1.0147,
-        "rmseM": 2.2119,
-        "r2": 0.928
+        "maeM": 1.0164,
+        "rmseM": 2.2138,
+        "r2": 0.9279
       },
       "baseline": {
         "name": "same_month_previous_year",
-        "maeM": 2.4309
+        "maeM": 2.4317
       },
       "lastReadingBaseline": {
         "name": "carry_last_reading_forward",
-        "maeM": 1.1422,
-        "skillPct": 11.16
+        "maeM": 1.1437,
+        "skillPct": 11.13
       },
       "depthBands": [
         {
           "band": "0-5m",
           "sampleCount": 9170,
-          "maeM": 0.5779,
-          "lastReadingMaeM": 0.6699
+          "maeM": 0.5794,
+          "lastReadingMaeM": 0.6714
         },
         {
           "band": "5-10m",
-          "sampleCount": 7476,
-          "maeM": 0.8123,
-          "lastReadingMaeM": 0.9478
+          "sampleCount": 7475,
+          "maeM": 0.8132,
+          "lastReadingMaeM": 0.9487
         },
         {
           "band": "10-20m",
           "sampleCount": 4644,
-          "maeM": 1.4043,
-          "lastReadingMaeM": 1.5742
+          "maeM": 1.4058,
+          "lastReadingMaeM": 1.5757
         },
         {
           "band": "20-30m",
           "sampleCount": 1073,
-          "maeM": 2.5206,
-          "lastReadingMaeM": 2.7103
+          "maeM": 2.5207,
+          "lastReadingMaeM": 2.7089
         },
         {
           "band": "30m+",
-          "sampleCount": 750,
-          "maeM": 3.8065,
-          "lastReadingMaeM": 3.935
+          "sampleCount": 751,
+          "maeM": 3.8168,
+          "lastReadingMaeM": 3.945
         }
       ],
       "calibration": {
@@ -175,24 +175,24 @@
       "terrainCohorts": {
         "alluvial": {
           "sampleCount": 6763,
-          "maeM": 0.8347,
-          "empiricalCoveragePct": 80.23
+          "maeM": 0.8366,
+          "empiricalCoveragePct": 80.16
         },
         "coastal": {
           "sampleCount": 7930,
-          "maeM": 0.786,
-          "empiricalCoveragePct": 83.13
+          "maeM": 0.7873,
+          "empiricalCoveragePct": 83.09
         },
         "hard_rock": {
           "sampleCount": 8420,
-          "maeM": 1.3747,
-          "empiricalCoveragePct": 79.26
+          "maeM": 1.3766,
+          "empiricalCoveragePct": 79.25
         }
       },
       "intervalEvaluation": {
         "intervalType": "conformalised_quantile_p10_p90",
         "nominalCoveragePct": 80,
-        "empiricalCoveragePct": 80.87,
+        "empiricalCoveragePct": 80.83,
         "meanWidthM": 3.0691,
         "sampleCount": 23113
       }
@@ -206,9 +206,9 @@
         "end": "2026-10"
       },
       "sampleCount": 16311,
-      "maeM": 0.8906,
-      "lastReadingMaeM": 1.0209,
-      "skillVsLastReadingPct": 12.76
+      "maeM": 0.8932,
+      "lastReadingMaeM": 1.0231,
+      "skillVsLastReadingPct": 12.7
     }
   },
   "mandals": [
@@ -920,11 +920,11 @@
       "locationBasis": "boundary_alias",
       "boundaryIndex": 311,
       "as_of": "2026-10",
-      "observed_mbgl": 7.8,
+      "observed_mbgl": 4.62,
       "estimate_mbgl": 8.18,
       "band_p10": 6.67,
       "band_p90": 9.38,
-      "trend_m_per_yr": 4.93
+      "trend_m_per_yr": 1.75
     },
     {
       "mandal": "Panyam",
@@ -1073,11 +1073,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 614,
       "as_of": "2026-10",
-      "observed_mbgl": 8.77,
+      "observed_mbgl": 8.09,
       "estimate_mbgl": 9.11,
       "band_p10": 6.99,
       "band_p90": 11.79,
-      "trend_m_per_yr": 4.44
+      "trend_m_per_yr": 3.76
     },
     {
       "mandal": "Amaravathi",
@@ -1413,11 +1413,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 474,
       "as_of": "2026-10",
-      "observed_mbgl": 16.21,
+      "observed_mbgl": 15.21,
       "estimate_mbgl": 19.39,
       "band_p10": 13.9,
       "band_p90": 22.78,
-      "trend_m_per_yr": 5.04
+      "trend_m_per_yr": 4.04
     },
     {
       "mandal": "Nadendla",
@@ -1974,11 +1974,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 404,
       "as_of": "2026-10",
-      "observed_mbgl": 3.72,
+      "observed_mbgl": 3.67,
       "estimate_mbgl": 3.56,
       "band_p10": 3.11,
       "band_p90": 4.25,
-      "trend_m_per_yr": 1.12
+      "trend_m_per_yr": 1.07
     },
     {
       "mandal": "Roddam",
@@ -2637,11 +2637,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 613,
       "as_of": "2026-10",
-      "observed_mbgl": 6.23,
+      "observed_mbgl": 5.53,
       "estimate_mbgl": 6.42,
       "band_p10": 4.71,
       "band_p90": 8.09,
-      "trend_m_per_yr": 2.16
+      "trend_m_per_yr": 1.46
     },
     {
       "mandal": "ROMPICHERLA (GUNTUR)",
@@ -3861,7 +3861,7 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 475,
       "as_of": "2026-10",
-      "observed_mbgl": 21.57,
+      "observed_mbgl": 23.06,
       "estimate_mbgl": 21.74,
       "band_p10": 17.17,
       "band_p90": 25.63,
@@ -3878,11 +3878,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 365,
       "as_of": "2026-10",
-      "observed_mbgl": 9.98,
+      "observed_mbgl": 15.0,
       "estimate_mbgl": 10.13,
       "band_p10": 8.8,
       "band_p90": 11.21,
-      "trend_m_per_yr": 3.38
+      "trend_m_per_yr": 6.0
     },
     {
       "mandal": "Reddigudem",
@@ -4201,11 +4201,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 331,
       "as_of": "2026-10",
-      "observed_mbgl": 1.37,
+      "observed_mbgl": 1.34,
       "estimate_mbgl": 1.15,
       "band_p10": 0.77,
       "band_p90": 1.57,
-      "trend_m_per_yr": 0.73
+      "trend_m_per_yr": 0.7
     },
     {
       "mandal": "Jupadu Bungalow",
@@ -4303,11 +4303,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 438,
       "as_of": "2026-10",
-      "observed_mbgl": 5.52,
+      "observed_mbgl": 6.07,
       "estimate_mbgl": 6.69,
       "band_p10": 5.77,
       "band_p90": 7.73,
-      "trend_m_per_yr": -0.38
+      "trend_m_per_yr": 0.17
     },
     {
       "mandal": "Chilakaluripet",
@@ -5051,11 +5051,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 375,
       "as_of": "2026-10",
-      "observed_mbgl": 8.95,
+      "observed_mbgl": 6.96,
       "estimate_mbgl": 8.8,
       "band_p10": 7.33,
       "band_p90": 9.75,
-      "trend_m_per_yr": 5.05
+      "trend_m_per_yr": 3.06
     },
     {
       "mandal": "Pusapatirega",
@@ -5289,11 +5289,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 360,
       "as_of": "2026-10",
-      "observed_mbgl": 3.62,
+      "observed_mbgl": 4.58,
       "estimate_mbgl": 3.53,
       "band_p10": 2.7,
       "band_p90": 4.17,
-      "trend_m_per_yr": -0.5
+      "trend_m_per_yr": 0.46
     },
     {
       "mandal": "Ibrahimpatnam",
@@ -6547,11 +6547,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 187,
       "as_of": "2026-10",
-      "observed_mbgl": 12.92,
+      "observed_mbgl": 17.45,
       "estimate_mbgl": 13.08,
       "band_p10": 11.99,
       "band_p90": 14.4,
-      "trend_m_per_yr": -3.07
+      "trend_m_per_yr": 1.46
     },
     {
       "mandal": "Varadaiahpalem",
@@ -7040,11 +7040,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 275,
       "as_of": "2026-10",
-      "observed_mbgl": 4.81,
+      "observed_mbgl": 6.17,
       "estimate_mbgl": 4.77,
       "band_p10": 3.55,
       "band_p90": 5.64,
-      "trend_m_per_yr": 1.26
+      "trend_m_per_yr": 2.62
     },
     {
       "mandal": "Agali",
@@ -7295,11 +7295,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 143,
       "as_of": "2026-10",
-      "observed_mbgl": 47.53,
+      "observed_mbgl": 43.41,
       "estimate_mbgl": 34.17,
       "band_p10": 33.78,
       "band_p90": 40.37,
-      "trend_m_per_yr": 6.0
+      "trend_m_per_yr": 3.49
     },
     {
       "mandal": "Kodumur",
@@ -7482,11 +7482,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 437,
       "as_of": "2026-10",
-      "observed_mbgl": 4.96,
+      "observed_mbgl": 3.54,
       "estimate_mbgl": 6.18,
       "band_p10": 4.96,
       "band_p90": 7.53,
-      "trend_m_per_yr": 0.71
+      "trend_m_per_yr": -0.71
     },
     {
       "mandal": "Gantyada",
@@ -7686,11 +7686,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 382,
       "as_of": "2026-10",
-      "observed_mbgl": 10.84,
+      "observed_mbgl": 11.93,
       "estimate_mbgl": 10.29,
       "band_p10": 9.21,
       "band_p90": 10.95,
-      "trend_m_per_yr": 3.21
+      "trend_m_per_yr": 4.3
     },
     {
       "mandal": "Durgi",
@@ -8026,11 +8026,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 148,
       "as_of": "2026-10",
-      "observed_mbgl": 5.61,
+      "observed_mbgl": 2.65,
       "estimate_mbgl": 5.61,
       "band_p10": 4.68,
       "band_p90": 6.22,
-      "trend_m_per_yr": 0.13
+      "trend_m_per_yr": -2.84
     },
     {
       "mandal": "GUDUR (KURNOOL)",
@@ -8570,11 +8570,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 151,
       "as_of": "2026-10",
-      "observed_mbgl": 9.18,
+      "observed_mbgl": 4.8,
       "estimate_mbgl": 11.31,
       "band_p10": 9.11,
       "band_p90": 12.88,
-      "trend_m_per_yr": 0.76
+      "trend_m_per_yr": -3.61
     },
     {
       "mandal": "Zarugumilli",
@@ -9012,11 +9012,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 483,
       "as_of": "2026-10",
-      "observed_mbgl": 16.66,
+      "observed_mbgl": 22.61,
       "estimate_mbgl": 13.22,
       "band_p10": 11.79,
       "band_p90": 15.14,
-      "trend_m_per_yr": 5.57
+      "trend_m_per_yr": 6.0
     },
     {
       "mandal": "Varikuntapadu",
@@ -9199,11 +9199,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 615,
       "as_of": "2026-10",
-      "observed_mbgl": 8.23,
+      "observed_mbgl": 8.99,
       "estimate_mbgl": 8.32,
       "band_p10": 7.11,
       "band_p90": 9.95,
-      "trend_m_per_yr": 2.77
+      "trend_m_per_yr": 3.53
     },
     {
       "mandal": "GANGAVARAM (EAST GODAVARI)",
@@ -9369,11 +9369,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 153,
       "as_of": "2026-10",
-      "observed_mbgl": 5.05,
+      "observed_mbgl": 5.12,
       "estimate_mbgl": 5.23,
       "band_p10": 4.15,
       "band_p90": 6.0,
-      "trend_m_per_yr": 1.61
+      "trend_m_per_yr": 1.68
     },
     {
       "mandal": "Addanki",
@@ -9675,11 +9675,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 460,
       "as_of": "2026-10",
-      "observed_mbgl": 4.84,
+      "observed_mbgl": 5.07,
       "estimate_mbgl": 4.68,
       "band_p10": 3.9,
       "band_p90": 5.64,
-      "trend_m_per_yr": 1.0
+      "trend_m_per_yr": 1.23
     },
     {
       "mandal": "Chintalapudi",
@@ -10559,11 +10559,11 @@
       "locationBasis": "boundary_alias",
       "boundaryIndex": 311,
       "as_of": "2026-10",
-      "observed_mbgl": 1.94,
+      "observed_mbgl": 7.03,
       "estimate_mbgl": 1.56,
       "band_p10": 1.02,
       "band_p90": 2.13,
-      "trend_m_per_yr": 0.76
+      "trend_m_per_yr": 5.86
     },
     {
       "mandal": "Adoni 2",
@@ -10644,11 +10644,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 525,
       "as_of": "2026-10",
-      "observed_mbgl": 7.58,
+      "observed_mbgl": 7.57,
       "estimate_mbgl": 8.17,
       "band_p10": 6.55,
       "band_p90": 9.63,
-      "trend_m_per_yr": 3.45
+      "trend_m_per_yr": 3.43
     },
     {
       "mandal": "Nandivada",
@@ -10746,7 +10746,7 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 449,
       "as_of": "2026-10",
-      "observed_mbgl": 24.67,
+      "observed_mbgl": 31.57,
       "estimate_mbgl": 15.63,
       "band_p10": 13.45,
       "band_p90": 17.92,
@@ -11018,11 +11018,11 @@
       "locationBasis": "boundary_exact",
       "boundaryIndex": 361,
       "as_of": "2026-10",
-      "observed_mbgl": 3.13,
+      "observed_mbgl": 4.57,
       "estimate_mbgl": 43.12,
       "band_p10": 42.22,
       "band_p90": 46.34,
-      "trend_m_per_yr": -0.67
+      "trend_m_per_yr": 0.77
     },
     {
       "mandal": "Denkada",

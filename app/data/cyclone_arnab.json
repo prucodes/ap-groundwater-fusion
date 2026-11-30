@@ -1,6 +1,6 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-29T12:22:49+00:00",
+ "generatedAt": "2026-11-30T12:04:46+00:00",
  "event": "Cyclone Arnab",
  "landfall": "2026-10-28",
  "rainWindow": {
@@ -243,7 +243,7 @@
   "event": "Cyclone Montha",
   "landfall": "2025-10-28",
   "mandalsCompared": 539,
-  "mandalsWithHeavyRain": 438,
+  "mandalsWithHeavyRain": 436,
   "bands": [
    {
     "band": "under 3 m",
@@ -253,7 +253,7 @@
    },
    {
     "band": "3 to 8 m",
-    "mandals": 154,
+    "mandals": 152,
     "extraRiseM": 0.66,
     "roseMorePct": 79.0
    },
@@ -273,7 +273,7 @@
  },
  "since": {
   "from": "2026-10-26",
-  "to": "2026-11-29",
+  "to": "2026-11-30",
   "days": [
    {
     "date": "2026-10-26",
@@ -514,33 +514,41 @@
     "soilMedian30": 86.6,
     "reservoirTmc": 602.9,
     "reservoirPct": 45.5
+   },
+   {
+    "date": "2026-11-30",
+    "rainTo": "2026-11-28",
+    "rainSinceTmc": 792.3,
+    "soilMedian30": 86.6,
+    "reservoirTmc": 600.4,
+    "reservoirPct": 45.4
    }
   ],
-  "gainTmc": 103.2,
+  "gainTmc": 100.8,
   "basins": [
    {
     "basin": "OTHERS",
     "beforePct": 18.5,
-    "nowPct": 80.1,
-    "gainTmc": 155.4
+    "nowPct": 79.8,
+    "gainTmc": 154.7
    },
    {
     "basin": "GODAVARI",
     "beforePct": 77.1,
-    "nowPct": 74.7,
-    "gainTmc": -0.6
+    "nowPct": 75.1,
+    "gainTmc": -0.5
    },
    {
     "basin": "PENNAR",
     "beforePct": 37.0,
-    "nowPct": 34.2,
-    "gainTmc": -8.2
+    "nowPct": 34.1,
+    "gainTmc": -8.6
    },
    {
     "basin": "KRISHNA",
     "beforePct": 43.1,
-    "nowPct": 37.3,
-    "gainTmc": -43.4
+    "nowPct": 37.1,
+    "gainTmc": -44.8
    }
   ],
   "reservoirs": [
@@ -578,17 +586,6 @@
     "nowPct": 84.9
    },
    {
-    "name": "MYLAVARAM(PENNAR) RESERVOIR",
-    "basin": "PENNAR",
-    "district": "Y.S.R Kadapa",
-    "capacityTmc": 6.5,
-    "beforeTmc": 1.15,
-    "nowTmc": 2.87,
-    "gainTmc": 1.72,
-    "beforePct": 17.7,
-    "nowPct": 44.1
-   },
-   {
     "name": "THATIPUDI RESERVOIR",
     "basin": "OTHERS",
     "district": "Vizianagaram",
@@ -598,6 +595,17 @@
     "gainTmc": 1.71,
     "beforePct": 45.7,
     "nowPct": 97.0
+   },
+   {
+    "name": "MYLAVARAM(PENNAR) RESERVOIR",
+    "basin": "PENNAR",
+    "district": "Y.S.R Kadapa",
+    "capacityTmc": 6.5,
+    "beforeTmc": 1.15,
+    "nowTmc": 2.78,
+    "gainTmc": 1.63,
+    "beforePct": 17.7,
+    "nowPct": 42.8
    },
    {
     "name": "HIRAMANDALAM RESERVOIR",
@@ -611,26 +619,26 @@
     "nowPct": 71.5
    },
    {
-    "name": "TANDAVA RESERVOIR",
-    "basin": "OTHERS",
-    "district": "Alluri Sitharama Raju",
-    "capacityTmc": 4.96,
-    "beforeTmc": 2.63,
-    "nowTmc": 3.75,
-    "gainTmc": 1.12,
-    "beforePct": 53.0,
-    "nowPct": 75.7
-   },
-   {
     "name": "BUGGAVAGU",
     "basin": "KRISHNA",
     "district": "Palnadu",
     "capacityTmc": 3.46,
     "beforeTmc": 1.7,
-    "nowTmc": 2.8,
-    "gainTmc": 1.1,
+    "nowTmc": 3.19,
+    "gainTmc": 1.49,
     "beforePct": 49.1,
-    "nowPct": 80.9
+    "nowPct": 92.2
+   },
+   {
+    "name": "TANDAVA RESERVOIR",
+    "basin": "OTHERS",
+    "district": "Alluri Sitharama Raju",
+    "capacityTmc": 4.96,
+    "beforeTmc": 2.63,
+    "nowTmc": 3.72,
+    "gainTmc": 1.09,
+    "beforePct": 53.0,
+    "nowPct": 75.0
    }
   ]
  },
@@ -659,8 +667,8 @@
    "seasonDeviationAfter": -25.7,
    "mandals": 688,
    "heavyMandals": 226,
-   "deepMandals": 293,
-   "deepHeavyMandals": 68,
+   "deepMandals": 292,
+   "deepHeavyMandals": 67,
    "bothHeavy": 116
   },
   "districts": [
@@ -1921,7 +1929,7 @@
     "Rajanagaram",
     "East Godavari",
     155,
-    47.53,
+    43.41,
     "m"
    ],
    [
@@ -1953,7 +1961,7 @@
     "Kakinada (Rural)",
     "Kakinada",
     248,
-    5.61,
+    2.65,
     ""
    ],
    [
@@ -1961,7 +1969,7 @@
     "Kakinada (Urban)",
     "Kakinada",
     213,
-    null,
+    11.55,
     ""
    ],
    [
@@ -1977,7 +1985,7 @@
     "Biccavolu",
     "East Godavari",
     268,
-    9.18,
+    4.8,
     ""
    ],
    [
@@ -1993,7 +2001,7 @@
     "Kadiam",
     "East Godavari",
     233,
-    5.05,
+    5.12,
     ""
    ],
    [
@@ -2257,7 +2265,7 @@
     "Tallapudi",
     "East Godavari",
     224,
-    12.92,
+    17.45,
     ""
    ],
    [
@@ -2841,7 +2849,7 @@
     "Movva",
     "Krishna",
     90,
-    0.96,
+    1.52,
     "m"
    ],
    [
@@ -2889,7 +2897,7 @@
     "Nagayalanka",
     "Krishna",
     109,
-    4.81,
+    6.17,
     ""
    ],
    [
@@ -3153,7 +3161,7 @@
     "Guntur West",
     "Guntur",
     217,
-    1.94,
+    7.03,
     ""
    ],
    [
@@ -3297,7 +3305,7 @@
     "Nizampatnam",
     "Bapatla",
     72,
-    1.37,
+    1.34,
     "m"
    ],
    [
@@ -3529,7 +3537,7 @@
     "Chirala",
     "Bapatla",
     282,
-    3.62,
+    4.58,
     ""
    ],
    [
@@ -3537,7 +3545,7 @@
     "Vetapalem",
     "Bapatla",
     181,
-    3.13,
+    4.57,
     "s"
    ],
    [
@@ -3569,7 +3577,7 @@
     "Chimakurthi",
     "Prakasam",
     78,
-    9.98,
+    15.0,
     "m"
    ],
    [
@@ -3649,7 +3657,7 @@
     "Santhanuthala Padu",
     "Prakasam",
     118,
-    8.95,
+    6.96,
     "m"
    ],
    [
@@ -3705,7 +3713,7 @@
     "Chandrasekhara Puram",
     "Markapuram",
     2,
-    10.84,
+    11.93,
     "m"
    ],
    [
@@ -3865,7 +3873,7 @@
     "Allur",
     "Sri Potti Sriramulu Nellore",
     81,
-    3.72,
+    3.67,
     ""
    ],
    [
@@ -4113,7 +4121,7 @@
     "Peddamudium",
     "Y.S.R Kadapa",
     0,
-    5.52,
+    6.07,
     "m"
    ],
    [
@@ -4193,7 +4201,7 @@
     "Khajipet",
     "Y.S.R Kadapa",
     2,
-    24.67,
+    31.57,
     "m"
    ],
    [
@@ -4281,7 +4289,7 @@
     "Yerraguntla",
     "Y.S.R Kadapa",
     0,
-    4.84,
+    5.07,
     "m"
    ],
    [
@@ -4385,7 +4393,7 @@
     "Sambepalle",
     "Annamayya",
     8,
-    16.21,
+    15.21,
     "s"
    ],
    [
@@ -4393,7 +4401,7 @@
     "T Sundupalle",
     "Y.S.R Kadapa",
     1,
-    21.57,
+    23.06,
     "m"
    ],
    [
@@ -4449,7 +4457,7 @@
     "Rajampet",
     "Y.S.R Kadapa",
     19,
-    16.66,
+    22.61,
     "s"
    ],
    [
@@ -4753,7 +4761,7 @@
     "Banaganapalle",
     "Nandyal",
     1,
-    7.58,
+    7.57,
     "m"
    ],
    [
@@ -5425,7 +5433,7 @@
     "Renigunta",
     "Tirupati",
     41,
-    6.23,
+    5.53,
     "m"
    ],
    [
@@ -5433,7 +5441,7 @@
     "Yerpedu",
     "Tirupati",
     49,
-    8.77,
+    8.09,
     "m"
    ],
    [
@@ -5441,7 +5449,7 @@
     "Srikalahasti",
     "Tirupati",
     22,
-    8.23,
+    8.99,
     "m"
    ],
    [
@@ -10985,7 +10993,7 @@
    ]
   ]
  },
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-11-30",
  "map": [
   [
    0,
@@ -16387,7 +16395,7 @@
    "stormMm": 122.7,
    "depthM": 13.95,
    "precedentM": 1.32,
-   "octRiseM": 1.03
+   "octRiseM": -3.5
   },
   {
    "district": "Anakapalli",

@@ -1,34 +1,34 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-23T11:18:01+00:00",
+ "generatedAt": "2026-11-30T12:04:45+00:00",
  "source": "APWRIMS reservoir dashboard (Water Resources Department), weekly snapshots of releases into each canal",
  "url": "https://apwrims.ap.gov.in/mis/reservoir",
  "method": "Releases into each canal at the headworks, read every seventh day from 1 June and added up between readings. This season to the latest reading, against last season to the same date.",
  "caveat": "Measured where water leaves the reservoir or barrage, not where it reaches a field; which mandals a canal serves is not public. Many outlets feed the next reservoir in a chain, so canals are not added into one State figure. Weekly readings miss changes in between, so these are estimates.",
  "seasonStart": "2026-06-01",
- "asOf": "2026-11-23",
- "lastSeasonTo": "2025-11-23",
- "snapshotsThisSeason": 26,
- "snapshotsLastSeason": 26,
+ "asOf": "2026-11-30",
+ "lastSeasonTo": "2025-11-30",
+ "snapshotsThisSeason": 27,
+ "snapshotsLastSeason": 27,
  "deltas": [
   {
    "system": "Godavari delta",
    "headworks": "SIR AURTHUR COTTON BARRAGE",
-   "thisSeasonMm3": 4295.9,
-   "lastSeasonMm3": 3889.3,
-   "thisSeasonTmc": 151.7,
-   "lastSeasonTmc": 137.4
+   "thisSeasonMm3": 4368.7,
+   "lastSeasonMm3": 3928.3,
+   "thisSeasonTmc": 154.3,
+   "lastSeasonTmc": 138.7
   },
   {
    "system": "Krishna delta",
    "headworks": "PRAKASAM BARRAGE",
-   "thisSeasonMm3": 2264.2,
-   "lastSeasonMm3": 4146.5,
-   "thisSeasonTmc": 80.0,
-   "lastSeasonTmc": 146.4
+   "thisSeasonMm3": 2315.2,
+   "lastSeasonMm3": 4236.6,
+   "thisSeasonTmc": 81.8,
+   "lastSeasonTmc": 149.6
   }
  ],
- "canalsBothSeasons": 126,
+ "canalsBothSeasons": 128,
  "canalsWithLess": 90,
  "canals": [
   {
@@ -36,8 +36,8 @@
    "outlet": "Western Delta",
    "basin": "GODAVARI",
    "district": "Konaseema",
-   "thisSeasonMm3": 2173.3,
-   "lastSeasonMm3": 1921.5
+   "thisSeasonMm3": 2241.8,
+   "lastSeasonMm3": 1955.8
   },
   {
    "reservoir": "SIR AURTHUR COTTON BARRAGE",
@@ -45,15 +45,15 @@
    "basin": "GODAVARI",
    "district": "Konaseema",
    "thisSeasonMm3": 1411.6,
-   "lastSeasonMm3": 1301.6
+   "lastSeasonMm3": 1303.3
   },
   {
    "reservoir": "PRAKASAM BARRAGE",
    "outlet": "KE MAIN DOWNSTREAM",
    "basin": "KRISHNA",
    "district": "NTR",
-   "thisSeasonMm3": 1374.2,
-   "lastSeasonMm3": 2439.8
+   "thisSeasonMm3": 1389.8,
+   "lastSeasonMm3": 2491.4
   },
   {
    "reservoir": "SRISAILAM R",
@@ -61,47 +61,47 @@
    "basin": "KRISHNA",
    "district": "Nandyal",
    "thisSeasonMm3": 971.0,
-   "lastSeasonMm3": 5146.4
+   "lastSeasonMm3": 5180.6
   },
   {
    "reservoir": "PRAKASAM BARRAGE",
    "outlet": "KW Main Downstream",
    "basin": "KRISHNA",
    "district": "NTR",
-   "thisSeasonMm3": 845.7,
-   "lastSeasonMm3": 1679.0
+   "thisSeasonMm3": 880.1,
+   "lastSeasonMm3": 1715.2
   },
   {
    "reservoir": "SIR AURTHUR COTTON BARRAGE",
    "outlet": "Central Delta",
    "basin": "GODAVARI",
    "district": "Konaseema",
-   "thisSeasonMm3": 711.0,
-   "lastSeasonMm3": 666.2
+   "thisSeasonMm3": 715.3,
+   "lastSeasonMm3": 669.2
   },
   {
    "reservoir": "NAGARJUNA SAGAR",
    "outlet": "LMC",
    "basin": "KRISHNA",
    "district": "Palnadu",
-   "thisSeasonMm3": 647.6,
-   "lastSeasonMm3": 1684.8
+   "thisSeasonMm3": 703.1,
+   "lastSeasonMm3": 1753.9
   },
   {
    "reservoir": "SRISAILAM R",
    "outlet": "MGK LIS",
    "basin": "KRISHNA",
    "district": "Nandyal",
-   "thisSeasonMm3": 637.1,
-   "lastSeasonMm3": 274.0
+   "thisSeasonMm3": 664.5,
+   "lastSeasonMm3": 294.6
   },
   {
    "reservoir": "NAGARJUNA SAGAR",
    "outlet": "AMRP",
    "basin": "KRISHNA",
    "district": "Palnadu",
-   "thisSeasonMm3": 579.7,
-   "lastSeasonMm3": 629.6
+   "thisSeasonMm3": 614.0,
+   "lastSeasonMm3": 660.5
   },
   {
    "reservoir": "SRISAILAM R",
@@ -109,39 +109,39 @@
    "basin": "KRISHNA",
    "district": "Nandyal",
    "thisSeasonMm3": 575.8,
-   "lastSeasonMm3": 747.0
+   "lastSeasonMm3": 795.5
   },
   {
    "reservoir": "KANDALERU RESERVOIR",
    "outlet": "Head Sluice Canal",
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
-   "thisSeasonMm3": 536.1,
-   "lastSeasonMm3": 694.7
-  },
-  {
-   "reservoir": "BUGGAVAGU",
-   "outlet": "RMC",
-   "basin": "KRISHNA",
-   "district": "Palnadu",
-   "thisSeasonMm3": 484.0,
-   "lastSeasonMm3": 2186.4
+   "thisSeasonMm3": 537.5,
+   "lastSeasonMm3": 710.4
   },
   {
    "reservoir": "NAGARJUNA SAGAR",
    "outlet": "RMC",
    "basin": "KRISHNA",
    "district": "Palnadu",
-   "thisSeasonMm3": 458.9,
-   "lastSeasonMm3": 2390.7
+   "thisSeasonMm3": 513.6,
+   "lastSeasonMm3": 2545.0
+  },
+  {
+   "reservoir": "BUGGAVAGU",
+   "outlet": "RMC",
+   "basin": "KRISHNA",
+   "district": "Palnadu",
+   "thisSeasonMm3": 510.7,
+   "lastSeasonMm3": 2344.4
   },
   {
    "reservoir": "GOTTA BARRAGE",
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Srikakulam",
-   "thisSeasonMm3": 418.1,
-   "lastSeasonMm3": 424.0
+   "thisSeasonMm3": 423.4,
+   "lastSeasonMm3": 424.7
   },
   {
    "reservoir": "GORAKKALU BALANCING RESERVIOR",
@@ -165,7 +165,7 @@
    "basin": "PENNAR",
    "district": "Ananthapuramu",
    "thisSeasonMm3": 206.9,
-   "lastSeasonMm3": 404.9
+   "lastSeasonMm3": 436.3
   },
   {
    "reservoir": "MUNIYERU PROJECT",
@@ -173,7 +173,7 @@
    "basin": "KRISHNA",
    "district": "NTR",
    "thisSeasonMm3": 188.4,
-   "lastSeasonMm3": 1364.2
+   "lastSeasonMm3": 1398.5
   },
   {
    "reservoir": "THOTAPALLI REGULATOR / BARRAGE",
@@ -181,39 +181,39 @@
    "basin": "OTHERS",
    "district": "Parvathipuram Manyam",
    "thisSeasonMm3": 186.7,
-   "lastSeasonMm3": 206.8
-  },
-  {
-   "reservoir": "MADDUVALASA PROJECT",
-   "outlet": "RMC",
-   "basin": "OTHERS",
-   "district": "Vizianagaram",
-   "thisSeasonMm3": 155.8,
-   "lastSeasonMm3": 167.8
+   "lastSeasonMm3": 211.9
   },
   {
    "reservoir": "SRISAILAM R",
    "outlet": "Muchumarri LIS",
    "basin": "KRISHNA",
    "district": "Nandyal",
-   "thisSeasonMm3": 149.1,
+   "thisSeasonMm3": 174.0,
    "lastSeasonMm3": 0.0
+  },
+  {
+   "reservoir": "MADDUVALASA PROJECT",
+   "outlet": "RMC",
+   "basin": "OTHERS",
+   "district": "Vizianagaram",
+   "thisSeasonMm3": 161.0,
+   "lastSeasonMm3": 167.8
   },
   {
    "reservoir": "GOTTA BARRAGE",
    "outlet": "RMC",
    "basin": "OTHERS",
    "district": "Srikakulam",
-   "thisSeasonMm3": 138.3,
-   "lastSeasonMm3": 89.5
+   "thisSeasonMm3": 141.0,
+   "lastSeasonMm3": 90.9
   },
   {
    "reservoir": "THOTAPALLI REGULATOR / BARRAGE",
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Parvathipuram Manyam",
-   "thisSeasonMm3": 129.8,
-   "lastSeasonMm3": 99.7
+   "thisSeasonMm3": 132.3,
+   "lastSeasonMm3": 103.1
   },
   {
    "reservoir": "KANIGIRI RESERVOIR",
@@ -221,55 +221,79 @@
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
    "thisSeasonMm3": 123.2,
-   "lastSeasonMm3": 141.5
+   "lastSeasonMm3": 148.6
   },
   {
    "reservoir": "KANIGIRI RESERVOIR",
    "outlet": "Eastern Channel",
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
-   "thisSeasonMm3": 109.0,
-   "lastSeasonMm3": 98.9
+   "thisSeasonMm3": 109.1,
+   "lastSeasonMm3": 103.9
   },
   {
    "reservoir": "NARAYANAPURAM ANICUT",
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Srikakulam",
-   "thisSeasonMm3": 107.9,
-   "lastSeasonMm3": 100.2
+   "thisSeasonMm3": 108.8,
+   "lastSeasonMm3": 101.9
   },
   {
    "reservoir": "NARAYANAPURAM ANICUT",
    "outlet": "RMC",
    "basin": "OTHERS",
    "district": "Srikakulam",
-   "thisSeasonMm3": 101.5,
-   "lastSeasonMm3": 65.9
+   "thisSeasonMm3": 103.2,
+   "lastSeasonMm3": 67.6
   },
   {
    "reservoir": "YELERU RESERVOIR",
    "outlet": "DCR",
    "basin": "OTHERS",
    "district": "Kakinada",
-   "thisSeasonMm3": 92.5,
-   "lastSeasonMm3": 188.4
-  },
-  {
-   "reservoir": "BRAHMAMSAGAR RESERVOIR",
-   "outlet": "Left Canal",
-   "basin": "PENNAR",
-   "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 92.0,
-   "lastSeasonMm3": 106.9
+   "thisSeasonMm3": 95.9,
+   "lastSeasonMm3": 191.8
   },
   {
    "reservoir": "VELOGODU BALANCING RESERVOIR",
    "outlet": "Main Canal",
    "basin": "PENNAR",
    "district": "Nandyal",
-   "thisSeasonMm3": 90.6,
-   "lastSeasonMm3": 1382.0
+   "thisSeasonMm3": 93.6,
+   "lastSeasonMm3": 1412.8
+  },
+  {
+   "reservoir": "BRAHMAMSAGAR RESERVOIR",
+   "outlet": "Left Canal",
+   "basin": "PENNAR",
+   "district": "Y.S.R Kadapa",
+   "thisSeasonMm3": 92.8,
+   "lastSeasonMm3": 112.2
+  },
+  {
+   "reservoir": "GANDIKOTA RESERVOIR",
+   "outlet": "Mylavaram Reservoir",
+   "basin": "PENNAR",
+   "district": "Y.S.R Kadapa",
+   "thisSeasonMm3": 89.9,
+   "lastSeasonMm3": 802.4
+  },
+  {
+   "reservoir": "TANDAVA RESERVOIR",
+   "outlet": "LMC",
+   "basin": "OTHERS",
+   "district": "Alluri Sitharama Raju",
+   "thisSeasonMm3": 85.5,
+   "lastSeasonMm3": 90.9
+  },
+  {
+   "reservoir": "YELERU RESERVOIR",
+   "outlet": "YLMC",
+   "basin": "OTHERS",
+   "district": "Kakinada",
+   "thisSeasonMm3": 85.2,
+   "lastSeasonMm3": 3.2
   },
   {
    "reservoir": "NAGARJUNA SAGAR",
@@ -277,39 +301,31 @@
    "basin": "KRISHNA",
    "district": "Palnadu",
    "thisSeasonMm3": 82.2,
-   "lastSeasonMm3": 64.2
-  },
-  {
-   "reservoir": "YELERU RESERVOIR",
-   "outlet": "YLMC",
-   "basin": "OTHERS",
-   "district": "Kakinada",
-   "thisSeasonMm3": 81.8,
-   "lastSeasonMm3": 1.7
-  },
-  {
-   "reservoir": "TANDAVA RESERVOIR",
-   "outlet": "LMC",
-   "basin": "OTHERS",
-   "district": "Alluri Sitharama Raju",
-   "thisSeasonMm3": 78.6,
-   "lastSeasonMm3": 82.0
+   "lastSeasonMm3": 66.8
   },
   {
    "reservoir": "SUNKESULA BARRAGE",
    "outlet": "KC CANAL",
    "basin": "KRISHNA",
    "district": "Kurnool",
-   "thisSeasonMm3": 76.7,
-   "lastSeasonMm3": 716.5
+   "thisSeasonMm3": 79.5,
+   "lastSeasonMm3": 758.3
   },
   {
    "reservoir": "GORAKKALU BALANCING RESERVIOR",
    "outlet": "SRBC Bypass",
    "basin": "PENNAR",
    "district": "Nandyal",
-   "thisSeasonMm3": 74.8,
-   "lastSeasonMm3": 134.7
+   "thisSeasonMm3": 79.2,
+   "lastSeasonMm3": 139.0
+  },
+  {
+   "reservoir": "MUSURIMALLI",
+   "outlet": "LMC",
+   "basin": "GODAVARI",
+   "district": "Polavaram",
+   "thisSeasonMm3": 67.9,
+   "lastSeasonMm3": 41.2
   },
   {
    "reservoir": "ADAVIPALLI RESERVOIR",
@@ -318,14 +334,6 @@
    "district": "Annamayya",
    "thisSeasonMm3": 67.7,
    "lastSeasonMm3": 0.0
-  },
-  {
-   "reservoir": "MUSURIMALLI",
-   "outlet": "LMC",
-   "basin": "GODAVARI",
-   "district": "Polavaram",
-   "thisSeasonMm3": 64.4,
-   "lastSeasonMm3": 39.1
   },
   {
    "reservoir": "THIMMAPURAM SR1",
@@ -341,15 +349,23 @@
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
    "thisSeasonMm3": 57.8,
-   "lastSeasonMm3": 103.6
+   "lastSeasonMm3": 107.0
   },
   {
    "reservoir": "BRAHMAMSAGAR RESERVOIR",
    "outlet": "Right Canal",
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 55.6,
-   "lastSeasonMm3": 36.8
+   "thisSeasonMm3": 56.3,
+   "lastSeasonMm3": 39.2
+  },
+  {
+   "reservoir": "MID PENNAR RESERVOIR",
+   "outlet": "South Canal",
+   "basin": "PENNAR",
+   "district": "Ananthapuramu",
+   "thisSeasonMm3": 55.0,
+   "lastSeasonMm3": 135.9
   },
   {
    "reservoir": "YELLANUR SR2",
@@ -365,15 +381,15 @@
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 47.5,
-   "lastSeasonMm3": 57.4
+   "lastSeasonMm3": 57.7
   },
   {
-   "reservoir": "GANDIKOTA RESERVOIR",
-   "outlet": "Mylavaram Reservoir",
-   "basin": "PENNAR",
-   "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 47.1,
-   "lastSeasonMm3": 802.4
+   "reservoir": "PRAKASAM BARRAGE",
+   "outlet": "Guntur Channel",
+   "basin": "KRISHNA",
+   "district": "NTR",
+   "thisSeasonMm3": 45.3,
+   "lastSeasonMm3": 30.0
   },
   {
    "reservoir": "GANDIKOTA RESERVOIR",
@@ -388,24 +404,16 @@
    "outlet": "Southern Channel",
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
-   "thisSeasonMm3": 45.0,
-   "lastSeasonMm3": 57.9
+   "thisSeasonMm3": 45.1,
+   "lastSeasonMm3": 60.3
   },
   {
-   "reservoir": "PRAKASAM BARRAGE",
-   "outlet": "Guntur Channel",
-   "basin": "KRISHNA",
-   "district": "NTR",
-   "thisSeasonMm3": 44.3,
-   "lastSeasonMm3": 27.7
-  },
-  {
-   "reservoir": "MID PENNAR RESERVOIR",
+   "reservoir": "MYLAVARAM(PENNAR) RESERVOIR",
    "outlet": "South Canal",
    "basin": "PENNAR",
-   "district": "Ananthapuramu",
-   "thisSeasonMm3": 43.1,
-   "lastSeasonMm3": 123.9
+   "district": "Y.S.R Kadapa",
+   "thisSeasonMm3": 43.2,
+   "lastSeasonMm3": 45.8
   },
   {
    "reservoir": "GANDIKOTA RESERVOIR",
@@ -420,16 +428,8 @@
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Vizianagaram",
-   "thisSeasonMm3": 42.0,
+   "thisSeasonMm3": 42.1,
    "lastSeasonMm3": 16.1
-  },
-  {
-   "reservoir": "MYLAVARAM(PENNAR) RESERVOIR",
-   "outlet": "South Canal",
-   "basin": "PENNAR",
-   "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 42.0,
-   "lastSeasonMm3": 43.9
   },
   {
    "reservoir": "GANDIKOTA RESERVOIR",
@@ -444,7 +444,7 @@
    "outlet": "Head Sluice",
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 38.4,
+   "thisSeasonMm3": 41.4,
    "lastSeasonMm3": 7.5
   },
   {
@@ -453,7 +453,7 @@
    "basin": "PENNAR",
    "district": "Sri Sathya Sai",
    "thisSeasonMm3": 38.0,
-   "lastSeasonMm3": 91.3
+   "lastSeasonMm3": 99.3
   },
   {
    "reservoir": "VENGALRAYA SAGARAM",
@@ -469,15 +469,23 @@
    "basin": "OTHERS",
    "district": "Prakasam",
    "thisSeasonMm3": 36.9,
-   "lastSeasonMm3": 101.5
+   "lastSeasonMm3": 106.1
   },
   {
    "reservoir": "DAMODARAM SAGARAM",
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Srikakulam",
-   "thisSeasonMm3": 33.7,
-   "lastSeasonMm3": 9.8
+   "thisSeasonMm3": 34.5,
+   "lastSeasonMm3": 11.6
+  },
+  {
+   "reservoir": "OWK RESERVOIR",
+   "outlet": "SRBC",
+   "basin": "PENNAR",
+   "district": "Nandyal",
+   "thisSeasonMm3": 34.2,
+   "lastSeasonMm3": 108.8
   },
   {
    "reservoir": "SARVEPALLI RESERVOIR",
@@ -485,7 +493,7 @@
    "basin": "OTHERS",
    "district": "Sri Potti Sriramulu Nellore",
    "thisSeasonMm3": 33.6,
-   "lastSeasonMm3": 44.0
+   "lastSeasonMm3": 46.2
   },
   {
    "reservoir": "GODDAMVARIPALLI SR3",
@@ -496,60 +504,52 @@
    "lastSeasonMm3": 241.6
   },
   {
-   "reservoir": "OWK RESERVOIR",
-   "outlet": "SRBC",
-   "basin": "PENNAR",
-   "district": "Nandyal",
-   "thisSeasonMm3": 31.2,
-   "lastSeasonMm3": 104.5
+   "reservoir": "TANDAVA RESERVOIR",
+   "outlet": "RMC",
+   "basin": "OTHERS",
+   "district": "Alluri Sitharama Raju",
+   "thisSeasonMm3": 32.5,
+   "lastSeasonMm3": 33.8
   },
   {
    "reservoir": "VATTIGEDDA RESERVOIR",
    "outlet": "RMC",
    "basin": "OTHERS",
    "district": "Parvathipuram Manyam",
-   "thisSeasonMm3": 30.2,
+   "thisSeasonMm3": 30.9,
    "lastSeasonMm3": 41.8
-  },
-  {
-   "reservoir": "TANDAVA RESERVOIR",
-   "outlet": "RMC",
-   "basin": "OTHERS",
-   "district": "Alluri Sitharama Raju",
-   "thisSeasonMm3": 29.9,
-   "lastSeasonMm3": 30.9
   },
   {
    "reservoir": "RAIWADA RESERVOIR",
    "outlet": "Left Head Sluice Irrigation",
    "basin": "OTHERS",
    "district": "Anakapalli",
-   "thisSeasonMm3": 26.9,
-   "lastSeasonMm3": 32.1
+   "thisSeasonMm3": 27.7,
+   "lastSeasonMm3": 33.8
   },
   {
    "reservoir": "THOTAPALLI REGULATOR / BARRAGE",
    "outlet": "Old RMC",
    "basin": "OTHERS",
    "district": "Parvathipuram Manyam",
-   "thisSeasonMm3": 26.5,
-   "lastSeasonMm3": 25.4
-  },
-  {
-   "reservoir": "RAIWADA RESERVOIR",
-   "outlet": "Right Head Sluice Irrigation",
-   "basin": "OTHERS",
-   "district": "Anakapalli",
-   "thisSeasonMm3": 24.8,
-   "lastSeasonMm3": 51.7
+   "thisSeasonMm3": 27.0,
+   "lastSeasonMm3": 26.5
   },
   {
    "reservoir": "BHUPATIPALEM RESERVOIR",
    "outlet": "Head Sluice",
    "basin": "GODAVARI",
    "district": "Polavaram",
-   "thisSeasonMm3": 24.1,
-   "lastSeasonMm3": 31.7
+   "thisSeasonMm3": 25.5,
+   "lastSeasonMm3": 33.4
+  },
+  {
+   "reservoir": "RAIWADA RESERVOIR",
+   "outlet": "Right Head Sluice Irrigation",
+   "basin": "OTHERS",
+   "district": "Anakapalli",
+   "thisSeasonMm3": 25.3,
+   "lastSeasonMm3": 54.3
   },
   {
    "reservoir": "Somasila Reservoir",
@@ -557,14 +557,14 @@
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
    "thisSeasonMm3": 23.5,
-   "lastSeasonMm3": 1510.8
+   "lastSeasonMm3": 1536.5
   },
   {
    "reservoir": "ARANIAR RESERVOIR",
    "outlet": "Left Canal",
    "basin": "OTHERS",
    "district": "Tirupati",
-   "thisSeasonMm3": 20.6,
+   "thisSeasonMm3": 21.4,
    "lastSeasonMm3": 6.7
   },
   {
@@ -573,7 +573,7 @@
    "basin": "OTHERS",
    "district": "Anakapalli",
    "thisSeasonMm3": 18.4,
-   "lastSeasonMm3": 21.4
+   "lastSeasonMm3": 22.3
   },
   {
    "reservoir": "GAJULADINNE PROJECT",
@@ -588,24 +588,24 @@
    "outlet": "RMC",
    "basin": "OTHERS",
    "district": "Parvathipuram Manyam",
-   "thisSeasonMm3": 15.8,
-   "lastSeasonMm3": 17.6
+   "thisSeasonMm3": 16.8,
+   "lastSeasonMm3": 18.8
   },
   {
    "reservoir": "KANDALERU RESERVOIR",
    "outlet": "Low Level sluice",
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
-   "thisSeasonMm3": 15.2,
-   "lastSeasonMm3": 24.1
+   "thisSeasonMm3": 15.4,
+   "lastSeasonMm3": 24.8
   },
   {
    "reservoir": "OWK RESERVOIR",
    "outlet": "Paleru",
    "basin": "PENNAR",
    "district": "Nandyal",
-   "thisSeasonMm3": 14.4,
-   "lastSeasonMm3": 14.2
+   "thisSeasonMm3": 14.9,
+   "lastSeasonMm3": 14.7
   },
   {
    "reservoir": "YERRAKALVA RESERVOIR",
@@ -624,12 +624,28 @@
    "lastSeasonMm3": 2.9
   },
   {
+   "reservoir": "MYLAVARAM(PENNAR) RESERVOIR",
+   "outlet": "North Canal",
+   "basin": "PENNAR",
+   "district": "Y.S.R Kadapa",
+   "thisSeasonMm3": 13.7,
+   "lastSeasonMm3": 19.7
+  },
+  {
+   "reservoir": "JEEDIPALLI RESERVOIR",
+   "outlet": "TABrR o t sluices",
+   "basin": "PENNAR",
+   "district": "Ananthapuramu",
+   "thisSeasonMm3": 13.5,
+   "lastSeasonMm3": 31.8
+  },
+  {
    "reservoir": "GUNDLAKAMMA RESERVOIR",
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Prakasam",
    "thisSeasonMm3": 12.8,
-   "lastSeasonMm3": 10.4
+   "lastSeasonMm3": 11.8
   },
   {
    "reservoir": "Somasila Reservoir",
@@ -637,7 +653,7 @@
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
    "thisSeasonMm3": 12.4,
-   "lastSeasonMm3": 119.6
+   "lastSeasonMm3": 123.9
   },
   {
    "reservoir": "ADINIMMAYAPALLI ANICUT",
@@ -645,23 +661,7 @@
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 12.1,
-   "lastSeasonMm3": 46.0
-  },
-  {
-   "reservoir": "JEEDIPALLI RESERVOIR",
-   "outlet": "TABrR o t sluices",
-   "basin": "PENNAR",
-   "district": "Ananthapuramu",
-   "thisSeasonMm3": 12.0,
-   "lastSeasonMm3": 30.1
-  },
-  {
-   "reservoir": "MYLAVARAM(PENNAR) RESERVOIR",
-   "outlet": "North Canal",
-   "basin": "PENNAR",
-   "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 12.0,
-   "lastSeasonMm3": 18.8
+   "lastSeasonMm3": 47.9
   },
   {
    "reservoir": "LOWER SAGILERU ANI CUT",
@@ -669,7 +669,31 @@
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 11.8,
-   "lastSeasonMm3": 43.4
+   "lastSeasonMm3": 47.7
+  },
+  {
+   "reservoir": "ANDRA RESERVOIR",
+   "outlet": "RMC",
+   "basin": "OTHERS",
+   "district": "Vizianagaram",
+   "thisSeasonMm3": 11.6,
+   "lastSeasonMm3": 8.1
+  },
+  {
+   "reservoir": "CUM BUM TANK",
+   "outlet": "Chinna Cumbum Channel",
+   "basin": "OTHERS",
+   "district": "Markapuram",
+   "thisSeasonMm3": 11.5,
+   "lastSeasonMm3": 4.1
+  },
+  {
+   "reservoir": "GAJULADINNE PROJECT",
+   "outlet": "RMC",
+   "basin": "KRISHNA",
+   "district": "Kurnool",
+   "thisSeasonMm3": 11.5,
+   "lastSeasonMm3": 5.3
   },
   {
    "reservoir": "VENGALRAYA SAGARAM",
@@ -680,52 +704,28 @@
    "lastSeasonMm3": 17.5
   },
   {
-   "reservoir": "CUM BUM TANK",
-   "outlet": "Chinna Cumbum Channel",
-   "basin": "OTHERS",
-   "district": "Markapuram",
-   "thisSeasonMm3": 11.2,
-   "lastSeasonMm3": 3.7
-  },
-  {
    "reservoir": "ARANIAR RESERVOIR",
    "outlet": "Middle Canal",
    "basin": "OTHERS",
    "district": "Tirupati",
-   "thisSeasonMm3": 11.1,
+   "thisSeasonMm3": 11.3,
    "lastSeasonMm3": 1.8
-  },
-  {
-   "reservoir": "ANDRA RESERVOIR",
-   "outlet": "RMC",
-   "basin": "OTHERS",
-   "district": "Vizianagaram",
-   "thisSeasonMm3": 11.1,
-   "lastSeasonMm3": 7.5
   },
   {
    "reservoir": "ANDRA RESERVOIR",
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Vizianagaram",
-   "thisSeasonMm3": 10.9,
+   "thisSeasonMm3": 11.1,
    "lastSeasonMm3": 6.0
-  },
-  {
-   "reservoir": "GAJULADINNE PROJECT",
-   "outlet": "RMC",
-   "basin": "KRISHNA",
-   "district": "Kurnool",
-   "thisSeasonMm3": 10.8,
-   "lastSeasonMm3": 2.8
   },
   {
    "reservoir": "PAMPA RESERVOIR",
    "outlet": "Head Sluice",
    "basin": "OTHERS",
    "district": "Kakinada",
-   "thisSeasonMm3": 9.5,
-   "lastSeasonMm3": 33.4
+   "thisSeasonMm3": 10.6,
+   "lastSeasonMm3": 34.6
   },
   {
    "reservoir": "MUNIYERU PROJECT",
@@ -736,20 +736,36 @@
    "lastSeasonMm3": 0.0
   },
   {
-   "reservoir": "PENNA AHOBILAM BALANCING RESERVOIR",
-   "outlet": "Right Canal",
-   "basin": "PENNAR",
-   "district": "Ananthapuramu",
-   "thisSeasonMm3": 8.0,
-   "lastSeasonMm3": 13.2
-  },
-  {
    "reservoir": "SUBSIDIARY RESERVOIR -II",
    "outlet": "Irrigation",
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
+   "thisSeasonMm3": 8.7,
+   "lastSeasonMm3": 10.7
+  },
+  {
+   "reservoir": "MID PENNAR RESERVOIR",
+   "outlet": "North Canal",
+   "basin": "PENNAR",
+   "district": "Ananthapuramu",
+   "thisSeasonMm3": 8.4,
+   "lastSeasonMm3": 44.8
+  },
+  {
+   "reservoir": "PENNA AHOBILAM BALANCING RESERVOIR",
+   "outlet": "Right Canal",
+   "basin": "PENNAR",
+   "district": "Ananthapuramu",
+   "thisSeasonMm3": 8.3,
+   "lastSeasonMm3": 13.8
+  },
+  {
+   "reservoir": "VARAHA RESERVOIR",
+   "outlet": "LMC",
+   "basin": "OTHERS",
+   "district": "Anakapalli",
    "thisSeasonMm3": 7.6,
-   "lastSeasonMm3": 10.6
+   "lastSeasonMm3": 20.0
   },
   {
    "reservoir": "SARVARAJA SAGAR",
@@ -757,14 +773,14 @@
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 7.5,
-   "lastSeasonMm3": 6.0
+   "lastSeasonMm3": 6.1
   },
   {
    "reservoir": "PAIDIPALEM BALANCING RESERVOIR",
    "outlet": "MCS",
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 7.1,
+   "thisSeasonMm3": 7.5,
    "lastSeasonMm3": 2.4
   },
   {
@@ -773,23 +789,15 @@
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 7.1,
-   "lastSeasonMm3": 22.4
+   "lastSeasonMm3": 23.1
   },
   {
    "reservoir": "SWARNAMUKHI BARRAGE CUM BRIDGE",
    "outlet": "Head Regulator",
    "basin": "OTHERS",
    "district": "Tirupati",
-   "thisSeasonMm3": 6.8,
+   "thisSeasonMm3": 7.0,
    "lastSeasonMm3": 4.1
-  },
-  {
-   "reservoir": "VARAHA RESERVOIR",
-   "outlet": "LMC",
-   "basin": "OTHERS",
-   "district": "Anakapalli",
-   "thisSeasonMm3": 6.8,
-   "lastSeasonMm3": 18.3
   },
   {
    "reservoir": "YERRAKALVA RESERVOIR",
@@ -804,24 +812,32 @@
    "outlet": "Pedda Cumbum Channel",
    "basin": "OTHERS",
    "district": "Markapuram",
-   "thisSeasonMm3": 6.4,
-   "lastSeasonMm3": 1.1
+   "thisSeasonMm3": 6.6,
+   "lastSeasonMm3": 1.2
   },
   {
    "reservoir": "CUM BUM TANK",
    "outlet": "Nakala Gandi Channel",
    "basin": "OTHERS",
    "district": "Markapuram",
-   "thisSeasonMm3": 6.2,
-   "lastSeasonMm3": 1.5
+   "thisSeasonMm3": 6.4,
+   "lastSeasonMm3": 1.8
   },
   {
    "reservoir": "VAMIKONDA SAGAR RESERVOIR",
    "outlet": "LMC",
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 6.0,
-   "lastSeasonMm3": 6.4
+   "thisSeasonMm3": 6.1,
+   "lastSeasonMm3": 6.7
+  },
+  {
+   "reservoir": "ARANIAR RESERVOIR",
+   "outlet": "Right Canal",
+   "basin": "OTHERS",
+   "district": "Tirupati",
+   "thisSeasonMm3": 5.8,
+   "lastSeasonMm3": 5.4
   },
   {
    "reservoir": "KANDALERU RESERVOIR",
@@ -829,31 +845,23 @@
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
    "thisSeasonMm3": 5.8,
-   "lastSeasonMm3": 22.9
+   "lastSeasonMm3": 24.2
   },
   {
    "reservoir": "Marala Reservoir",
    "outlet": "OT Sluices",
    "basin": "PENNAR",
    "district": "Sri Sathya Sai",
-   "thisSeasonMm3": 5.4,
-   "lastSeasonMm3": 0.4
+   "thisSeasonMm3": 5.6,
+   "lastSeasonMm3": 0.5
   },
   {
-   "reservoir": "MID PENNAR RESERVOIR",
-   "outlet": "North Canal",
-   "basin": "PENNAR",
-   "district": "Ananthapuramu",
-   "thisSeasonMm3": 5.3,
-   "lastSeasonMm3": 40.5
-  },
-  {
-   "reservoir": "ARANIAR RESERVOIR",
-   "outlet": "Right Canal",
+   "reservoir": "KONAM RESERVOIR",
+   "outlet": "High Level Canal",
    "basin": "OTHERS",
-   "district": "Tirupati",
-   "thisSeasonMm3": 5.3,
-   "lastSeasonMm3": 5.4
+   "district": "Anakapalli",
+   "thisSeasonMm3": 5.0,
+   "lastSeasonMm3": 10.3
   },
   {
    "reservoir": "PEDDERU RESERVOIR",
@@ -861,7 +869,7 @@
    "basin": "OTHERS",
    "district": "Anakapalli",
    "thisSeasonMm3": 4.9,
-   "lastSeasonMm3": 13.6
+   "lastSeasonMm3": 13.8
   },
   {
    "reservoir": "NELLORE TANK",
@@ -877,7 +885,7 @@
    "basin": "OTHERS",
    "district": "Anakapalli",
    "thisSeasonMm3": 4.7,
-   "lastSeasonMm3": 15.8
+   "lastSeasonMm3": 16.7
   },
   {
    "reservoir": "NTR RESERVOIR",
@@ -893,15 +901,7 @@
    "basin": "OTHERS",
    "district": "Anakapalli",
    "thisSeasonMm3": 4.5,
-   "lastSeasonMm3": 22.7
-  },
-  {
-   "reservoir": "KONAM RESERVOIR",
-   "outlet": "High Level Canal",
-   "basin": "OTHERS",
-   "district": "Anakapalli",
-   "thisSeasonMm3": 4.4,
-   "lastSeasonMm3": 10.3
+   "lastSeasonMm3": 23.5
   },
   {
    "reservoir": "PATHIKONDA RESERVOIR",
@@ -912,6 +912,30 @@
    "lastSeasonMm3": 0.2
   },
   {
+   "reservoir": "VELOGODU BALANCING RESERVOIR",
+   "outlet": "1R Sluice",
+   "basin": "PENNAR",
+   "district": "Nandyal",
+   "thisSeasonMm3": 4.2,
+   "lastSeasonMm3": 11.0
+  },
+  {
+   "reservoir": "DAMODARAM SAGARAM",
+   "outlet": "RMC",
+   "basin": "OTHERS",
+   "district": "Srikakulam",
+   "thisSeasonMm3": 3.9,
+   "lastSeasonMm3": 3.0
+  },
+  {
+   "reservoir": "KALINGADAL PROJECT",
+   "outlet": "LMC",
+   "basin": "OTHERS",
+   "district": "Srikakulam",
+   "thisSeasonMm3": 3.9,
+   "lastSeasonMm3": 17.3
+  },
+  {
    "reservoir": "PAMPA RESERVOIR",
    "outlet": "YLMC",
    "basin": "OTHERS",
@@ -920,36 +944,28 @@
    "lastSeasonMm3": 0.0
   },
   {
-   "reservoir": "VELOGODU BALANCING RESERVOIR",
-   "outlet": "1R Sluice",
-   "basin": "PENNAR",
-   "district": "Nandyal",
-   "thisSeasonMm3": 3.4,
-   "lastSeasonMm3": 11.0
-  },
-  {
    "reservoir": "PAIDIPALEM BALANCING RESERVOIR",
    "outlet": "LS",
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 3.1,
-   "lastSeasonMm3": 5.4
-  },
-  {
-   "reservoir": "DAMODARAM SAGARAM",
-   "outlet": "RMC",
-   "basin": "OTHERS",
-   "district": "Srikakulam",
-   "thisSeasonMm3": 3.0,
-   "lastSeasonMm3": 3.0
+   "thisSeasonMm3": 3.5,
+   "lastSeasonMm3": 5.6
   },
   {
    "reservoir": "KALINGADAL PROJECT",
-   "outlet": "LMC",
+   "outlet": "RMC",
    "basin": "OTHERS",
    "district": "Srikakulam",
-   "thisSeasonMm3": 3.0,
-   "lastSeasonMm3": 15.6
+   "thisSeasonMm3": 3.1,
+   "lastSeasonMm3": 8.9
+  },
+  {
+   "reservoir": "JEEDIPALLI RESERVOIR",
+   "outlet": "Peruru branch canal",
+   "basin": "PENNAR",
+   "district": "Ananthapuramu",
+   "thisSeasonMm3": 2.9,
+   "lastSeasonMm3": 1.4
   },
   {
    "reservoir": "KANIGIRI RESERVOIR",
@@ -960,12 +976,20 @@
    "lastSeasonMm3": 1.5
   },
   {
-   "reservoir": "KALINGADAL PROJECT",
+   "reservoir": "VELOGODU BALANCING RESERVOIR",
+   "outlet": "1L Sluice",
+   "basin": "PENNAR",
+   "district": "Nandyal",
+   "thisSeasonMm3": 2.6,
+   "lastSeasonMm3": 5.5
+  },
+  {
+   "reservoir": "KOVVADAKALVA RESERVOIR",
    "outlet": "RMC",
-   "basin": "OTHERS",
-   "district": "Srikakulam",
-   "thisSeasonMm3": 2.4,
-   "lastSeasonMm3": 7.6
+   "basin": "GODAVARI",
+   "district": "East Godavari",
+   "thisSeasonMm3": 2.5,
+   "lastSeasonMm3": 4.2
   },
   {
    "reservoir": "MADDUVALASA PROJECT",
@@ -976,28 +1000,12 @@
    "lastSeasonMm3": 2.6
   },
   {
-   "reservoir": "KOVVADAKALVA RESERVOIR",
-   "outlet": "RMC",
-   "basin": "GODAVARI",
-   "district": "East Godavari",
-   "thisSeasonMm3": 2.2,
-   "lastSeasonMm3": 3.9
-  },
-  {
    "reservoir": "VAMIKONDA SAGAR RESERVOIR",
    "outlet": "RMC",
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 2.1,
-   "lastSeasonMm3": 3.6
-  },
-  {
-   "reservoir": "VELOGODU BALANCING RESERVOIR",
-   "outlet": "1L Sluice",
-   "basin": "PENNAR",
-   "district": "Nandyal",
-   "thisSeasonMm3": 2.1,
-   "lastSeasonMm3": 5.5
+   "thisSeasonMm3": 2.2,
+   "lastSeasonMm3": 3.8
   },
   {
    "reservoir": "GUNDLAKAMMA RESERVOIR",
@@ -1008,36 +1016,60 @@
    "lastSeasonMm3": 2.2
   },
   {
+   "reservoir": "MADDIGEDDA PROJECT",
+   "outlet": "Head Sluice",
+   "basin": "OTHERS",
+   "district": "Polavaram",
+   "thisSeasonMm3": 1.9,
+   "lastSeasonMm3": 4.6
+  },
+  {
    "reservoir": "SUREMPALEM RESERVOIR",
    "outlet": "Head sluice",
    "basin": "GODAVARI",
    "district": "Polavaram",
    "thisSeasonMm3": 1.9,
-   "lastSeasonMm3": 21.5
+   "lastSeasonMm3": 22.4
   },
   {
    "reservoir": "BHAIRAVANITHIPPA PROJECT",
    "outlet": "RMC",
    "basin": "KRISHNA",
    "district": "Ananthapuramu",
-   "thisSeasonMm3": 1.8,
-   "lastSeasonMm3": 1.2
+   "thisSeasonMm3": 1.9,
+   "lastSeasonMm3": 2.0
   },
   {
    "reservoir": "BHAIRAVANITHIPPA PROJECT",
    "outlet": "LMC",
    "basin": "KRISHNA",
    "district": "Ananthapuramu",
-   "thisSeasonMm3": 1.7,
-   "lastSeasonMm3": 7.5
+   "thisSeasonMm3": 1.8,
+   "lastSeasonMm3": 8.5
   },
   {
-   "reservoir": "MADDIGEDDA PROJECT",
-   "outlet": "Head Sluice",
+   "reservoir": "PATHIKONDA RESERVOIR",
+   "outlet": "RBC",
+   "basin": "KRISHNA",
+   "district": "Kurnool",
+   "thisSeasonMm3": 1.6,
+   "lastSeasonMm3": 40.7
+  },
+  {
+   "reservoir": "JALLERU RESERVOIR",
+   "outlet": "Main Canal",
    "basin": "OTHERS",
-   "district": "Polavaram",
-   "thisSeasonMm3": 1.7,
-   "lastSeasonMm3": 4.2
+   "district": "Eluru",
+   "thisSeasonMm3": 1.5,
+   "lastSeasonMm3": 1.4
+  },
+  {
+   "reservoir": "KRISHNAGIRI RESERVOIR",
+   "outlet": "R F canal",
+   "basin": "KRISHNA",
+   "district": "Kurnool",
+   "thisSeasonMm3": 1.5,
+   "lastSeasonMm3": 3.6
   },
   {
    "reservoir": "KONAM RESERVOIR",
@@ -1048,14 +1080,6 @@
    "lastSeasonMm3": 0.2
   },
   {
-   "reservoir": "KRISHNAGIRI RESERVOIR",
-   "outlet": "R F canal",
-   "basin": "KRISHNA",
-   "district": "Kurnool",
-   "thisSeasonMm3": 1.5,
-   "lastSeasonMm3": 3.4
-  },
-  {
    "reservoir": "KANIGIRI RESERVOIR",
    "outlet": "Yalamanchi Padu Channel",
    "basin": "PENNAR",
@@ -1064,12 +1088,12 @@
    "lastSeasonMm3": 1.5
   },
   {
-   "reservoir": "PATHIKONDA RESERVOIR",
-   "outlet": "RBC",
-   "basin": "KRISHNA",
-   "district": "Kurnool",
-   "thisSeasonMm3": 1.3,
-   "lastSeasonMm3": 37.8
+   "reservoir": "SUBBAREDDY SAGAR",
+   "outlet": "LMC",
+   "basin": "OTHERS",
+   "district": "Kakinada",
+   "thisSeasonMm3": 1.4,
+   "lastSeasonMm3": 3.9
   },
   {
    "reservoir": "PINCHA PROJECT",
@@ -1077,23 +1101,15 @@
    "basin": "PENNAR",
    "district": "Annamayya",
    "thisSeasonMm3": 1.3,
-   "lastSeasonMm3": 7.4
-  },
-  {
-   "reservoir": "SUBBAREDDY SAGAR",
-   "outlet": "LMC",
-   "basin": "OTHERS",
-   "district": "Kakinada",
-   "thisSeasonMm3": 1.2,
-   "lastSeasonMm3": 3.2
+   "lastSeasonMm3": 7.9
   },
   {
    "reservoir": "KOVVADAKALVA RESERVOIR",
    "outlet": "LMC",
    "basin": "GODAVARI",
    "district": "East Godavari",
-   "thisSeasonMm3": 1.1,
-   "lastSeasonMm3": 1.7
+   "thisSeasonMm3": 1.3,
+   "lastSeasonMm3": 1.8
   },
   {
    "reservoir": "OWK RESERVOIR",
@@ -1104,20 +1120,20 @@
    "lastSeasonMm3": 11.1
   },
   {
-   "reservoir": "JALLERU RESERVOIR",
-   "outlet": "Main Canal",
+   "reservoir": "GAJJILIGEDDA RESERVOIR",
+   "outlet": "Sluice",
    "basin": "OTHERS",
-   "district": "Eluru",
-   "thisSeasonMm3": 1.0,
-   "lastSeasonMm3": 1.1
+   "district": "Srikakulam",
+   "thisSeasonMm3": 0.8,
+   "lastSeasonMm3": 2.2
   },
   {
-   "reservoir": "JEEDIPALLI RESERVOIR",
-   "outlet": "Peruru branch canal",
-   "basin": "PENNAR",
-   "district": "Ananthapuramu",
-   "thisSeasonMm3": 1.0,
-   "lastSeasonMm3": 1.4
+   "reservoir": "PAMPA RESERVOIR",
+   "outlet": "Subsidary Dam",
+   "basin": "OTHERS",
+   "district": "Kakinada",
+   "thisSeasonMm3": 0.8,
+   "lastSeasonMm3": 1.1
   },
   {
    "reservoir": "CHAGALLU BALANCING RESERVOIR",
@@ -1125,7 +1141,7 @@
    "basin": "PENNAR",
    "district": "Ananthapuramu",
    "thisSeasonMm3": 0.8,
-   "lastSeasonMm3": 1.2
+   "lastSeasonMm3": 1.5
   },
   {
    "reservoir": "BUGGAVANKA RESERVOIR",
@@ -1133,7 +1149,7 @@
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 0.7,
-   "lastSeasonMm3": 2.5
+   "lastSeasonMm3": 2.7
   },
   {
    "reservoir": "PAMPA RESERVOIR",
@@ -1144,28 +1160,20 @@
    "lastSeasonMm3": 6.0
   },
   {
-   "reservoir": "GAJJILIGEDDA RESERVOIR",
-   "outlet": "Sluice",
-   "basin": "OTHERS",
-   "district": "Srikakulam",
-   "thisSeasonMm3": 0.7,
-   "lastSeasonMm3": 2.0
-  },
-  {
    "reservoir": "KRISHNAGIRI RESERVOIR",
    "outlet": "L F canal",
    "basin": "KRISHNA",
    "district": "Kurnool",
    "thisSeasonMm3": 0.5,
-   "lastSeasonMm3": 1.5
+   "lastSeasonMm3": 1.6
   },
   {
    "reservoir": "SUBBAREDDY SAGAR",
    "outlet": "RMC",
    "basin": "OTHERS",
    "district": "Kakinada",
-   "thisSeasonMm3": 0.3,
-   "lastSeasonMm3": 2.9
+   "thisSeasonMm3": 0.4,
+   "lastSeasonMm3": 3.3
   },
   {
    "reservoir": "SUBSIDIARY RESERVOIR -I",
@@ -1173,7 +1181,7 @@
    "basin": "PENNAR",
    "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 0.3,
-   "lastSeasonMm3": 377.0
+   "lastSeasonMm3": 377.9
   },
   {
    "reservoir": "VARADARAJASWAMY GUDI PROJECT",
@@ -1196,24 +1204,32 @@
    "outlet": "OT",
    "basin": "GODAVARI",
    "district": "Polavaram",
-   "thisSeasonMm3": 0.0,
+   "thisSeasonMm3": 0.1,
    "lastSeasonMm3": 12.0
   },
   {
-   "reservoir": "PINCHA PROJECT",
-   "outlet": "Left Canal",
+   "reservoir": "BUGGAVANKA RESERVOIR",
+   "outlet": "Right Canal",
    "basin": "PENNAR",
-   "district": "Annamayya",
+   "district": "Y.S.R Kadapa",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 2.9
+   "lastSeasonMm3": 1.2
   },
   {
-   "reservoir": "YOGI VEMANA (MADDILERU) RESERVOIR",
+   "reservoir": "GONELAVAGU RESERVOIR",
    "outlet": "RMC",
-   "basin": "PENNAR",
-   "district": "Sri Sathya Sai",
+   "basin": "OTHERS",
+   "district": "Eluru",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 1.5
+   "lastSeasonMm3": 6.6
+  },
+  {
+   "reservoir": "MEHADRIGADD RESERVOIR",
+   "outlet": "Intake well",
+   "basin": "OTHERS",
+   "district": "Visakhapatnam",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 1.8
   },
   {
    "reservoir": "PENDEKALLU RESERVOIR",
@@ -1224,52 +1240,12 @@
    "lastSeasonMm3": 1.3
   },
   {
-   "reservoir": "CHAGALLU BALANCING RESERVOIR",
-   "outlet": "LMC",
-   "basin": "PENNAR",
-   "district": "Ananthapuramu",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 17.8
-  },
-  {
-   "reservoir": "KRISHNAPURAM PROJECT",
-   "outlet": "Right Sluice",
-   "basin": "OTHERS",
-   "district": "Chittoor",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 1.8
-  },
-  {
-   "reservoir": "TAMMILERU RESERVOIR",
+   "reservoir": "GONELAVAGU RESERVOIR",
    "outlet": "LMC",
    "basin": "OTHERS",
    "district": "Eluru",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 6.0
-  },
-  {
-   "reservoir": "SUBSIDIARY RESERVOIR -II",
-   "outlet": "SPBVR",
-   "basin": "PENNAR",
-   "district": "Y.S.R Kadapa",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 461.1
-  },
-  {
-   "reservoir": "PENDEKALLU RESERVOIR",
-   "outlet": "Chagallu Link Channel",
-   "basin": "PENNAR",
-   "district": "Ananthapuramu",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 12.3
-  },
-  {
-   "reservoir": "GANDIPALEM RESERVOIR PROJECT",
-   "outlet": "LMC",
-   "basin": "OTHERS",
-   "district": "Sri Potti Sriramulu Nellore",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 2.1
+   "lastSeasonMm3": 6.4
   },
   {
    "reservoir": "VEERA RAGHAVANI KOTA ANICUT",
@@ -1277,15 +1253,23 @@
    "basin": "OTHERS",
    "district": "Prakasam",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 6.3
+   "lastSeasonMm3": 7.3
   },
   {
-   "reservoir": "KANIGIRI RESERVOIR",
-   "outlet": "Maledevi High Level Escape",
-   "basin": "PENNAR",
-   "district": "Sri Potti Sriramulu Nellore",
+   "reservoir": "PALERU BITRAGUNTA ANICUT",
+   "outlet": "Low level canal",
+   "basin": "OTHERS",
+   "district": "Srikakulam",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 2.1
+   "lastSeasonMm3": 8.0
+  },
+  {
+   "reservoir": "CHENNARAYA SWAMI GUDI PROJECT",
+   "outlet": "RMC",
+   "basin": "PENNAR",
+   "district": "Sri Sathya Sai",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 14.6
   },
   {
    "reservoir": "GOLLAPALLI RESERVOIR",
@@ -1293,39 +1277,23 @@
    "basin": "PENNAR",
    "district": "Sri Sathya Sai",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 29.8
+   "lastSeasonMm3": 33.7
   },
   {
-   "reservoir": "GONELAVAGU RESERVOIR",
-   "outlet": "LMC",
-   "basin": "OTHERS",
-   "district": "Eluru",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 6.0
-  },
-  {
-   "reservoir": "ZURRERU RESERVOIR",
+   "reservoir": "CHENNARAYA SWAMI GUDI PROJECT",
    "outlet": "LMC",
    "basin": "PENNAR",
-   "district": "Nandyal",
+   "district": "Sri Sathya Sai",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 1.5
+   "lastSeasonMm3": 14.6
   },
   {
-   "reservoir": "MALLIMADUGU",
-   "outlet": "Sluices -3",
-   "basin": "OTHERS",
-   "district": "Tirupati",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 1.4
-  },
-  {
-   "reservoir": "GONELAVAGU RESERVOIR",
+   "reservoir": "YOGI VEMANA (MADDILERU) RESERVOIR",
    "outlet": "RMC",
-   "basin": "OTHERS",
-   "district": "Eluru",
+   "basin": "PENNAR",
+   "district": "Sri Sathya Sai",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 6.1
+   "lastSeasonMm3": 2.6
   },
   {
    "reservoir": "MALLIMADUGU",
@@ -1336,46 +1304,6 @@
    "lastSeasonMm3": 3.3
   },
   {
-   "reservoir": "KALANGI RESERVOIR",
-   "outlet": "LMC",
-   "basin": "OTHERS",
-   "district": "Tirupati",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 1.1
-  },
-  {
-   "reservoir": "CHENNARAYA SWAMI GUDI PROJECT",
-   "outlet": "LMC",
-   "basin": "PENNAR",
-   "district": "Sri Sathya Sai",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 14.6
-  },
-  {
-   "reservoir": "VATTIGEDDA RESERVOIR",
-   "outlet": "LMC",
-   "basin": "OTHERS",
-   "district": "Parvathipuram Manyam",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 21.8
-  },
-  {
-   "reservoir": "GANDIPALEM RESERVOIR PROJECT",
-   "outlet": "RMC",
-   "basin": "OTHERS",
-   "district": "Sri Potti Sriramulu Nellore",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 2.1
-  },
-  {
-   "reservoir": "VELIGALLU RESERVOIR",
-   "outlet": "RMC",
-   "basin": "PENNAR",
-   "district": "Annamayya",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 22.0
-  },
-  {
    "reservoir": "GONELAVAGU RESERVOIR",
    "outlet": "Mankollu Main Canal",
    "basin": "OTHERS",
@@ -1384,12 +1312,44 @@
    "lastSeasonMm3": 1.7
   },
   {
-   "reservoir": "MUNIYERU PROJECT",
-   "outlet": "Canal Discharge",
-   "basin": "KRISHNA",
-   "district": "NTR",
+   "reservoir": "MALLIMADUGU",
+   "outlet": "Sluices -3",
+   "basin": "OTHERS",
+   "district": "Tirupati",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 73.9
+   "lastSeasonMm3": 4.8
+  },
+  {
+   "reservoir": "VELIGALLU RESERVOIR",
+   "outlet": "RMC",
+   "basin": "PENNAR",
+   "district": "Annamayya",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 23.9
+  },
+  {
+   "reservoir": "KRISHNAPURAM PROJECT",
+   "outlet": "Right Sluice",
+   "basin": "OTHERS",
+   "district": "Chittoor",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 1.8
+  },
+  {
+   "reservoir": "NELLORE TANK",
+   "outlet": "Weir Sluice",
+   "basin": "PENNAR",
+   "district": "Sri Potti Sriramulu Nellore",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 12.4
+  },
+  {
+   "reservoir": "VATTIGEDDA RESERVOIR",
+   "outlet": "LMC",
+   "basin": "OTHERS",
+   "district": "Parvathipuram Manyam",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 22.3
   },
   {
    "reservoir": "SUBSIDIARY RESERVOIR -II",
@@ -1400,28 +1360,36 @@
    "lastSeasonMm3": 2.6
   },
   {
-   "reservoir": "CHENNARAYA SWAMI GUDI PROJECT",
-   "outlet": "RMC",
-   "basin": "PENNAR",
-   "district": "Sri Sathya Sai",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 14.6
-  },
-  {
-   "reservoir": "PALERU BITRAGUNTA ANICUT",
-   "outlet": "Low level canal",
-   "basin": "OTHERS",
-   "district": "Srikakulam",
-   "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 7.0
-  },
-  {
-   "reservoir": "NELLORE TANK",
-   "outlet": "Weir Sluice",
+   "reservoir": "KANIGIRI RESERVOIR",
+   "outlet": "Maledevi High Level Escape",
    "basin": "PENNAR",
    "district": "Sri Potti Sriramulu Nellore",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 9.8
+   "lastSeasonMm3": 2.1
+  },
+  {
+   "reservoir": "NELLORE TANK",
+   "outlet": "Lowlevel sluice",
+   "basin": "PENNAR",
+   "district": "Sri Potti Sriramulu Nellore",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 1.2
+  },
+  {
+   "reservoir": "GANDIPALEM RESERVOIR PROJECT",
+   "outlet": "LMC",
+   "basin": "OTHERS",
+   "district": "Sri Potti Sriramulu Nellore",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 2.2
+  },
+  {
+   "reservoir": "CHAGALLU BALANCING RESERVOIR",
+   "outlet": "LMC",
+   "basin": "PENNAR",
+   "district": "Ananthapuramu",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 20.4
   },
   {
    "reservoir": "RALLAPADU RESERVOIR",
@@ -1429,15 +1397,71 @@
    "basin": "OTHERS",
    "district": "Prakasam",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 1.4
+   "lastSeasonMm3": 2.1
   },
   {
-   "reservoir": "MEHADRIGADD RESERVOIR",
-   "outlet": "Intake well",
+   "reservoir": "TAMMILERU RESERVOIR",
+   "outlet": "LMC",
    "basin": "OTHERS",
-   "district": "Visakhapatnam",
+   "district": "Eluru",
    "thisSeasonMm3": 0.0,
-   "lastSeasonMm3": 1.8
+   "lastSeasonMm3": 6.4
+  },
+  {
+   "reservoir": "KALANGI RESERVOIR",
+   "outlet": "LMC",
+   "basin": "OTHERS",
+   "district": "Tirupati",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 1.1
+  },
+  {
+   "reservoir": "SUBSIDIARY RESERVOIR -II",
+   "outlet": "SPBVR",
+   "basin": "PENNAR",
+   "district": "Y.S.R Kadapa",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 461.1
+  },
+  {
+   "reservoir": "GANDIPALEM RESERVOIR PROJECT",
+   "outlet": "RMC",
+   "basin": "OTHERS",
+   "district": "Sri Potti Sriramulu Nellore",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 2.2
+  },
+  {
+   "reservoir": "PENDEKALLU RESERVOIR",
+   "outlet": "Chagallu Link Channel",
+   "basin": "PENNAR",
+   "district": "Ananthapuramu",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 13.7
+  },
+  {
+   "reservoir": "ZURRERU RESERVOIR",
+   "outlet": "LMC",
+   "basin": "PENNAR",
+   "district": "Nandyal",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 1.5
+  },
+  {
+   "reservoir": "PINCHA PROJECT",
+   "outlet": "Left Canal",
+   "basin": "PENNAR",
+   "district": "Annamayya",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 2.9
+  },
+  {
+   "reservoir": "MUNIYERU PROJECT",
+   "outlet": "Canal Discharge",
+   "basin": "KRISHNA",
+   "district": "NTR",
+   "thisSeasonMm3": 0.0,
+   "lastSeasonMm3": 76.2
   }
  ]
 }

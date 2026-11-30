@@ -1,8 +1,8 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-25T17:45:14+00:00",
+ "generatedAt": "2026-11-30T12:04:46+00:00",
  "status": "proposed",
- "plannedAt": "2026-11-25",
+ "plannedAt": "2026-11-30",
  "planSha256": "c512cb8465fc6c9029d158806c12197d012f2e6ef19b308928d64eb12851129c",
  "districts": [
   {

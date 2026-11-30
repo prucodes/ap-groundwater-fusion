@@ -1,6 +1,6 @@
 {
   "contractVersion": "1.0.0",
-  "generatedAt": "2026-11-23T11:18:09Z",
+  "generatedAt": "2026-11-30T12:04:56Z",
   "method": "Water-table fluctuation, the GEC-2015 method: the May to November rise times specific yield times area, as a share of June to September rainfall, for every year a mandal has both readings. The median year is published, and a year whose table fell counts as zero.",
   "window": {
     "preMonsoonMonth": 5,
@@ -203,7 +203,7 @@
       57.6,
       2,
       8,
-      5.7
+      5.6
     ],
     "KAKINADA|THONDANGI": [
       56.5,
@@ -677,7 +677,7 @@
       30.6,
       2,
       7,
-      8.6
+      8.5
     ],
     "GUNTUR|KOLLIPARA": [
       30.5,
@@ -1001,7 +1001,7 @@
       23.3,
       2,
       8,
-      4.3
+      4.2
     ],
     "Y.S.R KADAPA|SIDHOUT": [
       23.3,
@@ -1385,7 +1385,7 @@
       17.2,
       2,
       8,
-      12.0
+      12.2
     ],
     "ANANTHAPURAMU|URAVAKONDA": [
       17.0,
@@ -1829,7 +1829,7 @@
       12.4,
       1,
       8,
-      4.5
+      4.6
     ],
     "KAKINADA|PITHAPURAM": [
       12.4,
@@ -2099,7 +2099,7 @@
       10.4,
       1,
       5,
-      2.0
+      2.1
     ],
     "PARVATHIPURAM MANYAM|SEETHAMPETA": [
       10.3,
@@ -3657,7 +3657,7 @@
       "aquifer": "alluvial",
       "medianSharePct": 57.6,
       "years": 8,
-      "typicalDepthM": 5.7,
+      "typicalDepthM": 5.6,
       "specificYield": 0.11,
       "class": "strong"
     },

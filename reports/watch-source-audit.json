@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-23T11:42:04+00:00",
-  "onlineCheckedAt": "2026-11-23T11:42:04+00:00",
+  "checkedAt": "2026-11-30T12:30:16+00:00",
+  "onlineCheckedAt": "2026-11-30T12:30:16+00:00",
   "snapshotPeriod": "2026-10",
-  "snapshotHash": "d57c92e6e5a1cef3a2a8e0b8492a507b77dd7a659f8d59d361e0109098fd9f57",
-  "historyHash": "37b5666aea23f65ff7564432ac3cae6a42a9d1d90a41ab5ef642813696e7b649",
+  "snapshotHash": "73a9cf7bd50190d47c161622aaa35da1c4e0ba594711fb29965daafc072871ee",
+  "historyHash": "3b6a239c1c50a0ee2cc71ea722ec5843d8751c01afc9fdda9355368a260a2ad8",
   "localReconciliation": {
     "checkedSeries": 614,
     "mismatches": []
@@ -39,34 +39,22 @@
           "mandal": "Mulakalacheruvu",
           "district": "Annamayya",
           "sourceSeriesId": "42e698a9-2d5a-492a-bcc8-ef6166e30785",
-          "status": "checked",
-          "latestPeriod": "2026-10",
-          "portalDepthM": 46.9,
-          "snapshotDepthM": 46.9,
-          "snapshotMatches": true,
-          "responseSha256": "248fe7c2e81d738723d33373a62c904ae7df8e082ed470e78d8f3e71609d59a9"
+          "status": "unavailable",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
         },
         {
           "mandal": "Rentachintala",
           "district": "Palnadu",
           "sourceSeriesId": "0766db38-2384-4607-954c-1dfbc6c8637b",
-          "status": "checked",
-          "latestPeriod": "2026-10",
-          "portalDepthM": 8.5,
-          "snapshotDepthM": 8.5,
-          "snapshotMatches": true,
-          "responseSha256": "e4eca0690e89b9e9ab22df337daba927524709b3162619d975d39334aaafdd80"
+          "status": "unavailable",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
         },
         {
           "mandal": "Vuyyuru",
           "district": "Krishna",
           "sourceSeriesId": "25d27c15-7a29-4919-946b-42a99cdc3e7c",
-          "status": "checked",
-          "latestPeriod": "2026-10",
-          "portalDepthM": 17.177,
-          "snapshotDepthM": 17.18,
-          "snapshotMatches": true,
-          "responseSha256": "27bf85ee695090536a2b58b490415250369477bf33b5f6be6105e0dd2464b39e"
+          "status": "unavailable",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
         }
       ]
     }

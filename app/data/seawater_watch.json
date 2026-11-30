@@ -1,6 +1,6 @@
 {
   "contractVersion": "1.0.0",
-  "generatedAt": "2026-11-23T11:18:13Z",
+  "generatedAt": "2026-11-30T12:05:02Z",
   "method": "Screening proxy: mandal mean terrain elevation minus mandal mean measured depth; not a surveyed well head or a verified level relative to sea level",
   "observationPeriod": "2026-10",
   "elevationSource": "Terrarium terrain tiles (AWS open data), zonal mean over each mandal, about 150 m a pixel",
@@ -34,7 +34,7 @@
     }
   ],
   "medianHeadSalinityM": 4.0,
-  "medianHeadOtherM": 113.9,
+  "medianHeadOtherM": 113.1,
   "salinityUnits": 39,
   "belowSeaLevel": 29,
   "setAsideDeepWells": [
@@ -156,9 +156,9 @@
     {
       "district": "KRISHNA",
       "mandal": "NAGAYALANKA",
-      "depthM": 4.8,
+      "depthM": 6.2,
       "groundM": 4.0,
-      "headM": -0.8,
+      "headM": -2.2,
       "category": "salinity"
     },
     {
@@ -196,12 +196,12 @@
     {
       "district": "KAKINADA",
       "mandal": "KAKINADA (URBAN)",
-      "depthM": 11.4,
+      "depthM": 11.6,
       "groundM": 5.6,
       "groundP10M": 3.0,
       "reliefM": 20.0,
-      "headM": -5.8,
-      "headP10M": -8.4,
+      "headM": -6.0,
+      "headP10M": -8.6,
       "category": "safe"
     },
     {
