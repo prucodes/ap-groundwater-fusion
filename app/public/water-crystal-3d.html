@@ -923,22 +923,41 @@ geo.setAttribute("aTop",new THREE.BufferAttribute(new Float32Array(vTop),1));
 /* The site's water language (the welcome lands the same way): a drop lands and rings out.
    A ring is a centre on the water (x, z), when it began (s) and how bright it is; then how far
    it travels, how long it lasts, how wide its band is and how much it bends the surface.
-   The State's water and the sea draw the same rings, so they run on past the coast. */
+   The State's water and the sea draw the same rings, so they run on past the coast.
+   The rings still to come or still spreading sit at the front, oldest first, and the shaders read
+   only that many (uRipN): a frame with no rings out pays nothing for them. Without a GPU, every
+   pixel looping over all eight cost a fifth more time a frame, on every frame. */
 const RIPPLES=8;
 const ripA=Array.from({length:RIPPLES},()=>new THREE.Vector4(0,0,-1e4,0));
 const ripB=Array.from({length:RIPPLES},()=>new THREE.Vector4(1,1,0.1,0));
-let ripNext=0;
+const ripN={value:0};
 function addRipple(x,z,start,reach,life,width,lit,bend){
   if(REDUCED) return;
-  ripA[ripNext].set(x,z,start,lit); ripB[ripNext].set(reach,life,width,bend);
-  ripNext=(ripNext+1)%RIPPLES;
+  if(ripN.value===RIPPLES){   /* all eight out: the oldest makes way */
+    for(let i=1;i<RIPPLES;i++){ripA[i-1].copy(ripA[i]);ripB[i-1].copy(ripB[i]);}
+    ripN.value--;
+  }
+  ripA[ripN.value].set(x,z,start,lit); ripB[ripN.value].set(reach,life,width,bend);
+  ripN.value++;
+}
+/* Once a frame: let the rings that have run their course go, keeping the rest in order. */
+function settleRipples(now){
+  let n=0;
+  for(let i=0;i<ripN.value;i++){
+    if(now>ripA[i].z+ripB[i].y) continue;
+    if(i!==n){ripA[n].copy(ripA[i]);ripB[n].copy(ripB[i]);}
+    n++;
+  }
+  for(let i=n;i<ripN.value;i++){ripA[i].set(0,0,-1e4,0);ripB[i].set(1,1,0.1,0);}
+  ripN.value=n;
 }
 const RINGS_GLSL=`
-    uniform vec4 uRipA[${RIPPLES}]; uniform vec4 uRipB[${RIPPLES}];
+    uniform vec4 uRipA[${RIPPLES}]; uniform vec4 uRipB[${RIPPLES}]; uniform int uRipN;
     /* x: light on the rings, brighter on the side facing the north-west; yz: how the surface tilts across them */
     vec3 rings(vec2 q,float sea){
       vec3 acc=vec3(0.0);
       for(int i=0;i<${RIPPLES};i++){
+        if(i>=uRipN) break;
         vec4 a=uRipA[i], b=uRipB[i];
         float age=uTime-a.z;
         if(age<0.0||age>b.y) continue;
@@ -997,7 +1016,7 @@ function openingNow(){
 const crystalMat=new THREE.ShaderMaterial({
   transparent:true, vertexColors:true, side:THREE.DoubleSide,
   extensions:{derivatives:true},
-  uniforms:{uTime:{value:0},uFogScale:{value:1},uRelief:{value:0},uProj:{value:0},uRipA:{value:ripA},uRipB:{value:ripB},uWave:{value:new THREE.Vector4(AXIS.x,AXIS.y,0,0)}},
+  uniforms:{uTime:{value:0},uFogScale:{value:1},uRelief:{value:0},uProj:{value:0},uRipA:{value:ripA},uRipB:{value:ripB},uRipN:ripN,uWave:{value:new THREE.Vector4(AXIS.x,AXIS.y,0,0)}},
   vertexShader:`
     attribute float aTop;
     uniform float uTime;
@@ -1367,7 +1386,7 @@ const coastTex=(()=>{const N=COAST.n, px=new Uint8Array(N*N*4);
 const waterUni={
   uTime:{value:0},
   uGlow:{value:new THREE.Vector2(landRx*1.22,landRz*1.22)},
-  uRipA:{value:ripA},uRipB:{value:ripB},
+  uRipA:{value:ripA},uRipB:{value:ripB},uRipN:ripN,
   uCoast:{value:coastTex},uMoon:{value:new THREE.Vector3(0,0.6,-0.8)},
 };
 const water=new THREE.Mesh(
@@ -2523,7 +2542,7 @@ function loop(t){
   eMat.opacity=(gran==="district"?0.12:0.2-0.1*curP)+Math.sin(time*0.7)*0.02;
 
   updateCamera();
-  updateMoon(); seaDrops();
+  updateMoon(); seaDrops(); settleRipples(time);
   updateDistrictLabels();
   updateDepthProbe();
   if(PHONE()){
