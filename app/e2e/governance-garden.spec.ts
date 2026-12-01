@@ -38,6 +38,10 @@ test("the garden drawn is the figure printed, this year and any other", async ({
 });
 
 test("playing runs through every year and comes to rest on the latest", async ({ page }) => {
+  // Playback runs on the clock: the plants grow for 3.4 s, then each October takes 2.1 s. With
+  // twelve Octobers that is 28-30 s of Playwright's default 30 s, so a slow runner failed it
+  // (Nov 2026). The wait for the play button below allows 45 s; give the test room to use it.
+  test.slow();
   await page.goto("/garden/");
   await page.getByTestId("water-garden").scrollIntoViewIfNeeded();
   await grown(page);

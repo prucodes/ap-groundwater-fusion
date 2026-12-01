@@ -97,8 +97,28 @@ def test_the_weekly_baseline_is_the_previous_weekly_refresh_or_nothing():
 
 
 def test_health_report_names_failed_steps_and_kept_feeds_and_is_silent_otherwise():
-    assert health.problems({"steps": [{"step": "x", "ok": True}]}, {"sections": {"rainfall": {"status": "refreshed"}}}) == []
+    assert health.problems({"steps": [{"step": "x", "ok": True}]},
+                           {"APWRIMS": {"sections": {"rainfall": {"status": "refreshed"}}}}) == []
     lines = health.problems({"steps": [{"step": "build drought watch", "ok": False, "rc": 1, "secs": 3, "required": False}]},
-                            {"sections": {"rainfall": {"status": "retained", "error": "portal looks mid-revision"}}})
+                            {"APWRIMS": {"sections": {"rainfall": {"status": "retained", "error": "portal looks mid-revision"}}}})
     assert any("build drought watch" in line and "optional" in line for line in lines)
-    assert any("mid-revision" in line for line in lines)
+    assert any(line.startswith("- APWRIMS rainfall: retained") and "mid-revision" in line for line in lines)
+
+
+def test_health_report_names_a_kept_field_signal_but_not_one_left_out_on_purpose():
+    # INGRES dropped out of DNS in November 2026 and the fetcher kept the assessment for weeks,
+    # which the weekly issue never mentioned. "kept" is a section a run chose not to fetch.
+    error = "<urlopen error [Errno -5] No address associated with hostname>"
+    receipts = {"Field signals": {"sections": {"weather": {"status": "kept"},
+                                               "vegetation": {"status": "refreshed"},
+                                               "assessment": {"status": "retained", "error": error}}}}
+    assert health.problems({"steps": []}, receipts) == [f"- Field signals assessment (INGRES): retained: {error}"]
+    # A section with no copy to keep is said too, and a missing receipt says nothing.
+    receipts = {"Field signals": {"sections": {"vegetation": {"status": "unavailable", "error": "no scenes"}}}, "APWRIMS": None}
+    assert health.problems(None, receipts) == ["- Field signals vegetation: unavailable: no scenes"]
+
+
+def test_health_report_reads_receipts_that_exist():
+    # A renamed receipt would silence its section of the report without failing anything.
+    for _, name in health.KEEPERS:
+        assert os.path.exists(os.path.join(health.RECEIPTS, name)), name
