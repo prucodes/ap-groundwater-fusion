@@ -783,6 +783,18 @@ def assemble(today, builders, previous):
     return sections, status
 
 
+def aged(soil, today):
+    """The soil section with its age counted to today.
+
+    A kept section still carries the age it had when it was built, so while the
+    model stays paused the page would go on saying "19 days old". Its run date
+    is unchanged; only the count moves.
+    """
+    if not soil or not soil.get("asOf"):
+        return soil
+    return {**soil, "ageDays": (today - datetime.date.fromisoformat(soil["asOf"])).days}
+
+
 def main():
     if "--summary-only" in sys.argv[1:]:
         # Rebuild the browser digest from the stored file, with no network at all.
@@ -815,6 +827,7 @@ def main():
         ("rainfall", needs_tree(checked_rainfall(previous.get("rainfall")))),
         ("reservoirs", lambda: build_reservoirs(today)),
     ], previous)
+    sections["soilMoisture"] = aged(sections.get("soilMoisture"), today)
     payload = {
         "contractVersion": CONTRACT_VERSION,
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -851,8 +864,24 @@ def main():
         st = store["state"]
         print(f"  reservoirs as of {store['asOf']}: {st['storageTmc']} of {st['capacityTmc']} TMC ({st['storagePct']}%), "
               f"a year ago {st['lastYearPct']}%")
-    failed = [name for name, s in status.items() if s["status"] != "refreshed"]
-    return 1 if failed else 0
+    return exit_code(status)
+
+
+def exit_code(status):
+    """Fail only a run that refreshed nothing.
+
+    A kept section goes out with the rest: it carries its own as-of date, so the
+    page shows its age, and the receipt names it for the weekly health check
+    (issue #76). Failing the run for it held back the sections that did refresh:
+    on 2 Dec 2026, three weeks into the soil model's pause, the portal stopped
+    answering for the day, and the daily job published none of that day's gauge
+    rain or reservoir storage.
+    """
+    kept = [name for name, s in status.items() if s["status"] != "refreshed"]
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        for name in kept:  # shown on the run's page
+            print(f"::warning title=APWRIMS {name} {status[name]['status']}::{status[name].get('error', '')}")
+    return 1 if len(kept) == len(status) else 0
 
 
 if __name__ == "__main__":

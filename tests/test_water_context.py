@@ -201,6 +201,30 @@ def test_a_failed_feed_keeps_its_previous_section_and_says_so():
     assert status["reservoirs"] == {"status": "refreshed"}
 
 
+def test_a_kept_section_does_not_hold_back_the_ones_that_refreshed(monkeypatch, capsys):
+    # 2 Dec 2026: the soil model paused, the day's rain and reservoirs fresh. The run must succeed so
+    # the daily job publishes them; the receipt and a run-page warning say the soil was kept.
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    kept = {"status": "retained", "error": "soil moisture answered for 0 mandals, expected about 690"}
+    assert context.exit_code({"soilMoisture": kept, "rainfall": {"status": "refreshed"},
+                              "reservoirs": {"status": "refreshed"}}) == 0
+    assert "::warning title=APWRIMS soilMoisture retained::soil moisture answered for 0" in capsys.readouterr().out
+    # A run that refreshed nothing still fails.
+    assert context.exit_code({"soilMoisture": kept, "rainfall": kept,
+                              "reservoirs": {"status": "unavailable", "error": "down"}}) == 1
+    assert context.exit_code({"soilMoisture": {"status": "refreshed"}, "rainfall": {"status": "refreshed"},
+                              "reservoirs": {"status": "refreshed"}}) == 0
+
+
+def test_a_kept_soil_reading_goes_on_ageing():
+    kept = {"asOf": "2026-11-11", "asOfNote": None, "ageDays": 19, "weekAgo": "2026-11-04"}
+    two_december = context.aged(kept, datetime.date(2026, 12, 2))
+    assert two_december["ageDays"] == 21 and two_december["asOf"] == "2026-11-11"
+    assert list(two_december) == list(kept)  # same keys in the same order: the published file diffs one line
+    assert context.aged({"asOf": None, "ageDays": None}, datetime.date(2026, 12, 2))["ageDays"] is None
+    assert context.aged(None, datetime.date(2026, 12, 2)) is None
+
+
 def test_rendering_keeps_one_row_per_line_and_round_trips():
     payload = {"a": 1, "soilMoisture": {"mandals": [{"uuid": "x", "pct": [1.5, 2]}, {"uuid": "y", "pct": [3, 4]}]},
                "reservoirs": {"reservoirs": [], "upstreamOutsideAp": [{"name": "Z"}]}}
