@@ -1,6 +1,6 @@
 {
   "source": "https://apwrims.ap.gov.in",
-  "checkedAt": "2026-11-30T14:16:34+00:00",
+  "checkedAt": "2026-12-03T02:54:12+00:00",
   "status": "refreshed",
   "sections": {
     "soilMoisture": {
@@ -13,9 +13,9 @@
       "status": "refreshed"
     }
   },
-  "soilMoistureAsOf": "2026-11-11",
-  "rainfallThrough": "2026-11-28",
-  "reservoirsAsOf": "2026-11-30T11:32+05:30",
-  "outputSha256": "ecd4ce5fcf8dc6dee86a9ed14bcece4b76c36dc9292eb1ccf211ce37d8244425",
+  "soilMoistureAsOf": "2026-12-01",
+  "rainfallThrough": "2026-12-01",
+  "reservoirsAsOf": "2026-12-03T08:22+05:30",
+  "outputSha256": "b316f145af7b0a4b8324ad1472601975c9a6058c4e98535f57271cb4d3eaa6e0",
   "authorizationStatus": "research_pending"
 }

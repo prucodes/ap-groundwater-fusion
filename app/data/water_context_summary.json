@@ -1,29 +1,29 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-30T14:16:34+00:00",
+ "generatedAt": "2026-12-03T02:54:12+00:00",
  "authorizationStatus": "research_pending",
  "rain": {
   "start": "2026-06-01",
-  "end": "2026-11-28",
-  "deviationPct": -29.3,
+  "end": "2026-12-01",
+  "deviationPct": -29.4,
   "gauges": 3532,
   "mandals": 688,
   "categories": {
    "excess": 20,
    "normal": 249,
-   "deficient": 350,
-   "scanty": 69,
+   "deficient": 349,
+   "scanty": 70,
    "noRain": 0
   },
   "url": "https://apwrims.ap.gov.in/mis/rainfall",
   "neMonsoon": {
    "status": "underway",
    "start": "2026-10-01",
-   "end": "2026-11-28",
+   "end": "2026-12-01",
    "basis": "season-to-date district figures less the same figures at 30 September",
    "meanActualMm": 248.2,
-   "meanNormalMm": 263.7,
-   "deviationPct": -5.9,
+   "meanNormalMm": 264.5,
+   "deviationPct": -6.2,
    "districts": [
     {
      "district": "Kurnool",
@@ -35,15 +35,15 @@
     {
      "district": "Nandyal",
      "actualMm": 34.9,
-     "normalMm": 144.9,
+     "normalMm": 145.1,
      "deviationPct": -75.9,
      "category": "scanty"
     },
     {
      "district": "Markapuram",
-     "actualMm": 75.4,
-     "normalMm": 291.6,
-     "deviationPct": -74.1,
+     "actualMm": 75.5,
+     "normalMm": 292.8,
+     "deviationPct": -74.2,
      "category": "scanty"
     },
     {
@@ -56,62 +56,62 @@
     {
      "district": "Y.S.R Kadapa",
      "actualMm": 76.4,
-     "normalMm": 211.5,
-     "deviationPct": -63.9,
+     "normalMm": 212.2,
+     "deviationPct": -64.0,
      "category": "scanty"
     },
     {
      "district": "Sri Sathya Sai",
      "actualMm": 66.1,
-     "normalMm": 160.1,
-     "deviationPct": -58.7,
+     "normalMm": 160.7,
+     "deviationPct": -58.9,
      "category": "deficient"
     },
     {
      "district": "Sri Potti Sriramulu Nellore",
-     "actualMm": 269.8,
-     "normalMm": 544.9,
-     "deviationPct": -50.5,
+     "actualMm": 269.9,
+     "normalMm": 550.3,
+     "deviationPct": -51.0,
      "category": "deficient"
     },
     {
      "district": "Prakasam",
-     "actualMm": 207.3,
-     "normalMm": 406.2,
-     "deviationPct": -49.0,
+     "actualMm": 207.4,
+     "normalMm": 408.0,
+     "deviationPct": -49.2,
      "category": "deficient"
     },
     {
      "district": "Tirupati",
-     "actualMm": 340.4,
-     "normalMm": 467.7,
-     "deviationPct": -27.2,
+     "actualMm": 340.8,
+     "normalMm": 474.1,
+     "deviationPct": -28.1,
      "category": "deficient"
     },
     {
      "district": "Chittoor",
      "actualMm": 222.6,
-     "normalMm": 300.2,
-     "deviationPct": -25.8,
+     "normalMm": 303.5,
+     "deviationPct": -26.7,
      "category": "deficient"
     },
     {
      "district": "Palnadu",
-     "actualMm": 143.6,
-     "normalMm": 185.5,
-     "deviationPct": -22.6,
+     "actualMm": 143.7,
+     "normalMm": 186.1,
+     "deviationPct": -22.8,
      "category": "deficient"
     },
     {
      "district": "Annamayya",
-     "actualMm": 175.2,
-     "normalMm": 224.6,
-     "deviationPct": -22.0,
+     "actualMm": 175.3,
+     "normalMm": 226.7,
+     "deviationPct": -22.7,
      "category": "deficient"
     },
     {
      "district": "Parvathipuram Manyam",
-     "actualMm": 178.0,
+     "actualMm": 178.1,
      "normalMm": 192.1,
      "deviationPct": -7.3,
      "category": "normal"
@@ -119,34 +119,34 @@
     {
      "district": "Krishna",
      "actualMm": 288.8,
-     "normalMm": 282.8,
+     "normalMm": 282.9,
      "deviationPct": 2.1,
      "category": "normal"
     },
     {
      "district": "Bapatla",
      "actualMm": 305.3,
-     "normalMm": 295.7,
-     "deviationPct": 3.2,
+     "normalMm": 296.1,
+     "deviationPct": 3.1,
      "category": "normal"
     },
     {
      "district": "NTR",
-     "actualMm": 196.6,
-     "normalMm": 189.9,
+     "actualMm": 196.7,
+     "normalMm": 190.0,
      "deviationPct": 3.5,
      "category": "normal"
     },
     {
      "district": "Visakhapatnam",
      "actualMm": 395.8,
-     "normalMm": 358.7,
-     "deviationPct": 10.3,
+     "normalMm": 358.6,
+     "deviationPct": 10.4,
      "category": "normal"
     },
     {
      "district": "Anakapalli",
-     "actualMm": 358.7,
+     "actualMm": 358.8,
      "normalMm": 301.4,
      "deviationPct": 19.0,
      "category": "normal"
@@ -167,15 +167,15 @@
     },
     {
      "district": "Srikakulam",
-     "actualMm": 359.4,
+     "actualMm": 359.5,
      "normalMm": 291.6,
      "deviationPct": 23.3,
      "category": "excess"
     },
     {
      "district": "Kakinada",
-     "actualMm": 391.5,
-     "normalMm": 293.4,
+     "actualMm": 391.6,
+     "normalMm": 293.5,
      "deviationPct": 33.4,
      "category": "excess"
     },
@@ -195,9 +195,9 @@
     },
     {
      "district": "Guntur",
-     "actualMm": 298.5,
-     "normalMm": 205.7,
-     "deviationPct": 45.1,
+     "actualMm": 298.6,
+     "normalMm": 205.9,
+     "deviationPct": 45.0,
      "category": "excess"
     },
     {
@@ -209,7 +209,7 @@
     },
     {
      "district": "East Godavari",
-     "actualMm": 395.4,
+     "actualMm": 395.5,
      "normalMm": 235.7,
      "deviationPct": 67.8,
      "category": "excess"
@@ -225,52 +225,52 @@
   }
  },
  "soil": {
-  "asOf": "2026-11-11",
-  "ageDays": 19,
-  "weekAgo": "2026-11-04",
+  "asOf": "2026-12-01",
+  "ageDays": 2,
+  "weekAgo": "2026-11-24",
   "depthCm": 30,
   "firstYear": 2014,
   "lastYear": 2025,
   "url": "https://apwrims.ap.gov.in/mis/soilmoisture",
   "mandals": 686,
-  "medianPct": 86.6,
-  "belowOwnMedian": 268,
+  "medianPct": 62.0,
+  "belowOwnMedian": 345,
   "withBaseline": 667,
-  "driestOnRecord": 15
+  "driestOnRecord": 28
  },
  "reservoirs": {
-  "asOf": "2026-11-30T11:32+05:30",
+  "asOf": "2026-12-03T08:22+05:30",
   "staleCount": 2,
   "url": "https://apwrims.ap.gov.in/mis/reservoir",
   "count": 120,
   "capacityTmc": 1323.99,
-  "storageTmc": 600.446,
-  "storagePct": 45.4,
-  "lastYearPct": 72.3,
+  "storageTmc": 593.423,
+  "storagePct": 44.8,
+  "lastYearPct": 71.7,
   "byBasin": [
    {
     "basin": "KRISHNA",
     "capacityTmc": 749.345,
-    "storagePct": 37.1,
-    "lastYearPct": 82.0
+    "storagePct": 36.3,
+    "lastYearPct": 81.1
    },
    {
     "basin": "PENNAR",
     "capacityTmc": 295.463,
-    "storagePct": 34.1,
-    "lastYearPct": 86.2
+    "storagePct": 33.9,
+    "lastYearPct": 86.4
    },
    {
     "basin": "OTHERS",
     "capacityTmc": 252.443,
-    "storagePct": 79.8,
-    "lastYearPct": 27.5
+    "storagePct": 79.6,
+    "lastYearPct": 27.4
    },
    {
     "basin": "GODAVARI",
     "capacityTmc": 26.739,
-    "storagePct": 75.1,
-    "lastYearPct": 66.6
+    "storagePct": 74.9,
+    "lastYearPct": 65.0
    }
   ]
  },
@@ -286,7 +286,7 @@
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 91.7,
+    "medianPct": 53.8,
     "withBaseline": 11,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -294,8 +294,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 187.574,
-    "storageTmc": 156.339,
-    "storagePct": 83.3,
+    "storageTmc": 155.579,
+    "storagePct": 82.9,
     "lastYearPct": 9.2
    }
   },
@@ -303,14 +303,14 @@
    "district": "Anakapalli",
    "key": "ANAKAPALLI",
    "rain": {
-    "actualMm": 906.0,
+    "actualMm": 906.1,
     "normalMm": 983.3,
     "deviationPct": -7.9,
     "category": "normal"
    },
    "soil": {
     "mandals": 24,
-    "medianPct": 94.7,
+    "medianPct": 79.2,
     "withBaseline": 24,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -318,9 +318,9 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 5.476,
-    "storageTmc": 4.889,
-    "storagePct": 89.3,
-    "lastYearPct": 76.9
+    "storageTmc": 4.902,
+    "storagePct": 89.5,
+    "lastYearPct": 75.4
    }
   },
   {
@@ -334,41 +334,41 @@
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 12.0,
+    "medianPct": 5.2,
     "withBaseline": 31,
-    "belowOwnMedian": 29,
-    "driestOnRecord": 4
+    "belowOwnMedian": 31,
+    "driestOnRecord": 11
    },
    "reservoirs": {
     "count": 9,
     "capacityTmc": 16.631,
-    "storageTmc": 8.447,
-    "storagePct": 50.8,
-    "lastYearPct": 90.5
+    "storageTmc": 8.421,
+    "storagePct": 50.6,
+    "lastYearPct": 91.1
    }
   },
   {
    "district": "Annamayya",
    "key": "ANNAMAYYA",
    "rain": {
-    "actualMm": 322.1,
-    "normalMm": 622.9,
-    "deviationPct": -48.3,
+    "actualMm": 322.2,
+    "normalMm": 625.0,
+    "deviationPct": -48.4,
     "category": "deficient"
    },
    "soil": {
     "mandals": 25,
-    "medianPct": 68.7,
+    "medianPct": 51.2,
     "withBaseline": 25,
-    "belowOwnMedian": 19,
+    "belowOwnMedian": 25,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 6,
     "capacityTmc": 8.759,
-    "storageTmc": 3.505,
+    "storageTmc": 3.504,
     "storagePct": 40.0,
-    "lastYearPct": 67.5
+    "lastYearPct": 68.3
    }
   },
   {
@@ -376,15 +376,15 @@
    "key": "BAPATLA",
    "rain": {
     "actualMm": 633.2,
-    "normalMm": 822.3,
+    "normalMm": 822.7,
     "deviationPct": -23.0,
     "category": "deficient"
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 93.4,
+    "medianPct": 87.4,
     "withBaseline": 20,
-    "belowOwnMedian": 0,
+    "belowOwnMedian": 2,
     "driestOnRecord": 0
    }
   },
@@ -393,15 +393,15 @@
    "key": "CHITTOOR",
    "rain": {
     "actualMm": 465.5,
-    "normalMm": 761.1,
-    "deviationPct": -38.8,
+    "normalMm": 764.4,
+    "deviationPct": -39.1,
     "category": "deficient"
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 77.7,
+    "medianPct": 53.3,
     "withBaseline": 27,
-    "belowOwnMedian": 26,
+    "belowOwnMedian": 27,
     "driestOnRecord": 0
    },
    "reservoirs": {
@@ -409,21 +409,21 @@
     "capacityTmc": 0.31,
     "storageTmc": 0.028,
     "storagePct": 9.0,
-    "lastYearPct": 61.3
+    "lastYearPct": 67.7
    }
   },
   {
    "district": "East Godavari",
    "key": "EASTGODAVARI",
    "rain": {
-    "actualMm": 934.7,
+    "actualMm": 934.8,
     "normalMm": 1008.4,
     "deviationPct": -7.3,
     "category": "normal"
    },
    "soil": {
     "mandals": 22,
-    "medianPct": 96.2,
+    "medianPct": 70.2,
     "withBaseline": 22,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -447,7 +447,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 90.4,
+    "medianPct": 69.2,
     "withBaseline": 27,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -457,21 +457,21 @@
     "capacityTmc": 7.97,
     "storageTmc": 5.838,
     "storagePct": 73.2,
-    "lastYearPct": 66.9
+    "lastYearPct": 66.7
    }
   },
   {
    "district": "Guntur",
    "key": "GUNTUR",
    "rain": {
-    "actualMm": 784.7,
-    "normalMm": 777.6,
+    "actualMm": 784.8,
+    "normalMm": 777.8,
     "deviationPct": 0.9,
     "category": "normal"
    },
    "soil": {
     "mandals": 18,
-    "medianPct": 92.2,
+    "medianPct": 86.4,
     "withBaseline": 16,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -481,14 +481,14 @@
    "district": "Kakinada",
    "key": "KAKINADA",
    "rain": {
-    "actualMm": 947.5,
-    "normalMm": 963.5,
+    "actualMm": 947.6,
+    "normalMm": 963.6,
     "deviationPct": -1.7,
     "category": "normal"
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 95.7,
+    "medianPct": 81.6,
     "withBaseline": 21,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -496,9 +496,9 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 24.768,
-    "storageTmc": 22.864,
+    "storageTmc": 22.853,
     "storagePct": 92.3,
-    "lastYearPct": 91.5
+    "lastYearPct": 91.9
    }
   },
   {
@@ -512,9 +512,9 @@
    },
    "soil": {
     "mandals": 19,
-    "medianPct": 94.6,
+    "medianPct": 83.7,
     "withBaseline": 19,
-    "belowOwnMedian": 0,
+    "belowOwnMedian": 4,
     "driestOnRecord": 0
    },
    "reservoirs": {
@@ -522,7 +522,7 @@
     "capacityTmc": 2.93,
     "storageTmc": 2.131,
     "storagePct": 72.7,
-    "lastYearPct": 100.0
+    "lastYearPct": 85.3
    }
   },
   {
@@ -530,13 +530,13 @@
    "key": "KRISHNA",
    "rain": {
     "actualMm": 813.5,
-    "normalMm": 928.6,
+    "normalMm": 928.7,
     "deviationPct": -12.4,
     "category": "normal"
    },
    "soil": {
     "mandals": 26,
-    "medianPct": 95.2,
+    "medianPct": 84.4,
     "withBaseline": 25,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -553,34 +553,34 @@
    },
    "soil": {
     "mandals": 27,
-    "medianPct": 15.5,
+    "medianPct": 8.4,
     "withBaseline": 25,
-    "belowOwnMedian": 23,
-    "driestOnRecord": 2
+    "belowOwnMedian": 25,
+    "driestOnRecord": 4
    },
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.025,
-    "storageTmc": 4.07,
-    "storagePct": 57.9,
-    "lastYearPct": 82.5
+    "storageTmc": 3.979,
+    "storagePct": 56.6,
+    "lastYearPct": 82.4
    }
   },
   {
    "district": "Markapuram",
    "key": "MARKAPURAM",
    "rain": {
-    "actualMm": 260.9,
-    "normalMm": 634.9,
-    "deviationPct": -58.9,
+    "actualMm": 261.0,
+    "normalMm": 636.1,
+    "deviationPct": -59.0,
     "category": "deficient"
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 22.1,
+    "medianPct": 29.3,
     "withBaseline": 21,
-    "belowOwnMedian": 21,
-    "driestOnRecord": 5
+    "belowOwnMedian": 20,
+    "driestOnRecord": 1
    },
    "reservoirs": {
     "count": 3,
@@ -594,23 +594,23 @@
    "district": "NTR",
    "key": "NTR",
    "rain": {
-    "actualMm": 741.1,
-    "normalMm": 922.1,
+    "actualMm": 741.2,
+    "normalMm": 922.2,
     "deviationPct": -19.6,
     "category": "normal"
    },
    "soil": {
     "mandals": 17,
-    "medianPct": 87.7,
+    "medianPct": 42.6,
     "withBaseline": 16,
-    "belowOwnMedian": 0,
+    "belowOwnMedian": 3,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 2,
     "capacityTmc": 3.201,
-    "storageTmc": 2.862,
-    "storagePct": 89.4,
+    "storageTmc": 2.839,
+    "storagePct": 88.7,
     "lastYearPct": 98.1
    }
   },
@@ -619,70 +619,70 @@
    "key": "NANDYAL",
    "rain": {
     "actualMm": 328.3,
-    "normalMm": 652.1,
+    "normalMm": 652.3,
     "deviationPct": -49.7,
     "category": "deficient"
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 25.4,
+    "medianPct": 20.0,
     "withBaseline": 29,
     "belowOwnMedian": 28,
-    "driestOnRecord": 0
+    "driestOnRecord": 4
    },
    "reservoirs": {
     "count": 7,
     "capacityTmc": 251.533,
-    "storageTmc": 59.363,
-    "storagePct": 23.6,
-    "lastYearPct": 91.3
+    "storageTmc": 58.626,
+    "storagePct": 23.3,
+    "lastYearPct": 91.1
    }
   },
   {
    "district": "Palnadu",
    "key": "PALNADU",
    "rain": {
-    "actualMm": 468.8,
-    "normalMm": 671.6,
-    "deviationPct": -30.2,
+    "actualMm": 468.9,
+    "normalMm": 672.2,
+    "deviationPct": -30.3,
     "category": "deficient"
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 76.5,
+    "medianPct": 43.6,
     "withBaseline": 28,
-    "belowOwnMedian": 8,
+    "belowOwnMedian": 15,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 3,
     "capacityTmc": 361.28,
-    "storageTmc": 199.625,
-    "storagePct": 55.3,
-    "lastYearPct": 92.1
+    "storageTmc": 194.784,
+    "storagePct": 53.9,
+    "lastYearPct": 90.9
    }
   },
   {
    "district": "Parvathipuram Manyam",
    "key": "PARVATHIPURAMMANYAM",
    "rain": {
-    "actualMm": 776.5,
+    "actualMm": 776.6,
     "normalMm": 956.4,
     "deviationPct": -18.8,
     "category": "normal"
    },
    "soil": {
     "mandals": 15,
-    "medianPct": 87.1,
+    "medianPct": 55.7,
     "withBaseline": 15,
-    "belowOwnMedian": 0,
+    "belowOwnMedian": 2,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 5,
     "capacityTmc": 6.394,
-    "storageTmc": 5.07,
-    "storagePct": 79.3,
+    "storageTmc": 5.224,
+    "storagePct": 81.7,
     "lastYearPct": 79.8
    }
   },
@@ -697,7 +697,7 @@
    },
    "soil": {
     "mandals": 12,
-    "medianPct": 86.2,
+    "medianPct": 52.1,
     "withBaseline": 11,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -705,8 +705,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 3.009,
-    "storageTmc": 1.803,
-    "storagePct": 59.9,
+    "storageTmc": 1.808,
+    "storagePct": 60.1,
     "lastYearPct": 61.0
    }
   },
@@ -714,48 +714,48 @@
    "district": "Prakasam",
    "key": "PRAKASAM",
    "rain": {
-    "actualMm": 371.2,
-    "normalMm": 800.4,
-    "deviationPct": -53.6,
+    "actualMm": 371.3,
+    "normalMm": 802.2,
+    "deviationPct": -53.7,
     "category": "deficient"
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 84.3,
+    "medianPct": 70.5,
     "withBaseline": 27,
-    "belowOwnMedian": 9,
-    "driestOnRecord": 0
+    "belowOwnMedian": 21,
+    "driestOnRecord": 1
    },
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.135,
-    "storageTmc": 2.463,
-    "storagePct": 34.5,
-    "lastYearPct": 84.6
+    "storageTmc": 2.441,
+    "storagePct": 34.2,
+    "lastYearPct": 81.5
    }
   },
   {
    "district": "Sri Potti Sriramulu Nellore",
    "key": "SRIPOTTISRIRAMULUNELLORE",
    "rain": {
-    "actualMm": 479.8,
-    "normalMm": 860.1,
-    "deviationPct": -44.2,
+    "actualMm": 479.9,
+    "normalMm": 865.5,
+    "deviationPct": -44.5,
     "category": "deficient"
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 88.0,
+    "medianPct": 90.9,
     "withBaseline": 34,
-    "belowOwnMedian": 20,
+    "belowOwnMedian": 33,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 8,
     "capacityTmc": 154.767,
-    "storageTmc": 40.97,
+    "storageTmc": 41.084,
     "storagePct": 26.5,
-    "lastYearPct": 86.9
+    "lastYearPct": 87.2
    }
   },
   {
@@ -763,37 +763,37 @@
    "key": "SRISATHYASAI",
    "rain": {
     "actualMm": 220.8,
-    "normalMm": 516.6,
-    "deviationPct": -57.2,
+    "normalMm": 517.2,
+    "deviationPct": -57.3,
     "category": "deficient"
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 10.1,
+    "medianPct": 10.3,
     "withBaseline": 32,
-    "belowOwnMedian": 28,
-    "driestOnRecord": 3
+    "belowOwnMedian": 32,
+    "driestOnRecord": 5
    },
    "reservoirs": {
     "count": 7,
     "capacityTmc": 6.884,
-    "storageTmc": 3.479,
-    "storagePct": 50.5,
-    "lastYearPct": 59.3
+    "storageTmc": 3.46,
+    "storagePct": 50.3,
+    "lastYearPct": 58.3
    }
   },
   {
    "district": "Srikakulam",
    "key": "SRIKAKULAM",
    "rain": {
-    "actualMm": 987.0,
+    "actualMm": 987.1,
     "normalMm": 988.0,
     "deviationPct": -0.1,
     "category": "normal"
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 95.5,
+    "medianPct": 87.1,
     "withBaseline": 30,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -801,33 +801,33 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 11.287,
-    "storageTmc": 7.972,
+    "storageTmc": 7.969,
     "storagePct": 70.6,
-    "lastYearPct": 41.9
+    "lastYearPct": 41.7
    }
   },
   {
    "district": "Tirupati",
    "key": "TIRUPATI",
    "rain": {
-    "actualMm": 598.1,
-    "normalMm": 879.5,
-    "deviationPct": -32.0,
+    "actualMm": 598.5,
+    "normalMm": 885.9,
+    "deviationPct": -32.4,
     "category": "deficient"
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 86.5,
+    "medianPct": 78.6,
     "withBaseline": 36,
-    "belowOwnMedian": 18,
-    "driestOnRecord": 0
+    "belowOwnMedian": 36,
+    "driestOnRecord": 2
    },
    "reservoirs": {
     "count": 7,
     "capacityTmc": 3.349,
-    "storageTmc": 0.735,
-    "storagePct": 21.9,
-    "lastYearPct": 71.9
+    "storageTmc": 0.72,
+    "storagePct": 21.5,
+    "lastYearPct": 76.0
    }
   },
   {
@@ -836,9 +836,9 @@
    "reservoirs": {
     "count": 1,
     "capacityTmc": 105.79,
-    "storageTmc": 21.072,
-    "storagePct": 19.9,
-    "lastYearPct": 66.1
+    "storageTmc": 20.677,
+    "storagePct": 19.5,
+    "lastYearPct": 64.7
    }
   },
   {
@@ -846,13 +846,13 @@
    "key": "VISAKHAPATNAM",
    "rain": {
     "actualMm": 954.8,
-    "normalMm": 947.0,
+    "normalMm": 946.9,
     "deviationPct": 0.8,
     "category": "normal"
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 89.1,
+    "medianPct": 82.8,
     "withBaseline": 7,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -876,7 +876,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 96.1,
+    "medianPct": 73.2,
     "withBaseline": 27,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -884,9 +884,9 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 7.678,
-    "storageTmc": 7.101,
-    "storagePct": 92.5,
-    "lastYearPct": 90.7
+    "storageTmc": 7.058,
+    "storagePct": 91.9,
+    "lastYearPct": 91.4
    }
   },
   {
@@ -900,7 +900,7 @@
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 97.8,
+    "medianPct": 82.7,
     "withBaseline": 20,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -911,23 +911,23 @@
    "key": "YSRKADAPA",
    "rain": {
     "actualMm": 293.8,
-    "normalMm": 614.2,
+    "normalMm": 614.9,
     "deviationPct": -52.2,
     "category": "deficient"
    },
    "soil": {
     "mandals": 40,
-    "medianPct": 28.4,
+    "medianPct": 23.1,
     "withBaseline": 40,
-    "belowOwnMedian": 38,
-    "driestOnRecord": 1
+    "belowOwnMedian": 40,
+    "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 16,
     "capacityTmc": 79.158,
-    "storageTmc": 30.61,
-    "storagePct": 38.7,
-    "lastYearPct": 89.8
+    "storageTmc": 30.288,
+    "storagePct": 38.3,
+    "lastYearPct": 89.6
    }
   }
  ]
