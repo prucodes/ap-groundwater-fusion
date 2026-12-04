@@ -1,11 +1,11 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-12-03T02:54:12+00:00",
+ "generatedAt": "2026-12-04T04:42:40+00:00",
  "authorizationStatus": "research_pending",
  "rain": {
   "start": "2026-06-01",
-  "end": "2026-12-01",
-  "deviationPct": -29.4,
+  "end": "2026-12-02",
+  "deviationPct": -29.3,
   "gauges": 3532,
   "mandals": 688,
   "categories": {
@@ -19,11 +19,11 @@
   "neMonsoon": {
    "status": "underway",
    "start": "2026-10-01",
-   "end": "2026-12-01",
+   "end": "2026-12-02",
    "basis": "season-to-date district figures less the same figures at 30 September",
-   "meanActualMm": 248.2,
-   "meanNormalMm": 264.5,
-   "deviationPct": -6.2,
+   "meanActualMm": 249.1,
+   "meanNormalMm": 265.2,
+   "deviationPct": -6.1,
    "districts": [
     {
      "district": "Kurnool",
@@ -42,7 +42,7 @@
     {
      "district": "Markapuram",
      "actualMm": 75.5,
-     "normalMm": 292.8,
+     "normalMm": 293.2,
      "deviationPct": -74.2,
      "category": "scanty"
     },
@@ -55,44 +55,51 @@
     },
     {
      "district": "Y.S.R Kadapa",
-     "actualMm": 76.4,
-     "normalMm": 212.2,
-     "deviationPct": -64.0,
+     "actualMm": 77.2,
+     "normalMm": 212.8,
+     "deviationPct": -63.7,
      "category": "scanty"
     },
     {
      "district": "Sri Sathya Sai",
-     "actualMm": 66.1,
+     "actualMm": 66.2,
      "normalMm": 160.7,
-     "deviationPct": -58.9,
-     "category": "deficient"
-    },
-    {
-     "district": "Sri Potti Sriramulu Nellore",
-     "actualMm": 269.9,
-     "normalMm": 550.3,
-     "deviationPct": -51.0,
+     "deviationPct": -58.8,
      "category": "deficient"
     },
     {
      "district": "Prakasam",
-     "actualMm": 207.4,
-     "normalMm": 408.0,
+     "actualMm": 207.9,
+     "normalMm": 409.2,
      "deviationPct": -49.2,
      "category": "deficient"
     },
     {
+     "district": "Sri Potti Sriramulu Nellore",
+     "actualMm": 284.1,
+     "normalMm": 554.3,
+     "deviationPct": -48.7,
+     "category": "deficient"
+    },
+    {
      "district": "Tirupati",
-     "actualMm": 340.8,
-     "normalMm": 474.1,
-     "deviationPct": -28.1,
+     "actualMm": 348.4,
+     "normalMm": 482.3,
+     "deviationPct": -27.8,
      "category": "deficient"
     },
     {
      "district": "Chittoor",
-     "actualMm": 222.6,
-     "normalMm": 303.5,
-     "deviationPct": -26.7,
+     "actualMm": 222.7,
+     "normalMm": 305.8,
+     "deviationPct": -27.2,
+     "category": "deficient"
+    },
+    {
+     "district": "Annamayya",
+     "actualMm": 175.6,
+     "normalMm": 228.6,
+     "deviationPct": -23.2,
      "category": "deficient"
     },
     {
@@ -100,13 +107,6 @@
      "actualMm": 143.7,
      "normalMm": 186.1,
      "deviationPct": -22.8,
-     "category": "deficient"
-    },
-    {
-     "district": "Annamayya",
-     "actualMm": 175.3,
-     "normalMm": 226.7,
-     "deviationPct": -22.7,
      "category": "deficient"
     },
     {
@@ -126,7 +126,7 @@
     {
      "district": "Bapatla",
      "actualMm": 305.3,
-     "normalMm": 296.1,
+     "normalMm": 296.2,
      "deviationPct": 3.1,
      "category": "normal"
     },
@@ -161,8 +161,8 @@
     {
      "district": "Konaseema",
      "actualMm": 475.1,
-     "normalMm": 389.5,
-     "deviationPct": 22.0,
+     "normalMm": 389.6,
+     "deviationPct": 21.9,
      "category": "excess"
     },
     {
@@ -210,8 +210,8 @@
     {
      "district": "East Godavari",
      "actualMm": 395.5,
-     "normalMm": 235.7,
-     "deviationPct": 67.8,
+     "normalMm": 235.8,
+     "deviationPct": 67.7,
      "category": "excess"
     },
     {
@@ -226,7 +226,7 @@
  },
  "soil": {
   "asOf": "2026-12-01",
-  "ageDays": 2,
+  "ageDays": 3,
   "weekAgo": "2026-11-24",
   "depthCm": 30,
   "firstYear": 2014,
@@ -239,38 +239,38 @@
   "driestOnRecord": 28
  },
  "reservoirs": {
-  "asOf": "2026-12-03T08:22+05:30",
+  "asOf": "2026-12-04T09:02+05:30",
   "staleCount": 2,
   "url": "https://apwrims.ap.gov.in/mis/reservoir",
   "count": 120,
   "capacityTmc": 1323.99,
-  "storageTmc": 593.423,
-  "storagePct": 44.8,
+  "storageTmc": 590.779,
+  "storagePct": 44.6,
   "lastYearPct": 71.7,
   "byBasin": [
    {
     "basin": "KRISHNA",
     "capacityTmc": 749.345,
-    "storagePct": 36.3,
-    "lastYearPct": 81.1
+    "storagePct": 36.0,
+    "lastYearPct": 80.8
    },
    {
     "basin": "PENNAR",
     "capacityTmc": 295.463,
-    "storagePct": 33.9,
-    "lastYearPct": 86.4
+    "storagePct": 33.8,
+    "lastYearPct": 87.1
    },
    {
     "basin": "OTHERS",
     "capacityTmc": 252.443,
     "storagePct": 79.6,
-    "lastYearPct": 27.4
+    "lastYearPct": 27.6
    },
    {
     "basin": "GODAVARI",
     "capacityTmc": 26.739,
-    "storagePct": 74.9,
-    "lastYearPct": 65.0
+    "storagePct": 74.7,
+    "lastYearPct": 64.6
    }
   ]
  },
@@ -294,9 +294,9 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 187.574,
-    "storageTmc": 155.579,
-    "storagePct": 82.9,
-    "lastYearPct": 9.2
+    "storageTmc": 155.271,
+    "storagePct": 82.8,
+    "lastYearPct": 9.1
    }
   },
   {
@@ -318,8 +318,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 5.476,
-    "storageTmc": 4.902,
-    "storagePct": 89.5,
+    "storageTmc": 4.916,
+    "storagePct": 89.8,
     "lastYearPct": 75.4
    }
   },
@@ -342,18 +342,18 @@
    "reservoirs": {
     "count": 9,
     "capacityTmc": 16.631,
-    "storageTmc": 8.421,
-    "storagePct": 50.6,
-    "lastYearPct": 91.1
+    "storageTmc": 8.336,
+    "storagePct": 50.1,
+    "lastYearPct": 91.2
    }
   },
   {
    "district": "Annamayya",
    "key": "ANNAMAYYA",
    "rain": {
-    "actualMm": 322.2,
-    "normalMm": 625.0,
-    "deviationPct": -48.4,
+    "actualMm": 322.5,
+    "normalMm": 626.9,
+    "deviationPct": -48.6,
     "category": "deficient"
    },
    "soil": {
@@ -376,7 +376,7 @@
    "key": "BAPATLA",
    "rain": {
     "actualMm": 633.2,
-    "normalMm": 822.7,
+    "normalMm": 822.8,
     "deviationPct": -23.0,
     "category": "deficient"
    },
@@ -392,9 +392,9 @@
    "district": "Chittoor",
    "key": "CHITTOOR",
    "rain": {
-    "actualMm": 465.5,
-    "normalMm": 764.4,
-    "deviationPct": -39.1,
+    "actualMm": 465.6,
+    "normalMm": 766.7,
+    "deviationPct": -39.3,
     "category": "deficient"
    },
    "soil": {
@@ -417,7 +417,7 @@
    "key": "EASTGODAVARI",
    "rain": {
     "actualMm": 934.8,
-    "normalMm": 1008.4,
+    "normalMm": 1008.5,
     "deviationPct": -7.3,
     "category": "normal"
    },
@@ -455,9 +455,9 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 7.97,
-    "storageTmc": 5.838,
+    "storageTmc": 5.835,
     "storagePct": 73.2,
-    "lastYearPct": 66.7
+    "lastYearPct": 66.5
    }
   },
   {
@@ -496,9 +496,9 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 24.768,
-    "storageTmc": 22.853,
+    "storageTmc": 22.87,
     "storagePct": 92.3,
-    "lastYearPct": 91.9
+    "lastYearPct": 90.9
    }
   },
   {
@@ -506,7 +506,7 @@
    "key": "KONASEEMA",
    "rain": {
     "actualMm": 1091.7,
-    "normalMm": 1172.7,
+    "normalMm": 1172.8,
     "deviationPct": -6.9,
     "category": "normal"
    },
@@ -522,7 +522,7 @@
     "capacityTmc": 2.93,
     "storageTmc": 2.131,
     "storagePct": 72.7,
-    "lastYearPct": 85.3
+    "lastYearPct": 81.9
    }
   },
   {
@@ -561,8 +561,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.025,
-    "storageTmc": 3.979,
-    "storagePct": 56.6,
+    "storageTmc": 3.965,
+    "storagePct": 56.4,
     "lastYearPct": 82.4
    }
   },
@@ -571,7 +571,7 @@
    "key": "MARKAPURAM",
    "rain": {
     "actualMm": 261.0,
-    "normalMm": 636.1,
+    "normalMm": 636.5,
     "deviationPct": -59.0,
     "category": "deficient"
    },
@@ -585,7 +585,7 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 58.893,
-    "storageTmc": 7.358,
+    "storageTmc": 7.336,
     "storagePct": 12.5,
     "lastYearPct": 6.4
    }
@@ -609,8 +609,8 @@
    "reservoirs": {
     "count": 2,
     "capacityTmc": 3.201,
-    "storageTmc": 2.839,
-    "storagePct": 88.7,
+    "storageTmc": 2.885,
+    "storagePct": 90.1,
     "lastYearPct": 98.1
    }
   },
@@ -633,9 +633,9 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 251.533,
-    "storageTmc": 58.626,
-    "storagePct": 23.3,
-    "lastYearPct": 91.1
+    "storageTmc": 57.928,
+    "storagePct": 23.0,
+    "lastYearPct": 90.6
    }
   },
   {
@@ -657,9 +657,9 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 361.28,
-    "storageTmc": 194.784,
-    "storagePct": 53.9,
-    "lastYearPct": 90.9
+    "storageTmc": 193.473,
+    "storagePct": 53.6,
+    "lastYearPct": 90.7
    }
   },
   {
@@ -683,7 +683,7 @@
     "capacityTmc": 6.394,
     "storageTmc": 5.224,
     "storagePct": 81.7,
-    "lastYearPct": 79.8
+    "lastYearPct": 79.0
    }
   },
   {
@@ -705,8 +705,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 3.009,
-    "storageTmc": 1.808,
-    "storagePct": 60.1,
+    "storageTmc": 1.817,
+    "storagePct": 60.4,
     "lastYearPct": 61.0
    }
   },
@@ -714,8 +714,8 @@
    "district": "Prakasam",
    "key": "PRAKASAM",
    "rain": {
-    "actualMm": 371.3,
-    "normalMm": 802.2,
+    "actualMm": 371.8,
+    "normalMm": 803.4,
     "deviationPct": -53.7,
     "category": "deficient"
    },
@@ -729,18 +729,18 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.135,
-    "storageTmc": 2.441,
-    "storagePct": 34.2,
-    "lastYearPct": 81.5
+    "storageTmc": 2.471,
+    "storagePct": 34.6,
+    "lastYearPct": 81.7
    }
   },
   {
    "district": "Sri Potti Sriramulu Nellore",
    "key": "SRIPOTTISRIRAMULUNELLORE",
    "rain": {
-    "actualMm": 479.9,
-    "normalMm": 865.5,
-    "deviationPct": -44.5,
+    "actualMm": 494.1,
+    "normalMm": 869.5,
+    "deviationPct": -43.2,
     "category": "deficient"
    },
    "soil": {
@@ -753,16 +753,16 @@
    "reservoirs": {
     "count": 8,
     "capacityTmc": 154.767,
-    "storageTmc": 41.084,
-    "storagePct": 26.5,
-    "lastYearPct": 87.2
+    "storageTmc": 41.206,
+    "storagePct": 26.6,
+    "lastYearPct": 88.7
    }
   },
   {
    "district": "Sri Sathya Sai",
    "key": "SRISATHYASAI",
    "rain": {
-    "actualMm": 220.8,
+    "actualMm": 220.9,
     "normalMm": 517.2,
     "deviationPct": -57.3,
     "category": "deficient"
@@ -777,9 +777,9 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 6.884,
-    "storageTmc": 3.46,
-    "storagePct": 50.3,
-    "lastYearPct": 58.3
+    "storageTmc": 3.44,
+    "storagePct": 50.0,
+    "lastYearPct": 58.0
    }
   },
   {
@@ -801,8 +801,8 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 11.287,
-    "storageTmc": 7.969,
-    "storagePct": 70.6,
+    "storageTmc": 8.009,
+    "storagePct": 71.0,
     "lastYearPct": 41.7
    }
   },
@@ -810,9 +810,9 @@
    "district": "Tirupati",
    "key": "TIRUPATI",
    "rain": {
-    "actualMm": 598.5,
-    "normalMm": 885.9,
-    "deviationPct": -32.4,
+    "actualMm": 606.1,
+    "normalMm": 894.1,
+    "deviationPct": -32.2,
     "category": "deficient"
    },
    "soil": {
@@ -825,9 +825,9 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 3.349,
-    "storageTmc": 0.72,
-    "storagePct": 21.5,
-    "lastYearPct": 76.0
+    "storageTmc": 0.709,
+    "storagePct": 21.2,
+    "lastYearPct": 77.5
    }
   },
   {
@@ -836,9 +836,9 @@
    "reservoirs": {
     "count": 1,
     "capacityTmc": 105.79,
-    "storageTmc": 20.677,
-    "storagePct": 19.5,
-    "lastYearPct": 64.7
+    "storageTmc": 20.303,
+    "storagePct": 19.2,
+    "lastYearPct": 64.1
    }
   },
   {
@@ -884,9 +884,9 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 7.678,
-    "storageTmc": 7.058,
-    "storagePct": 91.9,
-    "lastYearPct": 91.4
+    "storageTmc": 7.09,
+    "storagePct": 92.3,
+    "lastYearPct": 92.2
    }
   },
   {
@@ -910,9 +910,9 @@
    "district": "Y.S.R Kadapa",
    "key": "YSRKADAPA",
    "rain": {
-    "actualMm": 293.8,
-    "normalMm": 614.9,
-    "deviationPct": -52.2,
+    "actualMm": 294.6,
+    "normalMm": 615.5,
+    "deviationPct": -52.1,
     "category": "deficient"
    },
    "soil": {
@@ -925,9 +925,9 @@
    "reservoirs": {
     "count": 16,
     "capacityTmc": 79.158,
-    "storageTmc": 30.288,
-    "storagePct": 38.3,
-    "lastYearPct": 89.6
+    "storageTmc": 30.18,
+    "storagePct": 38.1,
+    "lastYearPct": 89.5
    }
   }
  ]
