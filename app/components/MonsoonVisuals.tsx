@@ -4,6 +4,7 @@ import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MAP_VIEW, mandalToPath, mapGeometry, monsoonWatch } from "../lib/data";
 import { countEvent } from "../lib/visit-counter";
 import { Callout, ChartData } from "./chart/ChartKit";
+import { monthSpan } from "./agriculture/waterContextFormat";
 import { mapTooltipStyle } from "../lib/mapTooltip";
 import { districtHome, layoutSpread, mandalHomes, metreColumn, metreX } from "../lib/mapSpread";
 import { SpreadTiles, SpreadToggle, SpreadWords, spreadShapes, spreadStage, type SpreadView } from "./MapSpread";
@@ -384,7 +385,7 @@ export function RainfallHistory() {
   return (
     <div className="rainHistWrap">
       <svg viewBox={`0 0 ${width} ${height}`} className="rainHistSvg" role="img" data-draw=""
-           aria-label="June to August rainfall for every year since 1981, El Nino years marked"
+           aria-label={`${monthSpan(history.months)} rainfall for every year since ${rows[0].year}, El Nino years marked`}
            onMouseLeave={() => setHover(null)}>
         <line x1={pad.left} x2={width - pad.right} y1={meanY} y2={meanY} className="rainMean" />
         <text x={pad.left - 8} y={meanY + 4} className="trajAxis" textAnchor="end">
@@ -447,11 +448,11 @@ export function RainfallHistory() {
         <span><span className="rainKeySwatch la_nina" /> La Niña monsoon</span>
         <span><span className="rainKeySwatch neutral" /> neutral</span>
         <span className="trajKeyNote">
-          line is the {rows.length}-year mean · {current.year} is {Math.abs(current.anomalyPct)}% below it
+          line is the {rows.length}-year mean · {current.year} is {Math.abs(current.anomalyPct)}% {current.anomalyPct < 0 ? "below" : "above"} it
         </span>
       </div>
       <ChartData
-        caption={`${history.months} rainfall over Andhra Pradesh by year, against the ${rows.length}-year mean of ${Math.round(history.meanMm)} mm`}
+        caption={`${monthSpan(history.months)} rainfall over Andhra Pradesh by year, against the ${rows.length}-year mean of ${Math.round(history.meanMm)} mm`}
         columns={["Year", "Rain (mm)", "Against the mean", "Ocean state"]}
         rows={[...rows].reverse().map((r) => [r.year, Math.round(r.mm), `${r.anomalyPct > 0 ? "+" : ""}${r.anomalyPct}%`,
           r.state === "el_nino" ? "El Niño" : r.state === "la_nina" ? "La Niña" : "neutral"])}

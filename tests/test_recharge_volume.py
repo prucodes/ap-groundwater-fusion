@@ -62,12 +62,18 @@ def test_a_volume_needs_all_three_inputs(watch):
 
 
 def test_the_total_counts_only_the_mandals_it_could_measure(watch):
+    """The totals are summed at full precision and published to whole units; each mandal's
+    figure is published to one decimal. Summing what is published can therefore miss the total by
+    half a unit in each mandal's last place plus the total's own: a bound from the published
+    precision, as above, not one fitted to a season (the 2024 season, read at December, missed a
+    fitted 2 Mm3 by 2.3). A mandal counted twice or left out shows in the count."""
     volume = watch["recharge"]["volume"]
     rows = placed(watch)
     assert volume["mandals"] == len(rows)
     assert volume["ofMandals"] == len(watch["mandals"])
-    assert volume["shortfallMm3"] == pytest.approx(sum(r["shortfallMm3"] for r in rows), abs=2)
-    assert volume["areaKm2"] == pytest.approx(sum(r["areaKm2"] for r in rows), abs=2)
+    rounding = 0.05 * len(rows) + 0.5
+    assert volume["shortfallMm3"] == pytest.approx(sum(r["shortfallMm3"] for r in rows), abs=rounding)
+    assert volume["areaKm2"] == pytest.approx(sum(r["areaKm2"] for r in rows), abs=rounding)
 
 
 def test_the_depth_equivalent_is_the_same_quantity_spread_over_its_own_ground(watch):
@@ -85,8 +91,10 @@ def test_the_mandal_areas_add_up_to_something_like_andhra_pradesh(watch):
 
 
 def test_ranking_by_volume_is_not_the_same_as_ranking_by_metres(watch):
-    """If the two agreed, the second view would be decoration."""
-    rows = [m for m in placed(watch) if m["status"] != "normal"]
+    """If the two agreed, the second view would be decoration. Both colour every mandal on the
+    map, so they are ranked over every mandal short of its own normal; how many are also flagged
+    is the season's to say (79 at October 2026, 8 at October 2025)."""
+    rows = [m for m in placed(watch) if m["shortfallM"] > 0]
     assert len(rows) > 20
     by_metres = [m["mandalUuid"] for m in sorted(rows, key=lambda m: -m["shortfallM"])[:10]]
     by_volume = [m["mandalUuid"] for m in sorted(rows, key=lambda m: -m["shortfallMm3"])[:10]]

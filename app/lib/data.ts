@@ -136,7 +136,10 @@ type ObservationSeriesBundle = {
 export type MonsoonWatch = {
   contractVersion: string;
   generatedAt: string;
-  season: { year: number; preMonsoonMonth: string; latestMonth: string; monthsElapsed: number };
+  // latestMonth is the month the season is read at. From January until the next season opens the
+  // newest reading is later; nextSeasonAwaitsRain names the June whose rain that season waits for.
+  season: { year: number; preMonsoonMonth: string; latestMonth: string; monthsElapsed: number;
+    newestReading?: string; nextSeasonAwaitsRain?: string | null };
   enso: {
     asOf: string;
     season: string;

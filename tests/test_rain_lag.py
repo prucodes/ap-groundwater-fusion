@@ -29,14 +29,19 @@ def test_the_monsoon_watch_reads_the_rain_it_has_when_groundwater_runs_ahead(tmp
     assert rain is not None, "the rainfall section must not vanish while a month's rain is unpublished"
     season = payload["season"]
     assert season["newestReading"] == latest
-    # To the month before the groundwater, within the season: once November is read, the month
-    # behind is October, which the south-west monsoon total does not include; from January the
-    # season read is the one that closed, and all of its rain is in.
-    behind = int(latest[5:7]) - 1 if int(latest[:4]) == season["year"] else 12
-    assert int(rain["months"][-2:]) == min(behind, watch.SW_MONSOON[-1]), \
-        "rain should run to the month before the groundwater"
-    # Only a monsoon month can be missing; October's rain is not part of the season total.
-    assert rain["notYetPublished"] == ([latest] if int(latest[5:7]) in watch.SW_MONSOON else [])
+    if int(latest[:4]) == season["year"]:
+        # To the month before the groundwater, within the season: once November is read, the month
+        # behind is October, which the south-west monsoon total does not include.
+        assert int(rain["months"][-2:]) == min(int(latest[5:7]) - 1, watch.SW_MONSOON[-1]), \
+            "rain should run to the month before the groundwater"
+        # Only a monsoon month can be missing; October's rain is not part of the season total.
+        assert rain["notYetPublished"] == ([latest] if int(latest[5:7]) in watch.SW_MONSOON else [])
+    else:
+        # From January the season read is the one that closed, and all of its rain is in. In July,
+        # June's readings without June's rain leave it there, and the season says what it waits for.
+        assert rain["months"] == f"{watch.SW_MONSOON[0]:02d}-{watch.SW_MONSOON[-1]:02d}"
+        assert rain["notYetPublished"] == []
+        assert season["nextSeasonAwaitsRain"] == (latest if int(latest[5:7]) == watch.SW_MONSOON[0] else None)
     assert payload["rainfallHistory"]["months"] == rain["months"], "every charted year must cover the same months"
 
 
@@ -49,6 +54,11 @@ def test_the_published_watch_names_only_a_real_gap():
     expected = [f"{year}-{m:02d}" for m in watch.SW_MONSOON if int(rain["months"][-2:]) < m <= int(latest[5:7])]
     assert rain["notYetPublished"] == expected
     assert len(expected) <= 1, f"satellite rain is more than a month behind the groundwater: {expected}"
+    # The closed season waits for June's rain only while June is the newest reading: with July's
+    # readings in and June's rain still missing, the rain is two months behind.
+    waiting = payload["season"]["nextSeasonAwaitsRain"]
+    assert waiting in (None, payload["season"]["newestReading"]), \
+        f"satellite rain is more than a month behind the groundwater: {waiting} rain is still missing"
 
 
 def test_the_model_card_says_when_estimates_were_made_without_their_rain():

@@ -4,7 +4,8 @@ GEC compares pre-monsoon with post-monsoon. The open season is read at its
 latest month before November, so the card places that month against the same
 month in every past season and shows what the remaining stretch has done --
 without putting a number on November. Once November has been read, the window
-is closed and the card says where the season ended.
+is closed and the card says where the season ended. From June to August, before
+the open season has a September, there is nothing to place and the card says so.
 
 It also has to get its axis the right way round: changeM is depth below ground,
 so a positive change means the table FELL. The first version labelled the ends
@@ -37,6 +38,11 @@ def read_month(watch):
     return min(10, max(9, *(point["month"] for point in open_season["points"])))
 
 
+def placed(watch):
+    """The open season at the month the card reads it; None from June to August, before September."""
+    return next((row for row in seasons(watch, read_month(watch)) if row["current"]), None)
+
+
 def seasons(watch, month=9):
     out = []
     for row in watch["trajectory"]:
@@ -51,12 +57,22 @@ def test_this_season_is_placed_at_its_latest_month_not_september(watch):
     """Oct 2026: September had the table 0.18 m deeper than May, October 0.13 m higher, after the cyclones."""
     page = read()
     assert "points.get(month)" in page and "points.get(9)" not in page
-    assert read_month(watch) == int(watch["season"]["latestMonth"][5:7]) or read_month(watch) == 10
+    latest = int(watch["season"]["latestMonth"][5:7])
+    if latest >= 9:
+        assert read_month(watch) == latest or read_month(watch) == 10
+
+
+def test_before_september_the_card_waits_for_it(watch):
+    """July 2027, simulated: the season opened at June has nothing to place in the window yet."""
+    assert 'data-testid="window-pending"' in read()
+    assert (placed(watch) is None) == (int(watch["season"]["latestMonth"][5:7]) < 9)
 
 
 def test_this_season_is_the_only_one_on_its_side_of_zero(watch):
+    now = placed(watch)
+    if now is None:
+        pytest.skip("the open season has no September yet")
     rows = seasons(watch, read_month(watch))
-    now = next(r for r in rows if r["current"])
     past = [r for r in rows if not r["current"]]
     assert past, "no earlier season to compare against"
     # The claim the card makes when it holds; if a later season changes this, the
@@ -82,8 +98,8 @@ def test_november_is_never_given_a_number_before_it_is_read(watch):
     assert "nothing here is projected into it" in page.lower() or "projected into it" in page
     # The open season carries a November value only once November's readings are in; the card
     # then reads the closed window (Dec 2026: the 2026 season ended 0.62 m higher than May).
-    now = next(r for r in seasons(watch) if r["current"])
-    if now["nov"] is not None:
+    now = next((r for r in seasons(watch) if r["current"]), None)
+    if now is not None and now["nov"] is not None:
         latest = watch["season"]["latestMonth"]
         assert (int(latest[:4]), int(latest[5:7])) >= (watch["season"]["year"], 11), \
             "a November value before November has been read is a projection"

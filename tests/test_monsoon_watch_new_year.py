@@ -1,5 +1,5 @@
 """From January until June's readings open the next season, the Monsoon Watch reads the season
-that closed.
+that closed. (From July 2027 June's rain must be in as well: test_monsoon_watch_season_opening.)
 
 The watch used to take the newest month of readings as its season. January 2027's readings
 (due early February) would then have asked for a May 2027 reading that cannot exist yet, the

@@ -8,7 +8,8 @@ import styles from "./PostMonsoonWindow.module.css";
  * places this season's latest month against the same month in every past season,
  * and shows what the remaining stretch to November has done in those years. The
  * last readings decide. Once the open season has its own November reading the
- * window is closed, and the card says where the season ended instead.
+ * window is closed, and the card says where the season ended instead. From June
+ * to August, before the open season has a September, it says when it will place it.
  */
 
 const W = 720, PAD = 34, LANE_A = 44, LANE_B = 104, H = 140;
@@ -27,7 +28,18 @@ export function PostMonsoonWindow() {
     .filter(row => row.sep !== null);
   const now = rows.find(row => row.current);
   const past = rows.filter(row => !row.current);
-  if (!now || past.length < 4) return null;
+  if (!open || past.length < 4) return null;
+  // June to August the open season has no September yet: the card waits for it rather than
+  // setting an earlier month against the window.
+  if (!now) return (
+    <div className={styles.wrap} data-testid="window-pending">
+      <p className={styles.note}>
+        The {open.year} season has readings to {MONTH[Math.max(...open.points.map(point => point.month))]}. From its
+        {" "}<b>September</b> readings this card sets it against the same month in the {past.length} seasons since
+        {" "}{past[0].year}, and shows what the stretch to November did in each.
+      </p>
+    </div>
+  );
 
   const closed = past.filter(row => row.nov !== null) as Array<{ year: number; sep: number; nov: number }>;
   const rose = closed.filter(row => row.nov < row.sep).length;
@@ -46,7 +58,8 @@ export function PostMonsoonWindow() {
         <div className={styles.lede} data-testid="window-closed">
           <span className={styles.figure}>{Math.abs(ended).toFixed(2)} m</span>
           <p>
-            {ended > 0 ? "deeper" : "higher"} than its own May is where the median mandal&rsquo;s table ended the
+            {/* An explicit space: the compiler drops this line's leading one (it read "higherthan"). */}
+            {ended > 0 ? "deeper" : "higher"}{" "}than its own May is where the median mandal&rsquo;s table ended the
             {" "}{now.year} season in November: the window the official assessment uses is <b>closed</b>.
             {endedRank === closed.length
               ? ended > 0 ? <> <b>No season since {past[0].year} ended deeper.</b></> : <> <b>The least it has risen by November in any season since {past[0].year}.</b></>

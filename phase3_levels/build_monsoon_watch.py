@@ -341,7 +341,7 @@ def score_recharge(levels, meta, year, target_mm):
     return table
 
 
-def season_of(columns):
+def season_of(columns, rain_months=None):
     """The season to report, as (year, month it is read at).
 
     A season opens with its May reading and runs to December; it is read at its
@@ -349,14 +349,28 @@ def season_of(columns):
     yet, so until the next season has a month past May the one that closed is
     reported, read at its last month. Taking the newest month as the season
     instead, January 2027 would ask for a May 2027 reading that cannot exist.
+
+    Given the months the rain record holds, a season also waits for its June
+    rain. APWRIMS posts June's readings in early July and CHIRPS posts June's
+    rain about three weeks later; a season opened in between has no rain to be
+    read against, so for those weeks the closed season stays. Without a rain
+    record, or with one that holds neither season's June (broken, not late),
+    the readings alone decide.
     """
     columns = set(columns)
     newest = int(max(columns)[:4])
+    found = []
     for year in (newest, newest - 1):
         read = [month for month in range(PRE_MONSOON_MONTH + 1, 13) if f"{year}-{month:02d}" in columns]
         if f"{year}-{PRE_MONSOON_MONTH:02d}" in columns and read:
-            return year, read[-1]
-    raise SystemExit(f"no season with a May reading and a month after it by {max(columns)}; nothing to compare")
+            found.append((year, read[-1]))
+    if not found:
+        raise SystemExit(f"no season with a May reading and a month after it by {max(columns)}; nothing to compare")
+    if rain_months is not None:
+        for year, month in found:
+            if f"{year}-{SW_MONSOON[0]:02d}" in rain_months:
+                return year, month
+    return found[0]
 
 
 def season_trajectory(levels, keys, year, target_mm):
@@ -381,7 +395,9 @@ def season_trajectory(levels, keys, year, target_mm):
             if len(change) < 100:
                 continue
             points.append({"month": month, "changeM": round(float(change.median()), 3)})
-        if len(points) >= 3:
+        # The open season is drawn from its first month after May; a past season
+        # needs three points to be a line worth reading it against.
+        if len(points) >= 3 or (y == year and len(points) >= 2):
             out.append({"year": y, "current": y == year, "points": points})
     return out
 
@@ -425,6 +441,19 @@ def season_history(levels, keys, year, target_mm, oni):
     return out
 
 
+def load_rain():
+    """Both halves of the CHIRPS record: the archive that stops in 2013 and the
+    file the weekly refresh appends to. The composites want all 45 years. None
+    when neither is on disk."""
+    paths = history_paths()
+    if not paths:
+        return None
+    rain = pd.concat([pd.read_csv(path) for path in paths], ignore_index=True)
+    rain["year"] = rain.date.str.slice(0, 4).astype(int)
+    rain["mon"] = rain.date.str.slice(5, 7).astype(int)
+    return rain
+
+
 def build():
     # Every genuine reading (months the State carried forward are already out), not only
     # the rows the models can use: the seasonal baseline is a comparison, not a model input.
@@ -435,7 +464,11 @@ def build():
 
     levels = frame.pivot_table(index="mkey", columns="date", values="level_mbgl", aggfunc="last")
     newest = sorted(levels.columns)[-1]
-    year, target_mm = season_of(levels.columns)
+    rain = load_rain()
+    year, target_mm = season_of(levels.columns, None if rain is None else set(rain.date))
+    # The season the readings alone would open: later than the one read only while
+    # its June rain is still to come.
+    opening, _ = season_of(levels.columns)
     latest_month = f"{year}-{target_mm:02d}"
     meta = frame.drop_duplicates("mkey").set_index("mkey")[
         ["district", "mandal", "aquifer_type", "specific_yield"]]
@@ -496,15 +529,9 @@ def build():
             "status": "severe" if row.severe else "short" if row.short else "normal",
         })
 
-    # Both halves of the CHIRPS record: the archive that stops in 2013 and the
-    # file the weekly refresh appends to. The composites want all 45 years.
-    rain_paths = history_paths()
     rainfall = sw = ne = history = after = None
     season_rain = {}
-    if rain_paths:
-        rain = pd.concat([pd.read_csv(path) for path in rain_paths], ignore_index=True)
-        rain["year"] = rain.date.str.slice(0, 4).astype(int)
-        rain["mon"] = rain.date.str.slice(5, 7).astype(int)
+    if rain is not None:
         district_of = rain.drop_duplicates("boundary_index").set_index("boundary_index").district.to_dict()
         # APWRIMS posts a month within days; CHIRPS about three weeks after it
         # ends. Until then the rain is read over the monsoon months it covers,
@@ -553,10 +580,12 @@ def build():
         "contractVersion": CONTRACT_VERSION,
         "generatedAt": utc_now(),
         "season": {
-            # latestMonth is the month the season is read at; from January until June the
-            # newest reading is later, and belongs to the next season.
+            # latestMonth is the month the season is read at; from January until the next
+            # season opens the newest reading is later, and belongs to that season.
             "year": year, "preMonsoonMonth": pre, "latestMonth": latest_month,
             "monthsElapsed": target_mm - PRE_MONSOON_MONTH, "newestReading": newest,
+            # Set for the weeks a newer season has its June reading but not yet June's rain.
+            "nextSeasonAwaitsRain": f"{opening}-{SW_MONSOON[0]:02d}" if opening > year else None,
         },
         "enso": enso_context(oni),
         "recharge": {
@@ -679,6 +708,8 @@ def main():
         handle.write("\n")
     r = payload["recharge"]
     print(f"  season {payload['season']['preMonsoonMonth']} -> {payload['season']['latestMonth']}")
+    if payload["season"]["nextSeasonAwaitsRain"]:
+        print(f"  the next season opens when {payload['season']['nextSeasonAwaitsRain']} rain is published")
     print(f"  {r['mandals']} mandals compared; {r['falling']} ({r['fallingPct']}%) lower than in May; "
           f"{r['flaggedShort']} flagged short, {r['flaggedSevere']} severe")
     if payload["enso"]:
