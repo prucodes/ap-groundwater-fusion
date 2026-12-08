@@ -1,9 +1,9 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-30T12:04:46+00:00",
+ "generatedAt": "2026-12-08T21:36:35+00:00",
  "status": "proposed",
- "plannedAt": "2026-11-30",
- "planSha256": "c512cb8465fc6c9029d158806c12197d012f2e6ef19b308928d64eb12851129c",
+ "plannedAt": "2026-12-08",
+ "planSha256": "2867c35c0c54b0c2ae0a80dd974f448723f654e8f928a2eb00dadf46bcc00eab",
  "districts": [
   {
    "district": "SRI SATHYA SAI",
@@ -347,6 +347,46 @@
   },
   {
    "district": "EAST GODAVARI",
+   "mandal": "Tallapudi",
+   "index": 187,
+   "aquifer": "alluvial",
+   "tier": "beyond",
+   "band": "next",
+   "nowM": 17.45,
+   "mayTypicalM": 18.62,
+   "mayDryM": 20.23,
+   "deepestMayM": 18.3,
+   "observationWells": 3,
+   "privateWellsToAdd": 7,
+   "villages": [
+    {
+     "village": "Tadipudi",
+     "wellType": "Dug well",
+     "wells": 1,
+     "offsetM": -0.37,
+     "readings": 4,
+     "lastRead": "Aug-23"
+    },
+    {
+     "village": "Tallapudi",
+     "wellType": "Dug well",
+     "wells": 1,
+     "offsetM": -0.68,
+     "readings": 4,
+     "lastRead": "Aug-23"
+    },
+    {
+     "village": "Vegeswarapuram",
+     "wellType": "Dug well",
+     "wells": 1,
+     "offsetM": 1.05,
+     "readings": 4,
+     "lastRead": "Aug-23"
+    }
+   ]
+  },
+  {
+   "district": "EAST GODAVARI",
    "mandal": "Gopalapuram",
    "index": 188,
    "aquifer": "alluvial",
@@ -392,9 +432,9 @@
    "aquifer": "alluvial",
    "tier": "dry",
    "band": null,
-   "nowM": 47.53,
-   "mayTypicalM": 49.51,
-   "mayDryM": 58.37,
+   "nowM": 43.41,
+   "mayTypicalM": 45.39,
+   "mayDryM": 54.24,
    "deepestMayM": 50.76,
    "observationWells": 4,
    "privateWellsToAdd": 6,
@@ -464,46 +504,6 @@
      "lastRead": "May-18"
     }
    ]
-  },
-  {
-   "district": "EAST GODAVARI",
-   "mandal": "Seethanagaram",
-   "index": 131,
-   "aquifer": "alluvial",
-   "tier": "dry",
-   "band": null,
-   "nowM": 5.49,
-   "mayTypicalM": 9.18,
-   "mayDryM": 11.24,
-   "deepestMayM": 9.43,
-   "observationWells": 3,
-   "privateWellsToAdd": 7,
-   "villages": [
-    {
-     "village": "Appayyapet",
-     "wellType": "Dug well",
-     "wells": 1,
-     "offsetM": -0.58,
-     "readings": 5,
-     "lastRead": "Aug-17"
-    },
-    {
-     "village": "Maripivalasa",
-     "wellType": "Dug well",
-     "wells": 1,
-     "offsetM": 1.76,
-     "readings": 5,
-     "lastRead": "Aug-17"
-    },
-    {
-     "village": "Sitanagaram",
-     "wellType": "Dug well",
-     "wells": 1,
-     "offsetM": -1.18,
-     "readings": 5,
-     "lastRead": "Aug-17"
-    }
-   ]
   }
  ],
  "predictions": {
@@ -521,8 +521,8 @@
     "withOffsetM": 2.4
    }
   },
-  "mayDropListedM": 6.39,
-  "mayDropOthersM": 1.98,
+  "mayDropListedM": 3.78,
+  "mayDropOthersM": 1.95,
   "source": "village_offsets.json forward test (each well's later readings, never the ones its offset was learned from) and summer_outlook.json"
  },
  "results": null

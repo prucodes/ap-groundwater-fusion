@@ -1,7 +1,7 @@
 {
   "manifestVersion": "2.0.0",
   "dataContractVersion": "2.0.0",
-  "generatedAt": "2026-11-30T12:04:38+00:00",
+  "generatedAt": "2026-12-08T21:36:12+00:00",
   "generator": "phase3_levels/build_phase0_foundation.py",
   "generatorVersion": "phase0-publisher-2.0.0",
   "officialAdministrativeUnitCount": null,
@@ -10,8 +10,8 @@
     "rawSourceSeriesCount": 688,
     "seriesWithoutBoundaryCount": 5,
     "seriesSharingBoundaryCount": 14,
-    "observationRowCount": 92133,
-    "validObservationRowCount": 87292,
+    "observationRowCount": 92803,
+    "validObservationRowCount": 87960,
     "historySeriesCount": 669,
     "modelledRecordCount": 666,
     "measuredOnlyCount": 3,
@@ -26,18 +26,18 @@
     "extractionCategoryCoverage": 481
   },
   "periods": {
-    "latestObservationPeriod": "2026-10",
+    "latestObservationPeriod": "2026-11",
     "modelTargetPeriodRange": {
       "start": "2026-06",
-      "end": "2026-10",
+      "end": "2026-11",
       "latestTargetCount": 652
     },
     "graceValidPeriod": null,
-    "graceFetchDate": "2026-11-30",
+    "graceFetchDate": "2026-12-08",
     "rainfallValidPeriod": "2026.10",
     "etValidPeriod": "2025",
-    "modelBuildTimestamp": "2026-11-30T11:58:15+00:00",
-    "uiGenerationTimestamp": "2026-11-30T12:04:38+00:00"
+    "modelBuildTimestamp": "2026-12-08T21:27:14+00:00",
+    "uiGenerationTimestamp": "2026-12-08T21:36:12+00:00"
   },
   "joinDiagnostics": {
     "joinIdentity": "normalized district plus normalized mandal",
@@ -53,12 +53,12 @@
   "refreshStatus": {
     "apwrims": {
       "status": "refreshed",
-      "fetchDate": "2026-11-30",
-      "checkedAt": "2026-11-30T11:53:32+00:00"
+      "fetchDate": "2026-12-08",
+      "checkedAt": "2026-12-08T21:25:35+00:00"
     },
     "graceDa": {
       "status": "refreshed",
-      "fetchDate": "2026-11-30"
+      "fetchDate": "2026-12-08"
     },
     "rainfall": {
       "status": "retained_local_input",
@@ -70,30 +70,30 @@
     }
   },
   "inputHashes": {
-    "apwrimsHistory": "3b6a239c1c50a0ee2cc71ea722ec5843d8751c01afc9fdda9355368a260a2ad8",
-    "nowcasts": "3cb1bd43a82bf2754c6e067353105cabf8a8af477d274b08a1bc0fa5ab3a82a1",
+    "apwrimsHistory": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
+    "nowcasts": "271c7e3f78dab2b85aa0c4b217db6ea6a856027a04be0a6cecc2c5d01cd86daa",
     "geometry": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc",
-    "districtSignals": "fc316bcd9f8d0733c6fd76cd535f38b4eb68e4a7fa4b97f1799cfd17fddffbb3",
+    "districtSignals": "0cbf14826f493f473a9c2fbee86b3b2acad8373e894301b39c400731134dfc7d",
     "climateContext": "66ff13c47efbd4d0d06578e5cd4d0a93194a83522c5502860b7ff6c13f4f759f",
-    "graceProvenance": "bf0e19f8169a33004911ed6b6b1a694aaa709d32b6c6e162989f3acc14d75ad1",
+    "graceProvenance": "6e8905ba59edd6fded27bccd292ab5e911a8ce5a5e737755b2989330aa53d2bb",
     "extractionCategories": "72c07dd37afe92af99dd414fab9866c55043b49ae147678f8a82cf7eac5b358e",
-    "evaluations": "e9177b02154089d7bcd7212b6e21c4843cc9d3ad26ffd8232be5455a648ca2c5"
+    "evaluations": "30ce1bf35e0ded29b6be91263c5a3d6b3b93915bf9f40cd008ffc530ee8c0f30"
   },
   "files": [
     {
       "file": "mandal_groundwater_records_v2.json",
-      "bytes": 4315384,
-      "sha256": "6420010c2389da4f04a0550361381bd9d98e8974e05f3bd8e687eac6f5e7c859"
+      "bytes": 4313776,
+      "sha256": "b4e79de046f3ff22307a7ae342b769ca7790695794b183a974761aab5cba8edc"
     },
     {
       "file": "mandal_observation_series_v2.json",
-      "bytes": 6708597,
-      "sha256": "c0b05e02eedf58958b2ad67b61dd012023eacd760fe6c4d3f971038b64f04cb2"
+      "bytes": 6758845,
+      "sha256": "37ef283f93ac263f3c294dcc6f6eb704875fb1a576d1631408fb4fc51f77b8e9"
     },
     {
       "file": "model_card.json",
-      "bytes": 22899,
-      "sha256": "c4dc1906d8b9f94fdc090c98758e1b8b8a28692b7d28fba73bfb1ba3677964ef"
+      "bytes": 23109,
+      "sha256": "d026ac97c594d8b20249a5af2e52797ff1cf2d0ee357b85566d1adf55ffe7c8b"
     },
     {
       "file": "ap_map_geometry.json",
@@ -102,8 +102,8 @@
     },
     {
       "file": "ap_district_geometry.json",
-      "bytes": 152623,
-      "sha256": "fc316bcd9f8d0733c6fd76cd535f38b4eb68e4a7fa4b97f1799cfd17fddffbb3"
+      "bytes": 152627,
+      "sha256": "0cbf14826f493f473a9c2fbee86b3b2acad8373e894301b39c400731134dfc7d"
     },
     {
       "file": "ap_mandal_heat.json",
@@ -112,8 +112,8 @@
     },
     {
       "file": "nasa_provenance.json",
-      "bytes": 2018,
-      "sha256": "bf0e19f8169a33004911ed6b6b1a694aaa709d32b6c6e162989f3acc14d75ad1"
+      "bytes": 2017,
+      "sha256": "6e8905ba59edd6fded27bccd292ab5e911a8ce5a5e737755b2989330aa53d2bb"
     },
     {
       "file": "dashboard_summary.json",
@@ -127,8 +127,8 @@
     },
     {
       "file": "satellite_station_samples.json",
-      "bytes": 18284,
-      "sha256": "b410df056f7ab755329a5b008ae4bea3813547c7bdce67bf8727991dd776f7b3"
+      "bytes": 18288,
+      "sha256": "61b78afc451e0696b2cef44b96fc6f036971623424eacefd11c3425701ff0f39"
     }
   ],
   "artifacts": {
@@ -137,22 +137,22 @@
         "file": "app/data/mandal_groundwater_records_v2.json",
         "status": "active",
         "schemaVersion": "2.0.0",
-        "bytes": 4315384,
-        "sha256": "6420010c2389da4f04a0550361381bd9d98e8974e05f3bd8e687eac6f5e7c859"
+        "bytes": 4313776,
+        "sha256": "b4e79de046f3ff22307a7ae342b769ca7790695794b183a974761aab5cba8edc"
       },
       {
         "file": "app/data/mandal_observation_series_v2.json",
         "status": "active",
         "schemaVersion": "2.0.0",
-        "bytes": 6708597,
-        "sha256": "c0b05e02eedf58958b2ad67b61dd012023eacd760fe6c4d3f971038b64f04cb2"
+        "bytes": 6758845,
+        "sha256": "37ef283f93ac263f3c294dcc6f6eb704875fb1a576d1631408fb4fc51f77b8e9"
       },
       {
         "file": "app/data/model_card.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 22899,
-        "sha256": "c4dc1906d8b9f94fdc090c98758e1b8b8a28692b7d28fba73bfb1ba3677964ef"
+        "bytes": 23109,
+        "sha256": "d026ac97c594d8b20249a5af2e52797ff1cf2d0ee357b85566d1adf55ffe7c8b"
       },
       {
         "file": "app/data/ap_map_geometry.json",
@@ -165,8 +165,8 @@
         "file": "app/data/ap_district_geometry.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 152623,
-        "sha256": "fc316bcd9f8d0733c6fd76cd535f38b4eb68e4a7fa4b97f1799cfd17fddffbb3"
+        "bytes": 152627,
+        "sha256": "0cbf14826f493f473a9c2fbee86b3b2acad8373e894301b39c400731134dfc7d"
       },
       {
         "file": "app/data/ap_mandal_heat.json",
@@ -179,8 +179,8 @@
         "file": "app/data/nasa_provenance.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 2018,
-        "sha256": "bf0e19f8169a33004911ed6b6b1a694aaa709d32b6c6e162989f3acc14d75ad1"
+        "bytes": 2017,
+        "sha256": "6e8905ba59edd6fded27bccd292ab5e911a8ce5a5e737755b2989330aa53d2bb"
       },
       {
         "file": "app/data/dashboard_summary.json",
@@ -200,22 +200,22 @@
         "file": "app/data/satellite_station_samples.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 18284,
-        "sha256": "b410df056f7ab755329a5b008ae4bea3813547c7bdce67bf8727991dd776f7b3"
+        "bytes": 18288,
+        "sha256": "61b78afc451e0696b2cef44b96fc6f036971623424eacefd11c3425701ff0f39"
       },
       {
         "file": "phase3_levels/outputs/mandal_nowcasts_v2.json",
         "status": "active",
         "schemaVersion": "2.0.0",
-        "bytes": 328792,
-        "sha256": "3cb1bd43a82bf2754c6e067353105cabf8a8af477d274b08a1bc0fa5ab3a82a1"
+        "bytes": 328793,
+        "sha256": "271c7e3f78dab2b85aa0c4b217db6ea6a856027a04be0a6cecc2c5d01cd86daa"
       },
       {
         "file": "phase3_levels/outputs/phase0_evaluations.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 15048,
-        "sha256": "e9177b02154089d7bcd7212b6e21c4843cc9d3ad26ffd8232be5455a648ca2c5"
+        "bytes": 15059,
+        "sha256": "30ce1bf35e0ded29b6be91263c5a3d6b3b93915bf9f40cd008ffc530ee8c0f30"
       }
     ],
     "legacy": [

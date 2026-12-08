@@ -1,6 +1,6 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-30T14:16:35+00:00",
+ "generatedAt": "2026-12-08T21:36:36+00:00",
  "event": "Cyclone Arnab",
  "landfall": "2026-10-28",
  "rainWindow": {
@@ -644,9 +644,35 @@
  },
  "follow": {
   "published": [
-   "2026-10"
+   "2026-10",
+   "2026-11"
   ],
-  "bands": []
+  "bands": [
+   {
+    "band": "under 3 m",
+    "mandals": 61,
+    "extraRiseM": 0.62,
+    "precedentM": 0.1
+   },
+   {
+    "band": "3 to 8 m",
+    "mandals": 80,
+    "extraRiseM": 1.75,
+    "precedentM": 0.66
+   },
+   {
+    "band": "8 to 20 m",
+    "mandals": 49,
+    "extraRiseM": 1.98,
+    "precedentM": 1.32
+   },
+   {
+    "band": "over 20 m",
+    "mandals": 9,
+    "extraRiseM": 6.02,
+    "precedentM": 2.6
+   }
+  ]
  },
  "murasu": {
   "event": "Cyclone Murasu",
@@ -16019,7 +16045,8 @@
    "stormMm": 424.3,
    "depthM": 13.69,
    "precedentM": 1.32,
-   "octRiseM": 2.27
+   "octRiseM": 2.27,
+   "novExtraRiseM": 2.02
   },
   {
    "district": "Srikakulam",
@@ -16027,7 +16054,8 @@
    "stormMm": 383.9,
    "depthM": 19.91,
    "precedentM": 1.32,
-   "octRiseM": 0.29
+   "octRiseM": 0.29,
+   "novExtraRiseM": 1.26
   },
   {
    "district": "Srikakulam",
@@ -16035,7 +16063,8 @@
    "stormMm": 307.2,
    "depthM": 8.98,
    "precedentM": 1.32,
-   "octRiseM": 0.69
+   "octRiseM": 0.69,
+   "novExtraRiseM": 3.85
   },
   {
    "district": "Srikakulam",
@@ -16043,7 +16072,8 @@
    "stormMm": 294.4,
    "depthM": 12.3,
    "precedentM": 1.32,
-   "octRiseM": -0.27
+   "octRiseM": -0.27,
+   "novExtraRiseM": 1.6
   },
   {
    "district": "Srikakulam",
@@ -16051,7 +16081,8 @@
    "stormMm": 284.6,
    "depthM": 8.09,
    "precedentM": 1.32,
-   "octRiseM": 1.96
+   "octRiseM": 1.96,
+   "novExtraRiseM": 4.8
   },
   {
    "district": "Srikakulam",
@@ -16059,7 +16090,8 @@
    "stormMm": 283.5,
    "depthM": 14.95,
    "precedentM": 1.32,
-   "octRiseM": 4.82
+   "octRiseM": 4.82,
+   "novExtraRiseM": 5.36
   },
   {
    "district": "Visakhapatnam",
@@ -16067,7 +16099,8 @@
    "stormMm": 280.0,
    "depthM": 19.17,
    "precedentM": 1.32,
-   "octRiseM": 6.9
+   "octRiseM": 6.9,
+   "novExtraRiseM": 3.52
   },
   {
    "district": "Parvathipuram Manyam",
@@ -16075,7 +16108,8 @@
    "stormMm": 262.8,
    "depthM": 8.54,
    "precedentM": 1.32,
-   "octRiseM": 1.0
+   "octRiseM": 1.0,
+   "novExtraRiseM": 1.54
   },
   {
    "district": "Vizianagaram",
@@ -16083,7 +16117,8 @@
    "stormMm": 259.3,
    "depthM": 9.41,
    "precedentM": 1.32,
-   "octRiseM": 0.88
+   "octRiseM": 0.88,
+   "novExtraRiseM": 5.21
   },
   {
    "district": "Anakapalli",
@@ -16091,7 +16126,8 @@
    "stormMm": 256.2,
    "depthM": 26.84,
    "precedentM": 2.6,
-   "octRiseM": 2.98
+   "octRiseM": 2.98,
+   "novExtraRiseM": 12.52
   },
   {
    "district": "Krishna",
@@ -16099,7 +16135,8 @@
    "stormMm": 236.0,
    "depthM": 8.24,
    "precedentM": 1.32,
-   "octRiseM": -0.06
+   "octRiseM": -0.06,
+   "novExtraRiseM": 1.32
   },
   {
    "district": "Kakinada",
@@ -16107,7 +16144,8 @@
    "stormMm": 228.4,
    "depthM": 11.89,
    "precedentM": 1.32,
-   "octRiseM": 2.53
+   "octRiseM": 2.53,
+   "novExtraRiseM": 3.7
   },
   {
    "district": "Visakhapatnam",
@@ -16115,7 +16153,8 @@
    "stormMm": 226.9,
    "depthM": 10.26,
    "precedentM": 1.32,
-   "octRiseM": 4.5
+   "octRiseM": 4.5,
+   "novExtraRiseM": 2.44
   },
   {
    "district": "Anakapalli",
@@ -16123,7 +16162,8 @@
    "stormMm": 194.0,
    "depthM": 8.73,
    "precedentM": 1.32,
-   "octRiseM": 4.08
+   "octRiseM": 4.08,
+   "novExtraRiseM": 2.59
   },
   {
    "district": "Alluri Sitharama Raju",
@@ -16131,7 +16171,8 @@
    "stormMm": 192.1,
    "depthM": 10.41,
    "precedentM": 1.32,
-   "octRiseM": 0.46
+   "octRiseM": 0.46,
+   "novExtraRiseM": 2.04
   },
   {
    "district": "Alluri Sitharama Raju",
@@ -16139,7 +16180,8 @@
    "stormMm": 186.3,
    "depthM": 9.91,
    "precedentM": 1.32,
-   "octRiseM": 4.42
+   "octRiseM": 4.42,
+   "novExtraRiseM": -0.43
   },
   {
    "district": "Vizianagaram",
@@ -16147,7 +16189,8 @@
    "stormMm": 184.9,
    "depthM": 11.39,
    "precedentM": 1.32,
-   "octRiseM": 1.63
+   "octRiseM": 1.63,
+   "novExtraRiseM": 4.0
   },
   {
    "district": "Kakinada",
@@ -16155,7 +16198,8 @@
    "stormMm": 177.1,
    "depthM": 9.81,
    "precedentM": 1.32,
-   "octRiseM": 1.12
+   "octRiseM": 1.12,
+   "novExtraRiseM": 3.57
   },
   {
    "district": "Anakapalli",
@@ -16163,7 +16207,8 @@
    "stormMm": 175.8,
    "depthM": 11.99,
    "precedentM": 1.32,
-   "octRiseM": 3.16
+   "octRiseM": 3.16,
+   "novExtraRiseM": 4.51
   },
   {
    "district": "West Godavari",
@@ -16171,7 +16216,8 @@
    "stormMm": 168.0,
    "depthM": 18.35,
    "precedentM": 1.32,
-   "octRiseM": -0.05
+   "octRiseM": -0.05,
+   "novExtraRiseM": 0.84
   },
   {
    "district": "Kakinada",
@@ -16179,7 +16225,8 @@
    "stormMm": 157.4,
    "depthM": 46.41,
    "precedentM": 2.6,
-   "octRiseM": 12.12
+   "octRiseM": 12.12,
+   "novExtraRiseM": 4.79
   },
   {
    "district": "Kakinada",
@@ -16187,7 +16234,8 @@
    "stormMm": 155.8,
    "depthM": 8.37,
    "precedentM": 1.32,
-   "octRiseM": 1.43
+   "octRiseM": 1.43,
+   "novExtraRiseM": 1.83
   },
   {
    "district": "Anakapalli",
@@ -16195,7 +16243,8 @@
    "stormMm": 154.9,
    "depthM": 12.25,
    "precedentM": 1.32,
-   "octRiseM": 1.23
+   "octRiseM": 1.23,
+   "novExtraRiseM": 2.47
   },
   {
    "district": "East Godavari",
@@ -16203,7 +16252,8 @@
    "stormMm": 150.8,
    "depthM": 19.94,
    "precedentM": 1.32,
-   "octRiseM": 0.43
+   "octRiseM": 0.43,
+   "novExtraRiseM": 2.66
   },
   {
    "district": "Alluri Sitharama Raju",
@@ -16211,7 +16261,8 @@
    "stormMm": 148.2,
    "depthM": 12.86,
    "precedentM": 1.32,
-   "octRiseM": 0.79
+   "octRiseM": 0.79,
+   "novExtraRiseM": 1.53
   },
   {
    "district": "Anakapalli",
@@ -16219,7 +16270,8 @@
    "stormMm": 145.2,
    "depthM": 8.05,
    "precedentM": 1.32,
-   "octRiseM": 1.88
+   "octRiseM": 1.88,
+   "novExtraRiseM": 5.21
   },
   {
    "district": "East Godavari",
@@ -16227,7 +16279,8 @@
    "stormMm": 144.0,
    "depthM": 47.85,
    "precedentM": 2.6,
-   "octRiseM": 1.5
+   "octRiseM": 1.5,
+   "novExtraRiseM": 12.88
   },
   {
    "district": "East Godavari",
@@ -16235,7 +16288,8 @@
    "stormMm": 142.8,
    "depthM": 13.98,
    "precedentM": 1.32,
-   "octRiseM": 0.58
+   "octRiseM": 0.58,
+   "novExtraRiseM": 3.22
   },
   {
    "district": "Polavaram",
@@ -16243,7 +16297,8 @@
    "stormMm": 142.8,
    "depthM": 11.97,
    "precedentM": 1.32,
-   "octRiseM": 0.73
+   "octRiseM": 0.73,
+   "novExtraRiseM": 0.48
   },
   {
    "district": "Alluri Sitharama Raju",
@@ -16251,7 +16306,8 @@
    "stormMm": 142.6,
    "depthM": 8.43,
    "precedentM": 1.32,
-   "octRiseM": 1.51
+   "octRiseM": 1.51,
+   "novExtraRiseM": 2.09
   },
   {
    "district": "Krishna",
@@ -16259,7 +16315,8 @@
    "stormMm": 141.5,
    "depthM": 13.91,
    "precedentM": 1.32,
-   "octRiseM": -0.05
+   "octRiseM": -0.05,
+   "novExtraRiseM": 0.02
   },
   {
    "district": "West Godavari",
@@ -16275,7 +16332,8 @@
    "stormMm": 141.2,
    "depthM": 12.2,
    "precedentM": 1.32,
-   "octRiseM": 0.34
+   "octRiseM": 0.34,
+   "novExtraRiseM": 1.38
   },
   {
    "district": "West Godavari",
@@ -16283,7 +16341,8 @@
    "stormMm": 138.9,
    "depthM": 9.32,
    "precedentM": 1.32,
-   "octRiseM": 0.15
+   "octRiseM": 0.15,
+   "novExtraRiseM": 2.15
   },
   {
    "district": "Parvathipuram Manyam",
@@ -16291,7 +16350,8 @@
    "stormMm": 138.5,
    "depthM": 15.76,
    "precedentM": 1.32,
-   "octRiseM": 0.82
+   "octRiseM": 0.82,
+   "novExtraRiseM": 2.02
   },
   {
    "district": "Guntur",
@@ -16299,7 +16359,8 @@
    "stormMm": 136.4,
    "depthM": 9.44,
    "precedentM": 1.32,
-   "octRiseM": 0.82
+   "octRiseM": 0.82,
+   "novExtraRiseM": -0.07
   },
   {
    "district": "East Godavari",
@@ -16307,7 +16368,8 @@
    "stormMm": 136.0,
    "depthM": 18.98,
    "precedentM": 1.32,
-   "octRiseM": -14.15
+   "octRiseM": -14.15,
+   "novExtraRiseM": 1.15
   },
   {
    "district": "East Godavari",
@@ -16315,7 +16377,8 @@
    "stormMm": 135.3,
    "depthM": 46.3,
    "precedentM": 2.6,
-   "octRiseM": 0.97
+   "octRiseM": 0.97,
+   "novExtraRiseM": 0.5
   },
   {
    "district": "Alluri Sitharama Raju",
@@ -16323,7 +16386,8 @@
    "stormMm": 135.1,
    "depthM": 8.09,
    "precedentM": 1.32,
-   "octRiseM": 1.0
+   "octRiseM": 1.0,
+   "novExtraRiseM": 0.48
   },
   {
    "district": "West Godavari",
@@ -16331,7 +16395,8 @@
    "stormMm": 134.9,
    "depthM": 26.3,
    "precedentM": 2.6,
-   "octRiseM": -0.14
+   "octRiseM": -0.14,
+   "novExtraRiseM": 6.04
   },
   {
    "district": "Krishna",
@@ -16339,7 +16404,8 @@
    "stormMm": 133.5,
    "depthM": 17.33,
    "precedentM": 1.32,
-   "octRiseM": -0.06
+   "octRiseM": -0.06,
+   "novExtraRiseM": 0.25
   },
   {
    "district": "Kakinada",
@@ -16347,7 +16413,8 @@
    "stormMm": 130.7,
    "depthM": 30.15,
    "precedentM": 2.6,
-   "octRiseM": 3.64
+   "octRiseM": 3.64,
+   "novExtraRiseM": 7.52
   },
   {
    "district": "Eluru",
@@ -16355,7 +16422,8 @@
    "stormMm": 129.9,
    "depthM": 17.59,
    "precedentM": 1.32,
-   "octRiseM": 0.42
+   "octRiseM": 0.42,
+   "novExtraRiseM": 5.63
   },
   {
    "district": "Eluru",
@@ -16363,7 +16431,8 @@
    "stormMm": 126.8,
    "depthM": 19.67,
    "precedentM": 1.32,
-   "octRiseM": -0.25
+   "octRiseM": -0.25,
+   "novExtraRiseM": 1.01
   },
   {
    "district": "East Godavari",
@@ -16371,7 +16440,8 @@
    "stormMm": 125.5,
    "depthM": 18.18,
    "precedentM": 1.32,
-   "octRiseM": 0.39
+   "octRiseM": 0.39,
+   "novExtraRiseM": 0.1
   },
   {
    "district": "East Godavari",
@@ -16379,7 +16449,8 @@
    "stormMm": 124.1,
    "depthM": 8.4,
    "precedentM": 1.32,
-   "octRiseM": 0.67
+   "octRiseM": 0.67,
+   "novExtraRiseM": 1.98
   },
   {
    "district": "East Godavari",
@@ -16387,7 +16458,8 @@
    "stormMm": 122.9,
    "depthM": 18.44,
    "precedentM": 1.32,
-   "octRiseM": -1.18
+   "octRiseM": -1.18,
+   "novExtraRiseM": 7.99
   },
   {
    "district": "East Godavari",
@@ -16395,7 +16467,8 @@
    "stormMm": 122.7,
    "depthM": 13.95,
    "precedentM": 1.32,
-   "octRiseM": -3.5
+   "octRiseM": -3.5,
+   "novExtraRiseM": 1.25
   },
   {
    "district": "Anakapalli",
@@ -16403,7 +16476,8 @@
    "stormMm": 122.6,
    "depthM": 10.47,
    "precedentM": 1.32,
-   "octRiseM": 1.61
+   "octRiseM": 1.61,
+   "novExtraRiseM": 1.71
   },
   {
    "district": "Guntur",
@@ -16411,7 +16485,8 @@
    "stormMm": 121.0,
    "depthM": 8.26,
    "precedentM": 1.32,
-   "octRiseM": 0.56
+   "octRiseM": 0.56,
+   "novExtraRiseM": 1.12
   },
   {
    "district": "Krishna",
@@ -16419,7 +16494,8 @@
    "stormMm": 114.5,
    "depthM": 16.36,
    "precedentM": 1.32,
-   "octRiseM": -0.82
+   "octRiseM": -0.82,
+   "novExtraRiseM": 2.48
   },
   {
    "district": "Polavaram",
@@ -16427,7 +16503,8 @@
    "stormMm": 114.0,
    "depthM": 11.27,
    "precedentM": 1.32,
-   "octRiseM": 1.31
+   "octRiseM": 1.31,
+   "novExtraRiseM": 0.87
   },
   {
    "district": "East Godavari",
@@ -16435,7 +16512,8 @@
    "stormMm": 111.2,
    "depthM": 33.34,
    "precedentM": 2.6,
-   "octRiseM": -0.29
+   "octRiseM": -0.29,
+   "novExtraRiseM": 0.55
   },
   {
    "district": "Kakinada",
@@ -16443,7 +16521,8 @@
    "stormMm": 110.2,
    "depthM": 24.39,
    "precedentM": 2.6,
-   "octRiseM": 1.91
+   "octRiseM": 1.91,
+   "novExtraRiseM": 6.02
   },
   {
    "district": "West Godavari",
@@ -16451,7 +16530,8 @@
    "stormMm": 110.2,
    "depthM": 14.13,
    "precedentM": 1.32,
-   "octRiseM": -2.52
+   "octRiseM": -2.52,
+   "novExtraRiseM": 1.68
   },
   {
    "district": "Bapatla",
@@ -16459,7 +16539,8 @@
    "stormMm": 106.7,
    "depthM": 8.89,
    "precedentM": 1.32,
-   "octRiseM": 0.65
+   "octRiseM": 0.65,
+   "novExtraRiseM": 0.51
   },
   {
    "district": "Eluru",
@@ -16467,7 +16548,8 @@
    "stormMm": 102.4,
    "depthM": 9.17,
    "precedentM": 1.32,
-   "octRiseM": 1.62
+   "octRiseM": 1.62,
+   "novExtraRiseM": 2.1
   },
   {
    "district": "East Godavari",
@@ -16475,7 +16557,8 @@
    "stormMm": 101.5,
    "depthM": 27.42,
    "precedentM": 2.6,
-   "octRiseM": 0.32
+   "octRiseM": 0.32,
+   "novExtraRiseM": 2.97
   },
   {
    "district": "West Godavari",
@@ -16483,7 +16566,8 @@
    "stormMm": 100.2,
    "depthM": 9.5,
    "precedentM": 1.32,
-   "octRiseM": -0.02
+   "octRiseM": -0.02,
+   "novExtraRiseM": 0.38
   }
  ],
  "caveat": "Rain is the State's gauge network, the difference between its season totals before and after the storm. Murasu's rain is counted the same way, from the day after Arnab's count closed, so no day is counted twice. Groundwater after the storm is not published yet; the November reading is the first that will show it, and it carries both storms together. Last year's figures are a precedent, not a forecast: October 2025 was wet before Montha too, and the deepest band holds few mandals. The three-month forecasts frozen before the storm did not know about it."

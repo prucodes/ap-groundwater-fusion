@@ -1,25 +1,25 @@
 {
  "contractVersion": "1.1.0",
- "generatedAt": "2026-11-30T12:04:46+00:00",
+ "generatedAt": "2026-12-08T21:36:35+00:00",
  "kind": "prospective_track_record",
  "rule": "Each mandal's earliest-issued 3-month forecast for a target month, frozen the week it was published and never changed, against the reading later measured for that month. The no-change rule repeats the reading at the forecast's origin. Bias is forecast minus measured, metres below ground: negative means more water was forecast than came.",
- "weeksFrozen": 17,
+ "weeksFrozen": 18,
  "firstIssued": "2026-09-28",
- "lastIssued": "2026-11-30",
- "forecastsTracked": 1979,
+ "lastIssued": "2026-12-08",
+ "forecastsTracked": 2631,
  "scored": {
-  "forecasts": 4,
-  "maeM": 8.753,
-  "biasM": -7.068,
-  "bandCoveragePct": 25.0,
-  "pairedForecasts": 4,
-  "pairedMaeM": 8.753,
-  "noChangeMaeM": 1.867,
-  "gainPct": -368.9,
-  "origin": "2026-06",
-  "expectedChangeM": -2.01,
-  "measuredChangeM": -1.38,
-  "yearAgoMinusMeasuredM": -4.45
+  "forecasts": 624,
+  "maeM": 2.305,
+  "biasM": -0.724,
+  "bandCoveragePct": 74.4,
+  "pairedForecasts": 624,
+  "pairedMaeM": 2.305,
+  "noChangeMaeM": 2.563,
+  "gainPct": 10.1,
+  "origin": "2026-08",
+  "expectedChangeM": -1.31,
+  "measuredChangeM": -0.96,
+  "yearAgoMinusMeasuredM": -1.63
  },
  "byTarget": {
   "2026-09": {
@@ -73,33 +73,65 @@
      "mandals": 1
     }
    ]
+  },
+  "2026-11": {
+   "forecasts": 620,
+   "maeM": 2.263,
+   "biasM": -0.683,
+   "bandCoveragePct": 74.7,
+   "pairedForecasts": 620,
+   "pairedMaeM": 2.263,
+   "noChangeMaeM": 2.567,
+   "gainPct": 11.8,
+   "origin": "2026-08",
+   "expectedChangeM": -1.31,
+   "measuredChangeM": -0.96,
+   "yearAgoMinusMeasuredM": -1.63,
+   "path": [
+    {
+     "month": "2026-09",
+     "changeM": -0.12,
+     "mandals": 620
+    },
+    {
+     "month": "2026-10",
+     "changeM": -0.41,
+     "mandals": 620
+    },
+    {
+     "month": "2026-11",
+     "changeM": -0.96,
+     "mandals": 620
+    }
+   ]
   }
  },
  "pendingByTarget": {
   "2026-09": 11,
-  "2026-11": 642,
+  "2026-11": 22,
   "2026-12": 650,
-  "2027-01": 672
+  "2027-01": 672,
+  "2027-02": 652
  },
  "nextTest": {
-  "target": "2026-11",
-  "forecasts": 642,
-  "issued": "2026-09-28",
-  "origin": "2026-08",
-  "latestMonth": "2026-10",
-  "expectedChangeM": -1.31,
-  "soFarChangeM": -0.41,
-  "yearAgoMinusLatestM": -2.47,
+  "target": "2026-12",
+  "forecasts": 650,
+  "issued": "2026-10-05",
+  "origin": "2026-09",
+  "latestMonth": "2026-11",
+  "expectedChangeM": -1.07,
+  "soFarChangeM": -0.69,
+  "yearAgoMinusLatestM": -1.31,
   "path": [
    {
-    "month": "2026-09",
-    "changeM": -0.12,
-    "mandals": 623
+    "month": "2026-10",
+    "changeM": -0.16,
+    "mandals": 630
    },
    {
-    "month": "2026-10",
-    "changeM": -0.41,
-    "mandals": 623
+    "month": "2026-11",
+    "changeM": -0.69,
+    "mandals": 627
    }
   ]
  },
@@ -205,6 +237,12 @@
    "forecasts": 666,
    "source": "weekly refresh",
    "sha256": "723f44236494260629beaf8948c4a9999371378e9225453af0dc62bd75c380a9"
+  },
+  {
+   "issued": "2026-12-08",
+   "forecasts": 666,
+   "source": "weekly refresh",
+   "sha256": "b9563c4bbe9b4346fb9d286fbd6c5bac0ed5c60dd90bc63f7a60316c6a6966eb"
   }
  ]
 }

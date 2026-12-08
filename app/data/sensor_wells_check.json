@@ -1,30 +1,44 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-11-30T12:04:46+00:00",
+ "generatedAt": "2026-12-08T21:36:35+00:00",
  "question": "Can the State's daily sensors stand in for its monthly hand-read wells?",
  "rule": "Each estimate made without the month's own hand reading, scored against it. The sensors stand in once an estimate beats carrying last month's reading forward by 5% on mean error in 2 same-month tests. Early looks read a later month's sensors and never count.",
  "sensorDays": {
   "first": "2026-11-11",
-  "last": "2026-11-29",
-  "count": 18
+  "last": "2026-12-08",
+  "count": 26
  },
- "lastHandMonth": "2026-10",
- "nextTest": "2026-11",
+ "lastHandMonth": "2026-11",
+ "nextTest": "2026-12",
  "tests": [
   {
    "month": "2026-10",
    "sameMonth": false,
-   "sensorDays": 18,
+   "sensorDays": 19,
    "sensorYear": {
     "mandals": 617,
     "maeM": 2.15,
-    "medianErrorM": 1.14,
-    "biasM": -1.12,
+    "medianErrorM": 1.12,
+    "biasM": -1.1,
     "withinOneMetrePct": 47.2,
     "carryMaeM": 1.2,
-    "gainPct": -78.5
+    "gainPct": -78.8
+   }
+  },
+  {
+   "month": "2026-11",
+   "sameMonth": true,
+   "sensorDays": 19,
+   "sensorYear": {
+    "mandals": 616,
+    "maeM": 1.82,
+    "medianErrorM": 0.5,
+    "biasM": -1.18,
+    "withinOneMetrePct": 68.5,
+    "carryMaeM": 1.48,
+    "gainPct": -23.0
    }
   }
  ],
- "verdict": "awaiting"
+ "verdict": "not better"
 }

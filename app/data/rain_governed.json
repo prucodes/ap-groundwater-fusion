@@ -1,6 +1,6 @@
 {
   "contractVersion": "1.0.0",
-  "generatedAt": "2026-11-30T12:05:01Z",
+  "generatedAt": "2026-12-08T21:36:54Z",
   "method": "Each mandal's May to November change in depth, fitted against that season's June to September rainfall, over every season it has both readings.",
   "window": {
     "preMonsoonMonth": 5,
@@ -17,44 +17,44 @@
     "governedR2": 0.4,
     "partlyR2": 0.15
   },
-  "scored": 554,
-  "medianR2": 0.13,
+  "scored": 568,
+  "medianR2": 0.14,
   "groups": [
     {
       "class": "rain governed",
-      "mandals": 114,
+      "mandals": 123,
       "aquifers": {
-        "hard_rock": 86,
-        "coastal": 20,
-        "alluvial": 8
+        "hard_rock": 98,
+        "coastal": 15,
+        "alluvial": 10
       },
-      "medianIrrigatedPct": 17.2,
-      "stressedPct": 8.8,
-      "medianRisePer100mm": 3.91
+      "medianIrrigatedPct": 15.7,
+      "stressedPct": 11.4,
+      "medianRisePer100mm": 3.69
     },
     {
       "class": "partly",
-      "mandals": 132,
+      "mandals": 143,
       "aquifers": {
-        "hard_rock": 56,
-        "coastal": 41,
-        "alluvial": 35
+        "hard_rock": 62,
+        "coastal": 49,
+        "alluvial": 32
       },
-      "medianIrrigatedPct": 29.8,
-      "stressedPct": 7.6,
-      "medianRisePer100mm": 1.46
+      "medianIrrigatedPct": 23.5,
+      "stressedPct": 6.3,
+      "medianRisePer100mm": 1.38
     },
     {
       "class": "not rain",
-      "mandals": 308,
+      "mandals": 302,
       "aquifers": {
-        "alluvial": 126,
-        "coastal": 119,
-        "hard_rock": 63
+        "alluvial": 129,
+        "coastal": 126,
+        "hard_rock": 47
       },
-      "medianIrrigatedPct": 33.8,
-      "stressedPct": 4.5,
-      "medianRisePer100mm": 0.09
+      "medianIrrigatedPct": 38.5,
+      "stressedPct": 3.6,
+      "medianRisePer100mm": 0.12
     }
   ],
   "codes": {
@@ -73,66 +73,73 @@
   ],
   "values": {
     "Y.S.R KADAPA|VEMULA": [
-      0.15,
-      2,
-      0.73,
-      7,
+      0.34,
+      1,
+      1.05,
+      8,
       11.8
     ],
     "SRIKAKULAM|RANASTALAM": [
-      0.17,
-      1,
-      1.84,
-      8,
+      0.06,
+      2,
+      1.22,
+      9,
       93.5
     ],
     "WEST GODAVARI|BHIMAVARAM": [
-      0.01,
+      0.0,
       2,
-      -0.07,
-      8,
+      -0.01,
+      9,
       86.9
     ],
     "BAPATLA|NAGARAM": [
-      0.21,
-      1,
-      0.09,
-      8,
+      0.14,
+      2,
+      0.07,
+      9,
       71.8
     ],
     "ANNAMAYYA|KAMBHAMVARIPALLE": [
       0.51,
       0,
-      9.42,
-      7,
+      7.83,
+      8,
       17.2
     ],
-    "KAKINADA|SAMALKOTA": [
-      0.04,
+    "SRIKAKULAM|SARAVAKOTA": [
+      0.0,
       2,
-      0.34,
+      0.03,
       7,
+      29.3
+    ],
+    "KAKINADA|SAMALKOTA": [
+      0.01,
+      2,
+      0.19,
+      8,
       99.9
     ],
     "SRIKAKULAM|HIRAMANDALAM": [
-      0.11,
+      0.1,
       2,
       0.2,
-      8,
+      9,
       24.6
     ],
     "NANDYAL|JUPADU BUNGALOW": [
-      0.03,
-      2,
-      0.36,
-      8,
+      0.2,
+      1,
+      0.92,
+      9,
       7.4
     ],
     "CHITTOOR|VEDURU KUPPAM": [
-      0.43,
+      0.69,
       0,
-      3.13,
-      7,
+      3.64,
+      8,
       null
     ],
     "EAST GODAVARI|RAYAVARAM": [
@@ -143,801 +150,822 @@
       100.0
     ],
     "VISAKHAPATNAM|ANANDAPURAM": [
-      0.18,
+      0.17,
       1,
-      2.18,
-      8,
+      2.13,
+      9,
       56.2
     ],
     "Y.S.R KADAPA|NANDALUR": [
-      0.41,
+      0.48,
       0,
-      3.6,
-      8,
+      3.78,
+      9,
       60.4
     ],
     "TIRUPATI|K.V.B.PURAM": [
-      0.2,
-      1,
-      2.63,
-      7,
+      0.05,
+      2,
+      1.06,
+      8,
       7.8
     ],
     "WEST GODAVARI|ATTILI": [
-      0.17,
-      1,
-      0.19,
-      8,
+      0.02,
+      2,
+      0.06,
+      9,
       100.0
     ],
     "MARKAPURAM|PAMUR": [
-      0.01,
+      0.04,
       2,
-      0.67,
-      8,
+      1.11,
+      9,
       6.3
     ],
     "PALNADU|RENTACHINTALA": [
-      0.23,
+      0.32,
       1,
-      5.02,
-      8,
+      5.18,
+      9,
       55.4
     ],
     "POLAVARAM|DEVIPATNAM": [
-      0.05,
+      0.03,
       2,
-      0.72,
-      8,
+      0.47,
+      9,
       73.4
     ],
     "NANDYAL|OWK": [
-      0.02,
+      0.08,
       2,
-      0.25,
-      8,
+      0.59,
+      9,
       39.4
     ],
     "Y.S.R KADAPA|PULIVENDLA": [
-      0.08,
+      0.0,
       2,
-      -1.72,
-      7,
+      0.35,
+      8,
       18.3
     ],
     "PALNADU|EDLAPADU": [
-      0.12,
-      2,
-      1.1,
-      8,
+      0.16,
+      1,
+      1.48,
+      9,
       36.9
     ],
     "VIZIANAGARAM|KOTHAVALASA": [
-      0.06,
+      0.13,
       2,
-      0.42,
-      8,
+      0.8,
+      9,
       21.7
     ],
     "KRISHNA|GANNAVARAM": [
-      0.06,
+      0.09,
       2,
-      0.27,
-      8,
+      0.34,
+      9,
       54.5
     ],
     "BAPATLA|MARTUR": [
-      0.12,
+      0.13,
       2,
       0.21,
-      8,
+      9,
       26.9
     ],
     "TIRUPATI|VADAMALAPETA": [
-      0.29,
-      1,
-      1.62,
-      7,
+      0.55,
+      0,
+      2.16,
+      8,
       21.2
     ],
     "KURNOOL|PATTIKANDA": [
-      0.18,
+      0.3,
       1,
-      1.15,
-      7,
+      1.33,
+      8,
       null
     ],
     "SRIKAKULAM|LAVERU": [
-      0.19,
-      1,
-      0.91,
-      8,
+      0.07,
+      2,
+      0.56,
+      9,
       40.8
     ],
     "ELURU|KAMAVARAPUKOTA": [
-      0.07,
+      0.05,
       2,
-      0.38,
-      8,
+      0.3,
+      9,
       95.7
     ],
     "TIRUPATI|PICHATUR": [
-      0.23,
+      0.29,
       1,
-      3.99,
-      7,
+      3.4,
+      8,
       4.4
     ],
     "Y.S.R KADAPA|B.KODUR": [
-      0.59,
+      0.66,
       0,
-      4.5,
-      7,
+      4.46,
+      8,
       57.1
     ],
     "PALNADU|MACHAVARAM": [
-      0.0,
+      0.06,
       2,
-      0.15,
-      8,
+      1.02,
+      9,
       11.5
     ],
     "SRI SATHYA SAI|NAMBULIPULIKUNTA": [
-      0.55,
+      0.66,
       0,
-      5.23,
-      8,
+      5.53,
+      9,
       6.3
     ],
     "ELURU|DWARAKA TIRUMALA": [
-      0.04,
+      0.02,
       2,
-      0.27,
-      8,
+      0.19,
+      9,
       null
     ],
     "NANDYAL|RUDRAVARAM": [
-      0.02,
-      2,
-      0.51,
-      8,
+      0.18,
+      1,
+      2.51,
+      9,
       55.5
     ],
     "KONASEEMA|ALLAVARAM": [
-      0.12,
+      0.17,
       2,
-      -0.14,
-      8,
+      -0.15,
+      9,
       100.0
     ],
     "NANDYAL|KOILKUNTLA": [
-      0.02,
-      2,
-      0.09,
-      8,
+      0.17,
+      1,
+      0.35,
+      9,
       23.2
     ],
     "SRI SATHYA SAI|AMARAPURAM": [
-      0.55,
+      0.63,
       0,
-      11.98,
-      8,
+      12.8,
+      9,
       3.2
     ],
-    "PRAKASAM|VOLETIVARIPALEM": [
-      0.01,
+    "SRIKAKULAM|KOTABOMMAL": [
+      0.04,
       2,
-      -0.56,
-      8,
+      -0.54,
+      7,
+      null
+    ],
+    "PRAKASAM|VOLETIVARIPALEM": [
+      0.02,
+      2,
+      -0.74,
+      9,
       1.9
     ],
     "TIRUPATI|CHANDRAGIRI": [
-      0.56,
+      0.52,
       0,
-      2.35,
-      8,
+      1.79,
+      9,
       27.7
     ],
     "GUNTUR|MEDIKONDURU": [
-      0.05,
+      0.02,
       2,
-      -0.24,
-      8,
+      -0.16,
+      9,
       65.6
     ],
     "EAST GODAVARI|GOPALAPURAM": [
-      0.01,
+      0.02,
       2,
-      -0.2,
-      8,
+      -0.28,
+      9,
       98.8
     ],
     "VIZIANAGARAM|BADANGI": [
-      0.45,
+      0.44,
       2,
-      -1.12,
-      8,
+      -1.11,
+      9,
       6.2
     ],
     "KONASEEMA|RAMACHANDRAPURAM": [
       0.0,
       2,
-      -0.01,
-      8,
+      -0.03,
+      9,
       98.7
     ],
     "WEST GODAVARI|PENUMANTRA": [
-      0.03,
+      0.01,
       2,
-      0.08,
-      8,
+      0.05,
+      9,
       100.0
     ],
     "PALNADU|ATCHAMPET": [
-      0.02,
+      0.01,
       2,
-      -0.31,
-      8,
+      -0.18,
+      9,
       28.6
     ],
     "NANDYAL|PAMULAPADU": [
-      0.01,
+      0.07,
       2,
-      0.58,
-      8,
+      1.57,
+      9,
       14.3
     ],
     "KURNOOL|KOWTHALAM": [
-      0.05,
+      0.01,
       2,
-      -0.69,
-      8,
+      0.32,
+      9,
       18.2
     ],
     "MARKAPURAM|VELIGANDLA": [
-      0.16,
+      0.2,
       1,
-      1.82,
-      8,
+      1.88,
+      9,
       1.7
     ],
     "KRISHNA|NAGAYALANKA": [
-      0.09,
-      2,
-      0.1,
-      8,
+      0.2,
+      1,
+      0.26,
+      9,
       47.0
     ],
     "SRIKAKULAM|BURJA": [
-      0.03,
+      0.04,
       2,
-      0.22,
-      8,
+      0.23,
+      9,
       0.8
     ],
     "ANAKAPALLI|ROLUGUNTA": [
       0.0,
       2,
-      -0.1,
-      7,
+      -0.11,
+      8,
       24.2
     ],
     "KAKINADA|PEDDAPURAM": [
-      0.18,
-      1,
-      1.68,
-      7,
+      0.11,
+      2,
+      1.39,
+      8,
       71.2
     ],
+    "TIRUPATI|CHITVEL": [
+      0.67,
+      0,
+      10.2,
+      7,
+      22.3
+    ],
     "KONASEEMA|RAZOLE": [
-      0.31,
+      0.16,
       1,
-      0.31,
-      8,
+      0.23,
+      9,
       100.0
     ],
     "Y.S.R KADAPA|VALLUR": [
-      0.66,
+      0.68,
       0,
-      3.46,
-      7,
+      3.06,
+      8,
       35.0
     ],
     "SRI POTTI SRIRAMULU NELLORE|CHILLAKUR": [
-      0.41,
+      0.4,
       0,
-      1.28,
-      8,
+      1.17,
+      9,
       27.6
     ],
     "SRIKAKULAM|GARA": [
-      0.06,
+      0.07,
       2,
-      0.27,
-      8,
+      0.28,
+      9,
       63.7
     ],
     "KONASEEMA|MUMMIDIVARAM": [
-      0.16,
+      0.21,
       2,
-      -0.21,
-      8,
+      -0.22,
+      9,
       99.8
     ],
     "SRI SATHYA SAI|BATHALAPALLE": [
-      0.76,
+      0.73,
       0,
-      6.06,
-      8,
+      5.33,
+      9,
       8.9
     ],
     "ANANTHAPURAMU|YADIKI": [
-      0.87,
+      0.79,
       0,
-      15.79,
-      8,
+      13.79,
+      9,
       5.3
     ],
     "NTR|VIJAYAWADA CENTRAL": [
-      0.0,
+      0.01,
       2,
-      0.02,
-      8,
+      0.11,
+      9,
       null
     ],
     "ALLURI SITHARAMA RAJU|ANANTHAGIRI": [
       0.09,
       2,
-      -0.79,
-      8,
+      -0.76,
+      9,
       0.1
     ],
     "KRISHNA|MOPIDEVI": [
-      0.0,
+      0.02,
       2,
-      0.01,
-      8,
+      0.03,
+      9,
       96.9
     ],
     "PALNADU|KROSURU": [
-      0.0,
+      0.01,
       2,
-      0.05,
-      8,
+      0.11,
+      9,
       24.4
     ],
     "POLAVARAM|MAREDUMILLI": [
-      0.01,
+      0.03,
       2,
-      -0.1,
-      8,
+      0.11,
+      9,
       null
     ],
     "EAST GODAVARI|TALLAPUDI": [
-      0.21,
+      0.06,
       2,
-      -0.7,
-      8,
+      -0.39,
+      9,
       97.3
     ],
     "TIRUPATI|VARADAIAHPALEM": [
-      0.49,
-      0,
-      1.93,
-      7,
+      0.37,
+      1,
+      1.28,
+      8,
       1.6
     ],
     "CHITTOOR|VIJAYAPURAM": [
-      0.07,
-      2,
-      1.05,
-      7,
+      0.25,
+      1,
+      1.71,
+      8,
       11.6
     ],
     "PRAKASAM|ONGOLE_RURAL": [
-      0.01,
+      0.0,
       2,
-      -0.17,
-      8,
+      0.07,
+      9,
       null
     ],
     "VIZIANAGARAM|BOBBILI": [
-      0.01,
+      0.0,
       2,
-      -0.11,
-      8,
+      -0.05,
+      9,
       7.4
     ],
     "KURNOOL|KOSIGI": [
-      0.38,
+      0.3,
       1,
-      8.69,
-      7,
+      5.87,
+      8,
       14.0
     ],
     "EAST GODAVARI|UNDRAJAVARAM": [
-      0.39,
+      0.18,
       1,
-      0.74,
-      8,
+      0.5,
+      9,
       100.0
     ],
     "MARKAPURAM|PEDAARAVEEDU": [
-      0.02,
+      0.09,
       2,
-      2.05,
-      8,
+      4.1,
+      9,
       null
     ],
     "PALNADU|DURGI": [
-      0.19,
-      1,
-      2.12,
-      8,
+      0.41,
+      0,
+      3.42,
+      9,
       10.6
     ],
     "WEST GODAVARI|AKIVEEDU": [
-      0.03,
+      0.07,
       2,
-      -0.18,
-      8,
+      -0.25,
+      9,
       null
     ],
     "PRAKASAM|MARRIPUDI": [
-      0.0,
+      0.02,
       2,
-      0.01,
-      8,
+      0.85,
+      9,
       0.3
     ],
     "NANDYAL|MAHANANDI": [
-      0.25,
+      0.04,
       2,
-      -2.62,
-      8,
+      -1.02,
+      9,
       82.8
     ],
     "MARKAPURAM|MARKAPUR": [
-      0.0,
+      0.08,
       2,
-      0.77,
-      7,
+      3.74,
+      8,
       8.6
     ],
     "SRI POTTI SRIRAMULU NELLORE|KALUVOYA": [
-      0.4,
+      0.39,
       1,
-      1.86,
-      8,
+      1.73,
+      9,
       53.0
     ],
     "PALNADU|NAKARIKALLU": [
-      0.06,
-      2,
-      0.27,
-      8,
+      0.19,
+      1,
+      0.49,
+      9,
       null
     ],
     "CHITTOOR|CHITTOOR_ RURAL": [
-      0.34,
-      1,
-      3.65,
-      7,
+      0.49,
+      0,
+      3.17,
+      8,
       null
     ],
     "ANANTHAPURAMU|PUTLUR": [
-      0.66,
+      0.72,
       0,
-      7.93,
-      8,
+      7.92,
+      9,
       12.6
     ],
     "WEST GODAVARI|IRAGAVARAM": [
-      0.02,
+      0.0,
       2,
-      0.1,
-      8,
+      0.02,
+      9,
       99.7
     ],
     "EAST GODAVARI|GOKAVARAM": [
       0.0,
       2,
-      0.1,
-      7,
+      0.01,
+      8,
       53.0
     ],
     "NTR|A KONDURU": [
-      0.01,
+      0.04,
       2,
-      0.17,
-      8,
+      0.37,
+      9,
       null
     ],
     "MARKAPURAM|CHANDRASEKHARA PURAM": [
-      0.32,
+      0.37,
       1,
-      2.77,
-      8,
+      2.8,
+      9,
       null
     ],
     "TIRUPATI|DAKKILI": [
-      0.18,
+      0.33,
       1,
-      0.52,
-      8,
+      0.76,
+      9,
       53.5
     ],
     "SRI SATHYA SAI|BUKKAPATNAM": [
-      0.6,
+      0.47,
       0,
-      9.63,
-      8,
+      7.26,
+      9,
       30.0
     ],
     "NTR|NANDIGAMA": [
-      0.33,
-      1,
-      0.59,
-      8,
+      0.42,
+      0,
+      0.75,
+      9,
       41.2
     ],
     "KURNOOL|KODUMUR": [
-      0.25,
-      1,
-      0.87,
-      7,
+      0.54,
+      0,
+      1.29,
+      8,
       4.2
     ],
     "KRISHNA|PAMIDIMUKKALA": [
-      0.0,
-      2,
       0.02,
-      8,
+      2,
+      0.06,
+      9,
       67.3
     ],
     "NANDYAL|VELGODE": [
-      0.12,
+      0.06,
       2,
-      -0.74,
-      8,
+      -0.44,
+      9,
       52.7
     ],
     "PALNADU|BELLAMKONDA": [
       0.01,
       2,
-      -0.2,
-      8,
+      0.17,
+      9,
       27.9
     ],
     "KRISHNA|VUYYURU": [
-      0.08,
+      0.02,
       2,
-      -0.34,
-      8,
+      -0.15,
+      9,
       72.6
     ],
     "Y.S.R KADAPA|PENDLIMARRY": [
-      0.61,
+      0.62,
       0,
-      4.38,
-      8,
+      3.69,
+      9,
       null
     ],
     "Y.S.R KADAPA|MYLAVARAM": [
-      0.25,
+      0.36,
       1,
-      1.0,
-      8,
+      1.22,
+      9,
       47.7
     ],
     "VIZIANAGARAM|GANTYADA": [
-      0.08,
+      0.13,
       2,
-      0.6,
-      8,
+      0.75,
+      9,
       16.8
     ],
     "ANANTHAPURAMU|KAMBADUR": [
-      0.08,
+      0.09,
       2,
-      2.88,
-      8,
+      2.72,
+      9,
       3.9
     ],
     "TIRUPATI|THOTTAMBEDU": [
-      0.49,
+      0.42,
       0,
-      1.22,
-      7,
+      0.99,
+      8,
       10.8
     ],
     "KRISHNA|THOTLAVALLURU": [
-      0.0,
+      0.03,
       2,
-      0.06,
-      7,
+      0.15,
+      8,
       69.3
     ],
     "VIZIANAGARAM|JAMI": [
-      0.0,
+      0.04,
       2,
-      0.1,
-      8,
+      0.41,
+      9,
       27.3
     ],
     "Y.S.R KADAPA|CHENNUR": [
-      0.0,
+      0.03,
       2,
-      0.31,
-      8,
+      1.04,
+      9,
       77.7
     ],
     "ANANTHAPURAMU|PEDDAVADUGUR": [
-      0.06,
-      2,
-      0.27,
-      8,
+      0.18,
+      1,
+      0.53,
+      9,
       13.4
     ],
     "WEST GODAVARI|NARASAPURAM": [
-      0.22,
-      1,
-      0.1,
-      8,
+      0.09,
+      2,
+      0.07,
+      9,
       82.1
     ],
     "ALLURI SITHARAMA RAJU|PADERU": [
-      0.17,
+      0.16,
       1,
-      1.31,
-      8,
+      1.3,
+      9,
       0.0
     ],
     "ANANTHAPURAMU|NARPALA": [
-      0.36,
-      1,
-      2.85,
-      8,
+      0.47,
+      0,
+      3.1,
+      9,
       36.7
     ],
     "KRISHNA|MOVVA": [
-      0.5,
-      0,
-      0.3,
-      7,
+      0.26,
+      1,
+      0.2,
+      8,
       91.2
     ],
     "PALNADU|KAREMPUDI": [
-      0.12,
-      2,
-      1.79,
-      8,
+      0.3,
+      1,
+      3.07,
+      9,
       55.8
     ],
     "PRAKASAM|SANTHANUTHALA PADU": [
-      0.06,
+      0.04,
       2,
-      -2.61,
-      8,
+      -1.89,
+      9,
       3.0
     ],
+    "VIZIANAGARAM|PUSAPATIREGA": [
+      0.01,
+      2,
+      -0.13,
+      7,
+      72.2
+    ],
     "SRI POTTI SRIRAMULU NELLORE|ANANTHASAGARAM": [
-      0.22,
+      0.24,
       1,
-      0.71,
-      8,
+      0.67,
+      9,
       72.9
     ],
     "SRIKAKULAM|PATHAPATNAM": [
       0.01,
       2,
-      0.08,
-      7,
+      0.09,
+      8,
       8.4
     ],
     "ANNAMAYYA|PEDDAMANDYAM": [
-      0.47,
+      0.48,
       0,
-      10.05,
-      7,
+      8.51,
+      8,
       11.4
     ],
     "Y.S.R KADAPA|BRAHMAMGARIMATTAM": [
-      0.65,
+      0.6,
       0,
-      7.48,
-      8,
+      6.22,
+      9,
       75.8
     ],
     "VIZIANAGARAM|CHEEPURUPALLE": [
-      0.03,
+      0.01,
       2,
-      0.52,
-      8,
+      0.25,
+      9,
       87.3
     ],
     "ELURU|NUZVID": [
-      0.39,
+      0.38,
       1,
-      1.21,
-      8,
+      1.15,
+      9,
       72.7
     ],
     "POLAVARAM|Y.RAMAVARAM": [
-      0.08,
+      0.04,
       2,
-      -0.54,
-      8,
+      0.29,
+      9,
       null
     ],
     "ELURU|KUKUNOOR": [
-      0.01,
+      0.0,
       2,
-      0.13,
-      7,
+      -0.02,
+      8,
       36.1
     ],
     "KRISHNA|PEDANA": [
-      0.26,
+      0.2,
       1,
-      1.37,
-      8,
+      1.13,
+      9,
       85.1
     ],
     "Y.S.R KADAPA|PRODDATUR": [
-      0.15,
+      0.04,
       2,
-      -1.6,
-      7,
+      -0.74,
+      8,
       31.4
     ],
     "ALLURI SITHARAMA RAJU|DUMBRIGUDA": [
-      0.24,
+      0.19,
       2,
-      -1.24,
-      8,
+      -1.14,
+      9,
       0.0
     ],
     "NANDYAL|GOSPADU": [
-      0.03,
+      0.08,
       2,
-      -0.14,
-      8,
+      0.31,
+      9,
       54.8
     ],
     "PALNADU|NUZENDLA": [
-      0.07,
+      0.0,
       2,
-      -0.31,
-      8,
+      0.04,
+      9,
       10.3
     ],
     "ANANTHAPURAMU|PEDDAPAPPUR": [
-      0.18,
+      0.22,
       1,
-      2.52,
-      7,
+      2.47,
+      8,
       23.0
     ],
     "SRIKAKULAM|LAKSHMINARSUPETA": [
       0.07,
       2,
       -0.29,
-      8,
+      9,
       4.4
     ],
     "VIZIANAGARAM|GARIVIDI": [
-      0.2,
-      1,
-      1.71,
-      8,
+      0.15,
+      2,
+      1.56,
+      9,
       63.7
     ],
     "VIZIANAGARAM|LAKKAVARAPUKOTA": [
       0.08,
       2,
-      0.66,
-      8,
+      0.64,
+      9,
       6.1
     ],
     "WEST GODAVARI|KALLA": [
@@ -948,1011 +976,1053 @@
       67.2
     ],
     "SRI POTTI SRIRAMULU NELLORE|KAVALI": [
-      0.44,
+      0.48,
       0,
-      3.81,
-      8,
+      3.57,
+      9,
       29.0
     ],
     "NTR|VEERULLAPADU": [
-      0.26,
+      0.34,
       1,
-      0.36,
-      8,
+      0.44,
+      9,
       30.6
     ],
-    "KRISHNA|PEDAPARUPUDI": [
-      0.11,
+    "PARVATHIPURAM MANYAM|MAKKUVA": [
+      0.0,
       2,
-      0.19,
-      8,
+      0.21,
+      7,
+      31.2
+    ],
+    "KRISHNA|PEDAPARUPUDI": [
+      0.17,
+      1,
+      0.25,
+      9,
       86.0
     ],
     "TIRUPATI|DORAVARISATRAM": [
-      0.5,
-      0,
-      1.38,
-      8,
+      0.31,
+      1,
+      0.98,
+      9,
       1.0
     ],
     "Y.S.R KADAPA|LINGALA": [
-      0.34,
+      0.27,
       1,
-      10.13,
-      8,
+      7.76,
+      9,
       42.0
     ],
     "SRI POTTI SRIRAMULU NELLORE|RAPUR": [
       0.74,
       0,
-      3.56,
-      8,
+      3.35,
+      9,
       53.0
     ],
     "CHITTOOR|PULICHERLA": [
-      0.75,
+      0.66,
       0,
-      9.22,
-      7,
+      6.43,
+      8,
       25.6
     ],
     "POLAVARAM|ADDATEEGALA": [
-      0.02,
+      0.03,
       2,
-      -0.14,
-      8,
+      0.2,
+      9,
       62.1
     ],
-    "GUNTUR|PEDANANDIPADU": [
-      0.14,
+    "SRIKAKULAM|VAJRAPUKOTHURU": [
+      0.05,
       2,
-      0.19,
-      8,
+      0.2,
+      7,
+      21.3
+    ],
+    "GUNTUR|PEDANANDIPADU": [
+      0.15,
+      1,
+      0.2,
+      9,
       78.3
     ],
     "ANAKAPALLI|KOTAURATLA": [
       0.0,
       2,
       0.07,
-      8,
+      9,
       69.7
     ],
     "PARVATHIPURAM MANYAM|KOMARADA": [
-      0.17,
-      1,
-      0.34,
-      8,
+      0.13,
+      2,
+      0.28,
+      9,
       7.4
     ],
     "VIZIANAGARAM|THERLAM": [
       0.03,
       2,
-      0.35,
-      8,
+      0.36,
+      9,
       19.5
     ],
     "CHITTOOR|THAVANAMPALLE": [
-      0.53,
+      0.62,
       0,
-      2.47,
-      7,
+      1.99,
+      8,
       4.0
     ],
     "SRIKAKULAM|SRIKAKULAM MANDAL": [
       0.02,
       2,
-      0.16,
-      8,
+      0.13,
+      9,
       null
     ],
     "PRAKASAM|BALLIKURUVA": [
-      0.12,
-      2,
-      0.24,
-      8,
+      0.2,
+      1,
+      0.36,
+      9,
       null
     ],
     "NANDYAL|SANJAMALA": [
-      0.11,
-      2,
-      0.48,
-      8,
+      0.21,
+      1,
+      0.73,
+      9,
       33.3
     ],
     "EAST GODAVARI|NIDADAVOLE": [
-      0.03,
+      0.01,
       2,
-      1.26,
-      8,
+      0.69,
+      9,
       100.0
     ],
     "VIZIANAGARAM|RAJAM": [
-      0.03,
+      0.05,
       2,
-      -0.34,
-      8,
+      -0.42,
+      9,
       27.4
     ],
     "KONASEEMA|P.GANNAVARAM": [
       0.1,
       2,
-      0.13,
-      7,
+      0.12,
+      8,
       100.0
     ],
     "ANNAMAYYA|LAKKIREDDIPALLE": [
-      0.64,
+      0.63,
       0,
-      14.6,
-      8,
+      13.07,
+      9,
       11.3
     ],
     "PRAKASAM|SANTHAMAGULURU": [
       0.0,
       2,
-      -0.36,
-      8,
+      -0.37,
+      9,
       5.1
     ],
     "SRI SATHYA SAI|KADIRI": [
-      0.69,
+      0.75,
       0,
-      8.25,
-      8,
+      8.09,
+      9,
       9.6
     ],
     "SRI POTTI SRIRAMULU NELLORE|SEETHARAMAPURAM": [
-      0.27,
+      0.26,
       1,
-      3.51,
-      8,
+      3.02,
+      9,
       73.8
     ],
     "BAPATLA|KOLLUR": [
-      0.04,
+      0.05,
       2,
-      0.19,
-      8,
+      0.2,
+      9,
       100.0
     ],
     "SRIKAKULAM|MELIAPUTTI": [
       0.01,
       2,
-      -0.19,
-      7,
+      -0.18,
+      8,
       2.9
     ],
     "PRAKASAM|MUNDLAMURU": [
-      0.0,
+      0.01,
       2,
-      -0.02,
-      8,
+      0.45,
+      9,
       5.6
     ],
     "ANANTHAPURAMU|VAJRAKARUR": [
-      0.6,
+      0.67,
       0,
-      2.04,
-      8,
+      2.21,
+      9,
       10.4
     ],
     "SRI POTTI SRIRAMULU NELLORE|NELLORE RURAL": [
-      0.46,
+      0.45,
       0,
-      2.7,
-      8,
+      2.49,
+      9,
       null
     ],
     "NTR|VIJAYAWADA (RURAL)": [
-      0.15,
+      0.02,
       2,
-      0.27,
-      8,
+      0.11,
+      9,
       82.5
     ],
     "SRI POTTI SRIRAMULU NELLORE|DAGADARTHI": [
-      0.08,
+      0.12,
       2,
-      1.95,
-      8,
+      2.1,
+      9,
       35.2
     ],
     "NTR|JAGGAYYAPETA": [
-      0.0,
+      0.03,
       2,
-      -0.08,
-      8,
+      0.38,
+      9,
       52.0
     ],
     "SRI POTTI SRIRAMULU NELLORE|VINJAMUR": [
-      0.64,
+      0.67,
       0,
-      3.78,
-      8,
+      3.71,
+      9,
       8.1
     ],
     "KONASEEMA|I POLAVARAM": [
-      0.01,
+      0.04,
       2,
-      0.05,
-      7,
+      0.08,
+      8,
       null
     ],
     "SRI POTTI SRIRAMULU NELLORE|DUTTALUR": [
       0.19,
       1,
-      2.78,
-      8,
+      2.52,
+      9,
       16.7
     ],
     "VIZIANAGARAM|SANTHAKAVITI": [
-      0.03,
+      0.0,
       2,
-      0.18,
-      7,
+      -0.01,
+      8,
       9.4
     ],
     "KAKINADA|GOLLAPROLU": [
-      0.03,
+      0.01,
       2,
-      0.5,
-      8,
+      0.29,
+      9,
       89.6
     ],
     "ANANTHAPURAMU|BUKKARAYA SAMUDRAM": [
-      0.4,
+      0.45,
       0,
-      0.86,
-      8,
+      0.81,
+      9,
       36.1
     ],
     "ANAKAPALLI|KASIMKOTA": [
       0.1,
       2,
-      0.44,
-      8,
+      0.43,
+      9,
       14.9
     ],
     "ANAKAPALLI|PARAVADA": [
       0.04,
       2,
-      1.45,
-      8,
+      1.52,
+      9,
       18.1
     ],
     "PALNADU|VELDURTHI": [
-      0.05,
-      2,
-      2.45,
-      8,
+      0.18,
+      1,
+      4.36,
+      9,
       14.5
     ],
     "MARKAPURAM|PEDACHERLOPALLE": [
-      0.18,
+      0.19,
       1,
-      1.72,
-      8,
+      1.59,
+      9,
       null
     ],
     "BAPATLA|CHINAGANJAM": [
-      0.09,
+      0.04,
       2,
-      0.18,
-      8,
+      0.11,
+      9,
       52.0
     ],
     "KAKINADA|JAGGAMPETA": [
-      0.64,
-      0,
-      1.1,
-      8,
+      0.37,
+      1,
+      0.91,
+      9,
       49.9
     ],
     "KURNOOL|ADONI 2": [
-      0.02,
-      2,
-      0.08,
-      8,
+      0.18,
+      1,
+      0.26,
+      9,
       null
     ],
     "CHITTOOR|GUDIPALA": [
-      0.23,
+      0.21,
       1,
-      8.75,
-      8,
+      6.36,
+      9,
       6.0
     ],
     "CHITTOOR|KARVETINAGAR": [
-      0.43,
+      0.61,
       0,
-      2.98,
-      7,
+      2.89,
+      8,
       25.2
     ],
     "NANDYAL|BANAGANAPALLE": [
-      0.15,
-      2,
-      0.72,
-      8,
+      0.28,
+      1,
+      1.03,
+      9,
       30.3
     ],
+    "KRISHNA|NANDIVADA": [
+      0.03,
+      2,
+      0.21,
+      7,
+      34.8
+    ],
     "ANANTHAPURAMU|GARLADINNE": [
-      0.65,
+      0.64,
       0,
-      1.77,
-      8,
+      1.57,
+      9,
       35.6
     ],
     "CHITTOOR|ROMPICHERLA": [
-      0.65,
+      0.73,
       0,
-      3.04,
-      7,
+      2.83,
+      8,
       15.3
     ],
     "Y.S.R KADAPA|KHAJIPET": [
-      0.14,
-      2,
-      3.71,
-      8,
+      0.35,
+      1,
+      6.56,
+      9,
       77.1
     ],
     "SRI SATHYA SAI|MADAKASIRA": [
-      0.58,
+      0.49,
       0,
-      6.74,
-      8,
+      5.52,
+      9,
       4.0
     ],
+    "SRIKAKULAM|AMADALAVALASA": [
+      0.02,
+      2,
+      0.17,
+      7,
+      4.2
+    ],
     "ANANTHAPURAMU|SINGANAMALA": [
-      0.37,
-      1,
-      3.14,
-      8,
+      0.43,
+      0,
+      3.08,
+      9,
       34.8
     ],
     "PRAKASAM|GUDLURU": [
-      0.21,
+      0.0,
       2,
-      -0.78,
-      8,
+      0.13,
+      9,
       15.3
     ],
     "ALLURI SITHARAMA RAJU|KOYYURU": [
-      0.12,
+      0.03,
       2,
-      -0.62,
-      8,
+      -0.3,
+      9,
       2.4
     ],
     "TIRUPATI|CHITTAMUR": [
-      0.44,
+      0.48,
       0,
-      0.97,
-      8,
+      0.95,
+      9,
       2.6
     ],
     "PALNADU|MACHERLA": [
-      0.26,
-      1,
-      3.5,
-      8,
+      0.43,
+      0,
+      4.38,
+      9,
       60.5
     ],
     "VISAKHAPATNAM|GAJUWAKA": [
-      0.05,
+      0.07,
       2,
-      0.3,
-      8,
+      0.39,
+      9,
       19.5
     ],
     "SRI SATHYA SAI|KANAGANAPALLE": [
-      0.44,
+      0.51,
       0,
-      2.8,
-      8,
+      2.93,
+      9,
       22.1
     ],
     "Y.S.R KADAPA|SRI AVADHUTHA KASINAYANA": [
-      0.54,
+      0.6,
       0,
-      4.67,
-      7,
+      4.73,
+      8,
       23.6
     ],
     "KONASEEMA|MALIKIPURAM": [
-      0.5,
-      0,
-      0.06,
-      7,
+      0.29,
+      1,
+      0.05,
+      8,
       100.0
     ],
     "NANDYAL|KOLIMIGUNDLA": [
-      0.33,
+      0.39,
       1,
-      5.97,
-      8,
+      6.25,
+      9,
       36.0
     ],
     "PARVATHIPURAM MANYAM|GARUGUBILLI": [
-      0.24,
+      0.21,
       1,
-      0.46,
-      8,
+      0.44,
+      9,
       5.2
     ],
     "VIZIANAGARAM|DATTIRAJERU": [
-      0.12,
+      0.14,
       2,
-      1.43,
-      8,
+      1.55,
+      9,
       15.3
     ],
     "NTR|VIJAYAWADA EAST": [
       0.0,
       2,
-      -0.02,
-      8,
+      0.03,
+      9,
       null
     ],
     "KURNOOL|CHIPPAGIRI": [
-      0.61,
+      0.68,
       0,
-      1.46,
-      8,
+      1.6,
+      9,
       7.6
     ],
     "WEST GODAVARI|PALACODERU": [
-      0.27,
-      1,
-      0.21,
-      8,
+      0.02,
+      2,
+      0.06,
+      9,
       100.0
     ],
     "KURNOOL|KURNOOL URBAN": [
-      0.3,
+      0.07,
       2,
-      -0.51,
-      8,
+      -0.19,
+      9,
       null
     ],
     "WEST GODAVARI|PODURU": [
       0.07,
       2,
-      0.13,
-      8,
+      0.12,
+      9,
       100.0
     ],
     "PRAKASAM|PONNALURU": [
-      0.09,
+      0.07,
       2,
-      -3.83,
-      8,
+      -3.03,
+      9,
       0.5
     ],
     "KONASEEMA|ALAMURU": [
       0.01,
       2,
       0.09,
-      8,
+      9,
       100.0
     ],
     "EAST GODAVARI|KOVVUR": [
-      0.36,
+      0.38,
       2,
-      -0.23,
-      8,
+      -0.24,
+      9,
       100.0
     ],
     "ALLURI SITHARAMA RAJU|CHINTAPALLE": [
-      0.0,
+      0.01,
       2,
-      -0.03,
-      8,
+      -0.09,
+      9,
       0.0
     ],
     "CHITTOOR|PUTHALAPATTU": [
-      0.32,
-      1,
-      2.45,
-      7,
+      0.52,
+      0,
+      2.53,
+      8,
       5.9
     ],
     "ANANTHAPURAMU|ANANTAPUR_URBAN": [
-      0.36,
+      0.39,
       1,
-      1.9,
-      7,
+      1.77,
+      8,
       null
     ],
     "BAPATLA|TSUNDUR": [
-      0.0,
+      0.01,
       2,
-      -0.06,
-      8,
+      -0.07,
+      9,
       95.9
     ],
     "PALNADU|NARASARAOPET": [
-      0.09,
+      0.12,
       2,
-      0.31,
-      8,
+      0.35,
+      9,
       21.6
     ],
     "MARKAPURAM|KANIGIRI": [
-      0.19,
+      0.26,
       1,
-      3.41,
-      8,
+      3.65,
+      9,
       1.6
     ],
     "TIRUPATI|SULLURPETA": [
-      0.04,
+      0.03,
       2,
-      0.33,
-      8,
+      0.26,
+      9,
       1.3
     ],
     "KRISHNA|PENAMALURU": [
-      0.02,
+      0.04,
       2,
-      0.1,
-      8,
+      0.16,
+      9,
       88.4
     ],
     "KURNOOL|YEMMIGANUR": [
-      0.0,
+      0.02,
       2,
-      -0.31,
-      8,
+      -0.5,
+      9,
       26.8
     ],
     "POLAVARAM|RAJAVOMMANGI": [
       0.0,
       2,
       0.06,
-      8,
+      9,
       16.3
     ],
     "KURNOOL|KURNOOL RURAL": [
-      0.13,
-      2,
-      0.93,
-      8,
+      0.24,
+      1,
+      1.01,
+      9,
       null
     ],
+    "PARVATHIPURAM MANYAM|PARVATHIPURAM": [
+      0.21,
+      1,
+      0.41,
+      7,
+      1.2
+    ],
     "ELURU|CHATRAI": [
-      0.03,
+      0.13,
       2,
-      0.67,
-      8,
+      1.54,
+      9,
       83.6
     ],
     "SRI POTTI SRIRAMULU NELLORE|SYDAPURAM": [
-      0.72,
+      0.66,
       0,
-      1.67,
-      8,
+      1.48,
+      9,
       75.1
     ],
     "PRAKASAM|ULAVAPADU": [
-      0.01,
+      0.0,
       2,
-      0.17,
-      8,
+      -0.12,
+      9,
       15.8
     ],
     "Y.S.R KADAPA|VEERAPUNAYUNIPALLE": [
-      0.43,
+      0.6,
       0,
-      4.12,
-      7,
+      4.82,
+      8,
       7.7
     ],
     "NANDYAL|NANDYAL_URBAN": [
-      0.29,
+      0.0,
       2,
-      -0.32,
-      8,
+      0.03,
+      9,
       null
     ],
     "ALLURI SITHARAMA RAJU|HUKUMPETA": [
-      0.2,
+      0.19,
       1,
-      2.62,
-      8,
+      2.58,
+      9,
       0.0
     ],
     "KRISHNA|PAMARRU": [
-      0.03,
+      0.01,
       2,
-      0.14,
-      8,
+      0.1,
+      9,
       93.3
     ],
     "NTR|TIRUVURU": [
-      0.04,
+      0.02,
       2,
-      0.2,
-      8,
+      0.11,
+      9,
       84.3
     ],
     "ELURU|PEDAPADU": [
-      0.08,
+      0.05,
       2,
-      -1.02,
-      8,
+      -0.75,
+      9,
       49.0
     ],
     "BAPATLA|VETAPALEM": [
-      0.0,
+      0.01,
       2,
-      -0.37,
-      8,
+      -0.44,
+      9,
       45.6
     ],
     "VIZIANAGARAM|DENKADA": [
-      0.0,
+      0.02,
       2,
-      0.23,
-      8,
+      0.57,
+      9,
       23.9
     ],
     "BAPATLA|PARCHUR": [
-      0.23,
+      0.26,
       1,
-      0.18,
-      8,
+      0.21,
+      9,
       85.9
     ],
     "ELURU|POLAVARAM (M)": [
-      0.0,
+      0.02,
       2,
-      0.05,
-      8,
+      0.15,
+      9,
       null
     ],
     "ANANTHAPURAMU|GUMMAGATTA": [
-      0.66,
+      0.64,
       0,
-      18.69,
-      8,
+      16.94,
+      9,
       10.6
     ],
     "KAKINADA|PITHAPURAM": [
-      0.33,
+      0.3,
       1,
-      0.34,
-      7,
+      0.33,
+      8,
       98.3
     ],
     "ANAKAPALLI|RAVIKAMATHAM": [
       0.14,
       2,
-      -0.63,
-      8,
+      -0.65,
+      9,
       31.3
     ],
     "PARVATHIPURAM MANYAM|GUMMALAKSHMIPURAM": [
-      0.18,
+      0.21,
       1,
-      0.39,
-      8,
+      0.42,
+      9,
       9.9
     ],
     "SRI SATHYA SAI|OBULADEVARACHERUVU": [
-      0.54,
+      0.58,
       0,
-      4.73,
-      8,
+      4.34,
+      9,
       7.1
     ],
     "NANDYAL|MIDTHUR": [
-      0.08,
-      2,
-      0.91,
-      8,
+      0.3,
+      1,
+      1.87,
+      9,
       6.9
     ],
     "KONASEEMA|KOTIPALLI GANGAVARAM": [
-      0.17,
-      1,
-      0.17,
-      7,
+      0.04,
+      2,
+      0.08,
+      8,
       null
     ],
     "ELURU|JANGAREDDIGUDEM": [
-      0.58,
+      0.51,
       0,
-      1.32,
-      8,
+      1.13,
+      9,
       100.0
     ],
     "KONASEEMA|ATREYAPURAM": [
-      0.04,
+      0.09,
       2,
-      -0.14,
-      8,
+      -0.21,
+      9,
       95.2
     ],
+    "TIRUPATI|CHINNAGOTTIGALLU": [
+      0.58,
+      0,
+      4.86,
+      7,
+      16.4
+    ],
     "ANANTHAPURAMU|KUDAIR": [
-      0.51,
+      0.0,
       2,
-      -0.91,
-      8,
+      -0.11,
+      9,
       16.9
     ],
     "NTR|PENUGANCHIPROLU": [
-      0.24,
+      0.39,
       1,
-      0.32,
-      8,
+      0.47,
+      9,
       75.3
     ],
     "NANDYAL|UYYALAWADA": [
-      0.15,
+      0.23,
       1,
-      0.61,
-      8,
+      0.76,
+      9,
       23.5
     ],
     "KURNOOL|ORVAKAL": [
-      0.0,
+      0.13,
       2,
-      0.17,
-      8,
+      2.48,
+      9,
       6.1
     ],
     "TIRUPATI|PELLAKUR": [
-      0.54,
+      0.47,
       0,
-      5.66,
-      8,
+      4.75,
+      9,
       3.1
     ],
     "ANNAMAYYA|PUNGANUR": [
-      0.56,
+      0.62,
       0,
-      1.96,
-      7,
+      1.6,
+      8,
       2.5
     ],
     "SRI SATHYA SAI|NALLACHERUVU": [
-      0.18,
-      1,
-      4.17,
-      8,
+      0.11,
+      2,
+      2.6,
+      9,
       2.3
     ],
     "SRI SATHYA SAI|TALUPULA": [
       0.59,
       0,
-      5.67,
-      8,
+      4.85,
+      9,
       17.6
     ],
     "KONASEEMA|RAVULAPALEM": [
-      0.02,
+      0.01,
       2,
-      0.05,
-      7,
+      0.04,
+      8,
       100.0
     ],
     "SRI SATHYA SAI|HINDUPUR": [
-      0.9,
+      0.91,
       0,
-      3.52,
-      8,
+      3.36,
+      9,
       6.3
     ],
     "ELURU|KAIKALUR": [
-      0.01,
+      0.08,
       2,
-      -0.03,
-      8,
+      -0.09,
+      9,
       56.7
     ],
     "MARKAPURAM|YERRAGONDAPALEM": [
       0.03,
       2,
-      -2.02,
-      7,
+      2.11,
+      8,
       1.9
     ],
     "SRI POTTI SRIRAMULU NELLORE|JALADANKI": [
-      0.15,
-      2,
-      1.67,
-      8,
+      0.22,
+      1,
+      1.79,
+      9,
       13.6
     ],
     "GUNTUR|TADIKONDA": [
-      0.01,
+      0.02,
       2,
-      0.04,
-      8,
+      0.05,
+      9,
       57.6
     ],
     "SRI POTTI SRIRAMULU NELLORE|UDAYAGIRI": [
-      0.51,
+      0.43,
       0,
-      3.27,
-      8,
+      2.66,
+      9,
       53.7
     ],
     "SRI POTTI SRIRAMULU NELLORE|VARIKUNTAPADU": [
-      0.41,
-      0,
-      3.02,
-      8,
+      0.32,
+      1,
+      2.36,
+      9,
       21.3
     ],
     "EAST GODAVARI|BICCAVOLU": [
-      0.0,
+      0.08,
       2,
-      -0.09,
-      8,
+      -0.61,
+      9,
       99.8
     ],
     "SRI SATHYA SAI|AMADAGUR": [
-      0.51,
+      0.61,
       0,
-      10.96,
-      8,
+      11.08,
+      9,
       4.5
     ],
     "ANNAMAYYA|VALMIKIPURAM": [
-      0.05,
+      0.03,
       2,
-      -1.67,
-      7,
+      1.01,
+      8,
       11.1
     ],
     "ANANTHAPURAMU|URAVAKONDA": [
-      0.03,
+      0.0,
       2,
-      -0.24,
-      8,
+      -0.07,
+      9,
       23.0
     ],
     "MARKAPURAM|KOMAROLU": [
-      0.64,
+      0.68,
       0,
-      6.07,
-      7,
+      7.94,
+      8,
       16.6
     ],
     "ANNAMAYYA|PILERU": [
-      0.85,
+      0.59,
       0,
-      24.55,
-      7,
+      15.74,
+      8,
       24.0
     ],
     "MARKAPURAM|TRIPURANTHAKAM": [
-      0.11,
+      0.03,
       2,
-      -2.21,
-      8,
+      1.52,
+      9,
       9.2
     ],
     "ANANTHAPURAMU|ANANTAPUR_RURAL": [
-      0.18,
+      0.2,
       1,
-      0.68,
-      8,
+      0.64,
+      9,
       null
     ],
     "TIRUPATI|OBULAVARIPALLE": [
-      0.52,
+      0.51,
       0,
-      5.9,
-      8,
+      5.28,
+      9,
       9.7
     ],
     "Y.S.R KADAPA|KALASAPADU": [
-      0.27,
+      0.34,
       1,
-      9.14,
-      8,
+      9.61,
+      9,
       59.0
     ],
     "BAPATLA|VEMURU": [
-      0.0,
+      0.04,
       2,
-      0.01,
-      8,
+      0.06,
+      9,
       100.0
     ],
     "NTR|CHANDARLAPADU": [
-      0.22,
+      0.26,
       1,
-      0.36,
-      8,
+      0.38,
+      9,
       38.8
     ],
     "Y.S.R KADAPA|VEMPALLE": [
-      0.06,
+      0.08,
       2,
-      3.79,
-      7,
+      3.59,
+      8,
       20.2
     ],
     "KRISHNA|MACHILIPATNAM_SOUTH": [
-      0.56,
+      0.55,
       0,
       0.2,
-      7,
+      8,
       null
     ],
     "CHITTOOR|PALASAMUDRAM": [
-      0.1,
-      2,
-      1.07,
-      7,
+      0.22,
+      1,
+      1.17,
+      8,
       6.4
     ],
     "PRAKASAM|ZARUGUMILLI": [
-      0.29,
+      0.12,
       2,
-      -0.7,
-      8,
+      -0.41,
+      9,
       0.3
     ],
     "GUNTUR|DUGGIRALA": [
-      0.06,
+      0.11,
       2,
-      0.08,
-      8,
+      0.12,
+      9,
       98.9
     ],
     "PALNADU|DACHEPALLE": [
-      0.21,
+      0.39,
       1,
-      2.62,
-      8,
+      3.5,
+      9,
       30.9
     ],
     "PARVATHIPURAM MANYAM|PACHIPENTA": [
-      0.01,
+      0.0,
       2,
-      -0.24,
-      8,
+      -0.08,
+      9,
       1.4
     ],
     "SRI POTTI SRIRAMULU NELLORE|MUTHUKUR": [
-      0.1,
+      0.06,
       2,
-      -0.55,
-      8,
+      -0.39,
+      9,
       23.6
     ],
     "SRI POTTI SRIRAMULU NELLORE|KALIGIRI": [
-      0.38,
-      1,
-      3.42,
-      8,
+      0.46,
+      0,
+      3.51,
+      9,
       5.5
     ],
     "SRI SATHYA SAI|PENU KONDA": [
-      0.54,
+      0.57,
       0,
-      6.07,
-      8,
+      5.58,
+      9,
       null
     ],
     "Y.S.R KADAPA|YERRAGUNTLA": [
-      0.33,
-      1,
-      1.18,
-      7,
+      0.47,
+      0,
+      1.35,
+      8,
       11.7
     ],
     "ELURU|CHINTALAPUDI": [
-      0.48,
+      0.46,
       0,
-      2.69,
-      8,
+      2.31,
+      9,
       63.2
     ],
     "TIRUPATI|NARAYANAVANAM": [
@@ -1963,94 +2033,94 @@
       25.0
     ],
     "Y.S.R KADAPA|PORUMAMILLA": [
-      0.51,
+      0.58,
       0,
-      14.46,
-      7,
+      14.95,
+      8,
       68.9
     ],
     "WEST GODAVARI|MOGALTHUR": [
       0.02,
       2,
       -0.1,
-      8,
+      9,
       56.5
     ],
     "ELURU|MANDAVALLI": [
-      0.17,
+      0.11,
       2,
-      -0.54,
-      8,
+      -0.41,
+      9,
       67.9
     ],
     "SRIKAKULAM|NARASANNAPETA": [
-      0.13,
+      0.09,
       2,
-      0.45,
-      8,
+      0.35,
+      9,
       24.2
     ],
     "GUNTUR|PEDAKAKANI": [
-      0.12,
+      0.09,
       2,
-      0.43,
-      8,
+      0.38,
+      9,
       80.4
     ],
     "SRI SATHYA SAI|TANAKAL": [
-      0.07,
-      2,
-      5.3,
-      8,
+      0.18,
+      1,
+      7.55,
+      9,
       3.6
     ],
     "GUNTUR|PONNUR": [
-      0.05,
+      0.02,
       2,
-      -0.43,
-      8,
+      -0.29,
+      9,
       95.0
     ],
     "KAKINADA|YELESWARAM": [
-      0.33,
+      0.29,
       1,
-      0.53,
-      8,
+      0.47,
+      9,
       98.3
     ],
     "VIZIANAGARAM|VIZIANAGARAM URBAN": [
       0.0,
       2,
-      -0.13,
-      8,
+      -0.07,
+      9,
       null
     ],
     "SRI SATHYA SAI|KOTHACHERUVU": [
-      0.18,
-      1,
-      2.69,
-      8,
+      0.12,
+      2,
+      1.85,
+      9,
       23.7
     ],
     "MARKAPURAM|HANUMANTHUNIPADU": [
-      0.13,
+      0.09,
       2,
-      -5.79,
-      8,
+      -4.31,
+      9,
       null
     ],
     "VISAKHAPATNAM|PADMANABHAM": [
-      0.1,
-      2,
-      1.21,
-      8,
+      0.17,
+      1,
+      1.51,
+      9,
       41.6
     ],
     "ANNAMAYYA|KALIKIRI": [
-      0.6,
+      0.57,
       0,
-      11.12,
-      7,
+      8.77,
+      8,
       20.5
     ],
     "WEST GODAVARI|UNDI": [
@@ -2061,150 +2131,157 @@
       92.5
     ],
     "PRAKASAM|KORISAPADU": [
-      0.11,
+      0.14,
       2,
-      1.1,
-      8,
+      1.22,
+      9,
       6.4
     ],
     "SRI SATHYA SAI|GANDLAPENTA": [
-      0.34,
+      0.29,
       1,
-      4.91,
-      7,
+      3.68,
+      8,
       5.1
     ],
     "ANNAMAYYA|MANDAPALLE": [
-      0.35,
+      0.34,
       1,
-      8.65,
-      7,
+      6.18,
+      8,
       null
     ],
     "TIRUPATI|SRIKALAHASTI": [
-      0.54,
-      0,
-      2.27,
-      7,
+      0.36,
+      1,
+      1.64,
+      8,
       33.3
     ],
     "PALNADU|GURAZALA": [
-      0.06,
-      2,
-      1.73,
-      8,
+      0.28,
+      1,
+      4.28,
+      9,
       42.9
     ],
     "CHITTOOR|BAIREDDI PALLE": [
-      0.04,
+      0.0,
       2,
-      -1.72,
-      7,
+      -0.14,
+      8,
       null
     ],
     "ALLURI SITHARAMA RAJU|MUNCHINGI PUTTU": [
-      0.07,
+      0.06,
       2,
-      -0.65,
-      8,
+      -0.59,
+      9,
       0.1
     ],
     "PRAKASAM|KANDUKUR": [
-      0.01,
+      0.03,
       2,
-      0.18,
-      8,
+      0.29,
+      9,
       2.1
     ],
     "ANANTHAPURAMU|KANEKAL": [
-      0.66,
+      0.63,
       0,
-      8.88,
-      8,
+      8.07,
+      9,
       26.8
     ],
     "EAST GODAVARI|KADIAM": [
-      0.09,
+      0.06,
       2,
-      0.46,
-      8,
+      0.34,
+      9,
       100.0
     ],
     "PRAKASAM|ADDANKI": [
-      0.13,
+      0.12,
       2,
-      0.64,
-      8,
+      0.59,
+      9,
       7.3
     ],
     "SRI SATHYA SAI|LEPAKSHI": [
-      0.93,
+      0.88,
       0,
-      9.85,
-      8,
+      8.67,
+      9,
       6.3
     ],
     "SRI SATHYA SAI|GUDIBANDA": [
-      0.53,
+      0.56,
       0,
-      15.8,
-      8,
+      15.33,
+      9,
       5.4
     ],
     "WEST GODAVARI|YELAMANCHILI": [
-      0.03,
+      0.01,
       2,
-      0.45,
-      8,
+      0.24,
+      9,
       95.8
     ],
     "KURNOOL|C BELAGAL": [
-      0.01,
+      0.1,
       2,
-      -0.12,
-      8,
+      0.4,
+      9,
       null
     ],
     "BAPATLA|REPALLE": [
       0.01,
       2,
       0.05,
-      8,
+      9,
       59.2
     ],
     "ANAKAPALLI|BUTCHAYYAPETA": [
-      0.06,
+      0.07,
       2,
-      -0.78,
-      8,
+      -0.83,
+      9,
       26.9
     ],
     "ANNAMAYYA|SOMALA": [
-      0.7,
+      0.5,
       0,
-      11.78,
-      7,
+      6.74,
+      8,
       7.1
     ],
     "KONASEEMA|SAKHINETIPALLE": [
-      0.0,
+      0.01,
       2,
-      -0.01,
-      7,
+      -0.02,
+      8,
       86.6
     ],
+    "PRAKASAM|KONDAPI": [
+      0.08,
+      2,
+      0.88,
+      7,
+      0.1
+    ],
     "ELURU|JEELUGUMILLI": [
-      0.75,
+      0.69,
       0,
-      1.05,
-      8,
+      0.88,
+      9,
       null
     ],
     "CHITTOOR|RAMA KUPPAM": [
-      0.11,
+      0.12,
       2,
-      2.46,
-      7,
+      1.84,
+      8,
       null
     ],
     "KURNOOL|ADONI 1": [
@@ -2215,66 +2292,66 @@
       null
     ],
     "SRIKAKULAM|NANDIGAM": [
-      0.08,
+      0.02,
       2,
-      0.26,
-      8,
+      0.16,
+      9,
       17.4
     ],
     "SRIKAKULAM|KANCHILI": [
-      0.18,
+      0.17,
       1,
-      0.46,
-      8,
+      0.54,
+      9,
       2.6
     ],
     "NANDYAL|GADIVEMULA": [
-      0.18,
+      0.27,
       1,
-      0.8,
-      8,
+      0.85,
+      9,
       30.1
     ],
     "ANANTHAPURAMU|SETTUR": [
-      0.51,
+      0.49,
       0,
-      14.73,
-      8,
+      13.34,
+      9,
       8.3
     ],
     "ANANTHAPURAMU|GOOTY": [
-      0.5,
+      0.51,
       0,
-      3.02,
-      8,
+      2.86,
+      9,
       5.5
     ],
     "ALLURI SITHARAMA RAJU|PEDABAYALU": [
       0.11,
       2,
       1.24,
-      8,
+      9,
       null
     ],
     "TIRUPATI|BALAYAPALLE": [
-      0.65,
+      0.57,
       0,
-      1.52,
-      8,
+      1.28,
+      9,
       60.3
     ],
     "SRI SATHYA SAI|PARIGI": [
-      0.64,
+      0.57,
       0,
-      7.71,
-      8,
+      6.47,
+      9,
       5.0
     ],
     "VISAKHAPATNAM|VISAKHAPATNAM (RURAL)": [
-      0.5,
-      0,
-      1.54,
-      7,
+      0.39,
+      1,
+      1.57,
+      8,
       12.5
     ],
     "SRI POTTI SRIRAMULU NELLORE|NELLORE URBAN": [
@@ -2287,568 +2364,575 @@
     "SRIKAKULAM|MANDASA": [
       0.12,
       2,
-      0.38,
-      8,
+      0.4,
+      9,
       0.3
     ],
     "Y.S.R KADAPA|S MYDUKUR": [
-      0.06,
-      2,
-      2.34,
-      8,
+      0.21,
+      1,
+      4.88,
+      9,
       null
     ],
     "Y.S.R KADAPA|SIMHADRIPURAM": [
-      0.08,
-      2,
-      1.38,
-      7,
+      0.19,
+      1,
+      2.08,
+      8,
       10.3
     ],
     "ANANTHAPURAMU|GUNTAKAL": [
-      0.06,
+      0.14,
       2,
-      0.6,
-      8,
+      0.94,
+      9,
       10.0
     ],
     "KONASEEMA|AINAVILLI": [
-      0.1,
+      0.23,
       2,
-      -0.11,
-      7,
+      -0.18,
+      8,
       100.0
     ],
     "NANDYAL|NANDYAL_RURAL": [
-      0.2,
+      0.34,
       1,
-      0.47,
-      8,
+      0.64,
+      9,
       null
     ],
     "ANAKAPALLI|NATHAVARAM": [
       0.0,
       2,
-      0.02,
-      8,
+      -0.03,
+      9,
       50.3
     ],
     "NANDYAL|ALLAGADDA": [
-      0.01,
+      0.13,
       2,
-      0.39,
-      8,
+      2.52,
+      9,
       52.2
     ],
     "GUNTUR|TENALI": [
-      0.02,
+      0.03,
       2,
-      0.09,
-      8,
+      0.1,
+      9,
       98.1
     ],
     "KAKINADA|KOTANANDURU": [
-      0.18,
-      1,
-      0.72,
-      8,
+      0.15,
+      2,
+      0.68,
+      9,
       76.6
     ],
     "ELURU|KOYYALAGUDEM": [
-      0.02,
+      0.0,
       2,
-      0.17,
-      8,
+      0.06,
+      9,
       93.5
     ],
     "NANDYAL|DORNIPADU": [
-      0.19,
+      0.08,
       2,
-      -3.48,
-      7,
+      -2.04,
+      8,
       32.7
     ],
     "SRI SATHYA SAI|CHILAMATHUR": [
-      0.28,
+      0.33,
       1,
-      2.66,
-      8,
+      2.55,
+      9,
       3.2
     ],
     "SRI SATHYA SAI|GORANTLA": [
-      0.76,
+      0.79,
       0,
-      9.71,
-      8,
+      9.16,
+      9,
       11.2
     ],
     "CHITTOOR|PEDDA PANJANI": [
-      0.54,
+      0.52,
       0,
-      8.5,
-      7,
+      6.05,
+      8,
       null
     ],
     "Y.S.R KADAPA|BADVEL": [
-      0.46,
+      0.49,
       0,
-      6.69,
-      8,
+      5.93,
+      9,
       58.9
     ],
     "Y.S.R KADAPA|RAJU PALEM": [
-      0.29,
+      0.37,
       1,
-      1.08,
-      7,
+      1.14,
+      8,
       null
     ],
     "ANAKAPALLI|MUNAGAPAKA": [
-      0.02,
+      0.03,
       2,
-      -0.28,
-      8,
+      -0.33,
+      9,
       36.3
     ],
     "SRIKAKULAM|SOMPETA": [
       0.0,
       2,
-      -0.04,
-      8,
+      -0.03,
+      9,
       9.5
     ],
     "ANANTHAPURAMU|BRAHMASAMUDRAM": [
-      0.6,
+      0.66,
       0,
-      6.38,
-      8,
+      6.42,
+      9,
       11.3
     ],
     "NANDYAL|CHAGALAMARRI": [
-      0.11,
-      2,
-      2.7,
-      8,
+      0.25,
+      1,
+      5.06,
+      9,
       53.7
     ],
     "KRISHNA|KANKIPADU": [
-      0.05,
+      0.0,
       2,
-      -0.27,
-      8,
+      -0.09,
+      9,
       85.7
     ],
     "POLAVARAM|RAMPACHODAVARAM": [
-      0.01,
+      0.0,
       2,
-      -0.09,
-      8,
+      0.05,
+      9,
       19.6
     ],
     "GUNTUR|THADEPALLE": [
-      0.01,
+      0.0,
       2,
-      0.08,
-      8,
+      0.03,
+      9,
       null
     ],
     "ANNAMAYYA|PEDDA THIPPASAMUDRAM": [
-      0.46,
+      0.63,
       0,
-      3.31,
-      7,
+      3.66,
+      8,
       2.8
     ],
     "Y.S.R KADAPA|MUDDANUR": [
-      0.45,
+      0.57,
       0,
-      4.0,
-      8,
+      4.5,
+      9,
       20.8
     ],
     "Y.S.R KADAPA|KAMALAPURAM": [
-      0.0,
+      0.02,
       2,
-      0.24,
-      8,
+      0.55,
+      9,
       20.8
     ],
     "KRISHNA|KODURU": [
-      0.36,
+      0.34,
       1,
-      0.46,
-      8,
+      0.43,
+      9,
       63.0
     ],
     "NANDYAL|PEAPALLY": [
-      0.53,
+      0.59,
       0,
-      5.71,
-      8,
+      5.91,
+      9,
       3.2
     ],
     "ELURU|BUTTAYAGUDEM": [
       0.03,
       2,
-      0.21,
-      8,
+      0.17,
+      9,
       91.2
     ],
     "NTR|REDDIGUDEM": [
-      0.22,
+      0.2,
       1,
-      1.55,
-      8,
+      1.41,
+      9,
       53.3
     ],
     "PRAKASAM|NAGULUPPALAPADU": [
-      0.02,
+      0.05,
       2,
-      0.32,
-      7,
+      0.49,
+      8,
       null
     ],
     "KONASEEMA|AMBAJIPETA": [
-      0.03,
+      0.01,
       2,
-      -0.11,
-      8,
+      -0.07,
+      9,
       100.0
     ],
     "VIZIANAGARAM|SRUNGAVARAPUKOTA": [
-      0.18,
+      0.2,
       1,
-      1.98,
-      8,
+      2.0,
+      9,
       7.5
     ],
     "ANAKAPALLI|MAKAVARAPALEM": [
       0.0,
       2,
-      0.01,
-      8,
+      -0.02,
+      9,
       37.2
     ],
     "PARVATHIPURAM MANYAM|JIYYAMMA VALASA": [
-      0.33,
+      0.21,
       1,
-      0.76,
-      8,
+      0.67,
+      9,
       null
     ],
     "MARKAPURAM|PULLALACHERUVU": [
-      0.03,
-      2,
-      2.41,
-      8,
+      0.2,
+      1,
+      6.22,
+      9,
       3.6
     ],
     "SRIKAKULAM|SANTHABOMMALI": [
-      0.03,
+      0.01,
       2,
-      0.32,
-      8,
+      0.22,
+      9,
       30.0
     ],
     "GUNTUR|VATTICHERUKURU": [
-      0.01,
+      0.02,
       2,
-      0.03,
-      8,
+      0.05,
+      9,
       92.7
     ],
     "PARVATHIPURAM MANYAM|BHAMINI": [
       0.38,
       1,
       0.52,
-      8,
+      9,
       1.9
     ],
     "KURNOOL|ALUR": [
-      0.0,
+      0.09,
       2,
-      0.02,
-      7,
+      0.28,
+      8,
       5.3
     ],
     "TIRUPATI|PULLAMPETA": [
-      0.31,
+      0.3,
       1,
-      7.63,
-      7,
+      6.5,
+      8,
       22.6
     ],
     "TIRUPATI|PAKALA": [
-      0.67,
+      0.71,
       0,
-      2.64,
-      7,
+      2.1,
+      8,
       16.1
     ],
     "Y.S.R KADAPA|VONTIMITTA": [
-      0.31,
+      0.37,
       1,
-      4.83,
-      8,
+      4.76,
+      9,
       69.8
     ],
     "TIRUPATI|NAGALAPURAM": [
-      0.06,
-      2,
-      0.73,
-      7,
+      0.2,
+      1,
+      1.01,
+      8,
       10.6
     ],
     "SRI POTTI SRIRAMULU NELLORE|INDUKURPET": [
-      0.32,
+      0.36,
       1,
-      1.34,
-      8,
+      1.33,
+      9,
       48.6
     ],
     "ANNAMAYYA|RAYACHOTI": [
-      0.47,
+      0.51,
       0,
-      6.2,
-      7,
+      5.74,
+      8,
       14.6
     ],
     "PRAKASAM|DARSI": [
-      0.16,
+      0.22,
       1,
-      2.79,
-      8,
+      2.97,
+      9,
       14.2
     ],
     "SRI SATHYA SAI|ROLLA": [
-      0.39,
-      1,
-      6.4,
-      8,
+      0.46,
+      0,
+      6.57,
+      9,
       3.2
     ],
     "CHITTOOR|BANGARUPALEM": [
-      0.12,
+      0.13,
       2,
-      4.49,
-      8,
+      3.47,
+      9,
       8.2
+    ],
+    "ELURU|DENDULURU": [
+      0.0,
+      2,
+      0.1,
+      7,
+      81.9
     ],
     "ANANTHAPURAMU|RAPTADU": [
       0.67,
       0,
-      5.63,
-      8,
+      5.16,
+      9,
       12.9
     ],
     "ANNAMAYYA|RAMAPURAM": [
-      0.25,
+      0.35,
       1,
-      2.2,
-      7,
+      2.39,
+      8,
       13.5
     ],
     "PARVATHIPURAM MANYAM|VEERAGHATTAM": [
       0.07,
       2,
       -0.16,
-      8,
+      9,
       10.4
     ],
     "ANNAMAYYA|GALIVEEDU": [
-      0.28,
+      0.36,
       1,
-      3.01,
-      8,
+      3.15,
+      9,
       15.1
     ],
     "PALNADU|VINUKONDA": [
       0.01,
       2,
-      -0.62,
-      8,
+      0.38,
+      9,
       10.2
     ],
     "NTR|KANCHIKA CHERLA": [
-      0.03,
+      0.02,
       2,
-      0.19,
-      8,
+      0.14,
+      9,
       null
     ],
     "KRISHNA|KRUTHIVENNU": [
-      0.0,
+      0.03,
       2,
-      -0.01,
-      8,
+      0.03,
+      9,
       89.6
     ],
     "KRISHNA|CHALLAPALLE": [
-      0.05,
-      2,
       0.09,
-      8,
+      2,
+      0.14,
+      9,
       92.1
     ],
     "SRIKAKULAM|ETCHERLA": [
-      0.07,
+      0.1,
       2,
-      0.95,
-      8,
+      1.19,
+      9,
       37.6
     ],
     "WEST GODAVARI|PENTAPADU": [
-      0.05,
+      0.01,
       2,
-      0.15,
-      8,
+      0.06,
+      9,
       100.0
     ],
     "MARKAPURAM|CUMBUM": [
-      0.01,
+      0.06,
       2,
-      0.75,
-      8,
+      1.75,
+      9,
       3.2
     ],
     "TIRUPATI|RENIGUNTA": [
-      0.37,
+      0.36,
       1,
-      1.66,
-      7,
+      1.38,
+      8,
       17.7
     ],
     "SRI POTTI SRIRAMULU NELLORE|VIDAVALUR": [
-      0.2,
-      1,
-      1.16,
-      8,
+      0.07,
+      2,
+      0.64,
+      9,
       66.4
     ],
     "EAST GODAVARI|DEVARAPALLE": [
-      0.04,
+      0.02,
       2,
-      -0.72,
-      8,
+      -0.49,
+      9,
       97.1
     ],
     "SRI POTTI SRIRAMULU NELLORE|PODLAKUR": [
-      0.24,
+      0.25,
       1,
-      1.08,
-      8,
+      1.05,
+      9,
       null
     ],
     "SRI POTTI SRIRAMULU NELLORE|KOTA": [
-      0.33,
+      0.17,
       2,
-      -2.76,
-      8,
+      -1.88,
+      9,
       12.4
     ],
     "MARKAPURAM|ARDHAVEEDU": [
-      0.1,
-      2,
-      1.48,
-      7,
+      0.24,
+      1,
+      2.11,
+      8,
       6.3
     ],
     "ANAKAPALLI|PAYAKARAOPETA": [
-      0.13,
+      0.11,
       2,
-      1.14,
-      8,
+      1.06,
+      9,
       96.3
     ],
     "PARVATHIPURAM MANYAM|SALUR": [
       0.01,
       2,
-      0.17,
-      8,
+      0.11,
+      9,
       11.0
     ],
     "NTR|VISSANNAPET": [
-      0.24,
+      0.35,
       1,
-      0.94,
-      8,
+      1.16,
+      9,
       64.1
     ],
     "ANAKAPALLI|K.KOTAPADU": [
-      0.02,
+      0.01,
       2,
-      -0.3,
-      8,
+      -0.19,
+      9,
       4.0
     ],
     "VISAKHAPATNAM|PEDAGANTYADA": [
       0.47,
       0,
-      1.58,
-      7,
+      1.6,
+      8,
       18.0
     ],
     "SRI SATHYA SAI|RODDAM": [
-      0.31,
+      0.2,
       1,
-      5.34,
-      8,
+      3.74,
+      9,
       5.8
     ],
     "EAST GODAVARI|RANGAMPETA": [
-      0.16,
-      1,
-      3.89,
-      8,
+      0.13,
+      2,
+      3.4,
+      9,
       38.5
     ],
     "KAKINADA|THONDANGI": [
-      0.16,
+      0.17,
       1,
-      1.41,
-      8,
+      1.44,
+      9,
       89.7
     ],
     "TIRUPATI|TIRUPATI (RURAL)": [
-      0.26,
+      0.33,
       1,
-      1.88,
-      8,
+      1.72,
+      9,
       4.1
     ],
     "BAPATLA|AMRUTHALUR": [
       0.02,
       2,
       0.06,
-      8,
+      9,
       93.5
     ],
     "PRAKASAM|JANAKAVARAMPANGULURU": [
       0.01,
       2,
-      -1.02,
-      8,
+      -1.31,
+      9,
       34.1
     ],
     "KURNOOL|DEVANAKONDA": [
-      0.1,
-      2,
-      1.01,
-      7,
+      0.18,
+      1,
+      1.09,
+      8,
       5.5
     ],
     "KRISHNA|AVANIGADA": [
       0.0,
       2,
-      -0.02,
-      8,
+      0.04,
+      9,
       null
     ],
     "CHITTOOR|PALAMANER": [
-      0.03,
+      0.14,
       2,
-      0.96,
-      7,
+      1.37,
+      8,
       6.6
     ],
     "KAKINADA|ROUTHULAPUDI": [
@@ -2859,381 +2943,388 @@
       null
     ],
     "ANANTHAPURAMU|PAMIDI": [
-      0.56,
+      0.48,
       0,
-      2.73,
-      8,
+      2.28,
+      9,
       23.7
     ],
     "SRI POTTI SRIRAMULU NELLORE|VENKATACHALAM": [
-      0.2,
+      0.16,
       1,
-      1.15,
-      8,
+      0.95,
+      9,
       29.5
     ],
     "Y.S.R KADAPA|T SUNDUPALLE": [
-      0.65,
+      0.68,
       0,
-      10.18,
-      7,
+      9.46,
+      8,
       12.5
     ],
     "PALNADU|SATTENAPALLE": [
       0.06,
       2,
-      0.57,
-      8,
+      0.52,
+      9,
       46.6
     ],
     "VIZIANAGARAM|RAMABHADRAPURAM": [
       0.0,
       2,
-      -0.07,
-      8,
+      0.06,
+      9,
       10.5
     ],
     "VISAKHAPATNAM|BHEEMUNIPATNAM": [
-      0.51,
+      0.55,
       0,
-      1.21,
-      7,
+      1.25,
+      8,
       30.5
     ],
     "EAST GODAVARI|KAPILESWARAPURAM": [
-      0.02,
+      0.04,
       2,
-      -0.12,
-      8,
+      -0.14,
+      9,
       100.0
     ],
     "BAPATLA|NIZAMPATNAM": [
       0.0,
       2,
-      -0.01,
-      8,
+      0.0,
+      9,
       25.8
     ],
     "KONASEEMA|KATRENIKONA": [
-      0.16,
+      0.2,
       1,
-      0.11,
-      7,
+      0.12,
+      8,
       81.0
     ],
     "SRI SATHYA SAI|NALLAMADA": [
-      0.58,
+      0.69,
       0,
-      5.28,
-      8,
+      5.76,
+      9,
       9.4
     ],
     "GUNTUR|THULLUR": [
-      0.04,
+      0.03,
       2,
-      0.11,
-      8,
+      0.1,
+      9,
       70.5
     ],
     "GUNTUR|MANGALAGIRI": [
-      0.03,
+      0.07,
       2,
-      0.06,
-      8,
+      0.12,
+      9,
       70.1
     ],
     "TIRUPATI|NAIDUPET": [
-      0.21,
+      0.24,
       1,
-      2.74,
-      8,
+      2.66,
+      9,
       1.7
     ],
     "MARKAPURAM|KONAKANAMITLA": [
-      0.02,
+      0.05,
       2,
-      1.04,
-      8,
+      1.54,
+      9,
       1.4
     ],
     "KURNOOL|GONEGANDLA": [
-      0.34,
-      1,
-      2.6,
-      7,
+      0.45,
+      0,
+      2.36,
+      8,
       22.1
     ],
+    "PRAKASAM|LINGASAMUDRAM": [
+      0.74,
+      0,
+      4.12,
+      7,
+      9.0
+    ],
     "VISAKHAPATNAM|PENDURTHI": [
-      0.11,
+      0.13,
       2,
-      0.57,
-      8,
+      0.7,
+      9,
       7.9
     ],
     "PALNADU|PEDAKURAPADU": [
       0.0,
       2,
-      -0.02,
-      8,
+      -0.01,
+      9,
       56.5
     ],
     "NTR|G.KONDURU": [
-      0.29,
+      0.32,
       1,
-      0.48,
-      8,
+      0.49,
+      9,
       26.8
     ],
     "ELURU|AGIRIPALLE": [
       0.0,
       2,
-      -0.14,
-      8,
+      0.18,
+      9,
       52.5
     ],
     "PRAKASAM|KURICHEDU": [
       0.0,
       2,
-      -0.07,
-      8,
+      0.0,
+      9,
       2.4
     ],
     "KAKINADA|PEDAPUDI": [
-      0.0,
+      0.01,
       2,
-      -0.01,
-      8,
+      -0.06,
+      9,
       93.5
     ],
     "Y.S.R KADAPA|KONDAPURAM": [
-      0.02,
+      0.08,
       2,
-      -0.36,
-      8,
+      1.08,
+      9,
       23.3
     ],
     "TIRUPATI|YERPEDU": [
-      0.74,
+      0.77,
       0,
-      6.45,
-      7,
+      5.98,
+      8,
       32.8
     ],
     "WEST GODAVARI|PENUGONDA": [
-      0.01,
+      0.05,
       2,
-      -0.1,
-      8,
+      -0.25,
+      9,
       100.0
     ],
     "SRI SATHYA SAI|CHENNE KOTHAPALLE": [
-      0.26,
-      1,
-      1.36,
-      8,
+      0.42,
+      0,
+      1.75,
+      9,
       null
     ],
     "PALNADU|PIDUGURALLA": [
-      0.31,
+      0.4,
       1,
-      1.34,
-      8,
+      1.45,
+      9,
       39.0
     ],
     "MARKAPURAM|RACHERLA": [
-      0.0,
-      2,
-      0.66,
-      8,
+      0.16,
+      1,
+      4.82,
+      9,
       6.0
     ],
     "WEST GODAVARI|ACHANTA": [
       0.0,
       2,
-      0.0,
-      8,
+      0.01,
+      9,
       100.0
     ],
     "ANANTHAPURAMU|BOMMANAHAL": [
       0.0,
       2,
-      -0.05,
-      8,
+      0.1,
+      9,
       32.4
     ],
     "SRI POTTI SRIRAMULU NELLORE|GUDUR": [
-      0.55,
-      0,
-      2.01,
-      8,
+      0.29,
+      1,
+      1.4,
+      9,
       58.8
     ],
     "KURNOOL|MANTRALAYAM": [
-      0.22,
+      0.05,
       2,
-      -0.61,
-      8,
+      -0.22,
+      9,
       9.5
     ],
     "ELURU|LINGAPALEM": [
-      0.14,
+      0.0,
       2,
-      -1.12,
-      8,
+      -0.1,
+      9,
       81.3
     ],
     "GUNTUR|GUNTUR EAST": [
       0.02,
       2,
-      0.46,
-      8,
+      0.45,
+      9,
       null
     ],
     "PALNADU|NADENDLA": [
-      0.02,
+      0.04,
       2,
-      0.16,
-      8,
+      0.21,
+      9,
       52.6
     ],
     "ANNAMAYYA|SAMBEPALLE": [
-      0.67,
+      0.72,
       0,
-      5.98,
-      7,
+      5.55,
+      8,
       11.9
     ],
     "KURNOOL|ASPARI": [
-      0.3,
+      0.34,
       1,
-      2.62,
-      7,
+      2.39,
+      8,
       1.6
     ],
     "NANDYAL|SIRVEL": [
       0.11,
       2,
-      -0.28,
-      7,
+      0.57,
+      8,
       59.8
     ],
     "Y.S.R KADAPA|THANDUR": [
-      0.27,
+      0.36,
       1,
-      1.52,
-      7,
+      1.55,
+      8,
       null
     ],
     "BAPATLA|KARLAPALEM": [
-      0.1,
+      0.12,
       2,
-      0.14,
-      8,
+      0.15,
+      9,
       65.9
     ],
     "BAPATLA|CHERUKUPALLE": [
-      0.14,
+      0.09,
       2,
-      0.1,
-      8,
+      0.08,
+      9,
       null
     ],
     "EAST GODAVARI|PERAVALI": [
-      0.05,
+      0.03,
       2,
-      0.45,
-      8,
+      0.34,
+      9,
       100.0
     ],
     "PRAKASAM|DONAKONDA": [
-      0.22,
+      0.2,
       1,
-      4.41,
-      8,
+      3.71,
+      9,
       7.8
     ],
     "SRI POTTI SRIRAMULU NELLORE|SANGAM": [
-      0.04,
+      0.01,
       2,
-      -1.3,
-      7,
+      -0.67,
+      8,
       48.8
     ],
     "Y.S.R KADAPA|VEERABALLE": [
-      0.16,
+      0.25,
       1,
-      0.94,
-      7,
+      1.05,
+      8,
       18.1
     ],
     "NANDYAL|PANYAM": [
-      0.39,
-      1,
-      1.74,
-      8,
+      0.51,
+      0,
+      1.91,
+      9,
       58.5
     ],
     "PRAKASAM|ONGOLE_URBAN": [
-      0.0,
+      0.06,
       2,
-      0.01,
-      8,
+      0.58,
+      9,
       null
     ],
     "VIZIANAGARAM|MERAKAMUDIDAM": [
-      0.22,
+      0.19,
       1,
-      1.19,
-      8,
+      1.17,
+      9,
       43.2
     ],
     "VIZIANAGARAM|BONDAPALLE": [
-      0.01,
+      0.03,
       2,
-      0.22,
-      8,
+      0.43,
+      9,
       10.4
     ],
     "PARVATHIPURAM MANYAM|KURUPAM": [
-      0.17,
-      1,
-      0.71,
-      8,
+      0.13,
+      2,
+      0.65,
+      9,
       8.6
     ],
     "PALNADU|MUPPALLA": [
-      0.06,
+      0.03,
       2,
-      -0.36,
-      8,
+      -0.23,
+      9,
       43.7
     ],
     "PALNADU|CHILAKALURIPET": [
       0.01,
       2,
       0.04,
-      8,
+      9,
       null
     ],
     "VIZIANAGARAM|REGIDIAMADALAVALASA": [
-      0.01,
+      0.0,
       2,
-      0.05,
-      8,
+      0.02,
+      9,
       null
     ],
     "ANANTHAPURAMU|YELLANUR": [
-      0.65,
+      0.67,
       0,
-      4.51,
-      8,
+      4.25,
+      9,
       33.8
     ],
     "SRI POTTI SRIRAMULU NELLORE|BOGOLE": [
-      0.06,
+      0.07,
       2,
-      1.61,
-      8,
+      1.53,
+      9,
       21.6
     ],
     "Y.S.R KADAPA|GOPAVARAM": [
@@ -3244,262 +3335,269 @@
       35.4
     ],
     "TIRUPATI|BUCHINAIDU KANDRIGA": [
-      0.71,
+      0.57,
       0,
-      4.5,
-      8,
+      3.58,
+      9,
       0.7
     ],
     "PALNADU|BOLLAPALLE": [
-      0.17,
+      0.23,
       1,
-      4.05,
-      8,
+      4.22,
+      9,
       14.4
     ],
     "CHITTOOR|SANTHIPURAM": [
-      0.02,
+      0.01,
       2,
-      0.6,
-      7,
+      0.4,
+      8,
       1.7
     ],
     "ELURU|NIDAMARRU": [
-      0.08,
+      0.15,
       2,
-      -0.44,
-      8,
+      -0.63,
+      9,
       60.6
     ],
+    "ANAKAPALLI|ATCHUTAPURAM": [
+      0.2,
+      1,
+      2.74,
+      7,
+      15.5
+    ],
     "SRI POTTI SRIRAMULU NELLORE|ALLUR": [
-      0.1,
+      0.09,
       2,
-      0.51,
-      8,
+      0.4,
+      9,
       67.1
     ],
     "GUNTUR|KOLLIPARA": [
-      0.49,
+      0.44,
       0,
-      0.45,
-      8,
+      0.4,
+      9,
       96.9
     ],
     "WEST GODAVARI|PALACOLE": [
       0.12,
       2,
-      -0.69,
-      8,
+      -0.64,
+      9,
       100.0
     ],
     "SRI SATHYA SAI|RAMAGIRI": [
-      0.66,
+      0.64,
       0,
-      3.68,
-      8,
+      3.21,
+      9,
       14.9
     ],
     "ELURU|KALIDINDI": [
-      0.03,
+      0.0,
       2,
-      0.07,
-      8,
+      0.01,
+      9,
       43.9
     ],
     "Y.S.R KADAPA|PEDDAMUDIUM": [
       0.0,
       2,
-      -0.08,
-      7,
+      0.09,
+      8,
       4.7
     ],
     "VIZIANAGARAM|NELLIMARLA": [
-      0.01,
+      0.0,
       2,
-      -0.09,
-      8,
+      -0.04,
+      9,
       56.3
     ],
     "CHITTOOR|KUPPAM": [
-      0.07,
+      0.0,
       2,
-      2.53,
-      7,
+      0.22,
+      8,
       6.8
     ],
     "BAPATLA|PITTALAVANIPALEM": [
-      0.09,
+      0.07,
       2,
-      0.14,
-      8,
+      0.12,
+      9,
       67.4
     ],
     "ALLURI SITHARAMA RAJU|GUDEM KOTHAVEEDHI": [
-      0.41,
+      0.51,
       2,
-      -1.52,
-      8,
+      -1.6,
+      9,
       null
     ],
     "BAPATLA|BHATTIPROLU": [
-      0.39,
-      1,
+      0.41,
+      0,
       0.26,
-      8,
+      9,
       100.0
     ],
     "ELURU|ELURU_URBAN": [
-      0.06,
+      0.0,
       2,
-      -0.34,
-      8,
+      -0.07,
+      9,
       null
     ],
     "ANANTHAPURAMU|VIDAPANAKAL": [
-      0.35,
+      0.36,
       1,
-      1.27,
-      8,
+      1.19,
+      9,
       20.3
     ],
     "PALNADU|AMARAVATHI": [
-      0.2,
+      0.22,
       1,
-      0.21,
-      8,
+      0.22,
+      9,
       50.9
     ],
     "KAKINADA|KIRLAMPUDI": [
-      0.06,
+      0.05,
       2,
-      0.39,
-      7,
+      0.36,
+      8,
       100.0
     ],
     "VIZIANAGARAM|GAJAPATHINAGARAM": [
-      0.04,
+      0.0,
       2,
-      -0.27,
-      8,
+      0.04,
+      9,
       19.8
     ],
     "CHITTOOR|GANGADHARA NELLORE": [
-      0.22,
+      0.26,
       1,
-      3.27,
-      8,
+      2.66,
+      9,
       1.5
     ],
     "NTR|GAMPALAGUDEM": [
-      0.01,
+      0.1,
       2,
-      0.06,
-      8,
+      0.14,
+      9,
       56.8
     ],
     "MARKAPURAM|PODILI": [
-      0.04,
-      2,
-      1.07,
-      8,
+      0.17,
+      1,
+      2.38,
+      9,
       1.4
     ],
     "KAKINADA|KARAPA": [
-      0.54,
-      0,
-      0.46,
-      7,
+      0.39,
+      1,
+      0.4,
+      8,
       100.0
     ],
     "GUNTUR|PHIRANGIPURAM": [
-      0.0,
-      2,
       0.01,
-      8,
+      2,
+      0.06,
+      9,
       49.1
     ],
     "ANAKAPALLI|MADUGULA": [
-      0.02,
+      0.0,
       2,
-      0.12,
-      8,
+      0.06,
+      9,
       33.5
     ],
     "VIZIANAGARAM|VEPADA": [
       0.0,
       2,
-      -0.13,
-      8,
+      0.18,
+      9,
       0.9
     ],
     "SRIKAKULAM|PONDURU": [
       0.0,
       2,
-      0.07,
-      8,
+      -0.05,
+      9,
       10.7
     ],
     "NANDYAL|DHONE": [
-      0.46,
+      0.49,
       0,
-      2.87,
-      8,
+      2.73,
+      9,
       2.9
     ],
     "Y.S.R KADAPA|SIDHOUT": [
-      0.3,
+      0.22,
       1,
-      4.36,
-      7,
+      3.06,
+      8,
       75.4
     ],
     "SRIKAKULAM|PALASA": [
       0.03,
       2,
-      -0.5,
-      7,
+      -0.49,
+      8,
       0.6
     ],
     "EAST GODAVARI|MANDAPETA": [
       0.0,
       2,
-      0.07,
-      7,
+      0.02,
+      8,
       100.0
     ],
     "BAPATLA|YEDDANAPUDI": [
       0.0,
       2,
-      0.34,
-      8,
+      0.05,
+      9,
       null
     ],
     "SRI SATHYA SAI|DHARMAVARAM": [
-      0.61,
+      0.66,
       0,
-      4.2,
-      8,
+      4.1,
+      9,
       19.2
     ],
     "TIRUPATI|TADA": [
-      0.39,
+      0.29,
       1,
-      1.38,
-      8,
+      1.01,
+      9,
       0.4
     ],
     "KRISHNA|GUDLAVALLERU": [
+      0.1,
+      2,
       0.16,
-      1,
-      0.22,
-      8,
+      9,
       96.6
     ],
     "TIRUPATI|TIRUPATI (URBAN)": [
-      0.12,
+      0.05,
       2,
-      2.5,
-      7,
+      1.36,
+      8,
       7.3
     ],
     "CHITTOOR|GUDI PALLE": [
@@ -3510,283 +3608,283 @@
       null
     ],
     "ANANTHAPURAMU|BELUGUPPA": [
-      0.39,
+      0.37,
       1,
-      4.96,
-      8,
+      4.27,
+      9,
       12.2
     ],
     "EAST GODAVARI|KORUKONDA": [
-      0.14,
+      0.12,
       2,
-      1.02,
-      8,
+      0.91,
+      9,
       79.0
     ],
     "ANANTHAPURAMU|KUNDURPI": [
-      0.16,
+      0.21,
       1,
-      3.01,
-      8,
+      3.18,
+      9,
       5.4
     ],
     "WEST GODAVARI|TADEPALLIGUDEM": [
-      0.21,
-      1,
-      0.87,
-      8,
+      0.08,
+      2,
+      0.55,
+      9,
       99.9
     ],
     "ANANTHAPURAMU|TADPATRI": [
-      0.63,
+      0.62,
       0,
-      4.64,
-      8,
+      4.2,
+      9,
       8.9
     ],
     "ELURU|ELURU_RURAL": [
-      0.04,
+      0.0,
       2,
-      -0.29,
-      8,
+      -0.03,
+      9,
       null
     ],
     "NANDYAL|BANDI ATMAKUR": [
-      0.22,
+      0.13,
       2,
-      -0.22,
-      8,
+      -0.15,
+      9,
       56.6
     ],
     "ANNAMAYYA|SODAM": [
-      0.47,
+      0.58,
       0,
-      4.01,
-      7,
+      3.44,
+      8,
       13.8
     ],
     "KRISHNA|UNGUTURU": [
-      0.42,
+      0.45,
       0,
-      0.29,
-      8,
+      0.34,
+      9,
       85.1
     ],
     "PALNADU|IPURU": [
-      0.22,
+      0.38,
       1,
-      0.83,
-      8,
+      1.28,
+      9,
       null
     ],
     "ANAKAPALLI|GOLUGONDA": [
       0.01,
       2,
-      0.14,
-      8,
+      0.16,
+      9,
       16.2
     ],
     "PALNADU|SAVALYAPURAM": [
-      0.0,
+      0.03,
       2,
-      0.05,
-      8,
+      0.38,
+      9,
       null
     ],
     "PARVATHIPURAM MANYAM|SEETHAMPETA": [
-      0.28,
+      0.27,
       1,
-      0.56,
-      8,
+      0.55,
+      9,
       2.2
     ],
     "PRAKASAM|THALLUR": [
-      0.17,
+      0.22,
       1,
-      2.18,
-      8,
+      2.32,
+      9,
       10.4
     ],
     "SRIKAKULAM|JALUMURU": [
-      0.52,
-      0,
-      0.56,
-      8,
+      0.39,
+      1,
+      0.5,
+      9,
       26.2
     ],
     "SRI SATHYA SAI|MUDIGUBBA": [
-      0.8,
+      0.73,
       0,
-      4.43,
-      8,
+      3.64,
+      9,
       13.3
     ],
     "ANANTHAPURAMU|KALYANDURG": [
-      0.44,
+      0.5,
       0,
-      4.6,
-      8,
+      4.56,
+      9,
       6.1
     ],
     "TIRUPATI|VAKADU": [
-      0.7,
+      0.64,
       0,
-      2.35,
-      8,
+      2.08,
+      9,
       3.7
     ],
     "SRIKAKULAM|POLAKI": [
-      0.03,
+      0.07,
       2,
-      -0.17,
-      8,
+      -0.31,
+      9,
       50.0
     ],
     "SRI POTTI SRIRAMULU NELLORE|MARRIPADU": [
-      0.55,
+      0.56,
       0,
-      3.64,
-      8,
+      3.34,
+      9,
       29.9
     ],
     "ANAKAPALLI|NAKKAPALLE": [
-      0.05,
+      0.03,
       2,
-      0.33,
-      8,
+      0.27,
+      9,
       43.7
     ],
     "VIZIANAGARAM|BHOGHAPURAM": [
-      0.1,
+      0.08,
       2,
-      0.58,
-      8,
+      0.62,
+      9,
       null
     ],
     "KAKINADA|TUNI": [
-      0.22,
+      0.21,
       1,
-      0.67,
-      8,
+      0.65,
+      9,
       59.3
     ],
     "ANAKAPALLI|CHEEDIKADA": [
       0.01,
       2,
-      0.16,
-      7,
+      0.17,
+      8,
       3.2
     ],
     "EAST GODAVARI|SEETHANAGARAM": [
-      0.07,
+      0.02,
       2,
-      0.58,
-      8,
+      0.31,
+      9,
       98.8
     ],
     "SRI SATHYA SAI|SOMANDEPALLE": [
-      0.6,
+      0.65,
       0,
-      7.96,
-      7,
+      7.43,
+      8,
       17.5
     ],
     "PALNADU|RAJUPALEM": [
-      0.01,
+      0.05,
       2,
-      -0.12,
-      8,
+      0.27,
+      9,
       57.8
     ],
     "KURNOOL|KRISHNAGIRI": [
-      0.0,
+      0.08,
       2,
-      -0.05,
-      8,
+      0.29,
+      9,
       3.0
     ],
     "KURNOOL|TUGGALI": [
-      0.35,
-      1,
-      2.03,
-      8,
+      0.44,
+      0,
+      2.2,
+      9,
       3.5
     ],
     "SRI POTTI SRIRAMULU NELLORE|CHEJERLA": [
-      0.48,
+      0.53,
       0,
-      1.62,
-      8,
+      1.67,
+      9,
       60.0
     ],
     "MARKAPURAM|BESTAVARIPETA": [
-      0.53,
+      0.61,
       0,
-      8.86,
-      8,
+      9.22,
+      9,
       null
     ],
     "NTR|IBRAHIMPATNAM": [
-      0.25,
+      0.26,
       1,
-      0.29,
-      8,
+      0.28,
+      9,
       59.9
     ],
     "CHITTOOR|VENKATAGIRI KOTA": [
-      0.19,
+      0.2,
       1,
-      10.16,
-      7,
+      7.64,
+      8,
       null
     ],
     "NANDYAL|NANDIKOTKUR": [
-      0.25,
+      0.33,
       1,
-      1.97,
-      8,
+      1.9,
+      9,
       5.7
     ],
     "KRISHNA|GHANTASALA": [
-      0.26,
+      0.22,
       1,
-      1.59,
-      8,
+      1.41,
+      9,
       89.1
     ],
     "SRI POTTI SRIRAMULU NELLORE|KODAVALUR": [
-      0.1,
+      0.15,
       2,
-      0.9,
-      8,
+      1.02,
+      9,
       68.2
     ],
     "Y.S.R KADAPA|ATLUR": [
-      0.52,
+      0.53,
       0,
-      7.75,
-      8,
+      6.85,
+      9,
       40.2
     ],
     "KURNOOL|HOLAGUNDA": [
-      0.9,
+      0.85,
       0,
-      2.33,
-      8,
+      2.07,
+      9,
       39.5
     ],
     "NTR|VATSAVAI": [
-      0.07,
-      2,
-      0.19,
-      8,
+      0.2,
+      1,
+      0.31,
+      9,
       62.1
     ],
     "EAST GODAVARI|RAJANAGARAM": [
-      0.28,
-      1,
-      2.48,
-      8,
+      0.11,
+      2,
+      1.73,
+      9,
       77.6
     ],
     "WEST GODAVARI|GANAPAVARAM": [
@@ -3797,157 +3895,157 @@
       98.1
     ],
     "KAKINADA|KAKINADA (RURAL)": [
-      0.47,
-      0,
-      0.45,
-      8,
+      0.05,
+      2,
+      0.26,
+      9,
       89.7
     ],
     "EAST GODAVARI|ANAPARTHI": [
-      0.22,
-      1,
-      0.81,
-      8,
+      0.03,
+      2,
+      0.35,
+      9,
       null
     ],
     "ANANTHAPURAMU|ATMAKUR": [
-      0.11,
+      0.13,
       2,
-      0.46,
-      8,
+      0.45,
+      9,
       25.5
     ],
     "KURNOOL|HALAHARVI": [
-      0.17,
+      0.21,
       1,
-      0.59,
-      8,
+      0.61,
+      9,
       29.2
     ],
     "TIRUPATI|VENKATAGIRI": [
-      0.81,
+      0.67,
       0,
-      3.11,
-      8,
+      2.54,
+      9,
       36.7
     ],
     "ANAKAPALLI|SABBAVARAM": [
-      0.01,
+      0.02,
       2,
-      0.13,
-      8,
+      0.23,
+      9,
       15.9
     ],
     "KAKINADA|THALLAREVU": [
-      0.35,
+      0.2,
       1,
-      0.26,
-      7,
+      0.19,
+      8,
       84.8
     ],
     "NANDYAL|PAGIDYALA": [
-      0.29,
-      1,
-      0.84,
-      7,
+      0.52,
+      0,
+      1.11,
+      8,
       13.1
     ],
     "TIRUPATI|OJILI": [
-      0.47,
-      0,
-      1.64,
-      8,
+      0.39,
+      1,
+      1.35,
+      9,
       28.1
     ],
     "CHITTOOR|CHITTOOR_URBAN": [
-      0.01,
+      0.09,
       2,
-      0.35,
-      7,
+      0.77,
+      8,
       null
     ],
     "PARVATHIPURAM MANYAM|PALAKONDA": [
       0.2,
       1,
-      0.64,
-      8,
+      0.65,
+      9,
       0.9
     ],
     "SRI SATHYA SAI|TADIMARRI": [
-      0.4,
-      1,
-      5.01,
-      8,
+      0.5,
+      0,
+      5.44,
+      9,
       22.0
     ],
     "MARKAPURAM|TARLAPADU": [
-      0.11,
-      2,
-      6.78,
-      8,
+      0.15,
+      1,
+      7.46,
+      9,
       null
     ],
     "ANNAMAYYA|CHINNAMANDEM": [
-      0.82,
+      0.8,
       0,
-      17.96,
-      7,
+      15.41,
+      8,
       28.6
     ],
     "WEST GODAVARI|TANUKU": [
-      0.1,
+      0.0,
       2,
-      0.14,
-      8,
+      0.0,
+      9,
       99.7
     ],
     "ANAKAPALLI|ANAKAPALLE": [
       0.0,
       2,
-      0.19,
-      8,
+      0.21,
+      9,
       14.9
     ],
     "ELURU|T NARASAPURAM": [
-      0.03,
+      0.12,
       2,
-      0.33,
-      8,
+      0.67,
+      9,
       null
     ],
     "KRISHNA|GUDIVADA": [
-      0.04,
+      0.13,
       2,
-      0.09,
-      8,
+      0.2,
+      9,
       75.5
     ],
     "ANAKAPALLI|NARSIPATNAM": [
       0.01,
       2,
-      0.11,
-      8,
+      0.1,
+      9,
       32.5
     ],
     "PRAKASAM|CHIMAKURTHI": [
-      0.04,
-      2,
-      0.67,
-      8,
+      0.18,
+      1,
+      1.75,
+      9,
       4.0
     ],
     "BAPATLA|BAPATLA(M)": [
       0.06,
       2,
-      0.23,
-      8,
+      0.21,
+      9,
       null
     ],
     "PRAKASAM|KOTHA PATNAM": [
-      0.09,
+      0.1,
       2,
-      -0.76,
-      8,
+      -0.71,
+      9,
       11.5
     ]
   },

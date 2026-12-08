@@ -1,8 +1,8 @@
 {
   "contractVersion": "1.0.0",
-  "generatedAt": "2026-11-30T12:05:02Z",
+  "generatedAt": "2026-12-08T21:36:55Z",
   "method": "Screening proxy: mandal mean terrain elevation minus mandal mean measured depth; not a surveyed well head or a verified level relative to sea level",
-  "observationPeriod": "2026-10",
+  "observationPeriod": "2026-11",
   "elevationSource": "Terrarium terrain tiles (AWS open data), zonal mean over each mandal, about 150 m a pixel",
   "classificationSource": "CGWB and the State's Dynamic Ground Water Resources assessment, via the INGRES public dashboard",
   "deepWellThresholdM": 20.0,
@@ -10,81 +10,60 @@
   "bands": [
     {
       "band": "at or below sea level",
-      "mandals": 29,
-      "salinity": 11,
-      "salinityPct": 37.9
+      "mandals": 25,
+      "salinity": 10,
+      "salinityPct": 40.0
     },
     {
       "band": "0 to 5 m",
-      "mandals": 53,
-      "salinity": 15,
-      "salinityPct": 28.3
+      "mandals": 52,
+      "salinity": 14,
+      "salinityPct": 26.9
     },
     {
       "band": "5 to 20 m",
-      "mandals": 92,
-      "salinity": 13,
-      "salinityPct": 14.1
+      "mandals": 89,
+      "salinity": 15,
+      "salinityPct": 16.9
     },
     {
       "band": "above 20 m",
-      "mandals": 495,
+      "mandals": 503,
       "salinity": 0,
       "salinityPct": 0.0
     }
   ],
-  "medianHeadSalinityM": 4.0,
-  "medianHeadOtherM": 113.1,
+  "medianHeadSalinityM": 4.3,
+  "medianHeadOtherM": 115.9,
   "salinityUnits": 39,
-  "belowSeaLevel": 29,
+  "belowSeaLevel": 25,
   "setAsideDeepWells": [
     {
       "district": "ELURU",
       "mandal": "DENDULURU",
-      "depthM": 47.5,
-      "headM": -30.6,
+      "depthM": 43.0,
+      "headM": -26.1,
       "category": "safe"
     },
     {
       "district": "KRISHNA",
       "mandal": "MUDINEPALLE",
-      "depthM": 21.2,
-      "headM": -16.0,
+      "depthM": 21.4,
+      "headM": -16.2,
       "category": "salinity"
     },
     {
       "district": "EAST GODAVARI",
       "mandal": "RAJAHMUNDRY RURAL",
-      "depthM": 45.3,
-      "headM": -15.7,
+      "depthM": 44.5,
+      "headM": -14.9,
       "category": "safe"
     },
     {
       "district": "ELURU",
       "mandal": "ELURU",
-      "depthM": 20.4,
-      "headM": -12.5,
-      "category": "safe"
-    },
-    {
-      "district": "KAKINADA",
-      "mandal": "SAMALKOTA",
-      "depthM": 22.5,
-      "headM": -12.1,
-      "category": "safe"
-    },
-    {
-      "district": "ELURU",
-      "mandal": "PEDAPADU",
-      "depthM": 21.9,
-      "headM": -11.4,
-      "category": "safe"
-    },
-    {
-      "district": "WEST GODAVARI",
-      "mandal": "TADEPALLIGUDEM",
-      "depthM": 26.4,
-      "headM": -2.2,
+      "depthM": 20.7,
+      "headM": -12.8,
       "category": "safe"
     }
   ],
@@ -92,81 +71,73 @@
     {
       "district": "ELURU",
       "mandal": "MANDAVALLI",
-      "depthM": 19.9,
+      "depthM": 19.3,
       "groundM": 5.6,
-      "headM": -14.3,
+      "headM": -13.7,
       "category": "salinity"
     },
     {
       "district": "KRISHNA",
       "mandal": "GUDLAVALLERU",
-      "depthM": 17.9,
+      "depthM": 17.1,
       "groundM": 7.2,
-      "headM": -10.7,
-      "category": "salinity"
-    },
-    {
-      "district": "WEST GODAVARI",
-      "mandal": "PODURU",
-      "depthM": 18.4,
-      "groundM": 10.1,
-      "headM": -8.3,
-      "category": "salinity"
-    },
-    {
-      "district": "KRISHNA",
-      "mandal": "PEDANA",
-      "depthM": 14.0,
-      "groundM": 6.1,
-      "headM": -7.9,
+      "headM": -9.9,
       "category": "salinity"
     },
     {
       "district": "KRISHNA",
       "mandal": "NANDIVADA",
-      "depthM": 12.9,
+      "depthM": 13.1,
       "groundM": 5.3,
+      "headM": -7.8,
+      "category": "salinity"
+    },
+    {
+      "district": "KRISHNA",
+      "mandal": "PEDANA",
+      "depthM": 13.9,
+      "groundM": 6.1,
+      "headM": -7.8,
+      "category": "salinity"
+    },
+    {
+      "district": "WEST GODAVARI",
+      "mandal": "PODURU",
+      "depthM": 17.7,
+      "groundM": 10.1,
       "headM": -7.6,
       "category": "salinity"
     },
     {
       "district": "WEST GODAVARI",
       "mandal": "PALACOLE",
-      "depthM": 16.7,
+      "depthM": 15.0,
       "groundM": 9.9,
-      "headM": -6.8,
-      "category": "salinity"
-    },
-    {
-      "district": "KRISHNA",
-      "mandal": "KODURU",
-      "depthM": 8.3,
-      "groundM": 4.7,
-      "headM": -3.6,
+      "headM": -5.1,
       "category": "salinity"
     },
     {
       "district": "WEST GODAVARI",
       "mandal": "BHIMAVARAM",
-      "depthM": 9.5,
+      "depthM": 9.2,
       "groundM": 6.6,
-      "headM": -2.9,
+      "headM": -2.6,
+      "category": "salinity"
+    },
+    {
+      "district": "KRISHNA",
+      "mandal": "KODURU",
+      "depthM": 7.0,
+      "groundM": 4.7,
+      "headM": -2.3,
       "category": "salinity"
     },
     {
       "district": "KRISHNA",
       "mandal": "NAGAYALANKA",
-      "depthM": 6.2,
+      "depthM": 5.7,
       "groundM": 4.0,
-      "headM": -2.2,
-      "category": "salinity"
-    },
-    {
-      "district": "ELURU",
-      "mandal": "NIDAMARRU",
-      "depthM": 7.5,
-      "groundM": 7.4,
-      "headM": -0.1,
+      "headM": -1.7,
       "category": "salinity"
     }
   ],
@@ -174,78 +145,78 @@
     {
       "district": "KRISHNA",
       "mandal": "PAMARRU",
-      "depthM": 17.4,
+      "depthM": 16.4,
       "groundM": 7.9,
       "groundP10M": 6.0,
       "reliefM": 12.0,
-      "headM": -9.5,
-      "headP10M": -11.4,
+      "headM": -8.5,
+      "headP10M": -10.4,
+      "category": "safe"
+    },
+    {
+      "district": "KAKINADA",
+      "mandal": "SAMALKOTA",
+      "depthM": 17.5,
+      "groundM": 10.4,
+      "groundP10M": 4.0,
+      "reliefM": 68.0,
+      "headM": -7.1,
+      "headP10M": -13.5,
+      "category": "safe"
+    },
+    {
+      "district": "ELURU",
+      "mandal": "PEDAPADU",
+      "depthM": 16.4,
+      "groundM": 10.5,
+      "groundP10M": 4.0,
+      "reliefM": 46.0,
+      "headM": -5.9,
+      "headP10M": -12.4,
       "category": "safe"
     },
     {
       "district": "SRI POTTI SRIRAMULU NELLORE",
       "mandal": "MANUBOLU",
-      "depthM": 19.0,
+      "depthM": 18.0,
       "groundM": 12.8,
       "groundP10M": 4.0,
       "reliefM": 80.0,
-      "headM": -6.2,
-      "headP10M": -15.0,
-      "category": "safe"
-    },
-    {
-      "district": "KAKINADA",
-      "mandal": "KAKINADA (URBAN)",
-      "depthM": 11.6,
-      "groundM": 5.6,
-      "groundP10M": 3.0,
-      "reliefM": 20.0,
-      "headM": -6.0,
-      "headP10M": -8.6,
-      "category": "safe"
-    },
-    {
-      "district": "KRISHNA",
-      "mandal": "VUYYURU",
-      "depthM": 17.2,
-      "groundM": 11.5,
-      "groundP10M": 10.0,
-      "reliefM": 10.0,
-      "headM": -5.7,
-      "headP10M": -7.2,
+      "headM": -5.2,
+      "headP10M": -14.0,
       "category": "safe"
     },
     {
       "district": "TIRUPATI",
       "mandal": "TADA",
-      "depthM": 4.2,
+      "depthM": 2.6,
       "groundM": -0.7,
       "groundP10M": -7.3,
       "reliefM": 120.0,
-      "headM": -4.9,
-      "headP10M": -11.5,
+      "headM": -3.3,
+      "headP10M": -9.9,
       "category": "safe"
     },
     {
       "district": "KRISHNA",
       "mandal": "GHANTASALA",
-      "depthM": 11.9,
+      "depthM": 10.9,
       "groundM": 7.7,
       "groundP10M": 6.0,
       "reliefM": 17.0,
-      "headM": -4.2,
-      "headP10M": -5.9,
+      "headM": -3.2,
+      "headP10M": -4.9,
       "category": "safe"
     },
     {
-      "district": "ELURU",
-      "mandal": "BHIMADOLE",
-      "depthM": 12.9,
-      "groundM": 9.7,
-      "groundP10M": 4.0,
-      "reliefM": 55.0,
-      "headM": -3.2,
-      "headP10M": -8.9,
+      "district": "KAKINADA",
+      "mandal": "KAKINADA (URBAN)",
+      "depthM": 8.7,
+      "groundM": 5.6,
+      "groundP10M": 3.0,
+      "reliefM": 20.0,
+      "headM": -3.1,
+      "headP10M": -5.7,
       "category": "safe"
     },
     {
@@ -260,47 +231,47 @@
       "category": "safe"
     },
     {
-      "district": "KRISHNA",
-      "mandal": "PEDAPARUPUDI",
-      "depthM": 11.0,
-      "groundM": 8.5,
-      "groundP10M": 7.0,
-      "reliefM": 11.0,
-      "headM": -2.5,
-      "headP10M": -4.0,
-      "category": "safe"
-    },
-    {
       "district": "SRI POTTI SRIRAMULU NELLORE",
       "mandal": "VIDAVALUR",
-      "depthM": 8.6,
+      "depthM": 8.9,
       "groundM": 6.5,
       "groundP10M": 3.0,
       "reliefM": 74.0,
-      "headM": -2.1,
-      "headP10M": -5.6,
+      "headM": -2.4,
+      "headP10M": -5.9,
       "category": "safe"
     },
     {
-      "district": "EAST GODAVARI",
-      "mandal": "NIDADAVOLE",
-      "depthM": 19.6,
-      "groundM": 18.2,
-      "groundP10M": 13.0,
-      "reliefM": 114.0,
-      "headM": -1.4,
-      "headP10M": -6.6,
+      "district": "KRISHNA",
+      "mandal": "PEDAPARUPUDI",
+      "depthM": 10.8,
+      "groundM": 8.5,
+      "groundP10M": 7.0,
+      "reliefM": 11.0,
+      "headM": -2.2,
+      "headP10M": -3.8,
       "category": "safe"
     },
     {
-      "district": "TIRUPATI",
-      "mandal": "SULLURPETA",
-      "depthM": 7.0,
-      "groundM": 5.8,
-      "groundP10M": -1.0,
-      "reliefM": 382.0,
-      "headM": -1.2,
-      "headP10M": -8.0,
+      "district": "KRISHNA",
+      "mandal": "VUYYURU",
+      "depthM": 13.4,
+      "groundM": 11.5,
+      "groundP10M": 10.0,
+      "reliefM": 10.0,
+      "headM": -1.9,
+      "headP10M": -3.4,
+      "category": "safe"
+    },
+    {
+      "district": "KRISHNA",
+      "mandal": "KANKIPADU",
+      "depthM": 15.5,
+      "groundM": 14.2,
+      "groundP10M": 12.0,
+      "reliefM": 14.0,
+      "headM": -1.3,
+      "headP10M": -3.5,
       "category": "safe"
     }
   ],

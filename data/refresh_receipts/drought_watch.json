@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-11-23T11:28:03+00:00",
- "asOf": "2026-11-21",
+ "generatedAt": "2026-12-08T21:42:31+00:00",
+ "asOf": "2026-12-07",
  "state": {
-  "severe": 23,
-  "moderate|severe": 13,
-  "moderate": 202,
-  "normal|moderate": 33,
-  "normal": 252,
-  "noTrigger": 108,
+  "severe": 31,
+  "moderate|severe": 15,
+  "moderate": 220,
+  "normal|moderate": 39,
+  "normal": 265,
+  "noTrigger": 61,
   "insufficient": 39
  },
- "weeks": 24,
- "vciWeeks": 24,
+ "weeks": 27,
+ "vciWeeks": 26,
  "pasm": 631,
- "gwdi": 591,
+ "gwdi": 589,
  "spi": 670,
  "reservoirs": 97
 }
