@@ -3,7 +3,8 @@
 GEC compares pre-monsoon with post-monsoon. The open season is read at its
 latest month before November, so the card places that month against the same
 month in every past season and shows what the remaining stretch has done --
-without putting a number on November.
+without putting a number on November. Once November has been read, the window
+is closed and the card says where the season ended.
 
 It also has to get its axis the right way round: changeM is depth below ground,
 so a positive change means the table FELL. The first version labelled the ends
@@ -74,11 +75,16 @@ def test_the_axis_labels_match_the_sign_convention():
     assert "table deeper than May" in page[right:right + 200]
 
 
-def test_november_is_never_given_a_number_for_this_season(watch):
+def test_november_is_never_given_a_number_before_it_is_read(watch):
     page = read()
     for phrase in ("will rise", "will fall", "expected", "projected to", "forecast for November"):
         assert phrase not in page
     assert "nothing here is projected into it" in page.lower() or "projected into it" in page
-    # And the data must not carry a November value for the open season.
+    # The open season carries a November value only once November's readings are in; the card
+    # then reads the closed window (Dec 2026: the 2026 season ended 0.62 m higher than May).
     now = next(r for r in seasons(watch) if r["current"])
-    assert now["nov"] is None, "the season has closed; the card should now read the official window"
+    if now["nov"] is not None:
+        latest = watch["season"]["latestMonth"]
+        assert (int(latest[:4]), int(latest[5:7])) >= (watch["season"]["year"], 11), \
+            "a November value before November has been read is a projection"
+        assert 'data-testid="window-closed"' in page

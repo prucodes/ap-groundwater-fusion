@@ -103,6 +103,8 @@ def test_specific_yield_stays_inside_what_an_aquifer_can_hold(watch):
 
 def test_the_aquifer_split_reports_both_readings(watch):
     for row in watch["recharge"]["byAquifer"]:
-        assert row["medianShortfallM"] > 0
+        # Metres, with either sign: read at November 2026, one aquifer's median mandal ended
+        # 0.13 m better than its usual May-to-November change.
+        assert isinstance(row["medianShortfallM"], (int, float)) and math.isfinite(row["medianShortfallM"])
         assert row["medianSpecificYield"] > 0
         assert "shortfallMm3" in row
