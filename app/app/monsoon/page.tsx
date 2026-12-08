@@ -46,6 +46,12 @@ function monthName(period: string) {
   return `${MONTHS[Number(period.slice(5, 7))]} ${period.slice(0, 4)}`;
 }
 
+/** "Jun–Sep" from the rain's month span "06-09"; "Jun" alone while a season has one month of rain. */
+function rainSpan(months: string, joiner = "–") {
+  const first = Number(months.slice(0, 2)), last = Number(months.slice(3));
+  return first === last ? MONTHS[first] : `${MONTHS[first]}${joiner}${MONTHS[last]}`;
+}
+
 /** Names arrive from the source already presentable ("Y.S.R Kadapa", "NTR");
  *  only the all-capitals ones need casing, and title-casing the rest turns
  *  "Y.S.R" into "Y.s.r". */
@@ -78,12 +84,17 @@ export default function MonsoonPage() {
   const priorHigh = priorFalling.length ? Math.max(...priorFalling) : null;
   const worst = w.mandals.filter((m) => m.status !== "normal").slice(0, 25);
   const maxFalling = Math.max(...w.seasons.map((s) => s.fallingPct));
+  // From January until the next season opens, the season read is the one that closed and the
+  // newest readings belong to the next one.
+  const newest = w.season.newestReading ?? w.season.latestMonth;
+  const closed = newest > w.season.latestMonth;
+  const awaits = w.season.nextSeasonAwaitsRain;
 
   return (
     <div className={`pageWrap ${styles.page}`}>
       <HeaderHero
         title={enso?.state === "el_nino" ? "Monsoon Watch · El Niño" : "Monsoon Watch"}
-        brief={brief("/monsoon", <>{rain ? <>{MONTHS[Number(rain.months.slice(0, 2))]}–{MONTHS[Number(rain.months.slice(3))]} {w.season.year} rain was <b>{formatNumber(Math.abs(rain.anomalyPct))}% {rain.anomalyPct < 0 ? "below" : "above"} normal</b>{rain.rankDriest === 1 ? `, the driest of ${rain.ofYears} years` : ""}; </> : null}{formatNumber(r.fallingPct)}% of mandal series sit lower than in May.</>)}
+        brief={brief("/monsoon", <>{rain ? <>{rainSpan(rain.months)} {w.season.year} rain was <b>{formatNumber(Math.abs(rain.anomalyPct))}% {rain.anomalyPct < 0 ? "below" : "above"} normal</b>{rain.rankDriest === 1 ? `, the driest of ${rain.ofYears} years` : ""}; </> : null}{formatNumber(r.fallingPct)}% of mandal series sit lower than in May.</>)}
         showChips={false}
         variant="compact"
       />
@@ -109,12 +120,19 @@ export default function MonsoonPage() {
         <div className="cardHead">
           <div className="cardTitle">
             <span className="titleIcon"><IconActivity /></span>
-            This season so far
+            {closed ? `The ${w.season.year} season, closed` : "This season so far"}
           </div>
           <span className="cardSub">
             {monthName(w.season.preMonsoonMonth)} → {monthName(w.season.latestMonth)} · {r.mandals} source series
           </span>
         </div>
+        {closed ? (
+          <p className="cardNote" data-testid="season-closed">
+            {awaits
+              ? <>June {awaits.slice(0, 4)}&rsquo;s readings are in. The {awaits.slice(0, 4)} season opens here once June&rsquo;s satellite rain is published, about three weeks after the month ends.</>
+              : <>The {newest.slice(0, 4)} season opens here with June&rsquo;s readings; the newest so far are for {monthName(newest)}.</>}
+          </p>
+        ) : null}
         {/* Four lines first: the ground, the State's wells, the rain and the reservoirs.
             Every other season figure is in the fold beneath, with how each is measured. */}
         <div className="overviewHeadlines monsoonLead evidenceStrip">
@@ -143,7 +161,7 @@ export default function MonsoonPage() {
           </div>
           {rain ? (
             <div className="headlineCard headlineStatic">
-              <span className="headlineKicker"><IconCloudRain /> Rain, {MONTHS[Number(rain.months.slice(0, 2))]} to {MONTHS[Number(rain.months.slice(3))]}</span>
+              <span className="headlineKicker"><IconCloudRain /> Rain, {rainSpan(rain.months, " to ")}</span>
               <strong>{formatNumber(rain.anomalyPct)}%<small>against normal{rain.rankDriest === 1 ? `, driest of ${rain.ofYears} years` : ""}</small></strong>
               <span className="headlineText">
                 {rain.product.split(" monthly")[0]}.
@@ -195,8 +213,7 @@ export default function MonsoonPage() {
             ) : null}
             {rain ? (
               <div className="monsoonStat">
-                <span>Satellite rain, {monthName(`${w.season.year}-${rain.months.slice(0, 2)}`).slice(0, 3)}–
-                  {MONTHS[Number(rain.months.slice(3))]}</span>
+                <span>Satellite rain, {rainSpan(rain.months)}</span>
                 <strong>{formatNumber(rain.anomalyPct)}%</strong>
                 <em>
                   {rain.product.split(" monthly")[0]} · {formatNumber(rain.mm)} mm against {formatNumber(rain.normalMm)} normal · {rain.rankDriest}
