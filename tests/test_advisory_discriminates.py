@@ -60,7 +60,10 @@ def test_a_stress_indicator_is_too_common_to_escalate_on_its_own(records):
         for r in records
         if r["assessment"]["monitoringStatus"] == "stress"
     }
-    assert with_stress == districts, "every district holds a stressed mandal"
+    # A rule that escalates on "any stressed mandal" would still put almost every district in
+    # the top tier. That was all 28 until November 2026's readings, when Konaseema had none;
+    # 27 of 28 is the same saturation.
+    assert len(with_stress) >= 0.9 * len(districts), "a stressed mandal is in almost every district"
 
 
 def test_the_tier_rule_is_written_against_statewide_figures_not_fixed_metres():
