@@ -348,330 +348,330 @@
       "firstYear": 1948,
       "lastYear": 2025,
       "warmestYear": 2024,
-      "warmestAnomalyC": 0.899,
+      "warmestAnomalyC": 0.879,
       "series": [
         {
           "year": 1948,
-          "anomalyC": 0.099
+          "anomalyC": 0.048
         },
         {
           "year": 1949,
-          "anomalyC": -0.264
+          "anomalyC": -0.317
         },
         {
           "year": 1950,
-          "anomalyC": -0.199
+          "anomalyC": -0.245
         },
         {
           "year": 1951,
-          "anomalyC": -0.069
+          "anomalyC": -0.115
         },
         {
           "year": 1952,
-          "anomalyC": 0.097
+          "anomalyC": 0.035
         },
         {
           "year": 1953,
-          "anomalyC": 0.088
+          "anomalyC": 0.025
         },
         {
           "year": 1954,
-          "anomalyC": -0.078
+          "anomalyC": -0.133
         },
         {
           "year": 1955,
-          "anomalyC": -0.307
+          "anomalyC": -0.363
         },
         {
           "year": 1956,
-          "anomalyC": -0.439
+          "anomalyC": -0.501
         },
         {
           "year": 1957,
-          "anomalyC": -0.033
+          "anomalyC": -0.093
         },
         {
           "year": 1958,
-          "anomalyC": 0.096
+          "anomalyC": 0.052
         },
         {
           "year": 1959,
-          "anomalyC": 0.099
+          "anomalyC": 0.058
         },
         {
           "year": 1960,
-          "anomalyC": 0.136
+          "anomalyC": 0.093
         },
         {
           "year": 1961,
-          "anomalyC": -0.236
+          "anomalyC": -0.255
         },
         {
           "year": 1962,
-          "anomalyC": -0.394
+          "anomalyC": -0.458
         },
         {
           "year": 1963,
-          "anomalyC": -0.262
+          "anomalyC": -0.284
         },
         {
           "year": 1964,
-          "anomalyC": 0.005
+          "anomalyC": -0.03
         },
         {
           "year": 1965,
-          "anomalyC": -0.05
-        },
-        {
-          "year": 1966,
-          "anomalyC": 0.253
-        },
-        {
-          "year": 1967,
-          "anomalyC": -0.098
-        },
-        {
-          "year": 1968,
-          "anomalyC": -0.099
-        },
-        {
-          "year": 1969,
-          "anomalyC": 0.204
-        },
-        {
-          "year": 1970,
-          "anomalyC": -0.048
-        },
-        {
-          "year": 1971,
-          "anomalyC": -0.364
-        },
-        {
-          "year": 1972,
-          "anomalyC": 0.192
-        },
-        {
-          "year": 1973,
-          "anomalyC": 0.216
-        },
-        {
-          "year": 1974,
-          "anomalyC": -0.183
-        },
-        {
-          "year": 1975,
-          "anomalyC": -0.322
-        },
-        {
-          "year": 1976,
           "anomalyC": -0.077
         },
         {
+          "year": 1966,
+          "anomalyC": 0.219
+        },
+        {
+          "year": 1967,
+          "anomalyC": -0.133
+        },
+        {
+          "year": 1968,
+          "anomalyC": -0.135
+        },
+        {
+          "year": 1969,
+          "anomalyC": 0.169
+        },
+        {
+          "year": 1970,
+          "anomalyC": -0.08
+        },
+        {
+          "year": 1971,
+          "anomalyC": -0.389
+        },
+        {
+          "year": 1972,
+          "anomalyC": 0.171
+        },
+        {
+          "year": 1973,
+          "anomalyC": 0.206
+        },
+        {
+          "year": 1974,
+          "anomalyC": -0.191
+        },
+        {
+          "year": 1975,
+          "anomalyC": -0.325
+        },
+        {
+          "year": 1976,
+          "anomalyC": -0.072
+        },
+        {
           "year": 1977,
-          "anomalyC": 0.033
+          "anomalyC": 0.051
         },
         {
           "year": 1978,
-          "anomalyC": -0.184
+          "anomalyC": -0.163
         },
         {
           "year": 1979,
-          "anomalyC": 0.211
+          "anomalyC": 0.234
         },
         {
           "year": 1980,
-          "anomalyC": 0.215
+          "anomalyC": 0.25
         },
         {
           "year": 1981,
-          "anomalyC": -0.07
+          "anomalyC": -0.028
         },
         {
           "year": 1982,
-          "anomalyC": 0.109
+          "anomalyC": 0.149
         },
         {
           "year": 1983,
-          "anomalyC": 0.193
+          "anomalyC": 0.234
         },
         {
           "year": 1984,
-          "anomalyC": 0.001
+          "anomalyC": 0.04
         },
         {
           "year": 1985,
-          "anomalyC": 0.094
+          "anomalyC": 0.134
         },
         {
           "year": 1986,
-          "anomalyC": 0.248
+          "anomalyC": 0.277
         },
         {
           "year": 1987,
-          "anomalyC": 0.328
+          "anomalyC": 0.348
         },
         {
           "year": 1988,
-          "anomalyC": 0.276
+          "anomalyC": 0.293
         },
         {
           "year": 1989,
-          "anomalyC": -0.092
+          "anomalyC": -0.073
         },
         {
           "year": 1990,
-          "anomalyC": -0.101
+          "anomalyC": -0.082
         },
         {
           "year": 1991,
-          "anomalyC": 0.101
+          "anomalyC": 0.12
         },
         {
           "year": 1992,
-          "anomalyC": 0.008
+          "anomalyC": 0.027
         },
         {
           "year": 1993,
-          "anomalyC": 0.075
+          "anomalyC": 0.094
         },
         {
           "year": 1994,
-          "anomalyC": -0.076
+          "anomalyC": -0.057
         },
         {
           "year": 1995,
-          "anomalyC": 0.15
+          "anomalyC": 0.169
         },
         {
           "year": 1996,
-          "anomalyC": 0.071
+          "anomalyC": 0.092
         },
         {
           "year": 1997,
-          "anomalyC": 0.281
+          "anomalyC": 0.299
         },
         {
           "year": 1998,
-          "anomalyC": 0.596
+          "anomalyC": 0.624
         },
         {
           "year": 1999,
-          "anomalyC": 0.089
+          "anomalyC": 0.125
         },
         {
           "year": 2000,
-          "anomalyC": 0.103
+          "anomalyC": 0.133
         },
         {
           "year": 2001,
-          "anomalyC": 0.366
+          "anomalyC": 0.4
         },
         {
           "year": 2002,
-          "anomalyC": 0.501
+          "anomalyC": 0.544
         },
         {
           "year": 2003,
-          "anomalyC": 0.617
+          "anomalyC": 0.657
         },
         {
           "year": 2004,
-          "anomalyC": 0.183
+          "anomalyC": 0.224
         },
         {
           "year": 2005,
-          "anomalyC": 0.351
+          "anomalyC": 0.393
         },
         {
           "year": 2006,
-          "anomalyC": 0.303
+          "anomalyC": 0.333
         },
         {
           "year": 2007,
-          "anomalyC": 0.273
+          "anomalyC": 0.286
         },
         {
           "year": 2008,
-          "anomalyC": 0.213
+          "anomalyC": 0.219
         },
         {
           "year": 2009,
-          "anomalyC": 0.633
+          "anomalyC": 0.635
         },
         {
           "year": 2010,
-          "anomalyC": 0.542
+          "anomalyC": 0.548
         },
         {
           "year": 2011,
-          "anomalyC": 0.258
+          "anomalyC": 0.261
         },
         {
           "year": 2012,
-          "anomalyC": 0.532
+          "anomalyC": 0.542
         },
         {
           "year": 2013,
-          "anomalyC": 0.34
+          "anomalyC": 0.347
         },
         {
           "year": 2014,
-          "anomalyC": 0.35
+          "anomalyC": 0.355
         },
         {
           "year": 2015,
-          "anomalyC": 0.671
+          "anomalyC": 0.67
         },
         {
           "year": 2016,
-          "anomalyC": 0.804
+          "anomalyC": 0.808
         },
         {
           "year": 2017,
-          "anomalyC": 0.707
+          "anomalyC": 0.713
         },
         {
           "year": 2018,
-          "anomalyC": 0.532
+          "anomalyC": 0.538
         },
         {
           "year": 2019,
-          "anomalyC": 0.766
+          "anomalyC": 0.768
         },
         {
           "year": 2020,
-          "anomalyC": 0.573
+          "anomalyC": 0.561
         },
         {
           "year": 2021,
-          "anomalyC": 0.447
+          "anomalyC": 0.418
         },
         {
           "year": 2022,
-          "anomalyC": 0.463
+          "anomalyC": 0.42
         },
         {
           "year": 2023,
-          "anomalyC": 0.664
+          "anomalyC": 0.643
         },
         {
           "year": 2024,
-          "anomalyC": 0.899
+          "anomalyC": 0.879
         },
         {
           "year": 2025,
-          "anomalyC": 0.555
+          "anomalyC": 0.54
         }
       ],
       "enso": {
         "elNinoYears": 14,
         "laNinaYears": 14,
         "elNinoAnomalyC": 0.09,
-        "laNinaAnomalyC": -0.04,
-        "differenceC": 0.13,
-        "pValue": 0.055,
-        "trendRSquared": 0.609,
-        "trendCPerDecade": 0.105
+        "laNinaAnomalyC": -0.05,
+        "differenceC": 0.14,
+        "pValue": 0.045,
+        "trendRSquared": 0.654,
+        "trendCPerDecade": 0.113
       }
     }
   },
@@ -683,7 +683,7 @@
     "bothWarming": true,
     "bothHotterInElNino": true,
     "trendRangeCPerDecade": [
-      0.105,
+      0.113,
       0.285
     ]
   },
