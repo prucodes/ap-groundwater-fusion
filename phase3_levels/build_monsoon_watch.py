@@ -341,6 +341,24 @@ def score_recharge(levels, meta, year, target_mm):
     return table
 
 
+def season_of(columns):
+    """The season to report, as (year, month it is read at).
+
+    A season opens with its May reading and runs to December; it is read at its
+    newest month after May. Readings from January to May belong to no season
+    yet, so until the next season has a month past May the one that closed is
+    reported, read at its last month. Taking the newest month as the season
+    instead, January 2027 would ask for a May 2027 reading that cannot exist.
+    """
+    columns = set(columns)
+    newest = int(max(columns)[:4])
+    for year in (newest, newest - 1):
+        read = [month for month in range(PRE_MONSOON_MONTH + 1, 13) if f"{year}-{month:02d}" in columns]
+        if f"{year}-{PRE_MONSOON_MONTH:02d}" in columns and read:
+            return year, read[-1]
+    raise SystemExit(f"no season with a May reading and a month after it by {max(columns)}; nothing to compare")
+
+
 def season_trajectory(levels, keys, year, target_mm):
     """Each season's path from May, on one fixed set of mandals.
 
@@ -416,8 +434,9 @@ def build():
         frame.drop_duplicates("mkey")[["mandal_uuid", "district", "mandal"]], geo)
 
     levels = frame.pivot_table(index="mkey", columns="date", values="level_mbgl", aggfunc="last")
-    latest_month = sorted(levels.columns)[-1]
-    year, target_mm = int(latest_month[:4]), int(latest_month[5:7])
+    newest = sorted(levels.columns)[-1]
+    year, target_mm = season_of(levels.columns)
+    latest_month = f"{year}-{target_mm:02d}"
     meta = frame.drop_duplicates("mkey").set_index("mkey")[
         ["district", "mandal", "aquifer_type", "specific_yield"]]
     table = score_recharge(levels, meta, year, target_mm)
@@ -534,8 +553,10 @@ def build():
         "contractVersion": CONTRACT_VERSION,
         "generatedAt": utc_now(),
         "season": {
+            # latestMonth is the month the season is read at; from January until June the
+            # newest reading is later, and belongs to the next season.
             "year": year, "preMonsoonMonth": pre, "latestMonth": latest_month,
-            "monthsElapsed": target_mm - PRE_MONSOON_MONTH,
+            "monthsElapsed": target_mm - PRE_MONSOON_MONTH, "newestReading": newest,
         },
         "enso": enso_context(oni),
         "recharge": {

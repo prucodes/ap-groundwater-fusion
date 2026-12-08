@@ -27,10 +27,13 @@ def test_the_monsoon_watch_reads_the_rain_it_has_when_groundwater_runs_ahead(tmp
     payload = watch.build()
     rain = payload["rainfall"]
     assert rain is not None, "the rainfall section must not vanish while a month's rain is unpublished"
-    assert payload["season"]["latestMonth"] == latest
+    season = payload["season"]
+    assert season["newestReading"] == latest
     # To the month before the groundwater, within the season: once November is read, the month
-    # behind is October, which the south-west monsoon total does not include.
-    assert int(rain["months"][-2:]) == min(int(latest[5:7]) - 1, watch.SW_MONSOON[-1]), \
+    # behind is October, which the south-west monsoon total does not include; from January the
+    # season read is the one that closed, and all of its rain is in.
+    behind = int(latest[5:7]) - 1 if int(latest[:4]) == season["year"] else 12
+    assert int(rain["months"][-2:]) == min(behind, watch.SW_MONSOON[-1]), \
         "rain should run to the month before the groundwater"
     # Only a monsoon month can be missing; October's rain is not part of the season total.
     assert rain["notYetPublished"] == ([latest] if int(latest[5:7]) in watch.SW_MONSOON else [])
