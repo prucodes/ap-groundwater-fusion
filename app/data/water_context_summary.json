@@ -1,6 +1,6 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-12-12T18:45:25+00:00",
+ "generatedAt": "2026-12-13T18:14:53+00:00",
  "authorizationStatus": "research_pending",
  "rain": {
   "start": "2026-06-01",
@@ -225,33 +225,33 @@
   }
  },
  "soil": {
-  "asOf": "2026-12-11",
-  "ageDays": 2,
-  "weekAgo": "2026-12-04",
+  "asOf": "2026-12-12",
+  "ageDays": 1,
+  "weekAgo": "2026-12-05",
   "depthCm": 30,
   "firstYear": 2014,
   "lastYear": 2025,
   "url": "https://apwrims.ap.gov.in/mis/soilmoisture",
   "mandals": 686,
-  "medianPct": 45.1,
-  "belowOwnMedian": 443,
+  "medianPct": 43.6,
+  "belowOwnMedian": 450,
   "withBaseline": 667,
-  "driestOnRecord": 67
+  "driestOnRecord": 80
  },
  "reservoirs": {
-  "asOf": "2026-12-12T12:20+05:30",
+  "asOf": "2026-12-13T21:03+05:30",
   "staleCount": 2,
   "url": "https://apwrims.ap.gov.in/mis/reservoir",
   "count": 120,
   "capacityTmc": 1323.99,
-  "storageTmc": 579.715,
-  "storagePct": 43.8,
+  "storageTmc": 578.408,
+  "storagePct": 43.7,
   "lastYearPct": 67.3,
   "byBasin": [
    {
     "basin": "KRISHNA",
     "capacityTmc": 749.345,
-    "storagePct": 35.1,
+    "storagePct": 35.0,
     "lastYearPct": 72.4
    },
    {
@@ -286,9 +286,9 @@
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 35.9,
+    "medianPct": 34.6,
     "withBaseline": 11,
-    "belowOwnMedian": 3,
+    "belowOwnMedian": 4,
     "driestOnRecord": 0
    },
    "reservoirs": {
@@ -310,15 +310,15 @@
    },
    "soil": {
     "mandals": 24,
-    "medianPct": 62.1,
+    "medianPct": 60.3,
     "withBaseline": 24,
-    "belowOwnMedian": 8,
+    "belowOwnMedian": 10,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 5,
     "capacityTmc": 5.476,
-    "storageTmc": 4.922,
+    "storageTmc": 4.925,
     "storagePct": 89.9,
     "lastYearPct": 74.1
    }
@@ -334,16 +334,16 @@
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 3.1,
+    "medianPct": 2.9,
     "withBaseline": 31,
     "belowOwnMedian": 31,
-    "driestOnRecord": 11
+    "driestOnRecord": 13
    },
    "reservoirs": {
     "count": 9,
     "capacityTmc": 16.631,
-    "storageTmc": 8.325,
-    "storagePct": 50.1,
+    "storageTmc": 8.366,
+    "storagePct": 50.3,
     "lastYearPct": 92.5
    }
   },
@@ -358,7 +358,7 @@
    },
    "soil": {
     "mandals": 25,
-    "medianPct": 38.0,
+    "medianPct": 37.0,
     "withBaseline": 25,
     "belowOwnMedian": 25,
     "driestOnRecord": 0
@@ -366,7 +366,7 @@
    "reservoirs": {
     "count": 6,
     "capacityTmc": 8.759,
-    "storageTmc": 3.498,
+    "storageTmc": 3.497,
     "storagePct": 39.9,
     "lastYearPct": 68.3
    }
@@ -382,9 +382,9 @@
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 82.4,
+    "medianPct": 81.9,
     "withBaseline": 20,
-    "belowOwnMedian": 9,
+    "belowOwnMedian": 10,
     "driestOnRecord": 0
    }
   },
@@ -399,10 +399,10 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 37.6,
+    "medianPct": 36.3,
     "withBaseline": 27,
     "belowOwnMedian": 27,
-    "driestOnRecord": 4
+    "driestOnRecord": 10
    },
    "reservoirs": {
     "count": 2,
@@ -423,9 +423,9 @@
    },
    "soil": {
     "mandals": 22,
-    "medianPct": 56.0,
+    "medianPct": 54.7,
     "withBaseline": 22,
-    "belowOwnMedian": 6,
+    "belowOwnMedian": 7,
     "driestOnRecord": 0
    },
    "reservoirs": {
@@ -447,7 +447,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 55.9,
+    "medianPct": 55.0,
     "withBaseline": 27,
     "belowOwnMedian": 4,
     "driestOnRecord": 0
@@ -455,8 +455,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 7.97,
-    "storageTmc": 5.697,
-    "storagePct": 71.5,
+    "storageTmc": 5.686,
+    "storagePct": 71.3,
     "lastYearPct": 65.8
    }
   },
@@ -471,7 +471,7 @@
    },
    "soil": {
     "mandals": 18,
-    "medianPct": 80.5,
+    "medianPct": 79.6,
     "withBaseline": 16,
     "belowOwnMedian": 1,
     "driestOnRecord": 0
@@ -488,7 +488,7 @@
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 59.6,
+    "medianPct": 58.2,
     "withBaseline": 21,
     "belowOwnMedian": 3,
     "driestOnRecord": 0
@@ -496,8 +496,8 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 24.768,
-    "storageTmc": 22.733,
-    "storagePct": 91.8,
+    "storageTmc": 22.693,
+    "storagePct": 91.6,
     "lastYearPct": 92.6
    }
   },
@@ -512,7 +512,7 @@
    },
    "soil": {
     "mandals": 19,
-    "medianPct": 73.8,
+    "medianPct": 72.6,
     "withBaseline": 19,
     "belowOwnMedian": 18,
     "driestOnRecord": 0
@@ -536,7 +536,7 @@
    },
    "soil": {
     "mandals": 26,
-    "medianPct": 68.9,
+    "medianPct": 67.5,
     "withBaseline": 25,
     "belowOwnMedian": 9,
     "driestOnRecord": 0
@@ -553,16 +553,16 @@
    },
    "soil": {
     "mandals": 27,
-    "medianPct": 4.9,
+    "medianPct": 4.7,
     "withBaseline": 25,
     "belowOwnMedian": 25,
-    "driestOnRecord": 5
+    "driestOnRecord": 6
    },
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.025,
-    "storageTmc": 3.82,
-    "storagePct": 54.4,
+    "storageTmc": 3.809,
+    "storagePct": 54.2,
     "lastYearPct": 81.4
    }
   },
@@ -577,7 +577,7 @@
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 21.1,
+    "medianPct": 20.3,
     "withBaseline": 21,
     "belowOwnMedian": 21,
     "driestOnRecord": 3
@@ -585,8 +585,8 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 58.893,
-    "storageTmc": 7.283,
-    "storagePct": 12.4,
+    "storageTmc": 7.26,
+    "storagePct": 12.3,
     "lastYearPct": 6.0
    }
   },
@@ -601,7 +601,7 @@
    },
    "soil": {
     "mandals": 17,
-    "medianPct": 28.8,
+    "medianPct": 27.4,
     "withBaseline": 16,
     "belowOwnMedian": 4,
     "driestOnRecord": 0
@@ -609,8 +609,8 @@
    "reservoirs": {
     "count": 2,
     "capacityTmc": 3.201,
-    "storageTmc": 2.955,
-    "storagePct": 92.3,
+    "storageTmc": 2.978,
+    "storagePct": 93.0,
     "lastYearPct": 97.5
    }
   },
@@ -625,16 +625,16 @@
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 13.8,
+    "medianPct": 13.3,
     "withBaseline": 29,
     "belowOwnMedian": 29,
-    "driestOnRecord": 6
+    "driestOnRecord": 7
    },
    "reservoirs": {
     "count": 7,
     "capacityTmc": 251.533,
-    "storageTmc": 54.642,
-    "storagePct": 21.7,
+    "storageTmc": 54.37,
+    "storagePct": 21.6,
     "lastYearPct": 88.2
    }
   },
@@ -649,7 +649,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 30.8,
+    "medianPct": 29.6,
     "withBaseline": 28,
     "belowOwnMedian": 26,
     "driestOnRecord": 0
@@ -657,8 +657,8 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 361.28,
-    "storageTmc": 189.708,
-    "storagePct": 52.5,
+    "storageTmc": 188.832,
+    "storagePct": 52.3,
     "lastYearPct": 86.9
    }
   },
@@ -673,7 +673,7 @@
    },
    "soil": {
     "mandals": 15,
-    "medianPct": 38.1,
+    "medianPct": 36.7,
     "withBaseline": 15,
     "belowOwnMedian": 4,
     "driestOnRecord": 0
@@ -681,8 +681,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 6.394,
-    "storageTmc": 5.172,
-    "storagePct": 80.9,
+    "storageTmc": 5.202,
+    "storagePct": 81.4,
     "lastYearPct": 78.5
    }
   },
@@ -697,7 +697,7 @@
    },
    "soil": {
     "mandals": 12,
-    "medianPct": 34.8,
+    "medianPct": 33.4,
     "withBaseline": 11,
     "belowOwnMedian": 3,
     "driestOnRecord": 0
@@ -721,7 +721,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 58.2,
+    "medianPct": 56.7,
     "withBaseline": 27,
     "belowOwnMedian": 26,
     "driestOnRecord": 2
@@ -729,8 +729,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.135,
-    "storageTmc": 2.68,
-    "storagePct": 37.6,
+    "storageTmc": 2.676,
+    "storagePct": 37.5,
     "lastYearPct": 82.4
    }
   },
@@ -745,7 +745,7 @@
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 93.1,
+    "medianPct": 91.7,
     "withBaseline": 34,
     "belowOwnMedian": 34,
     "driestOnRecord": 6
@@ -753,8 +753,8 @@
    "reservoirs": {
     "count": 8,
     "capacityTmc": 154.767,
-    "storageTmc": 41.103,
-    "storagePct": 26.6,
+    "storageTmc": 41.076,
+    "storagePct": 26.5,
     "lastYearPct": 91.4
    }
   },
@@ -769,16 +769,16 @@
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 5.5,
+    "medianPct": 5.2,
     "withBaseline": 32,
     "belowOwnMedian": 32,
-    "driestOnRecord": 7
+    "driestOnRecord": 8
    },
    "reservoirs": {
     "count": 7,
     "capacityTmc": 6.884,
-    "storageTmc": 3.367,
-    "storagePct": 48.9,
+    "storageTmc": 3.358,
+    "storagePct": 48.8,
     "lastYearPct": 55.9
    }
   },
@@ -793,7 +793,7 @@
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 71.1,
+    "medianPct": 69.8,
     "withBaseline": 30,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -817,16 +817,16 @@
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 72.7,
+    "medianPct": 71.6,
     "withBaseline": 36,
     "belowOwnMedian": 36,
-    "driestOnRecord": 15
+    "driestOnRecord": 17
    },
    "reservoirs": {
     "count": 7,
     "capacityTmc": 3.349,
-    "storageTmc": 0.672,
-    "storagePct": 20.1,
+    "storageTmc": 0.664,
+    "storagePct": 19.8,
     "lastYearPct": 81.5
    }
   },
@@ -836,7 +836,7 @@
    "reservoirs": {
     "count": 1,
     "capacityTmc": 105.79,
-    "storageTmc": 19.65,
+    "storageTmc": 19.632,
     "storagePct": 18.6,
     "lastYearPct": 24.0
    }
@@ -852,16 +852,16 @@
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 75.9,
+    "medianPct": 75.5,
     "withBaseline": 7,
-    "belowOwnMedian": 5,
+    "belowOwnMedian": 6,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 2,
     "capacityTmc": 1.749,
-    "storageTmc": 1.469,
-    "storagePct": 84.0,
+    "storageTmc": 1.461,
+    "storagePct": 83.5,
     "lastYearPct": 50.3
    }
   },
@@ -876,16 +876,16 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 55.0,
+    "medianPct": 53.1,
     "withBaseline": 27,
-    "belowOwnMedian": 1,
+    "belowOwnMedian": 2,
     "driestOnRecord": 0
    },
    "reservoirs": {
     "count": 3,
     "capacityTmc": 7.678,
-    "storageTmc": 7.041,
-    "storagePct": 91.7,
+    "storageTmc": 7.029,
+    "storagePct": 91.5,
     "lastYearPct": 92.7
    }
   },
@@ -900,7 +900,7 @@
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 61.4,
+    "medianPct": 60.2,
     "withBaseline": 20,
     "belowOwnMedian": 12,
     "driestOnRecord": 0
@@ -917,7 +917,7 @@
    },
    "soil": {
     "mandals": 40,
-    "medianPct": 17.3,
+    "medianPct": 16.6,
     "withBaseline": 40,
     "belowOwnMedian": 40,
     "driestOnRecord": 8
@@ -925,8 +925,8 @@
    "reservoirs": {
     "count": 16,
     "capacityTmc": 79.158,
-    "storageTmc": 29.334,
-    "storagePct": 37.1,
+    "storageTmc": 29.25,
+    "storagePct": 37.0,
     "lastYearPct": 88.3
    }
   }
