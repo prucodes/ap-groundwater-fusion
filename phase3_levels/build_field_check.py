@@ -18,6 +18,9 @@ The plan (deterministic, from published data):
   three or more of one kind in a village, so each village forms its own reference;
 - a reading every ROUND_DAYS days from FIRST_ROUND to the end of May.
 
+The plan and predictions are fingerprinted and frozen from FIRST_ROUND on (the plan of 8 Dec
+2026); later refreshes of the priority list or the outlook do not move them.
+
 The predictions, written down before the first reading (from village_offsets.json and
 summer_outlook.json): how far the mandal figure alone misses a well, how far it misses
 after three readings of that well, by well type and terrain, and how much deeper the
@@ -194,7 +197,11 @@ def main():
     frozen = json.dumps({"mandals": mandals, "predictions": preds}, sort_keys=True).encode()
     previous = json.load(open(OUT)) if os.path.exists(OUT) else None
     readings = read_readings()
-    if previous and previous.get("planSha256") and readings:
+    # Frozen once the first round is due, readings filed or not: the field team works from a fixed
+    # list of wells, and the predictions must stand as written before any reading. Before that the
+    # plan follows the live priority list (on 14 Dec 2026 a refresh left one district off it).
+    started = datetime.date.today() >= datetime.date.fromisoformat(FIRST_ROUND)
+    if previous and previous.get("planSha256") and (readings or started):
         mandals, preds, digest, planned = previous["mandals"], previous["predictions"], previous["planSha256"], previous["plannedAt"]
     else:
         digest, planned = hashlib.sha256(frozen).hexdigest(), datetime.date.today().isoformat()
