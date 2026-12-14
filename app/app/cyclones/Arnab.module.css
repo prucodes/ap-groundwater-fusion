@@ -197,11 +197,14 @@
 
 /* Phones: no text under 11px. Every selector here set a size below 11px on a phone and, across
    a scan of every page at 390px, matched nothing larger than 11px (its own text or inherited),
-   so this only ever raises a size. e2e/governance-zz-phone-type.spec.ts keeps the floor. */
+   so this only ever raises a size. e2e/governance-zz-phone-type.spec.ts keeps the floor.
+   .verdict span joined later: the band labels render only once November's readings are in,
+   so the first scan never saw them. */
 @media screen and (max-width: 640px) {
   .dryTile span,
   .figures span,
   .key span,
   .mirrorHead span,
-  .tiles span { font-size: 11px !important; }
+  .tiles span,
+  .verdict span { font-size: 11px !important; }
 }
