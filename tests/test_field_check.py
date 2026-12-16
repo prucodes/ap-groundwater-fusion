@@ -32,6 +32,31 @@ def test_the_predictions_are_written_down_and_fingerprinted_before_any_reading()
     assert PLAN["results"] is None or PLAN["status"] == "readings coming in"
 
 
+def test_the_published_plan_is_the_one_its_fingerprint_names():
+    import hashlib
+    frozen = json.dumps({"mandals": PLAN["mandals"], "predictions": PLAN["predictions"]}, sort_keys=True).encode()
+    assert hashlib.sha256(frozen).hexdigest() == PLAN["planSha256"]
+
+
+def test_once_the_first_round_is_due_a_moved_priority_list_does_not_move_the_plan(tmp_path, monkeypatch):
+    """The plan follows the live priority list only until FIRST_ROUND. On 14 Dec 2026 a refresh left
+    one pilot district with no listed mandal; the plan of 8 Dec, which the field team holds, stands."""
+    module = builder()
+    out, priority, readings = tmp_path / "field_check.json", tmp_path / "summer_priority.json", tmp_path / "readings"
+    readings.mkdir()
+    out.write_text(json.dumps(PLAN))
+    listed = json.load(open(module.PRIORITY))
+    listed["mandals"] = []
+    priority.write_text(json.dumps(listed))
+    monkeypatch.setattr(module, "OUT", str(out))
+    monkeypatch.setattr(module, "PRIORITY", str(priority))
+    monkeypatch.setattr(module, "READINGS", str(readings))
+    assert module.main() == 0
+    rebuilt = json.load(open(out))
+    assert (rebuilt["mandals"], rebuilt["predictions"]) == (PLAN["mandals"], PLAN["predictions"])
+    assert (rebuilt["planSha256"], rebuilt["plannedAt"]) == (PLAN["planSha256"], PLAN["plannedAt"])
+
+
 def test_a_well_is_scored_on_its_own_offset_only_after_three_earlier_readings(tmp_path):
     b = builder()
     mandal = {"district": "SRI SATHYA SAI", "mandal": "Rolla", "index": 5, "aquifer": "hard_rock"}
