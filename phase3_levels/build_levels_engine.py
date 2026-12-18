@@ -163,11 +163,17 @@ def rainfall_series(lv, geo, boundary_index):
     the point, it reaches every mandal instead of 85% of them.
 
     POWER stays as the fallback so a CHIRPS outage degrades rather than breaks.
+    It fills gaps only inside months CHIRPS has published. POWER's final month
+    often lands a week before CHIRPS's, and reaching 85% of mandals it would
+    leave that month half on the coarse product and half without rain. Until
+    CHIRPS catches up the month stays rain-pending, as the newest month does.
     """
     chirps_path = os.path.join(HERE, "data", "mandal_rain_history_chirps.csv")
     values = pd.Series(np.nan, index=lv.index)
+    chirps_through = None
     if os.path.exists(chirps_path):
         chirps = pd.read_csv(chirps_path)
+        chirps_through = chirps.date.max()
         by_boundary = chirps.set_index(["boundary_index", "date"]).rain_mm
         index = lv.mkey.map(boundary_index)
         keys = pd.MultiIndex.from_arrays([index.fillna(-1).astype(int), lv.date])
@@ -187,7 +193,10 @@ def rainfall_series(lv, geo, boundary_index):
         power = power.groupby(["districtkey", "namekey", "date"], as_index=False).rain_mm.mean()
         lookup = power.set_index(["districtkey", "namekey", "date"]).rain_mm
         keys = pd.MultiIndex.from_arrays([lv.districtkey, lv.namekey, lv.date])
-        values = values.fillna(pd.Series(lookup.reindex(keys).to_numpy(), index=lv.index))
+        fill = pd.Series(lookup.reindex(keys).to_numpy(), index=lv.index)
+        if chirps_through is not None:
+            fill = fill.where(lv.date.astype(str) <= chirps_through)
+        values = values.fillna(fill)
     return values
 
 

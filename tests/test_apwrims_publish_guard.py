@@ -179,3 +179,39 @@ def test_retries_server_errors():
         urllib.error.HTTPError("https://apwrims.ap.gov.in/api/x", 503, "Unavailable", {}, None)
     )
     assert apwrims.is_transient(TimeoutError("read timed out"))
+
+
+# ---- Per-month guard: a held month must not quietly lose mandals ----
+
+def test_refuses_when_held_months_lose_mandals_though_the_total_passes():
+    # The 16 Dec 2026 shape: about 5% fewer rows overall, spread over held
+    # months, which the total-row floor lets through.
+    held = {f"2025-{m:02d}": 612 for m in range(1, 13)}
+    pulled = {period: 580 for period in held}
+    assert apwrims.publish_refusal(sum(pulled.values()), sum(held.values()), is_subset=False) is None
+    reason = apwrims.month_refusal(held, pulled, is_subset=False)
+    assert reason is not None and "12 month(s)" in reason
+
+
+def test_refuses_when_a_new_month_masks_a_lost_one():
+    held = {"2026-10": 612, "2026-11": 612}
+    pulled = {"2026-10": 300, "2026-11": 612, "2026-12": 600}
+    assert apwrims.month_refusal(held, pulled, is_subset=False) is not None
+
+
+def test_allows_a_retired_mandal_and_ordinary_growth():
+    held = {"2026-10": 612, "2026-11": 590}
+    # One mandal retired from every month; November fills in; December arrives.
+    pulled = {"2026-10": 611, "2026-11": 605, "2026-12": 400}
+    assert apwrims.month_refusal(held, pulled, is_subset=False) is None
+
+
+def test_small_old_months_get_a_floor_of_slack():
+    # An early month with a few dozen mandals may lose a handful.
+    assert apwrims.month_refusal({"2014-06": 40}, {"2014-06": 35}, is_subset=False) is None
+    assert apwrims.month_refusal({"2014-06": 40}, {"2014-06": 30}, is_subset=False) is not None
+
+
+def test_month_guard_exempts_subsets_and_first_runs():
+    assert apwrims.month_refusal({"2026-10": 612}, {"2026-10": 20}, is_subset=True) is None
+    assert apwrims.month_refusal({}, {"2026-10": 612}, is_subset=False) is None

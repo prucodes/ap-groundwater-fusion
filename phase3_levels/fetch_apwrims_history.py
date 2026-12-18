@@ -237,6 +237,47 @@ def publish_refusal(new_rows, previous_rows, is_subset):
     return None
 
 
+# How many mandals a month the history already holds may lose in one pull: a
+# couple of percent, never fewer than a handful, so a mandal the portal retires
+# or re-keys passes while a month the portal is part-way through revising does
+# not. On 16 Dec 2026 the portal served 4,769 fewer readings (5.1%) with no
+# error; the total-row floor let that through, and the Monsoon Watch would have
+# compared 582 mandals instead of 612.
+MONTH_SHRINK_FRACTION = 0.02
+MONTH_SHRINK_MIN = 5
+
+
+def shrunk_months(previous_counts, new_counts):
+    """[(month, held, pulled)] for held months that lost more than the slack."""
+    shrunk = []
+    for period, held in sorted(previous_counts.items()):
+        pulled = new_counts.get(period, 0)
+        if held - pulled > max(MONTH_SHRINK_MIN, held * MONTH_SHRINK_FRACTION):
+            shrunk.append((period, held, pulled))
+    return shrunk
+
+
+def month_refusal(previous_counts, new_counts, is_subset):
+    """Why this pull must not replace the history, judged month by month.
+
+    The total can hold steady while months the history already has lose
+    mandals, since a new month adds about as many rows as a revision takes
+    away. Keeping last week's history costs a week at most; publishing a
+    shrunk one silently narrows every comparison built on it.
+    """
+    if is_subset or not previous_counts:
+        return None
+    shrunk = shrunk_months(previous_counts, new_counts)
+    if not shrunk:
+        return None
+    worst = sorted(shrunk, key=lambda m: m[2] - m[1])[:5]
+    detail = ", ".join(f"{period} {held}->{pulled}" for period, held, pulled in worst)
+    return (
+        f"Refusing to publish: {len(shrunk)} month(s) already held came back with "
+        f"fewer mandals ({detail})."
+    )
+
+
 def probe_latest_period(ap_districts):
     """Newest month the portal is serving, from a small sample of mandals.
 
@@ -321,7 +362,8 @@ def main():
             f.flush()
 
     previous_rows = existing_row_count(out_path)
-    refusal = publish_refusal(n_rows, previous_rows, is_subset=bool(only))
+    refusal = publish_refusal(n_rows, previous_rows, is_subset=bool(only)) or month_refusal(
+        stored_month_counts(out_path), stored_month_counts(tmp_path), is_subset=bool(only))
     if refusal:
         os.remove(tmp_path)
         sys.exit(f"{refusal} The existing history at {out_path} is untouched.")
