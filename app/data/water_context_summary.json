@@ -1,6 +1,6 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-12-19T00:42:17+00:00",
+ "generatedAt": "2026-12-19T09:33:24+00:00",
  "authorizationStatus": "research_pending",
  "rain": {
   "start": "2026-06-01",
@@ -239,37 +239,37 @@
   "driestOnRecord": 87
  },
  "reservoirs": {
-  "asOf": "2026-12-19T06:09+05:30",
+  "asOf": "2026-12-19T15:00+05:30",
   "staleCount": 2,
   "url": "https://apwrims.ap.gov.in/mis/reservoir",
   "count": 120,
   "capacityTmc": 1323.99,
-  "storageTmc": 569.623,
-  "storagePct": 43.0,
+  "storageTmc": 568.283,
+  "storagePct": 42.9,
   "lastYearPct": 68.1,
   "byBasin": [
    {
     "basin": "KRISHNA",
     "capacityTmc": 749.345,
-    "storagePct": 34.3,
+    "storagePct": 34.2,
     "lastYearPct": 74.1
    },
    {
     "basin": "PENNAR",
     "capacityTmc": 295.463,
-    "storagePct": 32.6,
+    "storagePct": 32.5,
     "lastYearPct": 87.8
    },
    {
     "basin": "OTHERS",
     "capacityTmc": 252.443,
-    "storagePct": 77.6,
+    "storagePct": 77.5,
     "lastYearPct": 27.4
    },
    {
     "basin": "GODAVARI",
     "capacityTmc": 26.739,
-    "storagePct": 76.8,
+    "storagePct": 76.1,
     "lastYearPct": 66.3
    }
   ]
@@ -294,8 +294,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 187.574,
-    "storageTmc": 150.87,
-    "storagePct": 80.4,
+    "storageTmc": 150.487,
+    "storagePct": 80.2,
     "lastYearPct": 9.0
    }
   },
@@ -342,7 +342,7 @@
    "reservoirs": {
     "count": 9,
     "capacityTmc": 16.631,
-    "storageTmc": 8.495,
+    "storageTmc": 8.494,
     "storagePct": 51.1,
     "lastYearPct": 92.4
    }
@@ -455,8 +455,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 7.97,
-    "storageTmc": 5.647,
-    "storagePct": 70.9,
+    "storageTmc": 5.643,
+    "storagePct": 70.8,
     "lastYearPct": 65.3
    }
   },
@@ -496,8 +496,8 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 24.768,
-    "storageTmc": 22.4,
-    "storagePct": 90.4,
+    "storageTmc": 22.34,
+    "storagePct": 90.2,
     "lastYearPct": 90.9
    }
   },
@@ -561,8 +561,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.025,
-    "storageTmc": 3.69,
-    "storagePct": 52.5,
+    "storageTmc": 3.673,
+    "storagePct": 52.3,
     "lastYearPct": 80.4
    }
   },
@@ -609,8 +609,8 @@
    "reservoirs": {
     "count": 2,
     "capacityTmc": 3.201,
-    "storageTmc": 2.955,
-    "storagePct": 92.3,
+    "storageTmc": 2.862,
+    "storagePct": 89.4,
     "lastYearPct": 97.5
    }
   },
@@ -633,8 +633,8 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 251.533,
-    "storageTmc": 52.57,
-    "storagePct": 20.9,
+    "storageTmc": 52.23,
+    "storagePct": 20.8,
     "lastYearPct": 88.5
    }
   },
@@ -657,8 +657,8 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 361.28,
-    "storageTmc": 184.51,
-    "storagePct": 51.1,
+    "storageTmc": 184.16,
+    "storagePct": 51.0,
     "lastYearPct": 83.5
    }
   },
@@ -681,8 +681,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 6.394,
-    "storageTmc": 5.285,
-    "storagePct": 82.7,
+    "storageTmc": 5.273,
+    "storagePct": 82.5,
     "lastYearPct": 80.3
    }
   },
@@ -729,8 +729,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.135,
-    "storageTmc": 2.653,
-    "storagePct": 37.2,
+    "storageTmc": 2.689,
+    "storagePct": 37.7,
     "lastYearPct": 85.2
    }
   },
@@ -753,7 +753,7 @@
    "reservoirs": {
     "count": 8,
     "capacityTmc": 154.767,
-    "storageTmc": 40.908,
+    "storageTmc": 40.879,
     "storagePct": 26.4,
     "lastYearPct": 91.6
    }
@@ -777,8 +777,8 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 6.884,
-    "storageTmc": 3.31,
-    "storagePct": 48.1,
+    "storageTmc": 3.302,
+    "storagePct": 48.0,
     "lastYearPct": 55.8
    }
   },
@@ -825,8 +825,8 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 3.349,
-    "storageTmc": 0.63,
-    "storagePct": 18.8,
+    "storageTmc": 0.624,
+    "storagePct": 18.6,
     "lastYearPct": 82.4
    }
   },
@@ -836,7 +836,7 @@
    "reservoirs": {
     "count": 1,
     "capacityTmc": 105.79,
-    "storageTmc": 19.508,
+    "storageTmc": 19.483,
     "storagePct": 18.4,
     "lastYearPct": 46.9
    }
@@ -884,8 +884,8 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 7.678,
-    "storageTmc": 7.113,
-    "storagePct": 92.6,
+    "storageTmc": 7.129,
+    "storagePct": 92.8,
     "lastYearPct": 93.1
    }
   },
@@ -925,8 +925,8 @@
    "reservoirs": {
     "count": 16,
     "capacityTmc": 79.158,
-    "storageTmc": 28.859,
-    "storagePct": 36.5,
+    "storageTmc": 28.795,
+    "storagePct": 36.4,
     "lastYearPct": 85.6
    }
   }
