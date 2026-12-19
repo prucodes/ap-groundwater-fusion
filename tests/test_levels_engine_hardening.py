@@ -268,6 +268,35 @@ def test_a_mandal_that_just_stepped_is_not_modelled_from_the_old_well():
         )
 
 
+def test_power_does_not_fill_a_month_chirps_has_not_published(tmp_path, monkeypatch):
+    """16 Dec 2026: POWER's November arrived before CHIRPS's and reached the
+    mandals its name join finds, leaving November half filled. The month should
+    stay rain-pending for everyone until CHIRPS publishes it."""
+    data = tmp_path / "data"
+    data.mkdir()
+    pd.DataFrame({
+        "boundary_index": [0, 0], "district": ["D", "D"], "mandal": ["A", "A"],
+        "date": ["2026-09", "2026-10"], "rain_mm": [100.0, 50.0],
+    }).to_csv(data / "mandal_rain_history_chirps.csv", index=False)
+    pd.DataFrame({
+        "district": ["D", "D", "D"], "mandal": ["B", "B", "B"],
+        "date": ["2026-09", "2026-10", "2026-11"], "rain_mm": [90.0, 40.0, 5.0],
+    }).to_csv(data / "mandal_rain_history.csv", index=False)
+    monkeypatch.setattr(engine, "HERE", str(tmp_path))
+    lv = pd.DataFrame({
+        "mkey": ["a", "a", "a", "b", "b", "b"],
+        "districtkey": [engine.identity_norm("D")] * 6,
+        "namekey": [engine.identity_norm(n) for n in "AAABBB"],
+        "date": ["2026-09", "2026-10", "2026-11"] * 2,
+    })
+    # Mandal b has no polygon of its own; CHIRPS's district mean covers its
+    # September and October, and only POWER has a November for it.
+    rain = engine.rainfall_series(lv, None, {"a": 0})
+    assert rain.tolist()[:2] == [100.0, 50.0]
+    assert rain.tolist()[3:5] == [100.0, 50.0]
+    assert pd.isna(rain.iloc[2]) and pd.isna(rain.iloc[5]), "November should be rain-pending for every mandal"
+
+
 def test_every_row_has_rainfall_and_it_comes_from_the_finer_product():
     """POWER joins by name and misses one row in seven; CHIRPS is keyed to the
     boundary and reaches all of them."""
