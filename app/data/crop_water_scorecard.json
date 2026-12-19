@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-08T22:01:49+00:00",
+ "generatedAt": "2026-12-19T01:24:22+00:00",
  "method": "Each week's calls, made on that week's ECMWF forecast and frozen the day they were made, compared three weeks later with the NOAA STAR vegetation index over rainfed cropland, inside the same mandal and season, as the track record compares them. Seasons: kharif June-September, rabi October-May.",
  "rainfedMandals": 437,
- "frozen": 13,
- "scored": 10,
+ "frozen": 14,
+ "scored": 11,
  "firstFrozen": "2026-10-04",
- "nextDue": "2026-12-12",
+ "nextDue": "2026-12-26",
  "weeks": [
   {
    "issued": "2026-10-04",
@@ -135,7 +135,7 @@
     49
    ],
    "due": "2026-12-12",
-   "scored": false,
+   "scored": true,
    "fieldScored": false,
    "fieldMandals": 0
   },
@@ -162,78 +162,90 @@
    "scored": false,
    "fieldScored": false,
    "fieldMandals": 0
+  },
+  {
+   "issued": "2026-12-19",
+   "season": "2026-27 rabi",
+   "outcomeWeek": [
+    2027,
+    2
+   ],
+   "due": "2027-01-17",
+   "scored": false,
+   "fieldScored": false,
+   "fieldMandals": 0
   }
  ],
  "record": {
   "maize-0": {
    "within": {
     "sameSeason": {
-     "mandals": 277,
-     "changeGap": -2.5,
-     "afterGap": -1.7,
-     "worsePct": 59.2
+     "mandals": 291,
+     "changeGap": -1.3,
+     "afterGap": -0.2,
+     "worsePct": 52.6
     },
     "acrossSeasons": {
-     "mandals": 277,
-     "changeGap": -2.5,
-     "afterGap": -1.7,
-     "worsePct": 59.2
+     "mandals": 291,
+     "changeGap": -1.3,
+     "afterGap": -0.2,
+     "worsePct": 52.6
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 277,
-      "changeGap": -2.5,
-      "afterGap": -1.7,
-      "worsePct": 59.2
+      "mandals": 291,
+      "changeGap": -1.3,
+      "afterGap": -0.2,
+      "worsePct": 52.6
      }
     }
    },
-   "verdict": "weak"
+   "verdict": "not borne out"
   },
   "maize-1": {
    "within": {
     "sameSeason": {
-     "mandals": 234,
-     "changeGap": -1.0,
-     "afterGap": -1.1,
-     "worsePct": 47.0
+     "mandals": 241,
+     "changeGap": -0.4,
+     "afterGap": 0.1,
+     "worsePct": 44.0
     },
     "acrossSeasons": {
-     "mandals": 234,
-     "changeGap": -1.0,
-     "afterGap": -1.1,
-     "worsePct": 47.0
+     "mandals": 241,
+     "changeGap": -0.4,
+     "afterGap": 0.1,
+     "worsePct": 44.0
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 234,
-      "changeGap": -1.0,
-      "afterGap": -1.1,
-      "worsePct": 47.0
+      "mandals": 241,
+      "changeGap": -0.4,
+      "afterGap": 0.1,
+      "worsePct": 44.0
      }
     }
    },
-   "verdict": "weak"
+   "verdict": "not borne out"
   },
   "maize-2": {
    "within": {
     "sameSeason": {
-     "mandals": 69,
-     "changeGap": 0.3,
-     "afterGap": 0.6,
+     "mandals": 71,
+     "changeGap": 0.5,
+     "afterGap": 0.5,
      "worsePct": 49.3
     },
     "acrossSeasons": {
-     "mandals": 69,
-     "changeGap": 0.3,
-     "afterGap": 0.6,
+     "mandals": 71,
+     "changeGap": 0.5,
+     "afterGap": 0.5,
      "worsePct": 49.3
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 69,
-      "changeGap": 0.3,
-      "afterGap": 0.6,
+      "mandals": 71,
+      "changeGap": 0.5,
+      "afterGap": 0.5,
       "worsePct": 49.3
      }
     }
@@ -243,23 +255,23 @@
   "groundnut-0": {
    "within": {
     "sameSeason": {
-     "mandals": 296,
-     "changeGap": -3.6,
-     "afterGap": -3.8,
-     "worsePct": 65.9
+     "mandals": 302,
+     "changeGap": -2.5,
+     "afterGap": -2.5,
+     "worsePct": 58.9
     },
     "acrossSeasons": {
-     "mandals": 296,
-     "changeGap": -3.6,
-     "afterGap": -3.8,
-     "worsePct": 65.9
+     "mandals": 302,
+     "changeGap": -2.5,
+     "afterGap": -2.5,
+     "worsePct": 58.9
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 296,
-      "changeGap": -3.6,
-      "afterGap": -3.8,
-      "worsePct": 65.9
+      "mandals": 302,
+      "changeGap": -2.5,
+      "afterGap": -2.5,
+      "worsePct": 58.9
      }
     }
    },
@@ -268,23 +280,23 @@
   "groundnut-1": {
    "within": {
     "sameSeason": {
-     "mandals": 262,
-     "changeGap": -3.2,
-     "afterGap": -3.8,
-     "worsePct": 62.2
+     "mandals": 267,
+     "changeGap": -2.4,
+     "afterGap": -2.8,
+     "worsePct": 59.2
     },
     "acrossSeasons": {
-     "mandals": 262,
-     "changeGap": -3.2,
-     "afterGap": -3.8,
-     "worsePct": 62.2
+     "mandals": 267,
+     "changeGap": -2.4,
+     "afterGap": -2.8,
+     "worsePct": 59.2
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 262,
-      "changeGap": -3.2,
-      "afterGap": -3.8,
-      "worsePct": 62.2
+      "mandals": 267,
+      "changeGap": -2.4,
+      "afterGap": -2.8,
+      "worsePct": 59.2
      }
     }
    },
@@ -293,23 +305,23 @@
   "groundnut-2": {
    "within": {
     "sameSeason": {
-     "mandals": 205,
-     "changeGap": -0.2,
-     "afterGap": 0.0,
-     "worsePct": 46.3
+     "mandals": 213,
+     "changeGap": 0.3,
+     "afterGap": 0.9,
+     "worsePct": 41.3
     },
     "acrossSeasons": {
-     "mandals": 205,
-     "changeGap": -0.2,
-     "afterGap": 0.0,
-     "worsePct": 46.3
+     "mandals": 213,
+     "changeGap": 0.3,
+     "afterGap": 0.9,
+     "worsePct": 41.3
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 205,
-      "changeGap": -0.2,
-      "afterGap": 0.0,
-      "worsePct": 46.3
+      "mandals": 213,
+      "changeGap": 0.3,
+      "afterGap": 0.9,
+      "worsePct": 41.3
      }
     }
    },
@@ -318,48 +330,48 @@
   "cotton-0": {
    "within": {
     "sameSeason": {
-     "mandals": 271,
-     "changeGap": -2.2,
-     "afterGap": -1.1,
-     "worsePct": 57.2
+     "mandals": 286,
+     "changeGap": -1.0,
+     "afterGap": 0.6,
+     "worsePct": 49.7
     },
     "acrossSeasons": {
-     "mandals": 271,
-     "changeGap": -2.2,
-     "afterGap": -1.1,
-     "worsePct": 57.2
+     "mandals": 286,
+     "changeGap": -1.0,
+     "afterGap": 0.6,
+     "worsePct": 49.7
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 271,
-      "changeGap": -2.2,
-      "afterGap": -1.1,
-      "worsePct": 57.2
+      "mandals": 286,
+      "changeGap": -1.0,
+      "afterGap": 0.6,
+      "worsePct": 49.7
      }
     }
    },
-   "verdict": "weak"
+   "verdict": "not borne out"
   },
   "cotton-1": {
    "within": {
     "sameSeason": {
-     "mandals": 170,
-     "changeGap": 0.1,
-     "afterGap": -0.2,
-     "worsePct": 48.2
+     "mandals": 188,
+     "changeGap": 0.9,
+     "afterGap": 0.9,
+     "worsePct": 41.5
     },
     "acrossSeasons": {
-     "mandals": 170,
-     "changeGap": 0.1,
-     "afterGap": -0.2,
-     "worsePct": 48.2
+     "mandals": 188,
+     "changeGap": 0.9,
+     "afterGap": 0.9,
+     "worsePct": 41.5
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 170,
-      "changeGap": 0.1,
-      "afterGap": -0.2,
-      "worsePct": 48.2
+      "mandals": 188,
+      "changeGap": 0.9,
+      "afterGap": 0.9,
+      "worsePct": 41.5
      }
     }
    },
@@ -368,23 +380,23 @@
   "cotton-2": {
    "within": {
     "sameSeason": {
-     "mandals": 67,
-     "changeGap": 0.6,
-     "afterGap": 0.7,
-     "worsePct": 46.3
+     "mandals": 70,
+     "changeGap": 0.8,
+     "afterGap": 0.9,
+     "worsePct": 45.7
     },
     "acrossSeasons": {
-     "mandals": 67,
-     "changeGap": 0.6,
-     "afterGap": 0.7,
-     "worsePct": 46.3
+     "mandals": 70,
+     "changeGap": 0.8,
+     "afterGap": 0.9,
+     "worsePct": 45.7
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 67,
-      "changeGap": 0.6,
-      "afterGap": 0.7,
-      "worsePct": 46.3
+      "mandals": 70,
+      "changeGap": 0.8,
+      "afterGap": 0.9,
+      "worsePct": 45.7
      }
     }
    },
@@ -394,22 +406,22 @@
    "within": {
     "sameSeason": {
      "mandals": 272,
-     "changeGap": -5.6,
-     "afterGap": -3.2,
-     "worsePct": 71.3
+     "changeGap": -5.1,
+     "afterGap": -2.3,
+     "worsePct": 68.0
     },
     "acrossSeasons": {
      "mandals": 272,
-     "changeGap": -5.6,
-     "afterGap": -3.2,
-     "worsePct": 71.3
+     "changeGap": -5.1,
+     "afterGap": -2.3,
+     "worsePct": 68.0
     },
     "seasons": {
      "2026-27 rabi": {
       "mandals": 272,
-      "changeGap": -5.6,
-      "afterGap": -3.2,
-      "worsePct": 71.3
+      "changeGap": -5.1,
+      "afterGap": -2.3,
+      "worsePct": 68.0
      }
     }
    },
@@ -419,22 +431,22 @@
    "within": {
     "sameSeason": {
      "mandals": 256,
-     "changeGap": -4.9,
-     "afterGap": -4.7,
-     "worsePct": 68.4
+     "changeGap": -3.7,
+     "afterGap": -4.1,
+     "worsePct": 64.5
     },
     "acrossSeasons": {
      "mandals": 256,
-     "changeGap": -4.9,
-     "afterGap": -4.7,
-     "worsePct": 68.4
+     "changeGap": -3.7,
+     "afterGap": -4.1,
+     "worsePct": 64.5
     },
     "seasons": {
      "2026-27 rabi": {
       "mandals": 256,
-      "changeGap": -4.9,
-      "afterGap": -4.7,
-      "worsePct": 68.4
+      "changeGap": -3.7,
+      "afterGap": -4.1,
+      "worsePct": 64.5
      }
     }
    },
@@ -444,22 +456,22 @@
    "within": {
     "sameSeason": {
      "mandals": 255,
-     "changeGap": -3.4,
-     "afterGap": -4.1,
-     "worsePct": 65.5
+     "changeGap": -2.6,
+     "afterGap": -3.5,
+     "worsePct": 61.6
     },
     "acrossSeasons": {
      "mandals": 255,
-     "changeGap": -3.4,
-     "afterGap": -4.1,
-     "worsePct": 65.5
+     "changeGap": -2.6,
+     "afterGap": -3.5,
+     "worsePct": 61.6
     },
     "seasons": {
      "2026-27 rabi": {
       "mandals": 255,
-      "changeGap": -3.4,
-      "afterGap": -4.1,
-      "worsePct": 65.5
+      "changeGap": -2.6,
+      "afterGap": -3.5,
+      "worsePct": 61.6
      }
     }
    },
@@ -468,23 +480,23 @@
   "redgram-0": {
    "within": {
     "sameSeason": {
-     "mandals": 299,
-     "changeGap": -3.9,
-     "afterGap": -4.1,
-     "worsePct": 65.6
+     "mandals": 302,
+     "changeGap": -2.6,
+     "afterGap": -2.8,
+     "worsePct": 58.3
     },
     "acrossSeasons": {
-     "mandals": 299,
-     "changeGap": -3.9,
-     "afterGap": -4.1,
-     "worsePct": 65.6
+     "mandals": 302,
+     "changeGap": -2.6,
+     "afterGap": -2.8,
+     "worsePct": 58.3
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 299,
-      "changeGap": -3.9,
-      "afterGap": -4.1,
-      "worsePct": 65.6
+      "mandals": 302,
+      "changeGap": -2.6,
+      "afterGap": -2.8,
+      "worsePct": 58.3
      }
     }
    },
@@ -493,48 +505,48 @@
   "redgram-1": {
    "within": {
     "sameSeason": {
-     "mandals": 260,
-     "changeGap": -1.8,
-     "afterGap": -1.4,
-     "worsePct": 58.5
+     "mandals": 263,
+     "changeGap": -1.3,
+     "afterGap": -0.5,
+     "worsePct": 55.1
     },
     "acrossSeasons": {
-     "mandals": 260,
-     "changeGap": -1.8,
-     "afterGap": -1.4,
-     "worsePct": 58.5
+     "mandals": 263,
+     "changeGap": -1.3,
+     "afterGap": -0.5,
+     "worsePct": 55.1
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 260,
-      "changeGap": -1.8,
-      "afterGap": -1.4,
-      "worsePct": 58.5
+      "mandals": 263,
+      "changeGap": -1.3,
+      "afterGap": -0.5,
+      "worsePct": 55.1
      }
     }
    },
-   "verdict": "weak"
+   "verdict": "not borne out"
   },
   "redgram-2": {
    "within": {
     "sameSeason": {
-     "mandals": 110,
-     "changeGap": 0.9,
-     "afterGap": 0.1,
-     "worsePct": 44.5
+     "mandals": 113,
+     "changeGap": 0.5,
+     "afterGap": -0.2,
+     "worsePct": 46.0
     },
     "acrossSeasons": {
-     "mandals": 110,
-     "changeGap": 0.9,
-     "afterGap": 0.1,
-     "worsePct": 44.5
+     "mandals": 113,
+     "changeGap": 0.5,
+     "afterGap": -0.2,
+     "worsePct": 46.0
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 110,
-      "changeGap": 0.9,
-      "afterGap": 0.1,
-      "worsePct": 44.5
+      "mandals": 113,
+      "changeGap": 0.5,
+      "afterGap": -0.2,
+      "worsePct": 46.0
      }
     }
    },
@@ -543,23 +555,23 @@
   "bengalgram-0": {
    "within": {
     "sameSeason": {
-     "mandals": 296,
-     "changeGap": -3.6,
-     "afterGap": -3.8,
-     "worsePct": 65.9
+     "mandals": 302,
+     "changeGap": -2.5,
+     "afterGap": -2.5,
+     "worsePct": 58.9
     },
     "acrossSeasons": {
-     "mandals": 296,
-     "changeGap": -3.6,
-     "afterGap": -3.8,
-     "worsePct": 65.9
+     "mandals": 302,
+     "changeGap": -2.5,
+     "afterGap": -2.5,
+     "worsePct": 58.9
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 296,
-      "changeGap": -3.6,
-      "afterGap": -3.8,
-      "worsePct": 65.9
+      "mandals": 302,
+      "changeGap": -2.5,
+      "afterGap": -2.5,
+      "worsePct": 58.9
      }
     }
    },
@@ -568,23 +580,23 @@
   "bengalgram-1": {
    "within": {
     "sameSeason": {
-     "mandals": 258,
-     "changeGap": -2.2,
-     "afterGap": -2.1,
-     "worsePct": 58.1
+     "mandals": 262,
+     "changeGap": -1.5,
+     "afterGap": -1.0,
+     "worsePct": 53.1
     },
     "acrossSeasons": {
-     "mandals": 258,
-     "changeGap": -2.2,
-     "afterGap": -2.1,
-     "worsePct": 58.1
+     "mandals": 262,
+     "changeGap": -1.5,
+     "afterGap": -1.0,
+     "worsePct": 53.1
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 258,
-      "changeGap": -2.2,
-      "afterGap": -2.1,
-      "worsePct": 58.1
+      "mandals": 262,
+      "changeGap": -1.5,
+      "afterGap": -1.0,
+      "worsePct": 53.1
      }
     }
    },
@@ -593,23 +605,23 @@
   "bengalgram-2": {
    "within": {
     "sameSeason": {
-     "mandals": 122,
-     "changeGap": -0.1,
-     "afterGap": 0.1,
-     "worsePct": 47.5
+     "mandals": 140,
+     "changeGap": 0.5,
+     "afterGap": 0.9,
+     "worsePct": 43.6
     },
     "acrossSeasons": {
-     "mandals": 122,
-     "changeGap": -0.1,
-     "afterGap": 0.1,
-     "worsePct": 47.5
+     "mandals": 140,
+     "changeGap": 0.5,
+     "afterGap": 0.9,
+     "worsePct": 43.6
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 122,
-      "changeGap": -0.1,
-      "afterGap": 0.1,
-      "worsePct": 47.5
+      "mandals": 140,
+      "changeGap": 0.5,
+      "afterGap": 0.9,
+      "worsePct": 43.6
      }
     }
    },
@@ -618,48 +630,48 @@
   "jowar-0": {
    "within": {
     "sameSeason": {
-     "mandals": 277,
-     "changeGap": -2.5,
-     "afterGap": -1.7,
-     "worsePct": 59.2
+     "mandals": 291,
+     "changeGap": -1.3,
+     "afterGap": -0.2,
+     "worsePct": 52.6
     },
     "acrossSeasons": {
-     "mandals": 277,
-     "changeGap": -2.5,
-     "afterGap": -1.7,
-     "worsePct": 59.2
+     "mandals": 291,
+     "changeGap": -1.3,
+     "afterGap": -0.2,
+     "worsePct": 52.6
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 277,
-      "changeGap": -2.5,
-      "afterGap": -1.7,
-      "worsePct": 59.2
+      "mandals": 291,
+      "changeGap": -1.3,
+      "afterGap": -0.2,
+      "worsePct": 52.6
      }
     }
    },
-   "verdict": "weak"
+   "verdict": "not borne out"
   },
   "jowar-1": {
    "within": {
     "sameSeason": {
-     "mandals": 203,
-     "changeGap": -0.2,
-     "afterGap": -0.5,
-     "worsePct": 47.3
+     "mandals": 212,
+     "changeGap": 0.7,
+     "afterGap": 0.5,
+     "worsePct": 41.0
     },
     "acrossSeasons": {
-     "mandals": 203,
-     "changeGap": -0.2,
-     "afterGap": -0.5,
-     "worsePct": 47.3
+     "mandals": 212,
+     "changeGap": 0.7,
+     "afterGap": 0.5,
+     "worsePct": 41.0
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 203,
-      "changeGap": -0.2,
-      "afterGap": -0.5,
-      "worsePct": 47.3
+      "mandals": 212,
+      "changeGap": 0.7,
+      "afterGap": 0.5,
+      "worsePct": 41.0
      }
     }
    },
@@ -668,27 +680,27 @@
   "jowar-2": {
    "within": {
     "sameSeason": {
-     "mandals": 98,
-     "changeGap": 1.4,
-     "afterGap": 0.7,
-     "worsePct": 48.0
+     "mandals": 101,
+     "changeGap": 0.9,
+     "afterGap": 0.5,
+     "worsePct": 49.5
     },
     "acrossSeasons": {
-     "mandals": 98,
-     "changeGap": 1.4,
-     "afterGap": 0.7,
-     "worsePct": 48.0
+     "mandals": 101,
+     "changeGap": 0.9,
+     "afterGap": 0.5,
+     "worsePct": 49.5
     },
     "seasons": {
      "2026-27 rabi": {
-      "mandals": 98,
-      "changeGap": 1.4,
-      "afterGap": 0.7,
-      "worsePct": 48.0
+      "mandals": 101,
+      "changeGap": 0.9,
+      "afterGap": 0.5,
+      "worsePct": 49.5
      }
     }
    },
-   "verdict": "untested"
+   "verdict": "not borne out"
   }
  },
  "fieldScale": {

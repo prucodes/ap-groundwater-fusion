@@ -1,8 +1,8 @@
 {
   "source": "https://apwrims.ap.gov.in/api/v2/gwlevels/chart",
   "status": "refreshed",
-  "checkedAt": "2026-12-08T21:25:35+00:00",
-  "fetchedAt": "2026-12-08T21:25:35+00:00",
+  "checkedAt": "2026-12-19T00:40:57+00:00",
+  "fetchedAt": "2026-12-19T00:40:57+00:00",
   "latestPeriod": "2026-11",
   "historySha256": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
   "rowCount": 92803,

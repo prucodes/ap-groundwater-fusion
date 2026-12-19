@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-08T21:27:45+00:00",
+  "generatedAt": "2026-12-19T00:56:04+00:00",
   "modelVersion": "phase0-nowcast-3.0.0",
   "temporalNowcast": {
     "task": "rolling_temporal_holdout_nowcast",
@@ -137,15 +137,15 @@
   },
   "spatialEstimation": {
     "task": "whole_mandal_spatial_estimation",
-    "generatedAt": "2026-12-08T21:33:57+00:00",
+    "generatedAt": "2026-12-19T00:59:51+00:00",
     "validation": "5-fold GroupKFold with whole mandals held out",
     "rowCount": 83608,
     "mandalCount": 651,
     "reportedMethod": "inverse_distance_weighted_same_month_neighbours",
     "reportedMetric": {
-      "rmseM": 7.3632,
-      "maeM": 4.8636,
-      "r2": 0.4243
+      "rmseM": 7.3596,
+      "maeM": 4.8599,
+      "r2": 0.4248
     },
     "methods": {
       "A naive (predict average)": {
@@ -159,34 +159,34 @@
         "r2": 0.2928
       },
       "C IDW neighbours": {
-        "rmseM": 7.3632,
-        "maeM": 4.8636,
-        "r2": 0.4243
+        "rmseM": 7.3596,
+        "maeM": 4.8599,
+        "r2": 0.4248
       },
       "D fusion (static + IDW)": {
-        "rmseM": 8.0703,
-        "maeM": 5.2751,
-        "r2": 0.3084
+        "rmseM": 8.0683,
+        "maeM": 5.2952,
+        "r2": 0.3087
       }
     },
     "terrainCohortsForReportedMethod": {
       "alluvial": {
         "sampleCount": 24569,
-        "rmseM": 8.1091,
-        "maeM": 5.2386,
-        "r2": 0.3425
+        "rmseM": 8.1062,
+        "maeM": 5.2371,
+        "r2": 0.343
       },
       "coastal": {
         "sampleCount": 29246,
-        "rmseM": 5.6126,
-        "maeM": 3.7708,
-        "r2": 0.4737
+        "rmseM": 5.6047,
+        "maeM": 3.7635,
+        "r2": 0.4752
       },
       "hard_rock": {
         "sampleCount": 29793,
-        "rmseM": 8.1853,
-        "maeM": 5.6272,
-        "r2": 0.3995
+        "rmseM": 8.1837,
+        "maeM": 5.6251,
+        "r2": 0.3997
       }
     },
     "selfNeighbourExcluded": true,
@@ -199,7 +199,7 @@
   },
   "directForecast": {
     "task": "direct_multi_horizon_forecast",
-    "generatedAt": "2026-12-08T21:35:38+00:00",
+    "generatedAt": "2026-12-19T01:00:58+00:00",
     "featureTiming": "features available at forecast origin; no future rainfall",
     "baselineDefinitions": {
       "noChange": "the level at the forecast origin",
@@ -547,7 +547,7 @@
   },
   "crossNetworkComparison": {
     "task": "cross_network_comparison",
-    "generatedAt": "2026-12-08T21:35:39+00:00",
+    "generatedAt": "2026-12-19T01:00:59+00:00",
     "comparison": "CGWB well versus nearest APWRIMS mandal aggregate in the same month",
     "overlapPeriod": {
       "start": "2014-06",

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "modelName": "AP Mandal Groundwater Temporal Nowcast",
   "modelVersion": "phase0-nowcast-3.0.0",
-  "buildTimestamp": "2026-12-08T21:27:14+00:00",
+  "buildTimestamp": "2026-12-19T00:55:39+00:00",
   "trainingPeriod": {
     "start": "2015-06",
     "end": "2026-10"
@@ -159,15 +159,15 @@
     },
     "spatialEstimation": {
       "task": "whole_mandal_spatial_estimation",
-      "generatedAt": "2026-12-08T21:33:57+00:00",
+      "generatedAt": "2026-12-19T00:59:51+00:00",
       "validation": "5-fold GroupKFold with whole mandals held out",
       "rowCount": 83608,
       "mandalCount": 651,
       "reportedMethod": "inverse_distance_weighted_same_month_neighbours",
       "reportedMetric": {
-        "rmseM": 7.3632,
-        "maeM": 4.8636,
-        "r2": 0.4243
+        "rmseM": 7.3596,
+        "maeM": 4.8599,
+        "r2": 0.4248
       },
       "methods": {
         "A naive (predict average)": {
@@ -181,34 +181,34 @@
           "r2": 0.2928
         },
         "C IDW neighbours": {
-          "rmseM": 7.3632,
-          "maeM": 4.8636,
-          "r2": 0.4243
+          "rmseM": 7.3596,
+          "maeM": 4.8599,
+          "r2": 0.4248
         },
         "D fusion (static + IDW)": {
-          "rmseM": 8.0703,
-          "maeM": 5.2751,
-          "r2": 0.3084
+          "rmseM": 8.0683,
+          "maeM": 5.2952,
+          "r2": 0.3087
         }
       },
       "terrainCohortsForReportedMethod": {
         "alluvial": {
           "sampleCount": 24569,
-          "rmseM": 8.1091,
-          "maeM": 5.2386,
-          "r2": 0.3425
+          "rmseM": 8.1062,
+          "maeM": 5.2371,
+          "r2": 0.343
         },
         "coastal": {
           "sampleCount": 29246,
-          "rmseM": 5.6126,
-          "maeM": 3.7708,
-          "r2": 0.4737
+          "rmseM": 5.6047,
+          "maeM": 3.7635,
+          "r2": 0.4752
         },
         "hard_rock": {
           "sampleCount": 29793,
-          "rmseM": 8.1853,
-          "maeM": 5.6272,
-          "r2": 0.3995
+          "rmseM": 8.1837,
+          "maeM": 5.6251,
+          "r2": 0.3997
         }
       },
       "selfNeighbourExcluded": true,
@@ -221,7 +221,7 @@
     },
     "directForecast": {
       "task": "direct_multi_horizon_forecast",
-      "generatedAt": "2026-12-08T21:35:38+00:00",
+      "generatedAt": "2026-12-19T01:00:58+00:00",
       "featureTiming": "features available at forecast origin; no future rainfall",
       "baselineDefinitions": {
         "noChange": "the level at the forecast origin",
@@ -571,7 +571,7 @@
     },
     "crossNetworkComparison": {
       "task": "cross_network_comparison",
-      "generatedAt": "2026-12-08T21:35:39+00:00",
+      "generatedAt": "2026-12-19T01:00:59+00:00",
       "comparison": "CGWB well versus nearest APWRIMS mandal aggregate in the same month",
       "overlapPeriod": {
         "start": "2014-06",
@@ -660,13 +660,13 @@
   },
   "inputHashes": {
     "apwrimsHistory": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
-    "nowcasts": "271c7e3f78dab2b85aa0c4b217db6ea6a856027a04be0a6cecc2c5d01cd86daa",
+    "nowcasts": "7ecb4dea765be177410457ca000cc1eb75535a9c0e98bc429bb50b5ce80dc31d",
     "geometry": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc",
-    "districtSignals": "0cbf14826f493f473a9c2fbee86b3b2acad8373e894301b39c400731134dfc7d",
-    "climateContext": "66ff13c47efbd4d0d06578e5cd4d0a93194a83522c5502860b7ff6c13f4f759f",
-    "graceProvenance": "6e8905ba59edd6fded27bccd292ab5e911a8ce5a5e737755b2989330aa53d2bb",
+    "districtSignals": "5b3ab7da22724e0438198821c226cf436692a36609803360a01f93572672190e",
+    "climateContext": "487158f2ef7d71907e7ff293f0848721dcebfa0e903cbd5bf20db6913f157d88",
+    "graceProvenance": "a431c3ff4ab790f54d72ec689c54d9836057bfbdcc599b07108d82e697e520e0",
     "extractionCategories": "72c07dd37afe92af99dd414fab9866c55043b49ae147678f8a82cf7eac5b358e",
-    "evaluations": "30ce1bf35e0ded29b6be91263c5a3d6b3b93915bf9f40cd008ffc530ee8c0f30"
+    "evaluations": "5574cbe5796124c940728f691067582d7327e235a9340f2b1a672da1b181b8e8"
   },
-  "generatedAt": "2026-12-08T21:36:12+00:00"
+  "generatedAt": "2026-12-19T01:01:21+00:00"
 }

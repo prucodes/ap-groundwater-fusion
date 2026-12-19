@@ -1,15 +1,15 @@
 {
- "fetchedAt": "2026-12-08T21:12:34+00:00",
- "issued": "2026-11-12",
+ "fetchedAt": "2026-12-19T00:29:17+00:00",
+ "issued": "2026-12-10",
  "alert": "El Ni\u00f1o Advisory",
  "seasons": 9,
  "peak": {
   "season": "NDJ",
   "label": "Nov\u2013Jan 2027",
-  "medianC": 2.53,
+  "medianC": 2.31,
   "likelyRangeC": [
-   2.31,
-   2.75
+   2.17,
+   2.45
   ]
  }
 }

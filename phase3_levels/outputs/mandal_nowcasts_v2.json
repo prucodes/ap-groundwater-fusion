@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "generatedAt": "2026-12-08T21:27:14+00:00",
+  "generatedAt": "2026-12-19T00:55:39+00:00",
   "label": "Modelled temporal nowcast; not an official APWRIMS result",
   "modelVersion": "phase0-nowcast-3.0.0",
   "trainingPeriod": {
@@ -79,7 +79,7 @@
   },
   "inputHashes": {
     "apwrimsHistory": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
-    "rainfallHistory": "07f936bb8e100502a35bd185cb14031c930dff23fb6167af7536ecf2fdd84541",
+    "rainfallHistory": "e766bc8c4e1e76d2f33f7986cd43daea51090dc83ba45eab1f50b12b9bcc3304",
     "geometry": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc",
     "chirpsRainfallHistory": "2c9438e51201b6d98d0b865a25999e14f998994364bf07e51e84753a642b9320",
     "specificYield": "08c52f2fb5c73a0bda6dd095829098e80d5cfc07059e19f6f89b6737c60d146a",

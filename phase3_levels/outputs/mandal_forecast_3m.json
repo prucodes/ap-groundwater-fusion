@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-08T21:36:12+00:00",
+  "generatedAt": "2026-12-19T01:01:21+00:00",
   "modelVersion": "phase0-forecast-3m-1.1.0",
   "horizonMonths": 3,
   "label": "Released 3-month forecast; modelled, not an APWRIMS measurement",
@@ -102,7 +102,7 @@
   },
   "inputHashes": {
     "apwrimsHistory": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
-    "rainfallHistory": "07f936bb8e100502a35bd185cb14031c930dff23fb6167af7536ecf2fdd84541",
+    "rainfallHistory": "e766bc8c4e1e76d2f33f7986cd43daea51090dc83ba45eab1f50b12b9bcc3304",
     "chirpsRainfallHistory": "2c9438e51201b6d98d0b865a25999e14f998994364bf07e51e84753a642b9320"
   },
   "forecasts": [

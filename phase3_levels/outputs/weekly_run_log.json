@@ -1,68 +1,68 @@
 {
-  "ran_at": "2026-12-08T22:06:23",
+  "ran_at": "2026-12-19T01:31:54",
   "mode": "full",
   "steps": [
     {
       "step": "fetch APWRIMS sensor history",
       "ok": true,
       "rc": 0,
-      "secs": 788.0,
+      "secs": 708.5,
       "required": false
     },
     {
       "step": "fetch APWRIMS water context",
       "ok": true,
       "rc": 0,
-      "secs": 67.4,
+      "secs": 80.0,
       "required": false
     },
     {
       "step": "fetch soil moisture history",
       "ok": true,
       "rc": 0,
-      "secs": 1.4,
+      "secs": 0.9,
       "required": false
     },
     {
       "step": "fetch CHIRPS rain",
       "ok": true,
       "rc": 0,
-      "secs": 0.6,
+      "secs": 560.4,
       "required": false
     },
     {
       "step": "extend CHIRPS rainfall history (model input)",
       "ok": true,
       "rc": 0,
-      "secs": 2.9,
+      "secs": 633.1,
       "required": false
     },
     {
       "step": "fetch NASA POWER rainfall (fallback)",
       "ok": true,
       "rc": 0,
-      "secs": 0.8,
+      "secs": 375.4,
       "required": false
     },
     {
       "step": "fetch GRACE-DA",
       "ok": true,
       "rc": 0,
-      "secs": 2.1,
+      "secs": 3.0,
       "required": false
     },
     {
       "step": "refresh TerraClimate",
       "ok": true,
       "rc": 0,
-      "secs": 2.4,
+      "secs": 2.9,
       "required": false
     },
     {
       "step": "fetch IMD forecasts (needs IMD_API_KEY)",
       "ok": true,
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "required": false
     },
     {
@@ -76,126 +76,126 @@
       "step": "fetch ENSO outlook",
       "ok": true,
       "rc": 0,
-      "secs": 1.6,
+      "secs": 2.4,
       "required": false
     },
     {
       "step": "resample GRACE at districts",
       "ok": true,
       "rc": 0,
-      "secs": 4.4,
+      "secs": 4.3,
       "required": false
     },
     {
       "step": "rebuild mandal rainfall/balance heat",
       "ok": true,
       "rc": 0,
-      "secs": 7.3,
+      "secs": 5.0,
       "required": false
     },
     {
       "step": "build holdout-safe nowcasts",
       "ok": true,
       "rc": 0,
-      "secs": 48.3,
+      "secs": 36.2,
       "required": true
     },
     {
       "step": "evaluate model tasks",
       "ok": true,
       "rc": 0,
-      "secs": 475.0,
+      "secs": 296.3,
       "required": true
     },
     {
       "step": "build released 3-month forecast",
       "ok": true,
       "rc": 0,
-      "secs": 33.0,
+      "secs": 21.4,
       "required": true
     },
     {
       "step": "publish V2 app data",
       "ok": true,
       "rc": 0,
-      "secs": 2.1,
+      "secs": 1.4,
       "required": true
     },
     {
       "step": "build forecast reliability",
       "ok": true,
       "rc": 0,
-      "secs": 1.5,
+      "secs": 1.0,
       "required": false
     },
     {
       "step": "add up canal releases",
       "ok": true,
       "rc": 0,
-      "secs": 19.0,
+      "secs": 5.8,
       "required": false
     },
     {
       "step": "keep the forecast ledger",
       "ok": true,
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "required": false
     },
     {
       "step": "test the sensors against the wells",
       "ok": true,
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.3,
       "required": false
     },
     {
       "step": "score the field check",
       "ok": true,
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "required": false
     },
     {
       "step": "follow Cyclone Arnab",
       "ok": true,
       "rc": 0,
-      "secs": 0.8,
+      "secs": 0.5,
       "required": false
     },
     {
       "step": "build monsoon watch",
       "ok": true,
       "rc": 0,
-      "secs": 6.3,
+      "secs": 4.2,
       "required": false
     },
     {
       "step": "build recharge efficiency",
       "ok": true,
       "rc": 0,
-      "secs": 6.1,
+      "secs": 4.1,
       "required": false
     },
     {
       "step": "build rain governed",
       "ok": true,
       "rc": 0,
-      "secs": 6.1,
+      "secs": 4.1,
       "required": false
     },
     {
       "step": "build depth time-lapse",
       "ok": true,
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "required": false
     },
     {
       "step": "build mandal hydrographs",
       "ok": true,
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "required": false
     },
     {
@@ -209,112 +209,112 @@
       "step": "build seawater watch",
       "ok": true,
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "required": false
     },
     {
       "step": "build field queue",
       "ok": true,
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "required": false
     },
     {
       "step": "build drought watch",
       "ok": true,
       "rc": 0,
-      "secs": 335.8,
+      "secs": 271.2,
       "required": false
     },
     {
       "step": "fetch field signals",
       "ok": true,
       "rc": 0,
-      "secs": 214.6,
+      "secs": 212.3,
       "required": false
     },
     {
       "step": "score field calls",
       "ok": true,
       "rc": 0,
-      "secs": 943.6,
+      "secs": 875.9,
       "required": false
     },
     {
       "step": "build summer outlook",
       "ok": true,
       "rc": 0,
-      "secs": 2.2,
+      "secs": 1.4,
       "required": false
     },
     {
       "step": "build drinking water beside the outlook",
       "ok": true,
       "rc": 0,
-      "secs": 158.9,
+      "secs": 341.3,
       "required": false
     },
     {
       "step": "build tank fill",
       "ok": true,
       "rc": 0,
-      "secs": 82.7,
+      "secs": 56.4,
       "required": false
     },
     {
       "step": "rank summer drinking-water priority",
       "ok": true,
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "required": false
     },
     {
       "step": "read today's water table from the sensors",
       "ok": true,
       "rc": 0,
-      "secs": 3.8,
+      "secs": 4.9,
       "required": false
     },
     {
       "step": "count the third cyclone",
       "ok": true,
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "required": false
     },
     {
       "step": "rebuild Crystal view data",
       "ok": true,
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "required": false
     },
     {
       "step": "build constituencies",
       "ok": true,
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.2,
       "required": false
     },
     {
       "step": "build weekly changes",
       "ok": true,
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "required": false
     },
     {
       "step": "audit Monsoon Watch against its sources",
       "ok": true,
       "rc": 0,
-      "secs": 22.4,
+      "secs": 46.1,
       "required": false
     },
     {
       "step": "validate V2 contract",
       "ok": true,
       "rc": 0,
-      "secs": 2.6,
+      "secs": 1.5,
       "required": true
     }
   ]
