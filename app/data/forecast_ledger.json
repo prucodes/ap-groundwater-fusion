@@ -1,11 +1,11 @@
 {
  "contractVersion": "1.1.0",
- "generatedAt": "2026-12-19T01:01:29+00:00",
+ "generatedAt": "2026-12-21T09:34:22+00:00",
  "kind": "prospective_track_record",
  "rule": "Each mandal's earliest-issued 3-month forecast for a target month, frozen the week it was published and never changed, against the reading later measured for that month. The no-change rule repeats the reading at the forecast's origin. Bias is forecast minus measured, metres below ground: negative means more water was forecast than came.",
- "weeksFrozen": 19,
+ "weeksFrozen": 20,
  "firstIssued": "2026-09-28",
- "lastIssued": "2026-12-19",
+ "lastIssued": "2026-12-21",
  "forecastsTracked": 2631,
  "scored": {
   "forecasts": 624,
@@ -249,6 +249,12 @@
    "forecasts": 666,
    "source": "weekly refresh",
    "sha256": "cd05c498418cedf46756447dc4c008c4d1c9f5ad61bdfea68e48e572046c482f"
+  },
+  {
+   "issued": "2026-12-21",
+   "forecasts": 666,
+   "source": "weekly refresh",
+   "sha256": "c628f1de4304924c671de82b3ecebff44be6fe2baf0ab1ffe3df016c72770e2e"
   }
  ]
 }

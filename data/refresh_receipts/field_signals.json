@@ -1,21 +1,21 @@
 {
-  "checkedAt": "2026-12-19T01:09:46+00:00",
+  "checkedAt": "2026-12-21T09:46:11+00:00",
   "status": "partial",
   "sections": {
     "weather": {
       "status": "refreshed",
-      "seconds": 169.1
+      "seconds": 170.6
     },
     "vegetation": {
       "status": "refreshed",
-      "seconds": 12.5
+      "seconds": 3.1
     },
     "assessment": {
       "status": "retained",
-      "error": "<urlopen error [Errno -2] Name or service not known>"
+      "error": "<urlopen error [Errno -5] No address associated with hostname>"
     }
   },
-  "weatherIssued": "2026-12-19",
+  "weatherIssued": "2026-12-21",
   "vegetationWeeks": [
     "2026-11-19",
     "2026-11-26",
@@ -23,5 +23,5 @@
     "2026-12-10"
   ],
   "assessmentYear": "2025-2026",
-  "outputSha256": "5f069ead987b0b4cc19da8af0a64028d3fd674283ae5e405f0867b7fa96fb506"
+  "outputSha256": "7eefc491afe7247576fc3a8c8b64def2535ddbd3ccd67d2f3d81d28c24216182"
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "modelName": "AP Mandal Groundwater Temporal Nowcast",
   "modelVersion": "phase0-nowcast-3.0.0",
-  "buildTimestamp": "2026-12-19T00:55:39+00:00",
+  "buildTimestamp": "2026-12-21T09:24:44+00:00",
   "trainingPeriod": {
     "start": "2015-06",
     "end": "2026-10"
@@ -44,9 +44,9 @@
       },
       "sampleCount": 23778,
       "model": {
-        "maeM": 1.0306,
-        "rmseM": 2.2206,
-        "r2": 0.9282
+        "maeM": 1.0246,
+        "rmseM": 2.2154,
+        "r2": 0.9285
       },
       "baseline": {
         "name": "same_month_previous_year",
@@ -55,37 +55,37 @@
       "lastReadingBaseline": {
         "name": "carry_last_reading_forward",
         "maeM": 1.1525,
-        "skillPct": 10.58
+        "skillPct": 11.09
       },
       "depthBands": [
         {
           "band": "0-5m",
           "sampleCount": 9454,
-          "maeM": 0.5947,
+          "maeM": 0.5885,
           "lastReadingMaeM": 0.6823
         },
         {
           "band": "5-10m",
           "sampleCount": 7642,
-          "maeM": 0.8225,
+          "maeM": 0.8184,
           "lastReadingMaeM": 0.9543
         },
         {
           "band": "10-20m",
           "sampleCount": 4789,
-          "maeM": 1.4221,
+          "maeM": 1.415,
           "lastReadingMaeM": 1.5853
         },
         {
           "band": "20-30m",
           "sampleCount": 1113,
-          "maeM": 2.5498,
+          "maeM": 2.5399,
           "lastReadingMaeM": 2.723
         },
         {
           "band": "30m+",
           "sampleCount": 780,
-          "maeM": 3.7818,
+          "maeM": 3.7729,
           "lastReadingMaeM": 3.8957
         }
       ],
@@ -122,25 +122,25 @@
       "terrainCohorts": {
         "alluvial": {
           "sampleCount": 6956,
-          "maeM": 0.8521,
-          "empiricalCoveragePct": 79.7
+          "maeM": 0.8468,
+          "empiricalCoveragePct": 79.93
         },
         "coastal": {
           "sampleCount": 8158,
-          "maeM": 0.805,
-          "empiricalCoveragePct": 82.81
+          "maeM": 0.7985,
+          "empiricalCoveragePct": 83.05
         },
         "hard_rock": {
           "sampleCount": 8664,
-          "maeM": 1.3864,
-          "empiricalCoveragePct": 79.36
+          "maeM": 1.3804,
+          "empiricalCoveragePct": 79.34
         }
       },
       "intervalEvaluation": {
         "intervalType": "conformalised_quantile_p10_p90",
         "nominalCoveragePct": 80,
-        "empiricalCoveragePct": 80.65,
-        "meanWidthM": 3.0845,
+        "empiricalCoveragePct": 80.78,
+        "meanWidthM": 3.0855,
         "sampleCount": 23778
       }
     },
@@ -153,21 +153,21 @@
         "end": "2026-11"
       },
       "sampleCount": 16294,
-      "maeM": 0.9143,
+      "maeM": 0.9026,
       "lastReadingMaeM": 1.0335,
-      "skillVsLastReadingPct": 11.53
+      "skillVsLastReadingPct": 12.67
     },
     "spatialEstimation": {
       "task": "whole_mandal_spatial_estimation",
-      "generatedAt": "2026-12-19T00:59:51+00:00",
+      "generatedAt": "2026-12-21T09:31:45+00:00",
       "validation": "5-fold GroupKFold with whole mandals held out",
       "rowCount": 83608,
       "mandalCount": 651,
       "reportedMethod": "inverse_distance_weighted_same_month_neighbours",
       "reportedMetric": {
-        "rmseM": 7.3596,
-        "maeM": 4.8599,
-        "r2": 0.4248
+        "rmseM": 7.3632,
+        "maeM": 4.8636,
+        "r2": 0.4243
       },
       "methods": {
         "A naive (predict average)": {
@@ -181,34 +181,34 @@
           "r2": 0.2928
         },
         "C IDW neighbours": {
-          "rmseM": 7.3596,
-          "maeM": 4.8599,
-          "r2": 0.4248
+          "rmseM": 7.3632,
+          "maeM": 4.8636,
+          "r2": 0.4243
         },
         "D fusion (static + IDW)": {
-          "rmseM": 8.0683,
-          "maeM": 5.2952,
-          "r2": 0.3087
+          "rmseM": 8.0703,
+          "maeM": 5.2751,
+          "r2": 0.3084
         }
       },
       "terrainCohortsForReportedMethod": {
         "alluvial": {
           "sampleCount": 24569,
-          "rmseM": 8.1062,
-          "maeM": 5.2371,
-          "r2": 0.343
+          "rmseM": 8.1091,
+          "maeM": 5.2386,
+          "r2": 0.3425
         },
         "coastal": {
           "sampleCount": 29246,
-          "rmseM": 5.6047,
-          "maeM": 3.7635,
-          "r2": 0.4752
+          "rmseM": 5.6126,
+          "maeM": 3.7708,
+          "r2": 0.4737
         },
         "hard_rock": {
           "sampleCount": 29793,
-          "rmseM": 8.1837,
-          "maeM": 5.6251,
-          "r2": 0.3997
+          "rmseM": 8.1853,
+          "maeM": 5.6272,
+          "r2": 0.3995
         }
       },
       "selfNeighbourExcluded": true,
@@ -221,7 +221,7 @@
     },
     "directForecast": {
       "task": "direct_multi_horizon_forecast",
-      "generatedAt": "2026-12-19T01:00:58+00:00",
+      "generatedAt": "2026-12-21T09:33:31+00:00",
       "featureTiming": "features available at forecast origin; no future rainfall",
       "baselineDefinitions": {
         "noChange": "the level at the forecast origin",
@@ -571,7 +571,7 @@
     },
     "crossNetworkComparison": {
       "task": "cross_network_comparison",
-      "generatedAt": "2026-12-19T01:00:59+00:00",
+      "generatedAt": "2026-12-21T09:33:32+00:00",
       "comparison": "CGWB well versus nearest APWRIMS mandal aggregate in the same month",
       "overlapPeriod": {
         "start": "2014-06",
@@ -596,8 +596,8 @@
     "intervalEvaluation": {
       "intervalType": "conformalised_quantile_p10_p90",
       "nominalCoveragePct": 80,
-      "empiricalCoveragePct": 80.65,
-      "meanWidthM": 3.0845,
+      "empiricalCoveragePct": 80.78,
+      "meanWidthM": 3.0855,
       "sampleCount": 23778
     }
   },
@@ -645,7 +645,7 @@
     "climateBalance": "Rainfall minus actual evapotranspiration is a climatic water-balance indicator, not direct measured recharge.",
     "crossNetwork": "CGWB/APWRIMS results are a cross-network comparability diagnostic with site, aquifer, timing and aggregation limitations.",
     "officialUse": "Prototype results do not replace official field measurements or APWRIMS outputs.",
-    "rainfall": "665 estimates for 2026-11 were made before that month's satellite rain was published (CHIRPS posts about three weeks after a month ends; it runs to 2026-10). Measured on August 2026, a month without its rain raised the average error from 0.89 m to 1.04 m. They are remade when it arrives.",
+    "rainfall": "Every estimate reads rainfall for its own month; satellite rain (CHIRPS) runs to 2026-11.",
     "carriedForward": "Treated as missing: 2021-03, 2021-04, 2021-06, 2021-09, 2021-10, 2021-11, 2021-12. In those months nearly every mandal in the State's series repeats the month before to the centimetre, against about one in twenty in an ordinary month, so the readings are copies rather than measurements. The model does not learn from them, is not scored on them, and no page draws them.",
     "outlines": "The State's record lists 688 mandals; the map draws 670 outlines, from a public sub-district map made before the latest splits. 14 newer town mandals share their former town's outline, which shows the one with the longer record, and 5 have no outline yet; the model still estimates them. Official outlines for the split mandals would let the map draw every one."
   },
@@ -660,13 +660,13 @@
   },
   "inputHashes": {
     "apwrimsHistory": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
-    "nowcasts": "7ecb4dea765be177410457ca000cc1eb75535a9c0e98bc429bb50b5ce80dc31d",
+    "nowcasts": "1b528e75d1632a3896f9725ba070571c4ea26796e7adf8237cac55aaac7b0e5a",
     "geometry": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc",
     "districtSignals": "5b3ab7da22724e0438198821c226cf436692a36609803360a01f93572672190e",
-    "climateContext": "487158f2ef7d71907e7ff293f0848721dcebfa0e903cbd5bf20db6913f157d88",
-    "graceProvenance": "a431c3ff4ab790f54d72ec689c54d9836057bfbdcc599b07108d82e697e520e0",
+    "climateContext": "833a121c9ad08e5b9f01f73e4a99d792cdcd6338335c498dfdb30bc6ffbaedd9",
+    "graceProvenance": "f53091682cb6a1c2b9e586816cc4969af85ddf6a876ea525d8c4036ff6697f74",
     "extractionCategories": "72c07dd37afe92af99dd414fab9866c55043b49ae147678f8a82cf7eac5b358e",
-    "evaluations": "5574cbe5796124c940728f691067582d7327e235a9340f2b1a672da1b181b8e8"
+    "evaluations": "6d31bf176e83a136177dd80de6adf85fdd2d100ffcfa876891f15bcabac71665"
   },
-  "generatedAt": "2026-12-19T01:01:21+00:00"
+  "generatedAt": "2026-12-21T09:34:07+00:00"
 }

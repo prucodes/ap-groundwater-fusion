@@ -1,7 +1,7 @@
 {
   "manifestVersion": "2.0.0",
   "dataContractVersion": "2.0.0",
-  "generatedAt": "2026-12-19T01:01:21+00:00",
+  "generatedAt": "2026-12-21T09:34:07+00:00",
   "generator": "phase3_levels/build_phase0_foundation.py",
   "generatorVersion": "phase0-publisher-2.0.0",
   "officialAdministrativeUnitCount": null,
@@ -33,11 +33,11 @@
       "latestTargetCount": 652
     },
     "graceValidPeriod": null,
-    "graceFetchDate": "2026-12-19",
-    "rainfallValidPeriod": "2026.10",
+    "graceFetchDate": "2026-12-21",
+    "rainfallValidPeriod": "2026.11",
     "etValidPeriod": "2025",
-    "modelBuildTimestamp": "2026-12-19T00:55:39+00:00",
-    "uiGenerationTimestamp": "2026-12-19T01:01:21+00:00"
+    "modelBuildTimestamp": "2026-12-21T09:24:44+00:00",
+    "uiGenerationTimestamp": "2026-12-21T09:34:07+00:00"
   },
   "joinDiagnostics": {
     "joinIdentity": "normalized district plus normalized mandal",
@@ -53,16 +53,16 @@
   "refreshStatus": {
     "apwrims": {
       "status": "refreshed",
-      "fetchDate": "2026-12-19",
-      "checkedAt": "2026-12-19T00:40:57+00:00"
+      "fetchDate": "2026-12-21",
+      "checkedAt": "2026-12-21T09:21:23+00:00"
     },
     "graceDa": {
       "status": "refreshed",
-      "fetchDate": "2026-12-19"
+      "fetchDate": "2026-12-21"
     },
     "rainfall": {
-      "status": "retained_local_input",
-      "fetchDate": "2026-11-23"
+      "status": "refreshed",
+      "fetchDate": "2026-12-21"
     },
     "evapotranspiration": {
       "status": "retained_local_input",
@@ -71,29 +71,29 @@
   },
   "inputHashes": {
     "apwrimsHistory": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
-    "nowcasts": "7ecb4dea765be177410457ca000cc1eb75535a9c0e98bc429bb50b5ce80dc31d",
+    "nowcasts": "1b528e75d1632a3896f9725ba070571c4ea26796e7adf8237cac55aaac7b0e5a",
     "geometry": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc",
     "districtSignals": "5b3ab7da22724e0438198821c226cf436692a36609803360a01f93572672190e",
-    "climateContext": "487158f2ef7d71907e7ff293f0848721dcebfa0e903cbd5bf20db6913f157d88",
-    "graceProvenance": "a431c3ff4ab790f54d72ec689c54d9836057bfbdcc599b07108d82e697e520e0",
+    "climateContext": "833a121c9ad08e5b9f01f73e4a99d792cdcd6338335c498dfdb30bc6ffbaedd9",
+    "graceProvenance": "f53091682cb6a1c2b9e586816cc4969af85ddf6a876ea525d8c4036ff6697f74",
     "extractionCategories": "72c07dd37afe92af99dd414fab9866c55043b49ae147678f8a82cf7eac5b358e",
-    "evaluations": "5574cbe5796124c940728f691067582d7327e235a9340f2b1a672da1b181b8e8"
+    "evaluations": "6d31bf176e83a136177dd80de6adf85fdd2d100ffcfa876891f15bcabac71665"
   },
   "files": [
     {
       "file": "mandal_groundwater_records_v2.json",
-      "bytes": 4313674,
-      "sha256": "cf02f31b959573d2654d6474c5e4031a0531e89fc12fe818e625f71077a0d58e"
+      "bytes": 4313443,
+      "sha256": "e98bc86439b30437c23bdaa90d85e64d78f0da8b2e3a1b1b314645f6ae92aea3"
     },
     {
       "file": "mandal_observation_series_v2.json",
       "bytes": 6758845,
-      "sha256": "6e74eb9ee1b4b7127e094e4999b8002cc1e67396b7fa407d55b0ae7a55deabd5"
+      "sha256": "4f820b62100e5edd179acc1d4ed9988f614f4bbd83da12c37c3e5a00bd6986ac"
     },
     {
       "file": "model_card.json",
-      "bytes": 23108,
-      "sha256": "36c3768183aa6db99414e600633a1df038c03cafada0e3471bf57c0db752bcf9"
+      "bytes": 22911,
+      "sha256": "c31221bc4f0f769dff9a8c5c58a69e06fae83636c923e20f51ad40f5db794fe2"
     },
     {
       "file": "ap_map_geometry.json",
@@ -107,13 +107,13 @@
     },
     {
       "file": "ap_mandal_heat.json",
-      "bytes": 70340,
-      "sha256": "487158f2ef7d71907e7ff293f0848721dcebfa0e903cbd5bf20db6913f157d88"
+      "bytes": 70134,
+      "sha256": "833a121c9ad08e5b9f01f73e4a99d792cdcd6338335c498dfdb30bc6ffbaedd9"
     },
     {
       "file": "nasa_provenance.json",
       "bytes": 2017,
-      "sha256": "a431c3ff4ab790f54d72ec689c54d9836057bfbdcc599b07108d82e697e520e0"
+      "sha256": "f53091682cb6a1c2b9e586816cc4969af85ddf6a876ea525d8c4036ff6697f74"
     },
     {
       "file": "dashboard_summary.json",
@@ -128,7 +128,7 @@
     {
       "file": "satellite_station_samples.json",
       "bytes": 18285,
-      "sha256": "8f9d06a258e9cbbe5eef120622bea8cb5d09a49ca7a6edadc7ffec873c38373a"
+      "sha256": "0074a3c6548852f1e341581528921d074133bd3e10ef2ddc8b64f1aa897e93a4"
     }
   ],
   "artifacts": {
@@ -137,22 +137,22 @@
         "file": "app/data/mandal_groundwater_records_v2.json",
         "status": "active",
         "schemaVersion": "2.0.0",
-        "bytes": 4313674,
-        "sha256": "cf02f31b959573d2654d6474c5e4031a0531e89fc12fe818e625f71077a0d58e"
+        "bytes": 4313443,
+        "sha256": "e98bc86439b30437c23bdaa90d85e64d78f0da8b2e3a1b1b314645f6ae92aea3"
       },
       {
         "file": "app/data/mandal_observation_series_v2.json",
         "status": "active",
         "schemaVersion": "2.0.0",
         "bytes": 6758845,
-        "sha256": "6e74eb9ee1b4b7127e094e4999b8002cc1e67396b7fa407d55b0ae7a55deabd5"
+        "sha256": "4f820b62100e5edd179acc1d4ed9988f614f4bbd83da12c37c3e5a00bd6986ac"
       },
       {
         "file": "app/data/model_card.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 23108,
-        "sha256": "36c3768183aa6db99414e600633a1df038c03cafada0e3471bf57c0db752bcf9"
+        "bytes": 22911,
+        "sha256": "c31221bc4f0f769dff9a8c5c58a69e06fae83636c923e20f51ad40f5db794fe2"
       },
       {
         "file": "app/data/ap_map_geometry.json",
@@ -172,15 +172,15 @@
         "file": "app/data/ap_mandal_heat.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 70340,
-        "sha256": "487158f2ef7d71907e7ff293f0848721dcebfa0e903cbd5bf20db6913f157d88"
+        "bytes": 70134,
+        "sha256": "833a121c9ad08e5b9f01f73e4a99d792cdcd6338335c498dfdb30bc6ffbaedd9"
       },
       {
         "file": "app/data/nasa_provenance.json",
         "status": "active",
         "schemaVersion": "1.0.0",
         "bytes": 2017,
-        "sha256": "a431c3ff4ab790f54d72ec689c54d9836057bfbdcc599b07108d82e697e520e0"
+        "sha256": "f53091682cb6a1c2b9e586816cc4969af85ddf6a876ea525d8c4036ff6697f74"
       },
       {
         "file": "app/data/dashboard_summary.json",
@@ -201,21 +201,21 @@
         "status": "active",
         "schemaVersion": "1.0.0",
         "bytes": 18285,
-        "sha256": "8f9d06a258e9cbbe5eef120622bea8cb5d09a49ca7a6edadc7ffec873c38373a"
+        "sha256": "0074a3c6548852f1e341581528921d074133bd3e10ef2ddc8b64f1aa897e93a4"
       },
       {
         "file": "phase3_levels/outputs/mandal_nowcasts_v2.json",
         "status": "active",
         "schemaVersion": "2.0.0",
-        "bytes": 328793,
-        "sha256": "7ecb4dea765be177410457ca000cc1eb75535a9c0e98bc429bb50b5ce80dc31d"
+        "bytes": 328815,
+        "sha256": "1b528e75d1632a3896f9725ba070571c4ea26796e7adf8237cac55aaac7b0e5a"
       },
       {
         "file": "phase3_levels/outputs/phase0_evaluations.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 15058,
-        "sha256": "5574cbe5796124c940728f691067582d7327e235a9340f2b1a672da1b181b8e8"
+        "bytes": 15060,
+        "sha256": "6d31bf176e83a136177dd80de6adf85fdd2d100ffcfa876891f15bcabac71665"
       }
     ],
     "legacy": [

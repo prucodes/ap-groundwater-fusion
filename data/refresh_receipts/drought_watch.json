@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-19T01:06:13+00:00",
- "asOf": "2026-12-17",
+ "generatedAt": "2026-12-21T09:42:45+00:00",
+ "asOf": "2026-12-19",
  "state": {
   "severe": 26,
   "moderate|severe": 18,
-  "moderate": 261,
-  "normal|moderate": 39,
-  "normal": 228,
+  "moderate": 272,
+  "normal|moderate": 40,
+  "normal": 216,
   "noTrigger": 59,
   "insufficient": 39
  },

@@ -1,10 +1,10 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-12-19T01:06:13+00:00",
+ "generatedAt": "2026-12-21T09:42:45+00:00",
  "season": {
   "name": "Kharif 2026",
   "start": "2026-06-01",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-19",
   "declareBy": "2026-10-31",
   "earlyFrom": "2026-08-01",
   "weeks": [
@@ -177,27 +177,27 @@
   "counts": {
    "severe": 26,
    "moderate|severe": 18,
-   "moderate": 261,
-   "normal|moderate": 39,
-   "normal": 228,
+   "moderate": 272,
+   "normal|moderate": 40,
+   "normal": 216,
    "noTrigger": 59,
    "insufficient": 39
   },
   "countsLight": {
    "severe": 27,
    "moderate|severe": 20,
-   "moderate": 273,
-   "normal|moderate": 44,
-   "normal": 253,
+   "moderate": 287,
+   "normal|moderate": 45,
+   "normal": 238,
    "noTrigger": 14,
    "insufficient": 39
   },
   "previous": {
    "severe": 29,
    "moderate|severe": 18,
-   "moderate": 235,
-   "normal|moderate": 41,
-   "normal": 247,
+   "moderate": 245,
+   "normal|moderate": 42,
+   "normal": 236,
    "noTrigger": 61,
    "insufficient": 39
   },
@@ -211,6 +211,13 @@
      "to": "moderate"
     },
     {
+     "i": 20,
+     "d": "SRIKAKULAM",
+     "m": "TEKKALI",
+     "from": "normal",
+     "to": "normal|moderate"
+    },
+    {
      "i": 23,
      "d": "SRIKAKULAM",
      "m": "JALUMURU",
@@ -218,16 +225,23 @@
      "to": "moderate"
     },
     {
-     "i": 29,
+     "i": 24,
      "d": "SRIKAKULAM",
-     "m": "AMADALAVALASA",
-     "from": "normal",
+     "m": "SARUBUJJILI",
+     "from": "normal|moderate",
      "to": "moderate"
     },
     {
      "i": 30,
      "d": "SRIKAKULAM",
      "m": "NARASANNAPETA",
+     "from": "normal",
+     "to": "moderate"
+    },
+    {
+     "i": 33,
+     "d": "SRIKAKULAM",
+     "m": "SRIKAKULAM",
      "from": "normal",
      "to": "moderate"
     },
@@ -251,6 +265,20 @@
      "m": "GURLA",
      "from": "normal",
      "to": "normal|moderate"
+    },
+    {
+     "i": 103,
+     "d": "ANAKAPALLI",
+     "m": "CHODAVARAM",
+     "from": "normal",
+     "to": "normal|moderate"
+    },
+    {
+     "i": 109,
+     "d": "ANAKAPALLI",
+     "m": "ATCHUTAPURAM",
+     "from": "normal",
+     "to": "moderate"
     },
     {
      "i": 114,
@@ -298,14 +326,7 @@
      "i": 139,
      "d": "KAKINADA",
      "m": "GANDEPALLE",
-     "from": "normal",
-     "to": "moderate"
-    },
-    {
-     "i": 146,
-     "d": "KAKINADA",
-     "m": "PITHAPURAM",
-     "from": "normal",
+     "from": "normal|moderate",
      "to": "moderate"
     },
     {
@@ -327,6 +348,13 @@
      "d": "KONASEEMA",
      "m": "KOTHAPETA",
      "from": "normal|moderate",
+     "to": "moderate"
+    },
+    {
+     "i": 190,
+     "d": "ELURU",
+     "m": "JANGAREDDIGUDEM",
+     "from": "normal",
      "to": "moderate"
     },
     {
@@ -354,6 +382,13 @@
      "i": 208,
      "d": "EAST GODAVARI",
      "m": "PERAVALI",
+     "from": "normal",
+     "to": "moderate"
+    },
+    {
+     "i": 209,
+     "d": "WEST GODAVARI",
+     "m": "TANUKU",
      "from": "normal",
      "to": "moderate"
     },
@@ -397,7 +432,7 @@
      "d": "WEST GODAVARI",
      "m": "VEERAVASARAM",
      "from": "normal",
-     "to": "normal|moderate"
+     "to": "moderate"
     },
     {
      "i": 239,
@@ -414,16 +449,9 @@
      "to": "moderate"
     },
     {
-     "i": 250,
+     "i": 261,
      "d": "KRISHNA",
-     "m": "UNGUTURU",
-     "from": "normal",
-     "to": "moderate"
-    },
-    {
-     "i": 260,
-     "d": "KRISHNA",
-     "m": "KANKIPADU",
+     "m": "PENAMALURU",
      "from": "normal",
      "to": "moderate"
     },
@@ -442,16 +470,16 @@
      "to": "moderate"
     },
     {
-     "i": 290,
+     "i": 293,
      "d": "GUNTUR",
-     "m": "THULLUR",
+     "m": "TADIKONDA",
      "from": "normal",
      "to": "moderate"
     },
     {
-     "i": 293,
+     "i": 317,
      "d": "GUNTUR",
-     "m": "TADIKONDA",
+     "m": "VATTICHERUKURU",
      "from": "normal",
      "to": "moderate"
     },
@@ -484,9 +512,9 @@
      "to": "moderate"
     },
     {
-     "i": 375,
+     "i": 379,
      "d": "PRAKASAM",
-     "m": "SANTHANUTHALA PADU",
+     "m": "ZARUGUMILLI",
      "from": "normal",
      "to": "moderate"
     },
@@ -505,6 +533,20 @@
      "m": "PARVATHIPURAM",
      "from": "moderate",
      "to": "normal"
+    },
+    {
+     "i": 71,
+     "d": "VIZIANAGARAM",
+     "m": "BHOGAPURAM",
+     "from": "moderate",
+     "to": "normal"
+    },
+    {
+     "i": 113,
+     "d": "ANAKAPALLI",
+     "m": "S.RAYAVARAM",
+     "from": "moderate",
+     "to": "normal|moderate"
     },
     {
      "i": 245,
@@ -528,9 +570,9 @@
      "to": "normal"
     },
     {
-     "i": 383,
-     "d": "MARKAPURAM",
-     "m": "PAMUR",
+     "i": 423,
+     "d": "TIRUPATI",
+     "m": "DAKKILI",
      "from": "moderate",
      "to": "normal"
     },
@@ -626,7 +668,7 @@
      "to": "normal"
     }
    ],
-   "total": 60
+   "total": 66
   },
   "impactKnown": {
    "rs": 670,
@@ -698,9 +740,9 @@
    "counts": {
     "severe": 3,
     "moderate|severe": 1,
-    "moderate": 15,
+    "moderate": 16,
     "normal|moderate": 0,
-    "normal": 2,
+    "normal": 1,
     "noTrigger": 0,
     "insufficient": 0
    }
@@ -726,9 +768,9 @@
    "counts": {
     "severe": 0,
     "moderate|severe": 2,
-    "moderate": 12,
+    "moderate": 13,
     "normal|moderate": 1,
-    "normal": 7,
+    "normal": 6,
     "noTrigger": 1,
     "insufficient": 4
    }
@@ -762,6 +804,20 @@
    }
   },
   {
+   "district": "GUNTUR",
+   "mandals": 16,
+   "trigger1": 10,
+   "counts": {
+    "severe": 0,
+    "moderate|severe": 1,
+    "moderate": 6,
+    "normal|moderate": 0,
+    "normal": 3,
+    "noTrigger": 5,
+    "insufficient": 1
+   }
+  },
+  {
    "district": "ANNAMAYYA",
    "mandals": 26,
    "trigger1": 25,
@@ -790,20 +846,6 @@
    }
   },
   {
-   "district": "GUNTUR",
-   "mandals": 16,
-   "trigger1": 10,
-   "counts": {
-    "severe": 0,
-    "moderate|severe": 1,
-    "moderate": 5,
-    "normal|moderate": 0,
-    "normal": 4,
-    "noTrigger": 5,
-    "insufficient": 1
-   }
-  },
-  {
    "district": "VIZIANAGARAM",
    "mandals": 29,
    "trigger1": 24,
@@ -815,6 +857,20 @@
     "normal": 20,
     "noTrigger": 2,
     "insufficient": 3
+   }
+  },
+  {
+   "district": "PRAKASAM",
+   "mandals": 27,
+   "trigger1": 26,
+   "counts": {
+    "severe": 0,
+    "moderate|severe": 0,
+    "moderate": 18,
+    "normal|moderate": 2,
+    "normal": 6,
+    "noTrigger": 0,
+    "insufficient": 1
    }
   },
   {
@@ -832,17 +888,17 @@
    }
   },
   {
-   "district": "PRAKASAM",
-   "mandals": 27,
-   "trigger1": 26,
+   "district": "WEST GODAVARI",
+   "mandals": 20,
+   "trigger1": 20,
    "counts": {
     "severe": 0,
     "moderate|severe": 0,
-    "moderate": 17,
-    "normal|moderate": 2,
-    "normal": 7,
+    "moderate": 16,
+    "normal|moderate": 0,
+    "normal": 4,
     "noTrigger": 0,
-    "insufficient": 1
+    "insufficient": 0
    }
   },
   {
@@ -852,25 +908,11 @@
    "counts": {
     "severe": 0,
     "moderate|severe": 0,
-    "moderate": 14,
+    "moderate": 15,
     "normal|moderate": 0,
-    "normal": 5,
+    "normal": 4,
     "noTrigger": 3,
     "insufficient": 3
-   }
-  },
-  {
-   "district": "WEST GODAVARI",
-   "mandals": 20,
-   "trigger1": 20,
-   "counts": {
-    "severe": 0,
-    "moderate|severe": 0,
-    "moderate": 14,
-    "normal|moderate": 1,
-    "normal": 5,
-    "noTrigger": 0,
-    "insufficient": 0
    }
   },
   {
@@ -916,6 +958,20 @@
    }
   },
   {
+   "district": "SRIKAKULAM",
+   "mandals": 29,
+   "trigger1": 26,
+   "counts": {
+    "severe": 0,
+    "moderate|severe": 0,
+    "moderate": 6,
+    "normal|moderate": 2,
+    "normal": 18,
+    "noTrigger": 3,
+    "insufficient": 0
+   }
+  },
+  {
    "district": "KONASEEMA",
    "mandals": 19,
    "trigger1": 16,
@@ -930,31 +986,31 @@
    }
   },
   {
-   "district": "SRIKAKULAM",
-   "mandals": 29,
-   "trigger1": 26,
-   "counts": {
-    "severe": 0,
-    "moderate|severe": 0,
-    "moderate": 4,
-    "normal|moderate": 2,
-    "normal": 20,
-    "noTrigger": 3,
-    "insufficient": 0
-   }
-  },
-  {
    "district": "SRI POTTI SRIRAMULU NELLORE",
    "mandals": 35,
    "trigger1": 27,
    "counts": {
     "severe": 0,
     "moderate|severe": 0,
-    "moderate": 3,
-    "normal|moderate": 4,
-    "normal": 20,
+    "moderate": 4,
+    "normal|moderate": 5,
+    "normal": 18,
     "noTrigger": 5,
     "insufficient": 3
+   }
+  },
+  {
+   "district": "ANAKAPALLI",
+   "mandals": 24,
+   "trigger1": 21,
+   "counts": {
+    "severe": 0,
+    "moderate|severe": 0,
+    "moderate": 3,
+    "normal|moderate": 3,
+    "normal": 15,
+    "noTrigger": 1,
+    "insufficient": 2
    }
   },
   {
@@ -968,20 +1024,6 @@
     "normal|moderate": 2,
     "normal": 18,
     "noTrigger": 10,
-    "insufficient": 2
-   }
-  },
-  {
-   "district": "ANAKAPALLI",
-   "mandals": 24,
-   "trigger1": 21,
-   "counts": {
-    "severe": 0,
-    "moderate|severe": 0,
-    "moderate": 2,
-    "normal|moderate": 2,
-    "normal": 17,
-    "noTrigger": 1,
     "insufficient": 2
    }
   },
@@ -1049,11 +1091,11 @@
   "normal",
   "normal",
   "normal",
-  "normal",
+  "normal|moderate",
   "normal",
   "normal",
   "moderate",
-  "normal|moderate",
+  "moderate",
   "normal",
   "moderate",
   "normal",
@@ -1062,7 +1104,7 @@
   "moderate",
   "normal",
   "normal",
-  "normal",
+  "moderate",
   "normal",
   "normal",
   "normal",
@@ -1132,13 +1174,13 @@
   "normal",
   "normal",
   "normal",
-  "normal",
+  "normal|moderate",
   "normal",
   "normal",
   "normal",
   "moderate",
   "normal",
-  "normal",
+  "moderate",
   "insufficient",
   "moderate",
   "normal",
@@ -1219,7 +1261,7 @@
   "moderate",
   "noTrigger",
   "normal",
-  "normal",
+  "moderate",
   "normal",
   "normal",
   "moderate",
@@ -1238,30 +1280,8 @@
   "moderate",
   "moderate",
   "moderate",
-  "normal",
-  "normal",
-  "moderate",
-  "moderate",
   "moderate",
   "normal",
-  "moderate",
-  "moderate",
-  "moderate",
-  "moderate",
-  "moderate",
-  "normal|moderate",
-  "moderate",
-  "moderate",
-  "normal",
-  "normal",
-  "moderate",
-  "moderate",
-  "moderate",
-  "moderate",
-  "moderate",
-  "moderate",
-  "normal",
-  "insufficient",
   "moderate",
   "moderate",
   "moderate",
@@ -1270,27 +1290,49 @@
   "moderate",
   "moderate",
   "moderate",
-  "insufficient",
   "moderate",
-  "moderate",
-  "moderate",
-  "normal",
-  "moderate",
-  "insufficient",
   "moderate",
   "moderate",
   "moderate",
   "normal",
   "normal",
-  "normal",
-  "normal",
-  "normal",
+  "moderate",
+  "moderate",
+  "moderate",
+  "moderate",
+  "moderate",
+  "moderate",
   "normal",
   "insufficient",
   "moderate",
   "moderate",
   "moderate",
   "normal",
+  "moderate",
+  "moderate",
+  "moderate",
+  "moderate",
+  "insufficient",
+  "moderate",
+  "moderate",
+  "moderate",
+  "normal",
+  "moderate",
+  "insufficient",
+  "moderate",
+  "moderate",
+  "moderate",
+  "normal",
+  "normal",
+  "normal",
+  "normal",
+  "normal",
+  "normal",
+  "insufficient",
+  "moderate",
+  "moderate",
+  "moderate",
+  "moderate",
   "noTrigger",
   "noTrigger",
   "moderate",
@@ -1346,7 +1388,7 @@
   "noTrigger",
   "noTrigger",
   "insufficient",
-  "normal",
+  "moderate",
   "moderate|severe",
   "normal",
   "noTrigger",
@@ -1408,11 +1450,11 @@
   "insufficient",
   "normal",
   "normal|moderate",
-  "normal",
   "moderate",
   "moderate",
+  "moderate",
   "normal",
-  "normal",
+  "moderate",
   "moderate",
   "normal",
   "normal",
@@ -1431,7 +1473,7 @@
   "normal",
   "moderate",
   "insufficient",
-  "normal",
+  "normal|moderate",
   "normal",
   "noTrigger",
   "normal",
@@ -1439,7 +1481,7 @@
   "normal|moderate",
   "noTrigger",
   "normal",
-  "normal",
+  "moderate",
   "normal",
   "noTrigger",
   "normal",

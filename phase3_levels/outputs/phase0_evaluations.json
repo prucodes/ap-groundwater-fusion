@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-19T00:56:04+00:00",
+  "generatedAt": "2026-12-21T09:25:16+00:00",
   "modelVersion": "phase0-nowcast-3.0.0",
   "temporalNowcast": {
     "task": "rolling_temporal_holdout_nowcast",
@@ -15,9 +15,9 @@
     },
     "sampleCount": 23778,
     "model": {
-      "maeM": 1.0306,
-      "rmseM": 2.2206,
-      "r2": 0.9282
+      "maeM": 1.0246,
+      "rmseM": 2.2154,
+      "r2": 0.9285
     },
     "baseline": {
       "name": "same_month_previous_year",
@@ -26,37 +26,37 @@
     "lastReadingBaseline": {
       "name": "carry_last_reading_forward",
       "maeM": 1.1525,
-      "skillPct": 10.58
+      "skillPct": 11.09
     },
     "depthBands": [
       {
         "band": "0-5m",
         "sampleCount": 9454,
-        "maeM": 0.5947,
+        "maeM": 0.5885,
         "lastReadingMaeM": 0.6823
       },
       {
         "band": "5-10m",
         "sampleCount": 7642,
-        "maeM": 0.8225,
+        "maeM": 0.8184,
         "lastReadingMaeM": 0.9543
       },
       {
         "band": "10-20m",
         "sampleCount": 4789,
-        "maeM": 1.4221,
+        "maeM": 1.415,
         "lastReadingMaeM": 1.5853
       },
       {
         "band": "20-30m",
         "sampleCount": 1113,
-        "maeM": 2.5498,
+        "maeM": 2.5399,
         "lastReadingMaeM": 2.723
       },
       {
         "band": "30m+",
         "sampleCount": 780,
-        "maeM": 3.7818,
+        "maeM": 3.7729,
         "lastReadingMaeM": 3.8957
       }
     ],
@@ -93,25 +93,25 @@
     "terrainCohorts": {
       "alluvial": {
         "sampleCount": 6956,
-        "maeM": 0.8521,
-        "empiricalCoveragePct": 79.7
+        "maeM": 0.8468,
+        "empiricalCoveragePct": 79.93
       },
       "coastal": {
         "sampleCount": 8158,
-        "maeM": 0.805,
-        "empiricalCoveragePct": 82.81
+        "maeM": 0.7985,
+        "empiricalCoveragePct": 83.05
       },
       "hard_rock": {
         "sampleCount": 8664,
-        "maeM": 1.3864,
-        "empiricalCoveragePct": 79.36
+        "maeM": 1.3804,
+        "empiricalCoveragePct": 79.34
       }
     },
     "intervalEvaluation": {
       "intervalType": "conformalised_quantile_p10_p90",
       "nominalCoveragePct": 80,
-      "empiricalCoveragePct": 80.65,
-      "meanWidthM": 3.0845,
+      "empiricalCoveragePct": 80.78,
+      "meanWidthM": 3.0855,
       "sampleCount": 23778
     }
   },
@@ -124,28 +124,28 @@
       "end": "2026-11"
     },
     "sampleCount": 16294,
-    "maeM": 0.9143,
+    "maeM": 0.9026,
     "lastReadingMaeM": 1.0335,
-    "skillVsLastReadingPct": 11.53
+    "skillVsLastReadingPct": 12.67
   },
   "intervalEvaluation": {
     "intervalType": "conformalised_quantile_p10_p90",
     "nominalCoveragePct": 80,
-    "empiricalCoveragePct": 80.65,
-    "meanWidthM": 3.0845,
+    "empiricalCoveragePct": 80.78,
+    "meanWidthM": 3.0855,
     "sampleCount": 23778
   },
   "spatialEstimation": {
     "task": "whole_mandal_spatial_estimation",
-    "generatedAt": "2026-12-19T00:59:51+00:00",
+    "generatedAt": "2026-12-21T09:31:45+00:00",
     "validation": "5-fold GroupKFold with whole mandals held out",
     "rowCount": 83608,
     "mandalCount": 651,
     "reportedMethod": "inverse_distance_weighted_same_month_neighbours",
     "reportedMetric": {
-      "rmseM": 7.3596,
-      "maeM": 4.8599,
-      "r2": 0.4248
+      "rmseM": 7.3632,
+      "maeM": 4.8636,
+      "r2": 0.4243
     },
     "methods": {
       "A naive (predict average)": {
@@ -159,34 +159,34 @@
         "r2": 0.2928
       },
       "C IDW neighbours": {
-        "rmseM": 7.3596,
-        "maeM": 4.8599,
-        "r2": 0.4248
+        "rmseM": 7.3632,
+        "maeM": 4.8636,
+        "r2": 0.4243
       },
       "D fusion (static + IDW)": {
-        "rmseM": 8.0683,
-        "maeM": 5.2952,
-        "r2": 0.3087
+        "rmseM": 8.0703,
+        "maeM": 5.2751,
+        "r2": 0.3084
       }
     },
     "terrainCohortsForReportedMethod": {
       "alluvial": {
         "sampleCount": 24569,
-        "rmseM": 8.1062,
-        "maeM": 5.2371,
-        "r2": 0.343
+        "rmseM": 8.1091,
+        "maeM": 5.2386,
+        "r2": 0.3425
       },
       "coastal": {
         "sampleCount": 29246,
-        "rmseM": 5.6047,
-        "maeM": 3.7635,
-        "r2": 0.4752
+        "rmseM": 5.6126,
+        "maeM": 3.7708,
+        "r2": 0.4737
       },
       "hard_rock": {
         "sampleCount": 29793,
-        "rmseM": 8.1837,
-        "maeM": 5.6251,
-        "r2": 0.3997
+        "rmseM": 8.1853,
+        "maeM": 5.6272,
+        "r2": 0.3995
       }
     },
     "selfNeighbourExcluded": true,
@@ -199,7 +199,7 @@
   },
   "directForecast": {
     "task": "direct_multi_horizon_forecast",
-    "generatedAt": "2026-12-19T01:00:58+00:00",
+    "generatedAt": "2026-12-21T09:33:31+00:00",
     "featureTiming": "features available at forecast origin; no future rainfall",
     "baselineDefinitions": {
       "noChange": "the level at the forecast origin",
@@ -547,7 +547,7 @@
   },
   "crossNetworkComparison": {
     "task": "cross_network_comparison",
-    "generatedAt": "2026-12-19T01:00:59+00:00",
+    "generatedAt": "2026-12-21T09:33:32+00:00",
     "comparison": "CGWB well versus nearest APWRIMS mandal aggregate in the same month",
     "overlapPeriod": {
       "start": "2014-06",
