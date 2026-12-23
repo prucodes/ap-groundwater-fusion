@@ -1,10 +1,10 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-12-22T10:40:15+00:00",
+ "generatedAt": "2026-12-23T10:42:13+00:00",
  "authorizationStatus": "research_pending",
  "rain": {
   "start": "2026-06-01",
-  "end": "2026-12-20",
+  "end": "2026-12-21",
   "deviationPct": -31.1,
   "gauges": 3532,
   "mandals": 688,
@@ -19,11 +19,11 @@
   "neMonsoon": {
    "status": "underway",
    "start": "2026-10-01",
-   "end": "2026-12-20",
+   "end": "2026-12-21",
    "basis": "season-to-date district figures less the same figures at 30 September",
    "meanActualMm": 250.5,
-   "meanNormalMm": 284.5,
-   "deviationPct": -12.0,
+   "meanNormalMm": 284.9,
+   "deviationPct": -12.1,
    "districts": [
     {
      "district": "Kurnool",
@@ -42,7 +42,7 @@
     {
      "district": "Markapuram",
      "actualMm": 77.4,
-     "normalMm": 319.8,
+     "normalMm": 320.3,
      "deviationPct": -75.8,
      "category": "scanty"
     },
@@ -56,8 +56,8 @@
     {
      "district": "Y.S.R Kadapa",
      "actualMm": 80.7,
-     "normalMm": 230.7,
-     "deviationPct": -65.0,
+     "normalMm": 231.0,
+     "deviationPct": -65.1,
      "category": "scanty"
     },
     {
@@ -70,43 +70,43 @@
     {
      "district": "Prakasam",
      "actualMm": 209.2,
-     "normalMm": 465.0,
-     "deviationPct": -55.0,
+     "normalMm": 465.9,
+     "deviationPct": -55.1,
      "category": "deficient"
     },
     {
      "district": "Sri Potti Sriramulu Nellore",
      "actualMm": 303.6,
-     "normalMm": 638.4,
-     "deviationPct": -52.4,
+     "normalMm": 643.8,
+     "deviationPct": -52.8,
      "category": "deficient"
     },
     {
      "district": "Tirupati",
      "actualMm": 354.3,
-     "normalMm": 571.7,
-     "deviationPct": -38.0,
+     "normalMm": 575.0,
+     "deviationPct": -38.4,
      "category": "deficient"
     },
     {
      "district": "Chittoor",
      "actualMm": 223.1,
-     "normalMm": 354.2,
-     "deviationPct": -37.0,
+     "normalMm": 354.6,
+     "deviationPct": -37.1,
      "category": "deficient"
     },
     {
      "district": "Annamayya",
      "actualMm": 176.3,
-     "normalMm": 257.2,
+     "normalMm": 257.5,
      "deviationPct": -31.5,
      "category": "deficient"
     },
     {
      "district": "Palnadu",
      "actualMm": 143.8,
-     "normalMm": 197.3,
-     "deviationPct": -27.1,
+     "normalMm": 197.4,
+     "deviationPct": -27.2,
      "category": "deficient"
     },
     {
@@ -119,7 +119,7 @@
     {
      "district": "Bapatla",
      "actualMm": 305.4,
-     "normalMm": 323.2,
+     "normalMm": 323.3,
      "deviationPct": -5.5,
      "category": "normal"
     },
@@ -182,8 +182,8 @@
     {
      "district": "Guntur",
      "actualMm": 298.7,
-     "normalMm": 221.3,
-     "deviationPct": 35.0,
+     "normalMm": 221.4,
+     "deviationPct": 34.9,
      "category": "excess"
     },
     {
@@ -225,51 +225,51 @@
   }
  },
  "soil": {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "ageDays": 2,
-  "weekAgo": "2026-12-13",
+  "weekAgo": "2026-12-14",
   "depthCm": 30,
   "firstYear": 2014,
   "lastYear": 2025,
   "url": "https://apwrims.ap.gov.in/mis/soilmoisture",
   "mandals": 686,
-  "medianPct": 34.5,
-  "belowOwnMedian": 529,
+  "medianPct": 33.3,
+  "belowOwnMedian": 536,
   "withBaseline": 667,
-  "driestOnRecord": 93
+  "driestOnRecord": 99
  },
  "reservoirs": {
-  "asOf": "2026-12-22T15:21+05:30",
+  "asOf": "2026-12-23T12:31+05:30",
   "staleCount": 2,
   "url": "https://apwrims.ap.gov.in/mis/reservoir",
   "count": 120,
   "capacityTmc": 1323.99,
-  "storageTmc": 565.161,
-  "storagePct": 42.7,
-  "lastYearPct": 67.4,
+  "storageTmc": 564.257,
+  "storagePct": 42.6,
+  "lastYearPct": 67.2,
   "byBasin": [
    {
     "basin": "KRISHNA",
     "capacityTmc": 749.345,
     "storagePct": 34.0,
-    "lastYearPct": 72.8
+    "lastYearPct": 72.4
    },
    {
     "basin": "PENNAR",
     "capacityTmc": 295.463,
-    "storagePct": 32.4,
-    "lastYearPct": 88.2
+    "storagePct": 32.3,
+    "lastYearPct": 88.1
    },
    {
     "basin": "OTHERS",
     "capacityTmc": 252.443,
-    "storagePct": 77.3,
-    "lastYearPct": 27.2
+    "storagePct": 77.2,
+    "lastYearPct": 27.1
    },
    {
     "basin": "GODAVARI",
     "capacityTmc": 26.739,
-    "storagePct": 73.4,
+    "storagePct": 72.9,
     "lastYearPct": 66.3
    }
   ]
@@ -286,7 +286,7 @@
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 26.0,
+    "medianPct": 25.0,
     "withBaseline": 11,
     "belowOwnMedian": 11,
     "driestOnRecord": 0
@@ -294,8 +294,8 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 187.574,
-    "storageTmc": 149.47,
-    "storagePct": 79.7,
+    "storageTmc": 149.237,
+    "storagePct": 79.6,
     "lastYearPct": 9.1
    }
   },
@@ -310,9 +310,9 @@
    },
    "soil": {
     "mandals": 24,
-    "medianPct": 46.1,
+    "medianPct": 44.4,
     "withBaseline": 24,
-    "belowOwnMedian": 17,
+    "belowOwnMedian": 19,
     "driestOnRecord": 0
    },
    "reservoirs": {
@@ -320,7 +320,7 @@
     "capacityTmc": 5.476,
     "storageTmc": 4.903,
     "storagePct": 89.5,
-    "lastYearPct": 72.5
+    "lastYearPct": 71.8
    }
   },
   {
@@ -334,7 +334,7 @@
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 1.8,
+    "medianPct": 1.6,
     "withBaseline": 31,
     "belowOwnMedian": 31,
     "driestOnRecord": 12
@@ -342,7 +342,7 @@
    "reservoirs": {
     "count": 9,
     "capacityTmc": 16.631,
-    "storageTmc": 8.511,
+    "storageTmc": 8.509,
     "storagePct": 51.2,
     "lastYearPct": 92.7
    }
@@ -352,13 +352,13 @@
    "key": "ANNAMAYYA",
    "rain": {
     "actualMm": 323.2,
-    "normalMm": 655.5,
+    "normalMm": 655.8,
     "deviationPct": -50.7,
     "category": "deficient"
    },
    "soil": {
     "mandals": 25,
-    "medianPct": 29.7,
+    "medianPct": 28.9,
     "withBaseline": 25,
     "belowOwnMedian": 25,
     "driestOnRecord": 0
@@ -366,8 +366,8 @@
    "reservoirs": {
     "count": 6,
     "capacityTmc": 8.759,
-    "storageTmc": 3.483,
-    "storagePct": 39.8,
+    "storageTmc": 3.473,
+    "storagePct": 39.7,
     "lastYearPct": 67.9
    }
   },
@@ -376,13 +376,13 @@
    "key": "BAPATLA",
    "rain": {
     "actualMm": 633.3,
-    "normalMm": 849.8,
+    "normalMm": 849.9,
     "deviationPct": -25.5,
     "category": "deficient"
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 73.0,
+    "medianPct": 71.7,
     "withBaseline": 20,
     "belowOwnMedian": 12,
     "driestOnRecord": 0
@@ -393,23 +393,23 @@
    "key": "CHITTOOR",
    "rain": {
     "actualMm": 466.0,
-    "normalMm": 815.1,
-    "deviationPct": -42.8,
+    "normalMm": 815.5,
+    "deviationPct": -42.9,
     "category": "deficient"
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 27.6,
+    "medianPct": 26.8,
     "withBaseline": 27,
     "belowOwnMedian": 27,
-    "driestOnRecord": 10
+    "driestOnRecord": 13
    },
    "reservoirs": {
     "count": 2,
     "capacityTmc": 0.31,
     "storageTmc": 0.025,
     "storagePct": 8.1,
-    "lastYearPct": 78.7
+    "lastYearPct": 79.0
    }
   },
   {
@@ -423,7 +423,7 @@
    },
    "soil": {
     "mandals": 22,
-    "medianPct": 45.0,
+    "medianPct": 43.8,
     "withBaseline": 22,
     "belowOwnMedian": 12,
     "driestOnRecord": 0
@@ -447,7 +447,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 47.3,
+    "medianPct": 46.8,
     "withBaseline": 27,
     "belowOwnMedian": 17,
     "driestOnRecord": 0
@@ -455,9 +455,9 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 7.97,
-    "storageTmc": 5.611,
-    "storagePct": 70.4,
-    "lastYearPct": 65.1
+    "storageTmc": 5.592,
+    "storagePct": 70.2,
+    "lastYearPct": 64.9
    }
   },
   {
@@ -465,15 +465,15 @@
    "key": "GUNTUR",
    "rain": {
     "actualMm": 784.9,
-    "normalMm": 793.2,
+    "normalMm": 793.3,
     "deviationPct": -1.1,
     "category": "normal"
    },
    "soil": {
     "mandals": 18,
-    "medianPct": 69.6,
+    "medianPct": 67.7,
     "withBaseline": 16,
-    "belowOwnMedian": 5,
+    "belowOwnMedian": 6,
     "driestOnRecord": 0
    }
   },
@@ -488,7 +488,7 @@
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 45.5,
+    "medianPct": 43.6,
     "withBaseline": 21,
     "belowOwnMedian": 17,
     "driestOnRecord": 0
@@ -496,9 +496,9 @@
    "reservoirs": {
     "count": 3,
     "capacityTmc": 24.768,
-    "storageTmc": 22.135,
-    "storagePct": 89.4,
-    "lastYearPct": 89.5
+    "storageTmc": 22.048,
+    "storagePct": 89.0,
+    "lastYearPct": 89.0
    }
   },
   {
@@ -512,7 +512,7 @@
    },
    "soil": {
     "mandals": 19,
-    "medianPct": 62.7,
+    "medianPct": 61.7,
     "withBaseline": 19,
     "belowOwnMedian": 19,
     "driestOnRecord": 0
@@ -536,9 +536,9 @@
    },
    "soil": {
     "mandals": 26,
-    "medianPct": 57.6,
+    "medianPct": 56.5,
     "withBaseline": 25,
-    "belowOwnMedian": 16,
+    "belowOwnMedian": 17,
     "driestOnRecord": 0
    }
   },
@@ -553,7 +553,7 @@
    },
    "soil": {
     "mandals": 27,
-    "medianPct": 3.2,
+    "medianPct": 3.1,
     "withBaseline": 25,
     "belowOwnMedian": 25,
     "driestOnRecord": 10
@@ -561,8 +561,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.025,
-    "storageTmc": 3.59,
-    "storagePct": 51.1,
+    "storageTmc": 3.579,
+    "storagePct": 50.9,
     "lastYearPct": 79.9
    }
   },
@@ -571,13 +571,13 @@
    "key": "MARKAPURAM",
    "rain": {
     "actualMm": 262.9,
-    "normalMm": 663.1,
+    "normalMm": 663.6,
     "deviationPct": -60.4,
     "category": "scanty"
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 14.4,
+    "medianPct": 13.8,
     "withBaseline": 21,
     "belowOwnMedian": 21,
     "driestOnRecord": 3
@@ -601,9 +601,9 @@
    },
    "soil": {
     "mandals": 17,
-    "medianPct": 20.9,
+    "medianPct": 20.2,
     "withBaseline": 16,
-    "belowOwnMedian": 9,
+    "belowOwnMedian": 12,
     "driestOnRecord": 0
    },
    "reservoirs": {
@@ -625,7 +625,7 @@
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 10.1,
+    "medianPct": 9.6,
     "withBaseline": 29,
     "belowOwnMedian": 29,
     "driestOnRecord": 9
@@ -633,9 +633,9 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 251.533,
-    "storageTmc": 51.738,
-    "storagePct": 20.6,
-    "lastYearPct": 88.3
+    "storageTmc": 51.59,
+    "storagePct": 20.5,
+    "lastYearPct": 88.2
    }
   },
   {
@@ -643,23 +643,23 @@
    "key": "PALNADU",
    "rain": {
     "actualMm": 469.0,
-    "normalMm": 683.4,
+    "normalMm": 683.5,
     "deviationPct": -31.4,
     "category": "deficient"
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 22.1,
+    "medianPct": 21.2,
     "withBaseline": 28,
     "belowOwnMedian": 26,
-    "driestOnRecord": 3
+    "driestOnRecord": 4
    },
    "reservoirs": {
     "count": 3,
     "capacityTmc": 361.28,
-    "storageTmc": 183.376,
-    "storagePct": 50.8,
-    "lastYearPct": 82.2
+    "storageTmc": 183.258,
+    "storagePct": 50.7,
+    "lastYearPct": 81.8
    }
   },
   {
@@ -673,7 +673,7 @@
    },
    "soil": {
     "mandals": 15,
-    "medianPct": 28.1,
+    "medianPct": 27.1,
     "withBaseline": 15,
     "belowOwnMedian": 7,
     "driestOnRecord": 0
@@ -681,9 +681,9 @@
    "reservoirs": {
     "count": 5,
     "capacityTmc": 6.394,
-    "storageTmc": 5.219,
-    "storagePct": 81.6,
-    "lastYearPct": 79.2
+    "storageTmc": 5.187,
+    "storagePct": 81.1,
+    "lastYearPct": 78.7
    }
   },
   {
@@ -697,7 +697,7 @@
    },
    "soil": {
     "mandals": 12,
-    "medianPct": 24.4,
+    "medianPct": 23.3,
     "withBaseline": 11,
     "belowOwnMedian": 7,
     "driestOnRecord": 0
@@ -705,9 +705,9 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 3.009,
-    "storageTmc": 1.779,
-    "storagePct": 59.1,
-    "lastYearPct": 59.7
+    "storageTmc": 1.76,
+    "storagePct": 58.5,
+    "lastYearPct": 59.3
    }
   },
   {
@@ -715,13 +715,13 @@
    "key": "PRAKASAM",
    "rain": {
     "actualMm": 373.1,
-    "normalMm": 859.2,
+    "normalMm": 860.1,
     "deviationPct": -56.6,
     "category": "deficient"
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 45.8,
+    "medianPct": 44.5,
     "withBaseline": 27,
     "belowOwnMedian": 25,
     "driestOnRecord": 4
@@ -729,8 +729,8 @@
    "reservoirs": {
     "count": 4,
     "capacityTmc": 7.135,
-    "storageTmc": 2.753,
-    "storagePct": 38.6,
+    "storageTmc": 2.716,
+    "storagePct": 38.1,
     "lastYearPct": 86.5
    }
   },
@@ -739,13 +739,13 @@
    "key": "SRIPOTTISRIRAMULUNELLORE",
    "rain": {
     "actualMm": 513.6,
-    "normalMm": 953.6,
-    "deviationPct": -46.1,
+    "normalMm": 959.0,
+    "deviationPct": -46.4,
     "category": "deficient"
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 82.2,
+    "medianPct": 81.2,
     "withBaseline": 34,
     "belowOwnMedian": 34,
     "driestOnRecord": 9
@@ -753,9 +753,9 @@
    "reservoirs": {
     "count": 8,
     "capacityTmc": 154.767,
-    "storageTmc": 40.724,
+    "storageTmc": 40.663,
     "storagePct": 26.3,
-    "lastYearPct": 91.6
+    "lastYearPct": 91.5
    }
   },
   {
@@ -769,7 +769,7 @@
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 2.9,
+    "medianPct": 2.6,
     "withBaseline": 32,
     "belowOwnMedian": 32,
     "driestOnRecord": 7
@@ -777,9 +777,9 @@
    "reservoirs": {
     "count": 7,
     "capacityTmc": 6.884,
-    "storageTmc": 3.275,
-    "storagePct": 47.6,
-    "lastYearPct": 55.7
+    "storageTmc": 3.265,
+    "storagePct": 47.4,
+    "lastYearPct": 55.9
    }
   },
   {
@@ -793,7 +793,7 @@
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 59.5,
+    "medianPct": 58.3,
     "withBaseline": 30,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -811,23 +811,23 @@
    "key": "TIRUPATI",
    "rain": {
     "actualMm": 612.0,
-    "normalMm": 983.5,
-    "deviationPct": -37.8,
+    "normalMm": 986.8,
+    "deviationPct": -38.0,
     "category": "deficient"
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 64.6,
+    "medianPct": 63.8,
     "withBaseline": 36,
     "belowOwnMedian": 36,
-    "driestOnRecord": 17
+    "driestOnRecord": 20
    },
    "reservoirs": {
     "count": 7,
     "capacityTmc": 3.349,
-    "storageTmc": 0.609,
+    "storageTmc": 0.608,
     "storagePct": 18.2,
-    "lastYearPct": 82.7
+    "lastYearPct": 82.5
    }
   },
   {
@@ -836,9 +836,9 @@
    "reservoirs": {
     "count": 1,
     "capacityTmc": 105.79,
-    "storageTmc": 19.403,
+    "storageTmc": 19.375,
     "storagePct": 18.3,
-    "lastYearPct": 42.7
+    "lastYearPct": 41.4
    }
   },
   {
@@ -852,7 +852,7 @@
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 72.2,
+    "medianPct": 71.3,
     "withBaseline": 7,
     "belowOwnMedian": 7,
     "driestOnRecord": 0
@@ -862,7 +862,7 @@
     "capacityTmc": 1.749,
     "storageTmc": 1.452,
     "storagePct": 83.0,
-    "lastYearPct": 49.7
+    "lastYearPct": 49.1
    }
   },
   {
@@ -876,7 +876,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 39.9,
+    "medianPct": 38.6,
     "withBaseline": 27,
     "belowOwnMedian": 5,
     "driestOnRecord": 0
@@ -886,7 +886,7 @@
     "capacityTmc": 7.678,
     "storageTmc": 7.162,
     "storagePct": 93.3,
-    "lastYearPct": 93.2
+    "lastYearPct": 92.8
    }
   },
   {
@@ -900,7 +900,7 @@
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 51.0,
+    "medianPct": 49.8,
     "withBaseline": 20,
     "belowOwnMedian": 16,
     "driestOnRecord": 0
@@ -911,23 +911,23 @@
    "key": "YSRKADAPA",
    "rain": {
     "actualMm": 298.1,
-    "normalMm": 633.4,
-    "deviationPct": -52.9,
+    "normalMm": 633.7,
+    "deviationPct": -53.0,
     "category": "deficient"
    },
    "soil": {
     "mandals": 40,
-    "medianPct": 12.3,
+    "medianPct": 11.8,
     "withBaseline": 40,
     "belowOwnMedian": 40,
-    "driestOnRecord": 9
+    "driestOnRecord": 8
    },
    "reservoirs": {
     "count": 16,
     "capacityTmc": 79.158,
-    "storageTmc": 28.61,
-    "storagePct": 36.1,
-    "lastYearPct": 87.1
+    "storageTmc": 28.522,
+    "storagePct": 36.0,
+    "lastYearPct": 86.9
    }
   }
  ]
