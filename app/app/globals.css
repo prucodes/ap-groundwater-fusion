@@ -446,20 +446,8 @@ h4 {
 .alertsFoot svg { width: 14px; height: 14px; }
 
 /* Command palette */
-.cmdkOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(5, 14, 28, 0.55);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 12vh;
-  animation: fadeUp 0.16s var(--ease) both;
-}
-
 .cmdkPanel {
+  margin: 10dvh auto auto; padding: 0; color: var(--ink); max-height: 83dvh; overflow-y: auto;
   width: min(580px, 92vw);
   background: var(--card);
   border: 1px solid var(--line-strong);
@@ -479,6 +467,7 @@ h4 {
 .cmdkInputRow svg { width: 19px; height: 19px; }
 
 .cmdkInput {
+  min-width: 0;
   flex: 1;
   border: none;
   outline: none;
@@ -1150,6 +1139,9 @@ h4 {
 
 /* Staggered page entrance for a premium, calm reveal */
 .pageWrap > * { animation: fadeUp 0.5s var(--ease) both; }
+/* A ten-pixel entrance slide can move a different mandal under the pointer. */
+@keyframes mapFade { from { opacity: 0; } to { opacity: 1; } }
+.pageWrap > :has(svg path[role="button"]) { animation-name: mapFade; }
 .pageWrap > *:nth-child(1) { animation-delay: 0.02s; }
 .pageWrap > *:nth-child(2) { animation-delay: 0.08s; }
 .pageWrap > *:nth-child(3) { animation-delay: 0.14s; }
@@ -1757,6 +1749,10 @@ table.verifyTable thead th { position: sticky; top: 0; z-index: 1; padding: 10px
   gap: 22px;
 }
 
+@media (max-width: 389px) {
+  .donutWrap { flex-direction: column; gap: 12px; }
+  .donutWrap .legend { width: 100%; }
+}
 .donutFig { position: relative; flex: none; }
 
 .donutCenter {
@@ -4470,6 +4466,7 @@ pre.jsonBody {
     overscroll-behavior: contain;
     box-shadow: 0 0 40px rgba(4, 14, 28, 0.45);
   }
+  .shell:not(.navOpen) .sidebar { box-shadow: none; }
   .shell.navOpen .sidebar { transform: translateX(0); }
 
   /* Contents must lay out at full drawer width even when the desktop
@@ -6300,4 +6297,109 @@ button.statusLive:focus-visible { outline: 2px solid var(--cyan); outline-offset
 @keyframes vt-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Search is a native modal, with the input kept above the keyboard. */
+.cmdkPanel::backdrop { background: rgb(4 17 32 / .52); backdrop-filter: blur(4px); }
+.cmdkClose, .mobileSearch { display: grid; place-items: center; flex: none; background: transparent; color: var(--ink); border: 0; cursor: pointer; width: 44px; height: 44px; }
+.cmdkInputRow { padding-block: 6px; }
+.cmdkSub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cmdkItem:hover { background: var(--row-hover); }
+.cmdkItem.active { box-shadow: inset 3px 0 0 var(--teal); }
+.mobileSearch { margin-left: auto; }
+.mobileSearch svg { width: 20px; height: 20px; }
+.skipContent { position: fixed; top: 8px; left: 8px; padding: 12px 18px; background: var(--card); color: var(--ink); z-index: 150; transform: translateY(-150%); }
+.skipContent:focus { transform: none; }
+.sourceLedgerLink { display: inline-block; margin: 10px 0 0; color: #88dce3; font-size: 12px; }
+.main .utilBtn { width: auto; background: var(--field); border: 1px solid var(--line-strong); color: var(--ink); }
+.sidePanelHead .cgwbBadge { background: #eff6fa; }
+.sidePanelHead .cgwbSource, .sidePanelHead .cgwbBadgeNone .cgwbLabel { color: #314860; }
+.sidebarNav :is(summary, a, button):focus-visible { outline: 2px solid #89dfec; outline-offset: -2px; }
+@media (max-width: 880px) {
+  .mobileBar { padding-block: 6px; height: 56px; }
+  .sidebarNav .navItem { min-height: 42px; }
+  .sidebarNav .navGroupToggle { min-height: 40px; }
+  .cmdkPanel { margin-top: 3dvh; }
+  .cmdkList { max-height: 54dvh; }
+  .cmdkFoot { display: none; }
+  .cmdkKind { font-size: 11px; }
+}
+@media (max-width: 390px) {
+  .mobileBar { gap: 6px; padding-inline: 8px; }
+  .mobileBrand { font-size: 14px; }
+  .mobileBrandMark { display: none; }
+}
+
+/* Put the observation first. A single link opens the supporting guidance. */
+.hero.heroCompact { background-color: #061932; }
+.hero.heroCompact::before { background: linear-gradient(90deg, #031329 0%, #031329aa 65%, #03132950); opacity: .7; }
+.hero.heroCompact .heroBrief { display: flex; flex-direction: column; gap: 10px; margin-top: 9px; padding-top: 0; border: none; max-width: 78ch; }
+.hero.heroCompact .heroBriefNow { order: -1; }
+.hero.heroCompact .heroBriefNow dd { font-size: 14px; line-height: 1.5; color: #eef7ff; }
+.hero.heroCompact .heroBriefNow dt, .hero.heroCompact .briefMore { display: none; }
+.hero.heroCompact .briefToggle { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hero.heroCompact .briefToggle:checked ~ .heroBrief .briefMore { display: block; }
+.hero.heroCompact .briefMoreLabel { display: inline-flex; align-items: center; gap: 8px; padding: 5px 0; margin-top: 6px; font-size: 12px; font-weight: 600; color: #9cdce4; cursor: pointer; }
+.hero.heroCompact .briefMoreLabel::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.hero.heroCompact .briefToggle:checked ~ .briefMoreLabel::after { transform: translateY(1px) rotate(-135deg); }
+.hero.heroCompact .briefToggle:focus-visible ~ .briefMoreLabel { outline: 2px solid #8fc3e6; outline-offset: 3px; }
+.hero.heroCompact .heroBrief:not(:has(.heroBriefNow)) .briefMore:first-child { display: block; }
+.hero.heroCompact .heroBrief:not(:has(.heroBriefNow)) .briefMore:first-child dt { display: none; }
+.hero.heroCompact .heroBrief:not(:has(.heroBriefNow)) .briefMore:first-child dd { font-size: 14px; color: #eef7ff; }
+.hero.heroCompact .heroActionLead { background: #b2eef0; color: #052b3a; border-color: transparent; }
+.hero.heroCompact .heroActionLead .heroActionSub { color: #1c4d5a; }
+.hero.heroCompact .heroActionLead:hover { background: #dbfaf8; }
+:root[data-theme="dark"] .hero.heroCompact .heroActionLead { background: #11545f; color: #fff; border-color: #438b96; }
+:root[data-theme="dark"] .hero.heroCompact .heroActionLead .heroActionSub { color: #ceeff0; }
+:root[data-theme="dark"] .hero.heroCompact .heroActionLead:hover { background: #14636d; }
+:root[data-theme="dark"] .sidePanelHead .cgwbBadge { background: #17334c; border-color: #45617a; }
+:root[data-theme="dark"] .sidePanelHead .cgwbSource { color: #b6cfdf; }
+:root[data-theme="dark"] .sidePanelHead .cgwbLabel { color: #e9f4ff; }
+.overviewPage .hero.heroCompact .heroEyebrow { display: block; font-size: 11px; color: #b5d0df; }
+@media (max-width: 600px) {
+  .jumpNav.reviewNav { mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent); padding-right: 18px; }
+}
+.hero.heroCompact .heroAction:not(.heroActionLead) { background: #0d2940db; }
+.overviewPage .hero.heroCompact h1 { font-size: clamp(23px, 2.45vw, 38px); text-wrap: balance; }
+.overviewPage .heroBriefNow dd b { color: #8fe7e9; }
+.overviewPage .overviewHeadlines { margin-block: 6px; overflow: hidden; }
+.overviewPage .headlineCard strong { display: grid; gap: 6px; font-size: 32px; }
+.overviewPage .headlineCard strong small { color: var(--ink-soft); font-size: 13px; line-height: 1.4; }
+.overviewPage .headlineCard:focus-visible { outline-offset: -3px; }
+.overviewPage .headlineKicker { font-size: 11px; }
+.overviewPage .headlineText { line-height: 1.55; }
+.overviewPage .headlineGo { padding-top: 3px; }
+@media (min-width: 1181px) {
+  .overviewPage .headlineCard strong small { min-height: 2.8em; }
+  .overviewPage .headlineVisual { min-height: 58px; }
+}
+.briefingLinks { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 6px; font-size: 13px; font-weight: 600; color: var(--teal); }
+.briefingLinks a:hover, .reviewNav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.reviewNav { display: flex; gap: 8px 22px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 4px 0; }
+.reviewNav a { display: inline-flex; align-items: center; min-height: 38px; color: var(--ink-soft); font-size: 13px; font-weight: 600; }
+.reviewNav a:hover { color: var(--teal); }
+.pageWrap:has(.reviewNav) :is(section, h2, [id]) { scroll-margin-top: 88px; }
+.readingGuide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; padding: 12px 0; }
+.readingGuide strong { font: 600 16px var(--font-display); color: var(--teal); }
+.readingGuide p { font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin: 5px 0 0; text-wrap: pretty; }
+.methodGroup { padding: 14px 0 4px; }
+.methodGroup h2 { margin: 0 0 14px; font: 600 21px/1.3 var(--font-display); text-wrap: balance; }
+.methodGroup > .foldMore { margin-top: 0; }
+.methodGroup > .foldMore > summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 16px; gap: 6px 18px; align-items: center; padding: 15px 8px; }
+.methodGroup > .foldMore > summary > span:first-child { font-size: 14px; }
+.methodGroup > .foldMore > summary > span:last-child { margin-left: 0; }
+.methodGroup > .foldMore > summary:is(:hover,:focus-visible) { background: var(--row-hover); }
+.methodGroup > .foldMore[open] > summary span:first-child { color: var(--teal); }
+@media (max-width: 880px) {
+  .pageWrap:has(.reviewNav) :is(section, h2, [id]) { scroll-margin-top: 118px; }
+  .readingGuide { grid-template-columns: 1fr; padding: 2px; }
+  .readingGuide strong { font-size: 14px; }
+  .readingGuide p { display: inline; margin-left: 7px; }
+  .methodGroup > .foldMore > summary { grid-template-columns: 1fr 16px; padding: 14px 2px; gap: 4px 8px; }
+  .methodGroup > .foldMore > summary > span:last-child { grid-column: 1; }
+  .methodGroup > .foldMore > summary::after { grid-area: 1 / 2 / 3 / 3; }
+}
+@media print {
+  .reviewNav, .skipContent, .hero.heroCompact .briefMoreLabel { display: none; }
+  .hero.heroCompact .briefMore { display: block; }
 }

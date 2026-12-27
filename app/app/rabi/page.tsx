@@ -56,7 +56,7 @@ export default function RabiPage() {
           {res ? <li><span>Reservoir storage</span><b>{pct(res.state.storagePct)}</b><em>{tmc(res.state.storageTmc)} of {tmc(res.state.capacityTmc)} TMC · {pct(res.state.lastYearPct)} a year ago</em></li> : null}
           {rain ? <li><span>Rain since 1 June</span><b data-tone={rain.deviationPct !== null && rain.deviationPct < -19 ? "bad" : undefined}>{signed(rain.deviationPct)}</b><em>State gauges, to {day(rain.end, false)}</em></li> : null}
           {soil ? <li><span>Rainfed mandals, dry topsoil</span><b data-tone={dry / Math.max(soil.read, 1) > 0.5 ? "bad" : undefined}>{dry}<small> of {soil.read}</small></b><em>Top {soil.depthCm} cm drier than its median year · {soil.record} driest on record</em></li> : null}
-          <li><span>El Niño, Oct–Dec</span><b>{enso.ondElNinoPct !== null ? `${Math.round(enso.ondElNinoPct)}%` : enso.alert}</b><em>NOAA&rsquo;s chance, issued {day(enso.issued, false)}</em></li>
+          <li><span>El Niño{enso.period ? `, ${enso.period}` : ""}</span><b>{enso.elNinoPct !== null ? `${Math.round(enso.elNinoPct)}%` : enso.alert}</b><em>NOAA outlook · {day(enso.issued, false)}</em></li>
         </ul>
       </section>
 
@@ -168,8 +168,8 @@ export default function RabiPage() {
         <div className={styles.facts}>
           <article>
             <span><IconGlobe /> NOAA outlook</span>
-            <b>{enso.ondElNinoPct !== null ? `${Math.round(enso.ondElNinoPct)}%` : "–"}</b>
-            <p>Chance of El Niño conditions through October–December ({enso.alert}, issued {day(enso.issued)}){enso.peak ? <>; NOAA&rsquo;s median for {enso.peak.label} is {enso.peak.medianC > 0 ? "+" : ""}{enso.peak.medianC.toFixed(1)} °C</> : null}.</p>
+            <b>{enso.elNinoPct !== null ? `${Math.round(enso.elNinoPct)}%` : "–"}</b>
+            <p>{enso.period ? `Chance of El Niño conditions for ${enso.period}` : "No seasonal probability supplied"} ({enso.alert}, issued {day(enso.issued)}){enso.peak ? <>; NOAA&rsquo;s median for {enso.peak.label} is {enso.peak.medianC > 0 ? "+" : ""}{enso.peak.medianC.toFixed(1)} °C</> : null}.</p>
           </article>
           {enso.past ? <article>
             <span><IconCloudRain /> Past El Niño years</span>

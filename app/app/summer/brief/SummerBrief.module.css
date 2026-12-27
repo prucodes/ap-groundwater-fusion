@@ -74,7 +74,9 @@
 @media screen and (max-width: 860px) { .page { zoom: 0.84; } }
 @media screen and (max-width: 720px) { .page { zoom: 0.66; } .toolbar { flex-direction: column; align-items: flex-start; padding: 0 16px; } }
 @media screen and (max-width: 560px) { .page { zoom: 0.52; } }
-@media screen and (max-width: 400px) { .page { zoom: 0.45; } }
+@media screen and (max-width: 440px) { .page { zoom: 0.45; } }
+@media screen and (max-width: 383px) { .page { zoom: 0.41; } }
+@media screen and (max-width: 352px) { .page { zoom: 0.37; } }
 
 @page { size: A4; margin: 0; }
 @media print {

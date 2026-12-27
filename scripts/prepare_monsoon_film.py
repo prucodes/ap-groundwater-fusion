@@ -220,7 +220,7 @@ def snapshot(watch, geometry, pacific, **extras):
                     {"label":"NIDM: drought management and drinking-water contingency plans","url":"https://nidm.gov.in/PDF/manuals/Drought_Manual.pdf"},
                     {"label":"ICAR: water-smart irrigation and mulching","url":"https://icar.gov.in/sites/default/files/2025-11/December_2025%20Indian%20Farming.pdf"},
                     {"label":"Jal Shakti: Catch the Rain","url":"https://jsactr.mowr.gov.in/website/index.aspx"},
-                    {"label":"MoHUA: AMRUT 2.0 urban water security","url":"https://www.mohua.gov.in/upload/uploadfiles/files/AMRUT-Operational-Guidelines.pdf"},
+                    {"label":"MoHUA: AMRUT 2.0 urban water security","url":"https://amrut.mohua.gov.in/uploads/AMRUT_2.0_Operational_Guidelines.pdf"},
                     {"label":"Project snapshot and methodology","url":"https://prucodes.github.io/ap-groundwater-fusion/monsoon/"}])
 
 

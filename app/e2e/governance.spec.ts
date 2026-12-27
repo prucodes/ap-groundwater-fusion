@@ -54,7 +54,7 @@ test("district profile selects evidence and drills into that district's mandals"
 
 test("readiness reports unknown dates and pending release gates, not live percentages", async ({ page }) => {
   await page.goto("/readiness");
-  await expect(page.getByRole("heading", { name: "Nine sources. Different clocks." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Source dates and refresh status" })).toBeVisible();
   await expect(page.getByText("Valid period not supplied", { exact: true })).toBeVisible();
   await expect(page.getByText("Pending acceptance", { exact: true })).toHaveCount(6);
   expect(await page.locator("main").innerText()).not.toMatch(/sources live|% prototype-ready/);

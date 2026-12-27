@@ -43,9 +43,9 @@ export function DepthPair({ yearAgo, today, delay = 0 }: { yearAgo: number; toda
   );
   return (
     <div className="headlineVisual" data-draw="always" style={wipe(delay)} role="img"
-      aria-label={`Median depth to water: ${yearAgo.toFixed(1)} m a year ago, ${today.toFixed(1)} m today.`}>
+      aria-label={`Median depth to water: ${yearAgo.toFixed(1)} m a year ago, ${today.toFixed(1)} m at last reading.`}>
       {row("a year ago", yearAgo, "then")}
-      {row("today", today, "now")}
+      {row("latest", today, "now")}
     </div>
   );
 }
@@ -57,7 +57,7 @@ export function ShareBar({ parts, delay = 0, label }: { parts: { name: string; v
     <div className="headlineVisual" data-draw="always" style={wipe(delay)} role="img"
       aria-label={`${label}: ${parts.map(p => `${p.value} ${p.name}`).join(", ")}.`}>
       <span className="hvShare">{parts.map((p, i) => <i key={p.name} className={`hvPart-${p.tone}`} style={{ flexGrow: p.value, "--i": i } as CSSProperties} />)}</span>
-      <span className="hvKey">{parts.filter(p => p.tone !== "none").map(p => <span key={p.name}><i className={`hvSwatch hvPart-${p.tone}`} />{p.name}</span>)}</span>
+      <span className="hvKey">{parts.filter(p => p.value > 0).map(p => <span key={p.name} title={p.name}><i className={`hvSwatch hvPart-${p.tone}`} />{p.tone === "none" ? "other" : p.name}</span>)}</span>
     </div>
   );
 }

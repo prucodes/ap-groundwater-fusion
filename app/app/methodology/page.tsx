@@ -101,10 +101,10 @@ export default function MethodologyPage() {
   const seasonSpan = `${record.seasons[0]}–${String(record.seasons[record.seasons.length - 1]).slice(2)}`;
   const film = methodFilm();
   return (
-    <div className="pageWrap">
+    <div className="pageWrap methodPage">
       <HeaderHero
         title="Methodology"
-        brief={brief("/methodology")}
+        brief={brief("/methodology", "Start with what was measured, then check how well each estimate held up.")}
         showChips={false}
         variant="compact"
         actions={
@@ -120,8 +120,19 @@ export default function MethodologyPage() {
           </>
         }
       />
-      <details className="foldMore"><summary><span>Source dates and periods</span><span>Each dataset has its own clock</span></summary><DataProvenanceDates /></details>
-      <section className="card" aria-label="How to read the evidence"><h2>Readings, estimates and planning checks</h2><p className="cardNote">Measured wells establish groundwater depth. Models carry uncertainty; satellite and weather sources provide context. Seasonal shortfall flags remain provisional while the baseline is reviewed. Crop-water checks use reference crops and stages; their validation record is weak.</p><p className="cardNote"><Link href="/readiness/">Source coverage and release gates →</Link> · Open a method below for the calculation, validation and limits.</p></section>
+      <nav className="jumpNav reviewNav" aria-label="Methodology sections">
+        <a href="#track-record">Track record</a>
+        <a href="#method-film-title">How it works</a>
+        <a href="#sources-guide">Sources</a>
+        <a href="#model-guide">Validation</a>
+        <a href="#planning-guide">Planning</a>
+        <a href="#limits-guide">Limits and reuse</a>
+      </nav>
+      <section className="readingGuide" aria-label="How to read the evidence">
+        <div><strong>Measured</strong><p>Wells record depth below ground. A larger depth means the water table is lower.</p></div>
+        <div><strong>Estimated</strong><p>Models fill gaps and project future levels. Check the error range before using a figure.</p></div>
+        <div><strong>For field checks</strong><p>Seasonal flags are provisional. Crop scenarios use reference crops and have a weak validation record.</p></div>
+      </section>
       <TrackRecord />
 
       {/* How it works, as a film: one drop of rain followed from the cloud to this page. Before play the whole
@@ -147,6 +158,10 @@ export default function MethodologyPage() {
         </details>
       </section>
 
+      <section className="methodGroup" id="sources-guide">
+      <h2>What do the sources measure?</h2>
+      <details className="foldMore"><summary><span>Source dates and periods</span><span>Collection dates and coverage</span></summary><DataProvenanceDates /><Link className="linkAction" href="/readiness/#sources">See source updates →</Link></details>
+      <details className="foldMore"><summary><span>Data labels</span><span>Terms used in the app and exports</span></summary>
       <section className="card">
         <div className="cardHead">
           <div className="cardTitle">
@@ -164,8 +179,8 @@ export default function MethodologyPage() {
             </div>
           ))}
         </div>
-      </section>
-
+      </section></details>
+      <details className="foldMore"><summary><span>What each signal can tell you</span><span>Wells, satellites, gauges and models</span></summary>
       <section className="card">
         <div className="cardHead">
           <div className="cardTitle">
@@ -174,7 +189,7 @@ export default function MethodologyPage() {
             </span>
             What Each Signal Can and Can&apos;t Tell You
           </div>
-          <span className="cardSub">Only sensors give true depth; satellites add context &amp; verification</span>
+          <span className="cardSub">Wells measure depth directly. Satellites provide regional context.</span>
         </div>
         <div className="signalExplainer">
           {signals.map((s) => (
@@ -199,9 +214,11 @@ export default function MethodologyPage() {
             of field measurements. <a href="https://nasagrace.unl.edu/" target="_blank" rel="noreferrer">NASA / NDMC product documentation</a>.
           </span>
         </div>
+      </section></details>
       </section>
-
-      <details className="foldMore" id="method-topic-3"><summary><span>Seasonal groundwater comparisons</span><span>Baseline filters and forecast validation</span></summary><section className="card">
+      <section className="methodGroup" id="model-guide">
+      <h2>How are comparisons and forecasts tested?</h2>
+      <details className="foldMore" id="method-topic-3"><summary><span>Seasonal groundwater comparisons</span><span>Seasonal baseline and forecast validation</span></summary><section className="card">
         <div className="cardHead">
           <div className="cardTitle">
             <span className="titleIcon">
@@ -216,7 +233,7 @@ export default function MethodologyPage() {
             For each source series the watch takes the change in depth from its May reading to its latest reading of the
             same year, and compares that with the median of the <strong>same mandal&rsquo;s</strong> May-to-that-month
             change over the previous ten years. These are seasonal depth changes, not direct recharge volumes.
-            Station composition, gaps and changes in monitoring practice can affect comparisons.
+            The baseline includes genuine readings even when the model cannot use them. It excludes months carried forward by the source. Changes in the wells sampled can affect comparisons.
           </p>
           <p>
             A mandal is flagged short only when it misses its own normal by at least <strong>1 m</strong> and by at
@@ -289,6 +306,9 @@ export default function MethodologyPage() {
       <details className="foldMore"><summary><span>Independent well-network validation</span><span>How forecasts compare with CGWB observations</span></summary><CrossNetworkCheck /></details>
       <details className="foldMore"><summary><span>Prospective forecast record</span><span>{ledgerFoldNote()}</span></summary><ForecastLedger /></details>
 
+      </section>
+      <section className="methodGroup" id="planning-guide">
+      <h2>How are planning indicators calculated?</h2>
       <details className="foldMore" id="method-topic-4"><summary><span>Agriculture: agreement between sources</span><span>Tests, missing values and dependent signals</span></summary><section className="card">
         <div className="cardHead">
           <div className="cardTitle">
@@ -532,6 +552,9 @@ export default function MethodologyPage() {
         </div>
       </section></details>
 
+      </section>
+      <section className="methodGroup" id="limits-guide">
+      <h2>What limits apply to the data?</h2>
       <details className="foldMore" id="method-topic-9"><summary><span>Geography and historical AWARE readings</span><span>Boundary reconstruction and September snapshot</span></summary><section className="card">
         <div className="cardHead">
           <div className="cardTitle">
@@ -638,6 +661,7 @@ export default function MethodologyPage() {
           supports. Citing this work is welcome; reusing it beyond citation needs written permission.
         </p>
       </section></details>
+      </section>
       <Verse verse={VERSES.reflect} />
     </div>
   );

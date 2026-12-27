@@ -342,7 +342,10 @@
    minimum, so four controls run past the screen and drag the page sideways.
    Let the row wrap and the select share the width instead. */
 @media (max-width: 560px) {
-  .headerControls { flex-wrap: wrap; gap: 8px; }
+  .headerControls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .headerControls label { grid-column: 1 / -1; }
+  .headerControls button { min-height: 44px; overflow-wrap: anywhere; }
+  .titleRow, .stageTopline { flex-wrap: wrap; }
   .headerControls select { min-width: 0; width: 100%; }
   .headerControls > * { flex: 1 1 auto; min-width: 0; }
   .summaryStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -17,26 +17,28 @@ export function TrackRecord() {
   return (
     <section className="card" id="track-record" aria-labelledby="track-record-title" data-testid="track-record">
       <div className="cardHead">
-        <div className="cardTitle" id="track-record-title">Track record</div>
-        <span className="cardSub">what each part says, and how often it came true</span>
+        <h2 className="cardTitle" id="track-record-title">Track record</h2>
+        <span className="cardSub">Open a result for the evidence</span>
       </div>
       <p className="cardLede">
-        Officials act on calls, not on metres. Each line is a call the site makes, how often it came true and the rate
-        it has to beat. Tested on past years means every year was predicted from the others only; frozen as published
-        means the calls were written down before anyone knew the outcome.
+        Historical tests use earlier observations. Published forecasts are checked against readings that came in later.
       </p>
       <ol className={styles.list}>
         {rows.map(e => (
           <li key={e.id} data-verdict={e.verdict} data-testid={`track-${e.id}`}>
-            <div className={styles.head}>
-              <span className={styles.badge}>{VERDICT_WORDS[e.verdict]}</span>
-              <Link href={e.href}>{e.product}</Link>
-              <em>{e.kind}</em>
-            </div>
-            <div className={styles.body}>
-              <p>{e.headline}</p>
-              <small>{e.detail}</small>
-            </div>
+            <details>
+              <summary className={styles.head}>
+                <strong>{e.product}</strong><em>{e.kind}</em>
+                <span className={styles.badge}>{VERDICT_WORDS[e.verdict]}</span>
+              </summary>
+              <div className={styles.body}>
+                <p>{e.headline}</p>
+                <small>{e.detail}</small>
+                {e.href.startsWith("/methodology/#")
+                  ? <a href={e.href.slice("/methodology/".length)}>View forecast record →</a>
+                  : <Link href={e.href} prefetch={false}>Explore {e.product.toLowerCase()} →</Link>}
+              </div>
+            </details>
           </li>
         ))}
       </ol>

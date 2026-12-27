@@ -95,7 +95,7 @@ not automatically safe to drink; the film explicitly says to treat it before dri
 No claim is made that an upcoming event will be the strongest, or that these
 actions guarantee protection from drought.
 
-City actions draw on [MoHUA's AMRUT 2.0 guidelines](https://www.mohua.gov.in/upload/uploadfiles/files/AMRUT-Operational-Guidelines.pdf):
+City actions draw on [MoHUA's AMRUT 2.0 guidelines](https://amrut.mohua.gov.in/uploads/AMRUT_2.0_Operational_Guidelines.pdf):
 reduce water losses, reuse appropriately treated water for non-drinking needs,
 protect water bodies and rainwater systems, and plan essential supplies. Cities
 cannot stop El Nino; these are measures to reduce local water stress. No current

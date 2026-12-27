@@ -59,7 +59,7 @@ export default function DigestPage() {
   const fieldBacked = Object.values(record.record).filter(e => e.sentinel?.verdict === "backed").length;
   const hardest = res ? [...res.basins].filter(b => b.storagePct !== null && b.lastYearPct !== null).sort((a, b) => (a.storagePct! - a.lastYearPct!) - (b.storagePct! - b.lastYearPct!))[0] : null;
   const moves = changes.items.filter(item => item.change !== null && item.direction && item.direction !== "same");
-  const first = !moves.length;
+  const first = changes.items.every(item => item.before === null);
   const summerTarget = new Date(`${summerOutlook.targetMay}-01T00:00:00`).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
 
   return (
@@ -80,7 +80,7 @@ export default function DigestPage() {
           <div><span>Drought manual</span><b data-tone={severe ? "bad" : undefined}>{severe}<small> severe</small></b><em>{moderate} moderate, of {drought.state.assessed} mandals assessed</em></div>
           <div><span>Daily sensors</span><b>{gw.medianM.toFixed(1)}<small> m</small></b><em>median · {gw.medianYearAgoM.toFixed(1)} m a year ago · {gw.active.toLocaleString("en-IN")} reporting · {day(sensors.latestReading.slice(0, 10), false)}</em></div>
           {mostShort !== null ? <div><span>Most crops short of water</span><b data-tone={mostShort > 50 ? "bad" : undefined}>{mostShort}<small> mandals</small></b><em>4 or more of 7 crops at mid-season · forecast from {day(issued, false)}</em></div> : null}
-          <div><span>El Niño, Oct–Dec</span><b>{rabi.enso.ondElNinoPct !== null ? `${Math.round(rabi.enso.ondElNinoPct)}%` : "–"}</b><em>{rabi.enso.alert} · NOAA, {day(rabi.enso.issued, false)}</em></div>
+          <div><span>El Niño{rabi.enso.period ? `, ${rabi.enso.period}` : ""}</span><b>{rabi.enso.elNinoPct !== null ? `${Math.round(rabi.enso.elNinoPct)}%` : "–"}</b><em>{rabi.enso.alert} · NOAA, {day(rabi.enso.issued, false)}</em></div>
         </section>
 
         <div className={styles.columns}>
@@ -104,7 +104,7 @@ export default function DigestPage() {
           <aside className={styles.side}>
             <section aria-labelledby="digest-moved">
               <h2 id="digest-moved">Changes in this briefing</h2>
-              {first ? <p className={styles.sub}>The first week-on-week comparison lands with the next Monday refresh; the figures above are this week&rsquo;s.</p> : (
+              {!moves.length ? <p className={styles.sub}>{first ? "No earlier snapshot is available for comparison." : "No comparable headline changed in this update."}</p> : (
                 <ul className={styles.moves}>
                   {moves.slice(0, 6).map(item => <li key={item.key} data-direction={item.direction ?? undefined}><span>{item.label}</span><b>{moved(item)}</b></li>)}
                 </ul>

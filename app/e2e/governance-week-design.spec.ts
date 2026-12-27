@@ -20,7 +20,9 @@ for (const width of [320, 390, 768, 1440]) {
         }
       }
       await page.screenshot({ path: testInfo.outputPath(`weekly-${width}-${theme}.png`) });
-      await page.locator("#weekly-register > summary").click();
+      const register = page.locator("#weekly-register");
+      if (changes.items.some(item => item.direction === "same")) await register.locator(":scope > summary").click();
+      else await expect(register).toHaveCount(0);
       for (const item of changes.items.filter(item => item.direction === "same")) {
         const row = page.locator(`a[data-key="${item.key}"]`);
         await expect(row).toBeVisible();
@@ -40,8 +42,10 @@ for (const width of [320, 390, 768, 1440]) {
 
 test("printing includes the folded source register", async ({ page }) => {
   await page.goto("/changes/");
-  const unchanged = page.locator('a[data-direction="same"]').first();
-  await expect(unchanged).toBeHidden();
+  const cards = page.getByTestId("weekly-changes").locator("a[data-direction]");
+  const steady = changes.items.filter(item => item.direction === "same");
+  await expect(cards).toHaveCount(changes.items.length);
+  await expect(cards.filter({ visible: true })).toHaveCount(changes.items.length - steady.length);
   await page.emulateMedia({ media: "print" });
-  await expect(unchanged).toBeVisible();
+  await expect(cards.filter({ visible: true })).toHaveCount(changes.items.length);
 });

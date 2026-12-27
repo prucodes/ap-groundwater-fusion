@@ -1,0 +1,96 @@
+import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import enso from "../data/enso_outlook.json";
+import sensors from "../data/gw_sensors.json";
+import { districts } from "../lib/data";
+import { districtSlug } from "../lib/districtSlug";
+
+test("every district offered in search has a matching sheet", async ({ request }) => {
+  const manifest = await (await request.get("/districts/sheets.json")).json() as { route: string }[];
+  const sheets = manifest.filter(row => row.route.endsWith("/sheet")).map(row => row.route);
+  expect(districts.map(name => `districts/${districtSlug(name)}/sheet`).sort()).toEqual(sheets.sort());
+});
+
+test("search finds watches, the weekly page and district sheets by keyboard", async ({ page }) => {
+  await page.goto("/settings/");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  const input = page.getByRole("combobox", { name: "Find a page or place" });
+  await expect(input).toBeFocused();
+  for (const name of ["Monsoon Watch", "Drought Watch", "This Week", "Weekly digest", "Constituencies"]) {
+    await input.fill(name);
+    await expect(page.getByRole("option").first()).toContainText(name);
+    if (name === "Weekly digest") await expect(page.getByRole("option", { name: /Weekly digest/i })).toHaveCount(1);
+  }
+  await input.fill("Kurnool district");
+  await expect(page.getByRole("option").first()).toContainText("District sheet");
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/districts\/kurnool\/sheet\/$/);
+  await page.keyboard.press("Control+k");
+  await input.fill("monsoon watch");
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/monsoon\/$/);
+});
+
+test("phone search and navigation work after collapsing the desktop sidebar", async ({ page }) => {
+  await page.goto("/methodology/");
+  const evidence = page.getByRole("button", { name: "Evidence & tools" });
+  await evidence.click();
+  await expect(evidence).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator("#app-sidebar")).toHaveJSProperty("inert", true);
+  const trigger = page.getByRole("button", { name: "Open navigation menu" });
+  await trigger.click();
+  await expect(page.locator(".sidebar .navLabel").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await page.getByRole("button", { name: "Search pages and places" }).click();
+  const input = page.getByRole("combobox", { name: "Find a page or place" });
+  await input.fill("no-place-with-this-name");
+  await expect(page.getByText(/No matches/)).toBeVisible();
+  await input.fill("giddalur");
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/mandals\/.*giddalur/);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+});
+
+test("the source ledger distinguishes retained assessments from a new download", async ({ page }) => {
+  await page.goto("/readiness/#sources");
+  const field = JSON.parse(readFileSync("../data/refresh_receipts/field_signals.json", "utf8"));
+  const ledger = page.locator("#sources");
+  await expect(ledger).toContainText(sensors.latestReading.slice(0, 10));
+  const row = ledger.locator("article").filter({ hasText: "Groundwater assessment (INGRES)" });
+  await expect(row).toHaveAttribute("data-status", field.sections.assessment.status);
+  if (field.sections.assessment.status === "retained") {
+    await expect(row).toContainText("Previous data retained");
+    await row.locator("summary").click();
+    await expect(row.locator("p")).toContainText("failed");
+  }
+});
+
+test("Rabi and digest pair the forecast probability with its actual period", async ({ page }) => {
+  const period = enso.probabilities.find(p => p.season === "OND") ?? enso.probabilities[0];
+  for (const path of ["/rabi/", "/digest/"]) {
+    await page.goto(path);
+    const block = page.getByText(`El Niño, ${period.label}`, { exact: true }).locator("..");
+    await expect(block).toContainText(`${Math.round(period.elNino)}%`);
+  }
+});
+
+test("model lab controls fit without horizontal scrolling on small phones", async ({ page }) => {
+  for (const width of [320, 375, 390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/living-water-table/");
+    await expect(page.getByRole("heading", { name: "Model Evidence Lab" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+});
+
+test("maps, the garden and A4 previews fit a 320px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of ["/", "/map/", "/garden/", "/field-check/sheet/", "/summer/brief/", "/districts/kurnool/sheet/te/"]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(1);
+  }
+});

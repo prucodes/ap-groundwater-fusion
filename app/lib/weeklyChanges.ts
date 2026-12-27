@@ -8,7 +8,7 @@ import { shortDate } from "./drought";
 export type Item = {
   key: string; label: string; unit: string; better: "higher" | "lower" | "context"; href: string;
   before: number | null; after: number | null; beforeAsOf: string | null; afterAsOf: string | null;
-  change: number | null; direction: "better" | "worse" | "same" | "moved" | null; refreshed: boolean | null; note?: string;
+  change: number | null; direction: "better" | "worse" | "same" | "moved" | "revised" | null; refreshed: boolean | null; note?: string;
 };
 export type Mover = { i?: number; id?: string; d?: string; m?: string; mandal?: string; district?: string; from: string; to: string; worse?: boolean };
 export type Changes = {
@@ -17,7 +17,7 @@ export type Changes = {
   items: Item[];
   groundwater: { worse: number; better: number; moved: Mover[]; truncated: boolean; latestMonth: { before: string | null; after: string | null } };
   drought: { worse: Mover[]; better: Mover[]; basis: string };
-  counts: { better: number; worse: number; same: number; unknown: number; revised?: number };
+  counts: { better: number; worse: number; same: number; moved: number; unknown: number; revised?: number };
 };
 
 export const changes = changesJson as unknown as Changes;

@@ -82,7 +82,7 @@ export default function MonsoonPage() {
   const priorFalling = prior.map((s) => s.fallingPct);
   const priorLow = priorFalling.length ? Math.min(...priorFalling) : null;
   const priorHigh = priorFalling.length ? Math.max(...priorFalling) : null;
-  const worst = w.mandals.filter((m) => m.status !== "normal").slice(0, 25);
+  const worst = w.mandals.filter((m) => m.status !== "normal");
   const maxFalling = Math.max(...w.seasons.map((s) => s.fallingPct));
   // From January until the next season opens, the season read is the one that closed and the
   // newest readings belong to the next one.
@@ -332,7 +332,7 @@ export default function MonsoonPage() {
             Provisional groundwater review queue
           </div>
           <span className="cardSub">
-            {r.flaggedShort} source series · {worst.length} shown, largest departure first
+            {worst.length} flagged series · largest departure first
           </span>
         </div>
         <div className="watchActions">

@@ -28,7 +28,7 @@ test("a long table shows its first rows, keeps every row, and opens the rest in 
   await page.goto("/monsoon/");
   const queue = page.locator("section.card", { hasText: "Provisional groundwater review queue" });
   const rows = queue.locator("tbody tr");
-  const total = watch.mandals.filter(row => row.status !== "normal").slice(0, 25).length;
+  const total = watch.mandals.filter(row => row.status !== "normal").length;
   await expect(rows).toHaveCount(total);
   expect(await shown(rows)).toBe(Math.min(8, total));
   if (total > 8) {

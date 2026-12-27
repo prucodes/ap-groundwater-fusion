@@ -16,10 +16,14 @@ export function openFold(fold: HTMLDetailsElement | null | undefined) {
 }
 
 /** Opens the fold when a shared link or an in-page link points at something inside it. */
+function fragment(hash: string) {
+  try { return decodeURIComponent(hash.slice(1)); } catch { return ""; }
+}
+
 function useOpenForLinks(fold: React.RefObject<HTMLDetailsElement | null>) {
   useEffect(() => {
     const openFor = () => {
-      const name = decodeURIComponent(window.location.hash.slice(1));
+      const name = fragment(window.location.hash);
       const target = name ? document.getElementById(name) : null;
       if (!target || !fold.current?.contains(target) || fold.current.open) return;
       openFold(fold.current);
@@ -30,7 +34,7 @@ function useOpenForLinks(fold: React.RefObject<HTMLDetailsElement | null>) {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
       if (!link || link.pathname !== window.location.pathname) return;
-      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      const target = document.getElementById(fragment(link.hash));
       if (target && fold.current?.contains(target)) openFold(fold.current);
     };
     openFor();

@@ -190,7 +190,7 @@ export function CycloneAkvan() {
         {a.landfallConfirmed ? "" : "The date and place of landfall are IMD's forecast until the storm crosses the coast. "}
         Rain: the State&rsquo;s gauges, the season total less its value on {day(a.rainWindow.baselineTo)}. Sensors: APWRIMS automatic water-level
         recorders, each against its own reading on {at(s.baseline)} IST; a rise is the water table nearer the surface by more than 10 cm. Satellite:
-        Himawari-9 (Japan Meteorological Agency) via NASA GIBS. Updated morning and evening. A research sample pending authorisation, not official data.
+        Himawari-9 (Japan Meteorological Agency) via NASA GIBS. {liveJson.live ? "Updated morning and evening." : "Archived satellite loop for the storm period."} Research sample pending authorisation.
       </p>
     </div>
   );

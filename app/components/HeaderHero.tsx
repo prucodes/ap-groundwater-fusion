@@ -13,6 +13,7 @@ const STATUS_CHIPS = [
 
 export function HeaderHero({
   title = "Mandal-Level Groundwater Fusion Layer",
+  eyebrow = "Andhra Pradesh Groundwater Assessment",
   subtitle,
   brief,
   showChips,
@@ -21,6 +22,7 @@ export function HeaderHero({
   actions,
 }: {
   title?: string;
+  eyebrow?: string;
   subtitle?: React.ReactNode;
   /** What the screen is, what it says now and what to do with it (lib/pageBriefs.ts): replaces the subtitle. */
   brief?: PageBrief;
@@ -37,7 +39,7 @@ export function HeaderHero({
         <div className="heroScan" aria-hidden="true" />
         <div className="heroInner">
           <div className="heroLeft">
-            <span className="heroEyebrow">Andhra Pradesh Groundwater Assessment</span>
+            <span className="heroEyebrow">{eyebrow}</span>
             <h1>{title}</h1>
             {brief ? (
               <PageBriefList brief={brief} />
@@ -73,7 +75,7 @@ export function HeaderHero({
             <IconInfo />
           </span>
           <span>
-            <strong>Prototype.</strong> {prototypeNotice}
+            <strong>Prototype.</strong> {prototypeNotice.replace(/^Prototype results /, "Results ")}
           </span>
         </div>
       )}

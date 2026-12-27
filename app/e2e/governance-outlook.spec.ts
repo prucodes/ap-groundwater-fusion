@@ -24,7 +24,9 @@ test("this week lists every headline with its dates and is reachable from the si
   await page.goto("/");
   await page.getByRole("link", { name: /This Week/ }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("This Week");
-  await page.locator("#weekly-register > summary").click();
+  if (changes.items.some(item => item.direction === "same")) await page.locator("#weekly-register > summary").click();
+  const tally = await page.getByRole("list", { name: "Headline comparison counts" }).locator("b").allTextContents();
+  expect(tally.reduce((n, value) => n + Number(value), 0)).toBe(changes.items.length);
   await expect(page.getByTestId("weekly-changes").locator("a[data-direction]")).toHaveCount(changes.items.length);
   for (const item of changes.items) {
     await expect(page.locator(`a[data-key="${item.key}"]`)).toBeVisible();
@@ -34,7 +36,9 @@ test("this week lists every headline with its dates and is reachable from the si
 });
 
 test("this week's map shows where the drought reading moved, and switches to last week and this", async ({ page }) => {
-  const { worse, better } = changes.drought;
+  const { worse, better } = drought.state.changes;
+  expect(changes.drought.worse).toEqual(worse);
+  expect(changes.drought.better).toEqual(better);
   await page.goto("/");
   if (worse.length + better.length) {
     await expect(page.locator(".headlineCard", { hasText: "Drought manual" })).toContainText(`${worse.length} worse and ${better.length} better than last week`);
