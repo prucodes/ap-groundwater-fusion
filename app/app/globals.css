@@ -6403,3 +6403,19 @@ button.statusLive:focus-visible { outline: 2px solid var(--cyan); outline-offset
   .reviewNav, .skipContent, .hero.heroCompact .briefMoreLabel { display: none; }
   .hero.heroCompact .briefMore { display: block; }
 }
+
+/* The sidebar changes the space for a sheet at the tablet breakpoint.
+   Fit the 210 mm paper to its container. Zoom reflows the stacked pages
+   without leaving a blank gap. The PDF and print layout stay at full size. */
+@media screen {
+  .sheetPreview { container: sheet / inline-size; overflow-x: auto; }
+  @container sheet (max-width: 794px) { .sheetPreview > section { zoom: .90; } }
+  @container sheet (max-width: 715px) { .sheetPreview > section { zoom: .84; } }
+  @container sheet (max-width: 668px) { .sheetPreview > section { zoom: .75; } }
+  @container sheet (max-width: 597px) { .sheetPreview > section { zoom: .66; } }
+  @container sheet (max-width: 525px) { .sheetPreview > section { zoom: .58; } }
+  @container sheet (max-width: 461px) { .sheetPreview > section { zoom: .52; } }
+  @container sheet (max-width: 414px) { .sheetPreview > section { zoom: .45; } }
+  @container sheet (max-width: 358px) { .sheetPreview > section { zoom: .41; } }
+  @container sheet (max-width: 327px) { .sheetPreview > section { zoom: .37; } }
+}

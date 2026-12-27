@@ -324,7 +324,7 @@ export default function BriefPage() {
           <p>The nine-page brief on the platform&rsquo;s sources and model, rebuilt from this week&rsquo;s data.</p>
           <a className={styles.download} href={`${basePath}/brief/${BRIEF_PDF}`} download="AP-Water-Intelligence-brief.pdf" data-testid="brief-pdf">Download PDF</a>
         </div>
-        <div className={styles.scroller}>
+        <div className={`sheetPreview ${styles.scroller}`}>
 
           <section className={`${styles.page} ${styles.cover}`} data-testid="brief-sheet">
             <div className={styles.orbit} /><div className={`${styles.orbit} ${styles.o2}`} />

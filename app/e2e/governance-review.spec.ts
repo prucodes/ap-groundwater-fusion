@@ -94,3 +94,20 @@ test("maps, the garden and A4 previews fit a 320px phone", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(1);
   }
 });
+
+test("the desktop sidebar leaves room for sheets, tables and lab controls", async ({ page }) => {
+  for (const path of ["/constituencies/120/", "/living-water-table/", "/brief/", "/districts/kurnool/sheet/te/", "/field-check/sheet/", "/summer/brief/"]) {
+    await page.goto(path + "?theme=dark");
+    if (path === "/living-water-table/") {
+      await expect(page.getByRole("region", { name: "Keyboard mandal selection" }).locator("select option").nth(1)).toBeAttached();
+    }
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [881, 1024, 375]) {
+      await page.setViewportSize({ width, height: 850 });
+      await expect.poll(() => page.evaluate(() => Math.max(
+        document.documentElement.scrollWidth - innerWidth,
+        ...Array.from(document.querySelectorAll(".sheetPreview"), el => el.scrollWidth - el.clientWidth),
+      )), { message: path + " at " + width }).toBeLessThanOrEqual(1);
+    }
+  }
+});

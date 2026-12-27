@@ -26,7 +26,7 @@ export default function FieldSheetPage() {
   const hard = p.byAquifer.hard_rock, alluvial = p.byAquifer.alluvial;
   return (
     <div className="pageWrap">
-      <div className={sheet.viewer}>
+      <div className={`sheetPreview ${sheet.viewer}`}>
         <div className={sheet.toolbar}>
           <p>The field check pilot on one A4 page. The plan, the map and the score are on <Link href="/field-check/">Field check pilot</Link>.</p>
           <a className={sheet.download} href={`${basePath}/field-check/sheet/${PDF}`} download="AP-field-check-protocol.pdf" data-testid="field-sheet-pdf">Download PDF</a>
