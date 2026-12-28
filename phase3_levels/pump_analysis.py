@@ -317,14 +317,23 @@ def retrospective():
     )
     sensitivity, _ = matched_controls(qualified)
     clean_check = evaluate(qualified)
-    x["screened_decline_m"] = qualified.decline_m
-    x["screened_sites"] = qualified.sites
+    # The study start removes the spin-up year. Its non-contiguous index is not a join key.
+    x = x.merge(
+        clean_change.rename(
+            columns={"decline_m": "screened_decline_m", "sites": "screened_sites"}
+        ),
+        on=["boundary", "month"],
+        how="left",
+        validate="1:1",
+    )
+    evidence = all_sites[all_sites.month.le("2026-11")].copy()
     for table, name in [
         (matched, "comparison"),
         (sensitivity, "sensitivity"),
         (holds, "repetition_holds"),
         (clean_check, "screened_checks"),
         (intersection, "comparison_rows"),
+        (evidence, "site_months"),
         (x, "monthly"),
         (core, "stable_feeders"),
         (metrics, "checks"),

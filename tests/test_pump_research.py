@@ -242,3 +242,35 @@ def test_repeat_screen_holds_both_touched_intervals():
     p = pd.read_csv(sat.DATA / "study/monthly.csv")
     q = p[p.month.eq("2026-08") & p.boundary.eq(351)].iloc[0]
     assert q.decline_m > 2 and pd.isna(q.screened_decline_m)
+
+
+def test_every_published_research_pair_matches_the_same_site_and_month():
+    study = sat.DATA / "study"
+    sites = pd.read_csv(study / "site_months.csv")
+    panel = pd.read_csv(study / "monthly.csv").set_index(["boundary", "month"])
+    for held, label in [(False, ""), (True, "screened_")]:
+        g = sites[~sites.repeat_hold] if held else sites
+        amounts = g.pivot(index="month", columns="station_code", values="median_m")
+        change = amounts.reindex(
+            pd.period_range(amounts.index.min(), amounts.index.max(), freq="M").astype(
+                str
+            )
+        ).diff()
+        by_station = (
+            g.drop_duplicates("station_code").set_index("station_code").boundary
+        )
+        for b, rows in panel.groupby(level="boundary"):
+            target = rows.droplevel("boundary")
+            values = change.reindex(
+                index=target.index, columns=by_station[by_station == b].index
+            )
+            assert np.array_equal(
+                values.count(axis=1).to_numpy(),
+                target[label + "sites"].fillna(0).to_numpy(),
+            )
+            assert np.allclose(
+                values.median(axis=1),
+                target[label + "decline_m"],
+                equal_nan=True,
+                atol=1.1e-6,
+            )
