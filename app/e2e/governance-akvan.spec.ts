@@ -48,7 +48,7 @@ test("the satellite caption preserves the server time and phone theme across loc
   const last = liveClouds.frames[liveClouds.frames.length - 1];
   await page.addInitScript(stamp => {
     const format = Date.prototype.toLocaleString;
-    Date.prototype.toLocaleString = function (locales, options) {
+    Date.prototype.toLocaleString = function (this: Date, locales?: Intl.LocalesArgument, options?: Intl.DateTimeFormatOptions) {
       if (this.getTime() === stamp && options?.timeZone === "Asia/Kolkata") return "browser-specific date";
       return format.call(this, locales, options);
     };
