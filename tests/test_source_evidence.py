@@ -1,5 +1,6 @@
 """Availability, provenance, no imputation, and cross-network identity safeguards."""
 
+import csv
 import datetime as dt
 import json
 import sys
@@ -229,6 +230,9 @@ def test_link_discovery_is_not_document_or_measurement_availability(tmp_path):
         poll.save()
     x = ew.releases(tmp_path)
     assert x.kind.tolist() == ["link_only", "link_only"]
-    assert x.iloc[0].previous_success_utc is None
+    assert pd.isna(x.iloc[0].previous_success_utc)
+    exported = list(csv.DictReader(x.to_csv(index=False).splitlines()))
+    assert exported[0]["previous_success_utc"] == ""
+    assert exported[1]["previous_success_utc"] == first.isoformat()
     assert x.iloc[1].previous_success_utc == first.isoformat()
     assert x.iloc[1].first_seen_utc == (first + dt.timedelta(days=2)).isoformat()
