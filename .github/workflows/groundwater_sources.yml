@@ -1,0 +1,54 @@
+name: Groundwater source availability
+
+# Research only. Scheduled after the sensor, water-context and forecast jobs.
+on:
+  schedule:
+    - cron: "17 15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: groundwater-source-availability
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install public data readers
+        run: python -m pip install certifi 'pandas>=2.2,<3' 'openpyxl>=3.1,<4' defusedxml
+      - name: Record observations and failed checks separately
+        run: python phase3_levels/evidence_watch.py --online
+      - name: Save the research ledger only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- phase3_levels/data/source_evidence/watch
+          git diff --cached --quiet && exit 0
+          git commit -m "Record groundwater source availability"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Summarise latest observations
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          folder = Path("phase3_levels/data/source_evidence/watch/polls")
+          run = json.loads(max(folder.glob("*.json")).read_text())
+          failures = [c["key"] for c in run["checks"] if c["status"] == "failed"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              print("## Groundwater research", file=f)
+              print(len(run["checks"]), "checks and", len(failures), "failures", file=f)
+              for key in failures:
+                  print("-", key, file=f)
+          if len(failures) == len(run["checks"]):
+              raise SystemExit("All sources unavailable")
+          PY
