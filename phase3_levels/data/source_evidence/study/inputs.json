@@ -1,0 +1,842 @@
+{
+ "cgcat2.csv": {
+  "bytes": 243,
+  "http_last_modified": "Mon, 28 Dec 2026 00:21:35 GMT",
+  "retrieved": "2026-12-28T07:57:58.263452+00:00",
+  "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6",
+  "url": "https://nwdp.nwic.gov.in/dataset/956add67-cba9-41a5-9d5c-96d73db44aef/resource/1bd14e55-0fc9-4e01-9a44-2e268ae0ae99/download/gwl_manual_quarterly_cgwb_ap_2026_2030.csv"
+ },
+ "checks1": {
+  "bytes": 125961,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:06:36.459108+00:00",
+  "sha256": "b0c031cdf12edaaf4454c588974112f80fc4bca062667faf8e8469789c4d64ff",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+1+AND+2000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks12000001": {
+  "bytes": 175180,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:04.589536+00:00",
+  "sha256": "4c678ad77574650291616ab327d2be7c098d2e7a5c573ea25e94d0802bf2d6d8",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+12000001+AND+14000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks14000001": {
+  "bytes": 75007,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:08.541383+00:00",
+  "sha256": "362d64d0be24a3effd23c05c5f6d156cb38ad61da60cd5140bfd61a1e1e2f004",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+14000001+AND+16000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks18000001": {
+  "bytes": 168138,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:12.768609+00:00",
+  "sha256": "cf87524355cde3cfec33047da02ced19d921a84f7fa20fe1088d2a879b6c3ce9",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+18000001+AND+20000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks20000001": {
+  "bytes": 490604,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:22.732815+00:00",
+  "sha256": "e6bff0ef59ca12400f1933dbbf521d88d973fd434878905f9be73edfd3e4de92",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+20000001+AND+22000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks2000001": {
+  "bytes": 23554,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:45.934136+00:00",
+  "sha256": "a657b41945efaafe2782012bbd356b29c605599c71175c54e8cbd6db8bd0565a",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+2000001+AND+4000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks22000001": {
+  "bytes": 697132,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:34.588697+00:00",
+  "sha256": "db6f80c513ad3402f41a8275dca91368ba811edc3021271dbf833f5f99b94619",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+22000001+AND+24000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks24000001": {
+  "bytes": 41299,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:43.879740+00:00",
+  "sha256": "d8783cf514cb66086feaab31061d12ab191f28481766f0dcac4ac300364c82fd",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+24000001+AND+26000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks4000001": {
+  "bytes": 29085,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:49.650958+00:00",
+  "sha256": "aaf80d414da3f29ddf6f445617ef8eba2b825c71d1cfcc69efc63390b2868159",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+4000001+AND+6000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks6000001": {
+  "bytes": 318483,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:56.037514+00:00",
+  "sha256": "ffa6f9aa0bf3ac36fe03d78c31de5042bba81beac2e313d76faa1be59b6fc057",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+6000001+AND+8000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "checks8000001": {
+  "bytes": 379427,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:00.452430+00:00",
+  "sha256": "07a89a79c1d1548dac64a1dea7b046ea9f24db059dfa21ff2efd4951eb8fc45f",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Clatitude%2Clongitude%2Cdate%2Ctime%2Cdata_value+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+8000001+AND+10000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name%3D%27CGWB%27+AND+date+IN+%28%272023-11-20%27%2C%272024-02-20%27%2C%272024-05-20%27%2C%272024-08-20%27%2C%272024-11-20%27%2C%272025-01-20%27%2C%272025-04-15%27%29+ORDER+BY+station_code%2Cdate%2Ctime+LIMIT+10000"
+ },
+ "manual.csv": {
+  "bytes": 38002140,
+  "http_last_modified": "Mon, 24 Aug 2026 07:30:50 GMT",
+  "retrieved": "2026-12-28T07:58:05.691399+00:00",
+  "sha256": "a2a1601feb2c002ed844bd686417f64effac9c85ecd40f12a05e9e725a923d0a",
+  "url": "https://nwdp.nwic.gov.in/dataset/91109edb-db40-42e4-a341-ff869667897c/resource/7df4b96d-3af5-4b16-b714-74ff6426ff5f/download/ground_water_level_manual_monthly_andhra_pradesh_2002_2026.csv"
+ },
+ "manualap": {
+  "bytes": 199853,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T07:59:41.782604+00:00",
+  "sha256": "5c6558c1f09228c95e705740235cbc146866e4b705810a37b369bbdd38f90977",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+DISTINCT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2Cdischarge+FROM+%2206d6e79c-61ac-46bb-9e03-c7138911c619%22+WHERE+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+%28agency_name%3D%27Andhra+Pradesh+GW%27%29+ORDER+BY+station_code+LIMIT+10000"
+ },
+ "manualcg": {
+  "bytes": 1246534,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T07:59:42.797174+00:00",
+  "sha256": "1cf0679c1babc7809400bf59d4928f1fa911cffad24ab158547070678ff85fbb",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+DISTINCT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2Cdischarge+FROM+%2206d6e79c-61ac-46bb-9e03-c7138911c619%22+WHERE+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+%28agency_name%3D%27CGWB%27%29+ORDER+BY+station_code+LIMIT+10000"
+ },
+ "pilot/ap20240507": {
+  "bytes": 258022,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:12.988858+00:00",
+  "sha256": "5a0368e43c0c5bb4c71d58c957c5f4ae876e4f430be2f75d07daa6f7e8feea1d",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240514": {
+  "bytes": 257807,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:17.289435+00:00",
+  "sha256": "f78a4f5ab8fb13333c5b6aa3c8469171f81cab4180372b00af4e1dfc91b9ef07",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240521": {
+  "bytes": 257562,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:21.681925+00:00",
+  "sha256": "dcb83e24712d9adb1be912d577728187226a319a2170e3042cc5816c67d12c1b",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240528": {
+  "bytes": 257671,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:26.661392+00:00",
+  "sha256": "b59329a1139ee5a81dd854af9531caa723053d82afcea6f853655e74526193ac",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240607": {
+  "bytes": 259020,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:31.931091+00:00",
+  "sha256": "ee53544ee30c1a84a5de943fdcc52aaa96a503a933cdb51438743f0e3b5cf1d5",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240614": {
+  "bytes": 259013,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:37.177259+00:00",
+  "sha256": "27a5efed071cddcbd68fce3894616b9cf3d3e22ae9bbffa79c8b43acfd894220",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240621": {
+  "bytes": 259135,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:42.412555+00:00",
+  "sha256": "64921934378e110cbeb4bb63a6a6fef32faf3e6c40219b4829992e404cb3817f",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240628": {
+  "bytes": 259041,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:47.680488+00:00",
+  "sha256": "6d5b38f2d39fae73c6b4ad1551c60ab13979ea91e589b928dd8092ba313d118c",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240707": {
+  "bytes": 259229,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:52.914951+00:00",
+  "sha256": "c9e807176fda6f63a9b30f0670eec8828e7aeca8c24ca4de2372b0723430b29e",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240714": {
+  "bytes": 259257,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:58.196537+00:00",
+  "sha256": "142592d38d51ab75090327040fe720c95103501ab733811c82969fcb71d7479f",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240721": {
+  "bytes": 258467,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:03.475640+00:00",
+  "sha256": "573ba05339532d452284b069c5dd897a75ebd87370eaaaac6495c1a38ecf371c",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240728": {
+  "bytes": 259707,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:08.782624+00:00",
+  "sha256": "36cc8d0e49d7b84c755a534334b0bad06374f088acee2a30a05bf2500d535398",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240807": {
+  "bytes": 259893,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:14.034801+00:00",
+  "sha256": "76a4b323b8f3bde341c328b1bfff11d31dbc3534e567dec2fdbf5265a6dde1fc",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240814": {
+  "bytes": 259776,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:19.540659+00:00",
+  "sha256": "ef3e098354e21af79166ecb0747639bf1d7c45f095d55933eba16b8f4dbb02ae",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240821": {
+  "bytes": 260177,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:24.756995+00:00",
+  "sha256": "3868db96e964c3b0ed1ac3c43a1a323adff04fbe692760d059251f6a3e37b8ef",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20240828": {
+  "bytes": 267040,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:30.007172+00:00",
+  "sha256": "461cf916494e04ac412464def2cd05fce1299f4e1712f0f78607dcac70c521af",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250507": {
+  "bytes": 271697,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:35.246782+00:00",
+  "sha256": "49f5fb01abd9af8c838071eea89a03135e39d0ed76919a3cd7a257dfeab44682",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250514": {
+  "bytes": 271466,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:40.473154+00:00",
+  "sha256": "e713935f4a70387b7759b3723abec649d076117df3950cd25b2c190865d4426d",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250521": {
+  "bytes": 271479,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:45.700157+00:00",
+  "sha256": "5a23a47f2fd656078831fb3104e27be821d11292cc3e46e1e4b9caca7efd2123",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250528": {
+  "bytes": 271453,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:50.900357+00:00",
+  "sha256": "36bf21a3664cae1dc64abf699769638ab34ea94ef429c5a67d349bcc18f9530e",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250607": {
+  "bytes": 277111,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:56.106610+00:00",
+  "sha256": "7d3ef2249b63e5a6e088c0d08ee1daf3e5725c5dc0d2e698adb91f812cbf96ea",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250614": {
+  "bytes": 277571,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:01.400727+00:00",
+  "sha256": "91fffaea4a6e175663a5f87efffa081f5652af59e75bf368600ce7e4250f07a7",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250621": {
+  "bytes": 277616,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:06.735621+00:00",
+  "sha256": "8295b2fa23f3a569e490c1d53c489b7f9fa2a49213a09ebb768ed1486ec8d23b",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250628": {
+  "bytes": 277900,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:12.156639+00:00",
+  "sha256": "f33c4ad132975ca4e81c94bdf72c8f8bb389822f49f9f425b733c8281f7db895",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250707": {
+  "bytes": 277911,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:17.474421+00:00",
+  "sha256": "6d7f425eb8692700357edac15b42c9ed713854d6ba7baaa8f847ffbf04442401",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250714": {
+  "bytes": 277979,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:22.674511+00:00",
+  "sha256": "ed864e60296f1381ca230150996c4102a8e3a1b61c14607d57196edfb4ac01da",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250721": {
+  "bytes": 278283,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:27.947883+00:00",
+  "sha256": "37b8d97334dbfb6cbe2c06f3cde39e1523220d5fb232fcecc101dd51b723b86e",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250728": {
+  "bytes": 278952,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:33.216081+00:00",
+  "sha256": "f8bb2abbf273b84fd5bb1249a00e98065a4b35f1cc2578ff679b7a1dd49e2b98",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250807": {
+  "bytes": 278989,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:38.464177+00:00",
+  "sha256": "e57b69fe7483262520ea64ef0dad31f2c3a1e26e2afaf8a39578ece12bc36e28",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250814": {
+  "bytes": 277929,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:43.751492+00:00",
+  "sha256": "f09cdcd8c7d18a3b99737b81416198bad58ba1e38f48ef106d47f0c37c0a3c44",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250821": {
+  "bytes": 279975,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:49.002267+00:00",
+  "sha256": "993aaf565f84bd7a063b0326af04b27335714fd2543b9b331ce22a4508cf25c9",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20250828": {
+  "bytes": 283282,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:54.343337+00:00",
+  "sha256": "6a3c39dd2ed77d332cefb275a4b42626dbbb65c6685e7543a85648fb89322abe",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260507": {
+  "bytes": 302877,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:59.984025+00:00",
+  "sha256": "de8344dd0d65f08b7e8c3e45298701729e5ec9d9b9ab326353f26c0b8814fa8e",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260514": {
+  "bytes": 300731,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:05.415012+00:00",
+  "sha256": "293fb4134eaff2866192451a3b1c494bc6e520fcf96946101adb834f159d9066",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260521": {
+  "bytes": 301220,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:10.812667+00:00",
+  "sha256": "4e38a0578341f956d83dbe1390d72d79e6ae4a29e7ca5586c2c43f2d53cb9faf",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260528": {
+  "bytes": 303054,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:16.311862+00:00",
+  "sha256": "c59c806f56be959362b36da4660e63813af69b28b88262b3f1c7a7e6077b0b0b",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260607": {
+  "bytes": 313432,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:21.867527+00:00",
+  "sha256": "c19f728aa2fde8d19f32cf91d7de43169a7a342ad65b6ba70fbabce32cd927f0",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260614": {
+  "bytes": 309768,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:27.276434+00:00",
+  "sha256": "ffc385ed3462cb8c550e4d639e3ca8ef9f445b407cdb9bb61d1a109715907f44",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260621": {
+  "bytes": 309171,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:32.694935+00:00",
+  "sha256": "1696fda9285aae9a1f9905d51d51eb301a5da38af2bfb0da70a9880e3db800e4",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260628": {
+  "bytes": 313945,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:38.175011+00:00",
+  "sha256": "4e061bef1dab678db09e3c81c76e0b495b03fc4d5e5d488a6df6e87f9ceba0a3",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260707": {
+  "bytes": 317272,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:43.681759+00:00",
+  "sha256": "c61d4107d0a1f8312d3c68811481bcf7e9a24c34adf04e96fee4bdc830f54dc9",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260714": {
+  "bytes": 319256,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:49.149055+00:00",
+  "sha256": "08f805044be80eacdb6991e1d5edcabda32623b3bbcbc3f993d13569c7c11b0d",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260721": {
+  "bytes": 320292,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:54.647986+00:00",
+  "sha256": "a3997924ae7e89051a85846e6578a3e5eb5d1d40dc792f86e686b2fe8acd84ea",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260728": {
+  "bytes": 320910,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:00.119946+00:00",
+  "sha256": "d7b7a901505ab86ce7accc647c58377c4cc6694e6e92ca40989d751406260994",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260807": {
+  "bytes": 321326,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:05.585078+00:00",
+  "sha256": "0581bec3b57a66b3dbfcac4c6b22808ef739b6148a74d2a00ce3e2260a012dea",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260814": {
+  "bytes": 321941,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:11.043686+00:00",
+  "sha256": "6aab2c64c9f89a8daf4bdf5ba30dfb70475fd34f3aab91a1882f075d5301cbdd",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260821": {
+  "bytes": 321612,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:16.854886+00:00",
+  "sha256": "cb279052b76c65beefb09cb14785799c1e24638b53601d6cd25a465b42e00612",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20260828": {
+  "bytes": 319986,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:05:22.691411+00:00",
+  "sha256": "0e1e4b3302b66938204e95cd874b5d93be0876aaa564d5fcccdf3ad54fbfb13a",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/ap20261228": {
+  "bytes": 320863,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:00:50.234485+00:00",
+  "sha256": "64ff8a5ee57f83ed6b40c22c96e0218c51a7aa641d60e419dbcff1f10a2f1a56",
+  "url": "https://apwrims.ap.gov.in/api/wateraudit/data/component"
+ },
+ "pilot/tb20240507": {
+  "bytes": 16799,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:00:51.527816+00:00",
+  "sha256": "683016c94c1228cb5d6c695dbe0d91c092dc8240b187e338066786eb557a9602",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-05-07~date13)"
+ },
+ "pilot/tb20240521": {
+  "bytes": 16799,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:00:57.444367+00:00",
+  "sha256": "42345f4948ecf5079c6e664192344f4fea116a9038058277ee29f3cd610336a1",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-05-21~date13)"
+ },
+ "pilot/tb20240607": {
+  "bytes": 16795,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:03.299454+00:00",
+  "sha256": "e5ed4c9fe84617146eabde8e4b78f2a58c7caa43a2636433607a8555718d41bc",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-06-07~date13)"
+ },
+ "pilot/tb20240621": {
+  "bytes": 16802,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:09.147178+00:00",
+  "sha256": "aeed79a82029112b9b854450d0cdd03069843b9e81da677d2ff0b3ab544e4cac",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-06-21~date13)"
+ },
+ "pilot/tb20240707": {
+  "bytes": 16805,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:14.401405+00:00",
+  "sha256": "994fee374b7ce2f820f341dabd3df3bfbdf6538cbe68c6e1d52baec4ee1d69bb",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-07-07~date13)"
+ },
+ "pilot/tb20240721": {
+  "bytes": 16823,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:20.391860+00:00",
+  "sha256": "940b3d9a5fa9dda66cbe0f45741d665e340856040922e7caa6a102f2697c5ccb",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-07-21~date13)"
+ },
+ "pilot/tb20240807": {
+  "bytes": 16867,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:26.506751+00:00",
+  "sha256": "07b38622e1e0e6477868d37248c6f85abcc510e814e3a7ae252959baec25814f",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-08-07~date13)"
+ },
+ "pilot/tb20240821": {
+  "bytes": 16861,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:32.386828+00:00",
+  "sha256": "0eb1066df9e9794a21e2df4af58425f860b263f9e5f7fc31e1301b0de9bb9178",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2024-08-21~date13)"
+ },
+ "pilot/tb20250507": {
+  "bytes": 16801,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:38.164126+00:00",
+  "sha256": "99592c06790d936ad4b8245d6055c5d7d4320b8c2c1a441b729d5c6c87e0080d",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-05-07~date13)"
+ },
+ "pilot/tb20250521": {
+  "bytes": 16803,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:43.400736+00:00",
+  "sha256": "6499a971b0de9eb8d4782fdc25d64c4a2fa6128029d84a42d99b380ef0fde299",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-05-21~date13)"
+ },
+ "pilot/tb20250607": {
+  "bytes": 16800,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:49.315422+00:00",
+  "sha256": "1467634d98aa9314a24e961f6810d12800caea9c584e7118bcaa3495775644d2",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-06-07~date13)"
+ },
+ "pilot/tb20250621": {
+  "bytes": 16805,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:01:54.576658+00:00",
+  "sha256": "f6153f59fa6e8fff23f7e46c67d24438b8a2308625655a5c3d292b1e64605b7d",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-06-21~date13)"
+ },
+ "pilot/tb20250707": {
+  "bytes": 12759,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:00.256273+00:00",
+  "sha256": "cb5829980a2bfb9e5d7f2c1c3e5b7e4879dac1ed3449642e24dd9a6c4a4127c2",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-07-07~date13)"
+ },
+ "pilot/tb20250721": {
+  "bytes": 12765,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:05.510715+00:00",
+  "sha256": "41d4682f7eb7af6931b5248e8e07bc1bc6b23cd475014a9478a4db6b634b54e1",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-07-21~date13)"
+ },
+ "pilot/tb20250807": {
+  "bytes": 16869,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:10.757158+00:00",
+  "sha256": "457b97ad86ca48cef4194ccd654146a6cebd3665f23857d07e9cfa6901f3d70e",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-08-07~date13)"
+ },
+ "pilot/tb20250821": {
+  "bytes": 12768,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:16.383988+00:00",
+  "sha256": "4ea435571fd87236f5063012484facb4d30a29d8951b7e3b3641ca76d0951749",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2025-08-21~date13)"
+ },
+ "pilot/tb20260507": {
+  "bytes": 16802,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:21.717735+00:00",
+  "sha256": "2cf47fa05e0cca7b54f6cdd3b03545962e6780f9a0611f4b2a9425c80d5052f3",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-05-07~date13)"
+ },
+ "pilot/tb20260521": {
+  "bytes": 16807,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:26.963761+00:00",
+  "sha256": "4d4f2fb02234e75cd6762f5ad290f7c8e336b4aaf341dc860b988ea385113066",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-05-21~date13)"
+ },
+ "pilot/tb20260607": {
+  "bytes": 16799,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:32.212014+00:00",
+  "sha256": "cddf15f5c79536313e067cf6648713fedd9f68d13aa73d669c2eca9f54503f8e",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-06-07~date13)"
+ },
+ "pilot/tb20260621": {
+  "bytes": 16801,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:38.251118+00:00",
+  "sha256": "175727af2061b6deca9ae972947be6933dea059872fe76e7f5cdf852dd6903f4",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-06-21~date13)"
+ },
+ "pilot/tb20260707": {
+  "bytes": 16812,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:43.513503+00:00",
+  "sha256": "cfd25e7595e3833fc2072ea4365c8de87c1f6bd1df464c506f031c7032a9b5ac",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-07-07~date13)"
+ },
+ "pilot/tb20260721": {
+  "bytes": 16822,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:49.406597+00:00",
+  "sha256": "f83e65163d11c202849175dec3e7f5919ced269d7f54fc9a3ed81d93f7f7fb38",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-07-21~date13)"
+ },
+ "pilot/tb20260807": {
+  "bytes": 16842,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:55.309391+00:00",
+  "sha256": "170dfacd3b34a3d8f7e7026694e81898893f3bea3318847f8e018804c475c428",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-08-07~date13)"
+ },
+ "pilot/tb20260821": {
+  "bytes": 16862,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:00.565477+00:00",
+  "sha256": "3e336b698b43b7308c75f5d1135d5efe82ff5fe1c74eee5fd31c29e76f1c2d8a",
+  "url": "https://tbboard.gov.in/daily_000/daily_level_list.php?q=(trans_date~equals~2026-08-21~date13)"
+ },
+ "registry1": {
+  "bytes": 13965,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:53.234478+00:00",
+  "sha256": "b9823f27fc11d3a5a61475f3512ccbd1bd36151d109a8b4843d0a649b62c2421",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+1+AND+2000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry10000001": {
+  "bytes": 1207,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:51.249674+00:00",
+  "sha256": "e4462177240905e63468fe1f40f5263d27ea66252e09664a7ef49e253dac96d7",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+10000001+AND+12000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry12000001": {
+  "bytes": 16430,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:43.518535+00:00",
+  "sha256": "1eb53eed34d7ae8d82888c8a6c73856a5c828926d4a0eef85f9d5dc72a4c4160",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+12000001+AND+14000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry14000001": {
+  "bytes": 7907,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:33.089200+00:00",
+  "sha256": "0f32fcf1e7829858431307ebeeec2f517e66fc126eec690bd8278322c0a35f32",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+14000001+AND+16000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry16000001": {
+  "bytes": 1207,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:20.093128+00:00",
+  "sha256": "41e759faa4d408fba447fa3adc00d0122c407a8a9902312167e9b0e4997b6207",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+16000001+AND+18000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry18000001": {
+  "bytes": 12951,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:12.223326+00:00",
+  "sha256": "486c771278c7640e5880558831f8cd10badf180e4287b89042ad0a53744128cc",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+18000001+AND+20000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry20000001": {
+  "bytes": 35385,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:34.368417+00:00",
+  "sha256": "0644942198a675caeb8e68447f1ab1fcd06239f175f2e5f6bea6c8813f1e4ac4",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+20000001+AND+22000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry2000001": {
+  "bytes": 3409,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:38.125057+00:00",
+  "sha256": "1a161dc56bfe60188d92739d04e8c4699af4d0fb4e5327d120d9e64d21d691b4",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+2000001+AND+4000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry22000001": {
+  "bytes": 49037,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:41.733551+00:00",
+  "sha256": "ff558fb2266f67c48de907ac7d00d3c7ed1957a0fb1de4f791fd5c907e52d9aa",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+22000001+AND+24000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry24000001": {
+  "bytes": 4027,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:46.758417+00:00",
+  "sha256": "4a77f8d9b17b42763b646bc57688b966ea940c10d98289cba526d45cf090bba0",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+24000001+AND+26000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry26000001": {
+  "bytes": 1207,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:51.218463+00:00",
+  "sha256": "b2415e14ca3c39eaa4b44ddf31eafc027a474108dbc1d35613bfa7b22fc14cce",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+26000001+AND+28000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry28000001": {
+  "bytes": 1207,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:02:54.875031+00:00",
+  "sha256": "b6b077baec88cc0be445310b8fee9339bd06e3516637521923d99c6ed4b11950",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+28000001+AND+30000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry4000001": {
+  "bytes": 4026,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:24.001920+00:00",
+  "sha256": "9b6d4f54cd543e745a7fded766b4a7971fba5c48964bb6cf53a0d315adc77578",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+4000001+AND+6000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry6000001": {
+  "bytes": 56392,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:04:10.164518+00:00",
+  "sha256": "50c0dc000c2567d80161c2b9c65db24ab1c620ac2d76a62a2aef73cdd5aeb95c",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+6000001+AND+8000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "registry8000001": {
+  "bytes": 63624,
+  "http_last_modified": null,
+  "retrieved": "2026-12-28T08:03:58.236024+00:00",
+  "sha256": "09d022390da229ef6574f04244604fa5ccbcda1279eee71de423de0dd8311362",
+  "url": "https://ckandev.indiadataportal.com/api/3/action/datastore_search_sql?sql=SELECT+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available%2CMIN%28date%29+AS+start_date%2CMAX%28date%29+AS+end_date%2CCOUNT%28%2A%29+AS+samples+FROM+%22f78f7b15-f325-4c39-a291-f44ad4e95334%22+WHERE+_id+BETWEEN+8000001+AND+10000000+AND+latitude+BETWEEN+12.6+AND+19.95+AND+longitude+BETWEEN+76.7+AND+84.8+AND+agency_name+IN+%28%27CGWB%27%2C%27Andhra+Pradesh+GW%27%29+GROUP+BY+station_code%2Cstation_name%2Cagency_name%2Clatitude%2Clongitude%2Cwell_type%2Cwell_aquifer_type%2Cwell_depth%2Cdischarge_data_available+ORDER+BY+station_code+LIMIT+8000"
+ },
+ "sc26.csv": {
+  "bytes": 73732827,
+  "http_last_modified": "Tue, 18 Aug 2026 10:24:52 GMT",
+  "retrieved": "2026-12-28T07:58:12.061515+00:00",
+  "sha256": "625a8feca89c092e6a4f2ae28e5f8e87763721f1696bf0e61e5b6e1eb598418c",
+  "url": "https://nwdp.nwic.gov.in/dataset/a262a082-7a92-483d-99d8-f3c31c8f72bc/resource/508f10b8-70ef-47b4-9699-7f0b62ce28a8/download/water_level_and_dicharge_scada_hourly_andhra_pradesh_2026_2030.csv"
+ },
+ "sp230.xlsx": {
+  "bytes": 4204044,
+  "http_last_modified": "Wed, 28 May 2025 07:05:54 GMT",
+  "retrieved": "2026-12-28T07:58:36.204760+00:00",
+  "sha256": "7d76bb7bb0a0fd99e0f05b16796d618ce4fe3f70a59eb8f86f464d1fe7624bc0",
+  "url": "https://www.apspdcl.in/files/pdf/Q1%20ENERGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202023-24.xlsx"
+ },
+ "sp231.xlsx": {
+  "bytes": 1450078,
+  "http_last_modified": "Wed, 28 May 2025 07:05:47 GMT",
+  "retrieved": "2026-12-28T07:58:35.543010+00:00",
+  "sha256": "f785294e9d5840befead25220110551076bcc2da291e18e880c23662e173bb63",
+  "url": "https://www.apspdcl.in/files/pdf/Q2%20BEE%20REPORTS%202023-24%20FINAL.xlsx"
+ },
+ "sp232.xlsx": {
+  "bytes": 27204048,
+  "http_last_modified": "Wed, 28 May 2025 07:05:58 GMT",
+  "retrieved": "2026-12-28T07:58:42.741257+00:00",
+  "sha256": "5f43bff1aaa12f277bc49efda78dbd54faa386f4f32b6f5817b1531c9dd0645d",
+  "url": "https://www.apspdcl.in/files/pdf/Q3%20ENRGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202024-25.xlsx"
+ },
+ "sp233.xlsx": {
+  "bytes": 24788631,
+  "http_last_modified": "Wed, 28 May 2025 07:05:40 GMT",
+  "retrieved": "2026-12-28T07:58:42.364184+00:00",
+  "sha256": "fe5235ccf03fc2d325a66f9ad102ab1316ea635909cdb86ccd834035938a1caa",
+  "url": "https://www.apspdcl.in/files/pdf/Q4%20ENRGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202023-24%20OF%20APSPDCL.xlsx"
+ },
+ "sp240.xlsx": {
+  "bytes": 27363029,
+  "http_last_modified": "Wed, 28 May 2025 07:07:15 GMT",
+  "retrieved": "2026-12-28T07:58:57.918477+00:00",
+  "sha256": "18b8b4196c5e62c5f2633831ae1587598f2042fb684894e93d38605cd6f334f0",
+  "url": "https://www.apspdcl.in/files/pdf/Q1%20ENRGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202024-25%20OF%20APSPDCL.xlsx"
+ },
+ "sp241.xlsx": {
+  "bytes": 27338426,
+  "http_last_modified": "Wed, 28 May 2025 07:07:02 GMT",
+  "retrieved": "2026-12-28T07:58:59.313230+00:00",
+  "sha256": "1230cd31c3a03d9b1f6fb51d81d0c4a8204e28c1641ef5473b9f912e9ec3f793",
+  "url": "https://www.apspdcl.in/files/pdf/Q2%20ENRGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202024-25%20OF%20APSPDCL.xlsx"
+ },
+ "sp242.xlsx": {
+  "bytes": 27204048,
+  "http_last_modified": "Wed, 28 May 2025 07:05:58 GMT",
+  "retrieved": "2026-12-28T07:58:56.056759+00:00",
+  "sha256": "5f43bff1aaa12f277bc49efda78dbd54faa386f4f32b6f5817b1531c9dd0645d",
+  "url": "https://www.apspdcl.in/files/pdf/Q3%20ENRGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202024-25.xlsx"
+ },
+ "sp243.xlsx": {
+  "bytes": 27185716,
+  "http_last_modified": "Wed, 28 May 2025 07:05:34 GMT",
+  "retrieved": "2026-12-28T07:58:58.806904+00:00",
+  "sha256": "d027abd217ea12f4bc9347aa6fa0869430c1c227e95fd7fa1aefceb4b5d258f5",
+  "url": "https://www.apspdcl.in/files/pdf/Q4%20ENRGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202024-25%20OF%20APSPDCL.xlsx"
+ },
+ "sp250.xlsx": {
+  "bytes": 22856963,
+  "http_last_modified": "Mon, 15 Sep 2025 10:21:12 GMT",
+  "retrieved": "2026-12-28T07:59:23.241918+00:00",
+  "sha256": "b95f3c8d98edd51b42ba44678ee07598070be5fe434b5bfde38f070d94419c93",
+  "url": "https://www.apspdcl.in/files/pdf/Q1%20of%20FY%202025-26/Q1%20ENERGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202025-26%20%282%29.xlsx"
+ },
+ "sp251.xlsx": {
+  "bytes": 22869727,
+  "http_last_modified": "Sun, 16 Nov 2025 16:27:00 GMT",
+  "retrieved": "2026-12-28T07:59:21.421368+00:00",
+  "sha256": "e59466f970cf93ac04532b35a65930e5345537253f43cf4cbe09d4b449044f71",
+  "url": "https://www.apspdcl.in/files/pdf/Q2%20of%20FY%202025-26/Q2%20ENERGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202025-26.xlsx"
+ },
+ "sp252.xlsx": {
+  "bytes": 22905049,
+  "http_last_modified": "Mon, 16 Feb 2026 15:43:00 GMT",
+  "retrieved": "2026-12-28T07:59:27.949338+00:00",
+  "sha256": "44ecc9ca46f9ecae025afae57ceb180398b05729a1c4cda259b86cebd595a579",
+  "url": "https://www.apspdcl.in/files/pdf/Q3%20of%20FY%202025-26/Q3%20ENERGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202025-26.xlsx"
+ },
+ "sp253.xlsx": {
+  "bytes": 3905314,
+  "http_last_modified": "Sat, 16 May 2026 10:24:00 GMT",
+  "retrieved": "2026-12-28T07:59:16.014156+00:00",
+  "sha256": "10c61b9eba8ea000b7299915a0abf71bf8740784937d4da2514ebe071beef3a7",
+  "url": "https://www.apspdcl.in/files/pdf/Q4%20ENERGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202025-26.xlsx"
+ },
+ "tbutil": {
+  "bytes": 114103,
+  "http_last_modified": "Wed, 04 Nov 2026 22:12:16 GMT",
+  "retrieved": "2026-12-28T07:57:23.278890+00:00",
+  "sha256": "90d03cf33bce5f96fab54fbf39aba62e3c00a8c2249e22c8944add01f0b4cac3",
+  "url": "https://tbboard.gov.in/irrigation-wing/details-of-utilisation-of-water-during-the-years-from-1976-77-to-2020-21/"
+ },
+ "tcg26.csv": {
+  "bytes": 47237799,
+  "http_last_modified": "Mon, 28 Dec 2026 00:22:36 GMT",
+  "retrieved": "2026-12-28T07:58:32.917630+00:00",
+  "sha256": "b3faf2e687b207dd4eb5d87c9c11eb56b2a46ec282f5f6fb56aa389f351a0f04",
+  "url": "https://nwdp.nwic.gov.in/dataset/3782ba15-9b12-46a8-ae44-410b1f84020e/resource/1c162dd4-5376-412a-bcaa-135eecdece94/download/gwl_tel_6_hourly_cgwb_ap_2026_2030.csv"
+ },
+ "utility2.xlsx": {
+  "bytes": 3946520,
+  "http_last_modified": "Tue, 08 Dec 2026 06:57:00 GMT",
+  "retrieved": "2026-12-28T07:57:25.947634+00:00",
+  "sha256": "5ef36a2687e04332dabcf874f072f3309fc185fd1d3f7e2485fbefa1eb0d65ef",
+  "url": "https://www.apspdcl.in/files/pdf/Q2%20OF%20ENERGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202026-27.xlsx"
+ },
+ "utility3.xlsx": {
+  "bytes": 3927215,
+  "http_last_modified": "Tue, 25 Aug 2026 06:49:00 GMT",
+  "retrieved": "2026-12-28T07:57:26.007250+00:00",
+  "sha256": "45019739e096673cf3a124bb82f253789463c01723424d246aac064f2575de48",
+  "url": "https://www.apspdcl.in/files/pdf/Q1%20OF%20ENERGY%20ACCOUNTING%20FORMATS%20FOR%20FY%202026-27.xlsx"
+ }
+}
