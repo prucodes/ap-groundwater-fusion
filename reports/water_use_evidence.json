@@ -1,0 +1,54 @@
+{
+  "scope": "Historical context only. No monthly pumping or metered deliveries.",
+  "sources": {
+    "gw2025": [
+      "https://www.jalshakti-dowr.gov.in/static/uploads/2025/11/711d8d476bbf498cd90f8038e7371227.pdf",
+      "f2453ccf635761707926610e5d96300ae0ab1abf748a860bc3b3a998a32f7b8a",
+      173,
+      173
+    ],
+    "anant": [
+      "https://cdn.s3waas.gov.in/s333e8075e9970de0cfea955afd4644bb2/uploads/2022/04/2022040612.pdf",
+      "be06835c75be6a5df6a6ffbf9cac6d4393ec6b2030810c964e25e006dbd4f582",
+      111,
+      113
+    ],
+    "irr": [
+      "https://cdn.s3waas.gov.in/s39c82c7143c102b71c593d98d96093fde/uploads/2024/08/2024080169.pdf",
+      "a07068e46e4e07d509dd816f48e674a1170d92224b33510b653044cba5a7eb7c",
+      126,
+      128
+    ]
+  },
+  "annual2025": {
+    "districts": 26,
+    "maximumComponentGapHaM": 0.64,
+    "totalHaM": 788386.8,
+    "irrigationHaM": 675681.08,
+    "stagePct": 31.51
+  },
+  "grossAreaHa": {
+    "Ananthapuramu": {
+      "year": "2019-20",
+      "rows": 34,
+      "canal": 21925,
+      "tank": 1951,
+      "tubewell": 118869,
+      "dug": 38,
+      "lift": 508,
+      "other": 654,
+      "gross": 143945
+    },
+    "SPS Nellore": {
+      "year": "2023-24",
+      "rows": 38,
+      "canal": 128516,
+      "tank": 8693,
+      "tubewell": 40258,
+      "dug": 259,
+      "lift": 135,
+      "other": 0,
+      "gross": 177861
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "asOf": "2026-12-28",
+  "version": "rock-change-1",
+  "status": "research_only",
+  "n": 238,
+  "archives": {
+    "2026-12-28.json": "7eab9b737f9cf884f425e36bc25d5d34450fe7a0f91c4e7dc7c0040a6b2fcf3a"
+  },
+  "pending": {
+    "2027-02": 238
+  },
+  "held": {},
+  "overall": {
+    "n": 0
+  },
+  "targets": {}
+}

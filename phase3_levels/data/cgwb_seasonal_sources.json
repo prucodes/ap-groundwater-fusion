@@ -1,0 +1,36 @@
+{
+  "title": "Quality controlled, reliable groundwater level data with corresponding specific yield over India",
+  "doi": "10.6084/m9.figshare.29293877.v4",
+  "published": "2026-09-26T07:32:04Z",
+  "authors": [
+    "K. Satish Kumar",
+    "Maya Suryawanshi",
+    "Amin Shakya",
+    "Chethan V A",
+    "Balaram Shaw",
+    "Vandana S",
+    "Vishwakarma Bramha Dutt"
+  ],
+  "files": {
+    "POST.csv": {
+      "url": "https://ndownloader.figshare.com/files/69367989",
+      "bytes": 12443127,
+      "sha256": "a22c036638ea740a6df4a2e08fe87fc8ad23092362c3b210734e54938f920cf5"
+    },
+    "PRE.csv": {
+      "url": "https://ndownloader.figshare.com/files/69367992",
+      "bytes": 12919324,
+      "sha256": "e2458586c6867637e81bc746f7cc8a6a917c74933787e38971d4f80a5eddc029"
+    },
+    "AUG.csv": {
+      "url": "https://ndownloader.figshare.com/files/69367995",
+      "bytes": 11666876,
+      "sha256": "fdfac0b701ee0f778da196d1d1f95f6081abb3345be5cf7de3f48f819ba79a06"
+    },
+    "JAN.csv": {
+      "url": "https://ndownloader.figshare.com/files/69367998",
+      "bytes": 13017438,
+      "sha256": "bef5736239c48f12e84c5cab5bdb687037fd086fc22cff393c7f7bd057392bfe"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "status": "standalone_only",
+  "doi": "10.6084/m9.figshare.29293877.v4",
+  "geographicRows": 76175,
+  "lastMonth": {
+    "AUG.csv": "2023-08",
+    "JAN.csv": "2025-01",
+    "POST.csv": "2023-11",
+    "PRE.csv": "2025-05"
+  },
+  "recentCounts": {
+    "2023-11": 777,
+    "2024-01": 769,
+    "2024-05": 755,
+    "2025-01": 730,
+    "2025-05": 721
+  },
+  "duplicateRows": 1666,
+  "outsideRange": 237,
+  "usable": 74291,
+  "overlap": {
+    "eligibleForLinkage": false,
+    "byYear": {
+      "2013": {
+        "n": 15,
+        "medianAbsM": 0.0,
+        "within5cm": 15
+      },
+      "2014": {
+        "n": 33,
+        "medianAbsM": 0.03,
+        "within5cm": 26
+      },
+      "2015": {
+        "n": 35,
+        "medianAbsM": 0.02,
+        "within5cm": 29
+      },
+      "2016": {
+        "n": 29,
+        "medianAbsM": 0.01,
+        "within5cm": 29
+      },
+      "2017": {
+        "n": 34,
+        "medianAbsM": 0.03,
+        "within5cm": 26
+      },
+      "2018": {
+        "n": 32,
+        "medianAbsM": 0.03,
+        "within5cm": 28
+      },
+      "2019": {
+        "n": 37,
+        "medianAbsM": 0.02,
+        "within5cm": 34
+      },
+      "2020": {
+        "n": 22,
+        "medianAbsM": 0.03,
+        "within5cm": 20
+      },
+      "2021": {
+        "n": 43,
+        "medianAbsM": 0.02,
+        "within5cm": 43
+      },
+      "2022": {
+        "n": 57,
+        "medianAbsM": 0.05,
+        "within5cm": 35
+      },
+      "2023": {
+        "n": 42,
+        "medianAbsM": 0.51,
+        "within5cm": 11
+      }
+    },
+    "recent": {
+      "2022-01": {
+        "n": 16,
+        "within5cm": 0
+      },
+      "2022-05": {
+        "n": 14,
+        "within5cm": 14
+      },
+      "2022-08": {
+        "n": 12,
+        "within5cm": 6
+      },
+      "2022-11": {
+        "n": 15,
+        "within5cm": 15
+      },
+      "2023-01": {
+        "n": 15,
+        "within5cm": 0
+      },
+      "2023-05": {
+        "n": 15,
+        "within5cm": 0
+      },
+      "2023-08": {
+        "n": 12,
+        "within5cm": 11
+      }
+    },
+    "pairs": 379,
+    "within5cm": 296,
+    "medianAbsM": 0.03,
+    "overHalfMetre": 42
+  },
+  "usableByMonth": {
+    "2023-11": {
+      "rows": 753,
+      "mandals": 438,
+      "separated": 697
+    },
+    "2024-01": {
+      "rows": 748,
+      "mandals": 434,
+      "separated": 696
+    },
+    "2024-05": {
+      "rows": 731,
+      "mandals": 430,
+      "separated": 681
+    },
+    "2025-01": {
+      "rows": 708,
+      "mandals": 415,
+      "separated": 657
+    },
+    "2025-05": {
+      "rows": 695,
+      "mandals": 414,
+      "separated": 648
+    }
+  }
+}
