@@ -18,7 +18,7 @@ import { Callout, ChartData } from "./chart/ChartKit";
 
 type Props = {
   series: DepthPoint[];
-  /** Modelled nowcast for the target period, drawn beyond the measured record. */
+  /** The monthly estimate shares its observed month’s position. */
   nowcast?: { value: number; lower: number | null; upper: number | null; period: string } | null;
   height?: number;
   /** Narrow-panel variant: the trace and its context, without the legend and
@@ -47,7 +47,8 @@ export function Hydrograph({ series, nowcast = null, height = 260, compact = fal
     if (series.length < 2) return null;
 
     const values = series.map((p) => p.value);
-    if (nowcast) {
+    const targetIndex = series.findIndex(p => p.period === nowcast?.period);
+    if (nowcast && targetIndex >= 0) {
       values.push(nowcast.value);
       if (nowcast.lower !== null) values.push(nowcast.lower);
       if (nowcast.upper !== null) values.push(nowcast.upper);
@@ -58,8 +59,7 @@ export function Hydrograph({ series, nowcast = null, height = 260, compact = fal
 
     const plotW = VIEW_W - PAD.left - PAD.right;
     const plotH = height - PAD.top - PAD.bottom;
-    // One extra slot when a nowcast is drawn past the end of the measured record.
-    const slots = series.length - 1 + (nowcast ? 1 : 0);
+    const slots = series.length - 1;
     const x = (i: number) => PAD.left + (slots === 0 ? 0 : (i / slots) * plotW);
     const y = (depth: number) => PAD.top + (depth / maxDepth) * plotH;
 
@@ -88,9 +88,10 @@ export function Hydrograph({ series, nowcast = null, height = 260, compact = fal
 
     const depthTicks = [0, maxDepth / 2, maxDepth].map((d) => ({ d, y: y(d) }));
 
-    const nc = nowcast
+    const nc = nowcast && targetIndex >= 0
       ? {
-          x: x(slots),
+          period: nowcast.period,
+          x: x(targetIndex),
           y: y(nowcast.value),
           top: nowcast.lower !== null ? y(nowcast.lower) : null,
           bottom: nowcast.upper !== null ? y(nowcast.upper) : null,
@@ -109,7 +110,7 @@ export function Hydrograph({ series, nowcast = null, height = 260, compact = fal
 
   const { points, trace, water, bands, ticks, depthTicks, plotH, nc, deepest } = model;
   const monthName = (period: string) => `${MONTH_NAMES[Number(period.slice(5, 7)) - 1] ?? ""} ${period.slice(0, 4)}`;
-  const active = hoverIndex !== null ? points[hoverIndex] : points[points.length - 1];
+  const active = (hoverIndex !== null && points[hoverIndex]) || points[points.length - 1];
 
   function onMove(e: React.MouseEvent<SVGSVGElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -172,20 +173,10 @@ export function Hydrograph({ series, nowcast = null, height = 260, compact = fal
         <polyline points={trace} fill="none" stroke="var(--cyan)" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
 
         {nc && nc.top !== null && nc.bottom !== null ? (
-          <g>
-            {/* Modelled nowcast with its p10–p90 band, held visually apart from
-                the measured trace so the two are never read as one series. */}
-            <line
-              x1={points[points.length - 1].x}
-              y1={points[points.length - 1].y}
-              x2={nc.x}
-              y2={nc.y}
-              stroke="var(--amber)"
-              strokeWidth="1.6"
-              strokeDasharray="4 3"
-            />
+          <g data-testid="monthly-estimate" data-period={nc.period}>
+            <title>{`${monthName(nc.period)} model estimate and range`}</title>
             <line x1={nc.x} y1={nc.top} x2={nc.x} y2={nc.bottom} stroke="var(--amber)" strokeWidth="7" strokeLinecap="round" opacity="0.28" />
-            <circle cx={nc.x} cy={nc.y} r="4" fill="var(--amber)" />
+            <circle cx={nc.x} cy={nc.y} r="6" fill="var(--amber)" />
           </g>
         ) : null}
 
@@ -215,7 +206,7 @@ export function Hydrograph({ series, nowcast = null, height = 260, compact = fal
         <>
           <div className="hgKey">
             <span className="hgKeyItem"><i className="hgSwatch hgSwatchLine" /> Measured (APWRIMS)</span>
-            {nc ? <span className="hgKeyItem"><i className="hgSwatch hgSwatchModel" /> Modelled nowcast · p10–p90</span> : null}
+            {nc ? <span className="hgKeyItem"><i className="hgSwatch hgSwatchModel" /> Estimate · {monthName(nc.period)} · P10–P90</span> : null}
             <span className="hgKeyItem"><i className="hgSwatch hgSwatchMonsoon" /> Monsoon (Jun–Sep)</span>
             <span className="hgKeyItem hgKeyNote">Depth increases downward: a higher fill is a shallower water table.</span>
           </div>

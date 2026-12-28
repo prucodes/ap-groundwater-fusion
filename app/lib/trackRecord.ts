@@ -63,9 +63,9 @@ export function trackRecord(): TrackEntry[] {
   const roll = card.rollingOriginNowcast, interval = card.temporalNowcast.intervalEvaluation;
   const deepest = card.temporalNowcast.depthBands[card.temporalNowcast.depthBands.length - 1];
   out.push({
-    id: "nowcast", product: "This month's level", href: "/map/", kind: "tested on past years", verdict: roll.skillVsLastReadingPct > 0 ? "holds" : "not yet",
-    headline: `Off by ${m(roll.maeM)} on average, against ${m(roll.lastReadingMaeM)} for carrying last month's reading forward; its 80% range held ${pct(interval.empiricalCoveragePct)} of the time.`,
-    detail: `${n(roll.sampleCount)} mandal-months, each estimated by a model retrained only on what came before. Deepest tables (${deepest.band}) are off by ${m(deepest.maeM)}.`,
+    id: "nowcast", product: "Monthly level estimate", href: "/map/", kind: "tested on past years", verdict: roll.skillVsLastReadingPct > 0 ? "holds" : "not yet",
+    headline: `Across ${n(roll.sampleCount)} historical mandal-months, retraining each month gave ${roll.maeM.toFixed(2)} m average error against ${roll.lastReadingMaeM.toFixed(2)} m for repeating the last reading.`,
+    detail: `In a separate test with a fixed training period, the ${pct(interval.nominalCoveragePct)} model range held ${pct(interval.empiricalCoveragePct)} of readings. At starting depths of ${deepest.band} the average error was ${m(deepest.maeM)}.`,
   });
   const h3 = card.directForecast.horizons.find(h => h.horizonMonths === 3)?.rollingOrigin;
   const cross = (crossJson as unknown as Cross).overall.bySeason;
@@ -73,8 +73,8 @@ export function trackRecord(): TrackEntry[] {
     const gain = 100 * (1 - h3.maeM / h3.baselines.noChange.maeM);
     out.push({
       id: "forecast", product: "Three months ahead", href: "/methodology/#forecast-ledger", kind: "tested on past years", verdict: gain >= 5 && cross.broke.forecast >= 0.5 ? "holds" : "mixed",
-      headline: `Off by ${m(h3.maeM)} on average, against ${m(h3.baselines.noChange.maeM)} for assuming no change (${pct(gain)} better). On CGWB's own wells it called the direction right ${pct(100 * cross.usual.forecast)} of the time in usual seasons, but ${pct(100 * cross.broke.forecast)} when the season broke pattern.`,
-      detail: `${n(h3.sampleCount)} forecasts over ${h3.originCount} retrains, each on earlier months only. CGWB's wells were never used to build it; the State's own wells agree with them ${pct(100 * cross.usual.measured)} and ${pct(100 * cross.broke.measured)} of the time.`,
+      headline: `Off by ${m(h3.maeM)} on average, against ${m(h3.baselines.noChange.maeM)} for assuming no change (${pct(gain)} better). On CGWB wells an earlier version called the direction right ${pct(100 * cross.usual.forecast)} of the time in usual seasons, but ${pct(100 * cross.broke.forecast)} when the season broke pattern.`,
+      detail: `${n(h3.sampleCount)} forecasts over ${h3.originCount} retrains. The three months start at the reading month. The State and CGWB networks agreed on direction ${pct(100 * cross.usual.measured)} and ${pct(100 * cross.broke.measured)} of the time.`,
     });
   }
   const ledger = ledgerJson as unknown as Ledger;
@@ -108,16 +108,16 @@ export function trackRecord(): TrackEntry[] {
   const lastSame = same[same.length - 1];
   const best = lastSame ? [lastSame.sensorMonth, lastSame.sensorYear].filter(Boolean).sort((a, b) => a!.maeM - b!.maeM)[0] : null;
   out.push({
-    id: "sensors", product: "Daily sensors as the water table", href: "/methodology/#track-record", kind: "running test",
+    id: "sensors", product: "Can sensors replace monthly readings?", href: "/changes/", kind: "running test",
     verdict: sensors.verdict === "stands in" ? "holds" : sensors.verdict === "not better" ? "not yet" : "pending",
     headline: sensors.verdict === "stands in"
       ? `The State's daily sensors now estimate each month's hand-read level better than last month's reading does.`
       : lastSame && best
-        ? `Not used for levels: in ${monthYear(lastSame.month)} the sensors were off by ${m(best.maeM)}, against ${m(best.carryMaeM)} for last month's reading carried forward.`
+        ? `Not used for levels. In ${monthYear(lastSame.month)}, estimating the monthly record from sensors gave ${best.maeM.toFixed(2)} m average error across ${n(best.mandals)} mandals. Repeating the last month gave ${best.carryMaeM.toFixed(2)} m.`
         : early?.sensorYear
           ? `Not used for levels: an early look at ${monthYear(early.month)} put the sensors ${m(early.sensorYear.maeM)} off, against ${m(early.sensorYear.carryMaeM)} for last month's reading carried forward.`
           : "Not used for levels until they are tested.",
-    detail: `They stand in different wells from the monthly readings, and the gap between the two moves with the season. ${sensors.nextTest ? `The next same-month test is ${monthYear(sensors.nextTest)}, when its hand-read wells are published. ` : ""}They are shown only once they beat carrying last month forward in two such tests.`,
+    detail: `They stand in different wells from the monthly readings, and the gap between the two moves with the season. ${sensors.nextTest ? `The next same-month test is ${monthYear(sensors.nextTest)}, when its hand-read wells are published. ` : ""}Individual readings remain visible separately.`,
   });
   return out;
 }

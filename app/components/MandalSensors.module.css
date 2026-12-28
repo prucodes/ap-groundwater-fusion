@@ -6,3 +6,10 @@
 .list em[data-tone="deeper"] { color: var(--bad-ink, #b04a38); }
 .list em[data-tone="higher"] { color: var(--cyan-ink, #0e7c8c); }
 .note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted-2); }
+.list em.age { grid-area: 2 / 2; text-align: right; }
+.list .age + em { grid-area: 2 / 1; }
+.list em[data-testid="sensor-review"] { color: var(--bad-ink); font-weight: 600; }
+@media (max-width: 720px) {
+  .sensorHeading { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .list em.age, .list .age + em { grid-area: auto / 1 / auto / -1; text-align: left; }
+}

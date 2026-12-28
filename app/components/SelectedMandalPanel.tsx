@@ -44,12 +44,12 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
             height={120}
             compact
             nowcast={
-              mandal.estimate_mbgl !== null && mandal.estimate_mbgl !== undefined
+              mandal.estimate_mbgl != null && mandal.estimate_period
                 ? {
                     value: mandal.estimate_mbgl,
                     lower: mandal.estimate_band_p10 ?? null,
                     upper: mandal.estimate_band_p90 ?? null,
-                    period: mandal.latest_observation_period,
+                    period: mandal.estimate_period,
                   }
                 : null
             }
@@ -93,8 +93,7 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
           <IconTarget /> Measured &amp; Modelled Values
         </div>
         <div className="sideCaveat">
-          These are not competing sensor readings. APWRIMS is observed depth history; the β value is this app&apos;s calculated
-          mandal groundwater level for the current target period.
+          The monthly estimate uses earlier readings. Daily sensors measure individual wells.
         </div>
         {mandal.display_basis === "measured" && (mandal.display_mbgl ?? null) !== null && (
           <div className="kvRow">
@@ -103,9 +102,9 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
           </div>
         )}
         <div className="kvRow">
-          <span className="k">Calculated level β</span>
+          <span className="k">Calculated level β{mandal.estimate_period && ` · ${mandal.estimate_period}`}</span>
           <span className="v">
-            {formatNumber(mandal.estimate_mbgl)} mbgl
+            {formatNumber(mandal.estimate_mbgl, " mbgl")}
             {(mandal.estimate_band_p10 ?? null) !== null && (
               <span className="muted"> · model P10–P90 {formatNumber(mandal.estimate_band_p10)}–{formatNumber(mandal.estimate_band_p90)} mbgl</span>
             )}
