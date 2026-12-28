@@ -278,7 +278,7 @@ def run():
     for f in (issues, pairs, extra):
         f.mkdir(parents=True, exist_ok=True)
     panel = study.study_panel(at)
-    levels = study.levels()
+    levels = study.screened(study.levels())
     _, power = study.electricity(at)
     panel = panel.merge(power, on=["month", "boundary"], how="left", validate="1:1")
     call = plan(panel, levels, at, power_already_listed)

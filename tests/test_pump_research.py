@@ -223,3 +223,22 @@ def test_same_day_releases_and_absent_system_data():
         .isna()
         .all()
     )
+
+
+def test_repeat_screen_holds_both_touched_intervals():
+    t = pd.DataFrame(
+        {
+            "station_code": ["A"] * 4,
+            "month": ["2026-07", "2026-08", "2026-09", "2026-10"],
+            "repeat_hold": [False, True, False, False],
+            "median_m": [7.0, 8.0, 8.1, 8.0],
+        }
+    )
+    assert analysis.differences(analysis.screened(t)).month.tolist() == ["2026-10"]
+    runs = pd.read_csv(sat.DATA / "study/repeated_runs.csv")
+    darsi = runs.loc[runs.label.eq("Darsi_3") & runs.month.eq("2026-08")].iloc[0]
+    assert darsi.samples == 62 and darsi.reading_m == 8.43
+    assert len(runs) == 57 and runs.station_code.nunique() == 7
+    p = pd.read_csv(sat.DATA / "study/monthly.csv")
+    q = p[p.month.eq("2026-08") & p.boundary.eq(351)].iloc[0]
+    assert q.decline_m > 2 and pd.isna(q.screened_decline_m)

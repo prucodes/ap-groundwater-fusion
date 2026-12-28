@@ -121,13 +121,21 @@ def levels():
         sites.supported_depth_m.notna() & sites.boundary.isin(sat.cohort().boundary)
     ].copy()
     obs = pd.read_csv(LEVELS / "local_study/cg_months.csv.gz")
-    x = obs[obs.ok & obs.distance_m.gt(250)][SITES + ["month", "median_m"]].merge(
+    x = obs[obs.ok & obs.distance_m.gt(250)][
+        SITES + ["month", "median_m", "n", "flat"]
+    ].merge(
         matched[SITES + ["station_code", "supported_depth_m"]], on=SITES, validate="m:1"
     )
     x = x[x.median_m.le(x.supported_depth_m)].copy()
     if x.duplicated(["station_code", "month"]).any():
         raise ValueError("Station-month conflict")
+    x["repeat_hold"] = x["flat"].ge(0.5 * x.n)
     return x
+
+
+def screened(x):
+    """Any repeated-value hold removes both differences that touch the month."""
+    return x.loc[~x.repeat_hold].copy()
 
 
 def differences(x, interval=1):
@@ -298,8 +306,24 @@ def retrospective():
     metrics = evaluate(x)
     receipts = pd.DataFrame([v["receipt"] for v in sat.all_versions()])
     matched, intersection = matched_controls(x)
+    all_sites = levels()
+    holds = all_sites.loc[all_sites.repeat_hold & all_sites.month.le("2026-11")].copy()
+    clean = differences(screened(all_sites))
+    clean_change = clean.groupby(["boundary", "month"], as_index=False).agg(
+        decline_m=("decline_m", "median"), sites=("station_code", "size")
+    )
+    qualified = x.drop(columns=["decline_m", "sites"]).merge(
+        clean_change, on=["boundary", "month"], how="left", validate="1:1"
+    )
+    sensitivity, _ = matched_controls(qualified)
+    clean_check = evaluate(qualified)
+    x["screened_decline_m"] = qualified.decline_m
+    x["screened_sites"] = qualified.sites
     for table, name in [
         (matched, "comparison"),
+        (sensitivity, "sensitivity"),
+        (holds, "repetition_holds"),
+        (clean_check, "screened_checks"),
         (intersection, "comparison_rows"),
         (x, "monthly"),
         (core, "stable_feeders"),
