@@ -68,7 +68,15 @@ def add_day(archive, payload):
         for field in ("level", "yearAgo"):
             day[field] += [None] * (width - len(day[field]))
     day = ist_day(payload["latestReading"])
+    # Replaying the public, screened snapshot must preserve separately held evidence.
+    held = archive["days"].get(day, {}).get("held")
     archive["days"][day] = {"level": level, "yearAgo": ago}
+    if held is not None:
+        archive["days"][day]["held"] = held
+    if "quality" in payload:
+        archive["days"][day]["reviews"] = [
+            [key[tuple(payload["stations"][r["station"]][:3])], r["reasons"]]
+            for r in payload["quality"]["reviews"]]
     archive["days"] = dict(sorted(archive["days"].items()))
     return day
 

@@ -1,6 +1,6 @@
 import akvanJson from "../data/cyclone_akvan.json";
 import { mandalByMapKey, mapGeometry } from "../lib/data";
-import { sensors } from "../lib/sensors";
+import { sensors, sensorFlags } from "../lib/sensors";
 import styles from "./MandalSensors.module.css";
 
 /* The State's automatic recorders inside this mandal, as they read today: each one
@@ -29,13 +29,14 @@ export function MandalSensors({ mandalId }: { mandalId: string }) {
         {mine.map(st => {
           const change = st[6] === null ? null : st[5] - st[6];
           const r = rise.get(`${st[0]}|${st[1]}|${st[2]}`);
-          return <li key={`${st[0]}-${st[1]}`}>
+          return <li key={`${st[0]}-${st[1]}-${st[2]}`}>
             <span className={styles.name}>{st[0].replace(/_gw$|\(GW\)$/i, "").replace(/_/g, " ")}</span>
             <b>{st[5].toFixed(1)} m</b>
             <em data-tone={change === null ? undefined : change > 0.1 ? "deeper" : change < -0.1 ? "higher" : undefined}>
               {change === null ? "no reading a year ago" : Math.round(Math.abs(change) * 100) <= 10 ? `level with a year ago (${(st[6] as number).toFixed(1)} m)`
                 : `${Math.abs(change).toFixed(1)} m ${change > 0 ? "deeper" : "higher"} than a year ago (${(st[6] as number).toFixed(1)} m)`}
             </em>
+            {sensorFlags.has(st) && <em data-testid="sensor-review">Review requested · {sensorFlags.get(st)}</em>}
             {showRise && r !== undefined ? <em data-tone={r > 0.1 ? "higher" : undefined}>{r > 0.1 ? `risen ${r.toFixed(1)} m since ${akvan.name}` : `${signed(-r)} since ${akvan.name}`}</em> : null}
           </li>;
         })}

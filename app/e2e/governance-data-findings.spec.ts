@@ -12,7 +12,7 @@ test("the place pages say what the water table reads now from today's sensors", 
   for (const path of ["/mandals/", "/map/"]) {
     await page.goto(path);
     const brief = page.getByTestId("page-brief");
-    await expect(brief).toContainText(`${sensors.state.active.toLocaleString("en-IN")} reporting sensors`);
+    await expect(brief).toContainText(`${sensors.state.compared.toLocaleString("en-IN")} sensors with year comparisons`);
     await expect(brief).not.toContainText("1,746 wells");
   }
 });
