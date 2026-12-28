@@ -113,6 +113,7 @@ def describe(a, p):
     q = x.groupby(["site", "month", "date"], as_index=False).agg(
         n=("raw", "size"),
         raw=("raw", "median"),
+        daily_valid=("v", "count"),
         dep=("v", "median"),
         high=("v", "max"),
         low=("v", "min"),
@@ -145,7 +146,32 @@ def describe(a, p):
         for row in np.column_stack(list(problems.values()))
     ]
     m["ok"] = m.hold.eq("")
-    return m
+    return m.merge(recent(q), on=MN, how="left", validate="1:1")
+
+
+def recent(days):
+    """Attach within-month statistics only. No next-month interpolation."""
+    q = days[days.daily_valid >= 3].copy()
+    remaining = q.date.dt.days_in_month - q.date.dt.day
+    for col, mask in [
+        ("end7", remaining.lt(7)),
+        ("prior7", remaining.between(7, 13)),
+        ("end14", remaining.lt(14)),
+        ("first7", q.date.dt.day.le(7)),
+    ]:
+        q[col] = q.dep.where(mask)
+    z = q.groupby(MN, as_index=False).agg(
+        end7=("end7", "median"),
+        prior7=("prior7", "median"),
+        end14=("end14", "median"),
+        first7=("first7", "median"),
+        recent_days=("end7", "count"),
+        spread7=("end7", "std"),
+        swing=("swing", "median"),
+        variability=("dep", "std"),
+    )
+    z.loc[z.recent_days < 5, ["end7", "spread7"]] = np.nan
+    return z
 
 
 def publish(m, path):

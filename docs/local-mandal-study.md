@@ -2,7 +2,24 @@
 
 The published forecast and the two existing trial archives are unchanged. These experiments run independently under `phase3_levels/data/local_study`. Positive change means water moved deeper. An event is a fall of at least 2 m between May and August.
 
-## What improved
+## Final-week experiment
+
+The monthly results below are preserved as a control. After examining their misses we added a separate `cg_recent` arm. It uses within-month movements, daily variability and the final seven calendar days. A usable day requires three good observations. At least five such days are required for the final-week median, otherwise the simple weekly baseline falls back to the monthly median. The trained model receives missing predictors. The two July 2025 weekly medians available among 84 eligible sites are a reason for caution.
+
+| Information through July | August MAE (m) | Caught / 33 | False alerts | Caught / 13 on original hard rock | False alerts there |
+|---|---:|---:|---:|---:|---:|
+| Carry July median | 0.771 | 16 | 4 | 7 | 0 |
+| Carry final week | 0.579 | 26 | 4 | 11 | 0 |
+| Recent point forecast | 0.589 | 29 | 4 | 12 | 1 |
+| Recent watch | 0.589 | 32 | 19 | 13 | 7 |
+
+The recent forecast missed Mummidivaram, Kaikalur, Gudivada and Balayapalle. The broader watch still missed Mummidivaram (1.948 m, classifier score 0.343). Retaining extra floating-point precision in preliminary daily summaries moved this borderline case. The saved nine-decimal inputs govern the comparison. Reported watch hits by year were 3/3, 5/5 and 24/25, with 4, 13 and 2 false alerts. Among 383 July-eligible groups, 69 lacked qualifying outcomes, including eight recent watches. Only the 308 fixed comparisons count in the table. July site intervals covered 82.9% of 346 monitored site-years with a mean width of 2.40 m.
+
+The last week of May reduced error to 1.408 m, including 1.612 m in the original rock subset, but detected only one decline. The May recent model detected two at 1.577 m error. Through June its watch caught 11 with five false alerts. None of the July gains can be credited to a May forecast.
+
+For a further check, rolling fits for 32 other target months from January 2024 through November 2026 produced 3,360 observed comparisons after excluding 254 without outcomes. With the preceding month known, the recent point forecast caught 534 of 638 major declines with 80 false alerts (0.525 m). Carrying the final week caught 455 with 44 false alerts (0.568 m). The broader watch caught 573 with 143 false alerts. On mapped rock the recent point forecast caught 395/478 with 59 false alerts. These windows overlap and use the same networks. The watch is exploratory. Use the frozen forward calls for the next decision.
+
+## Monthly models
 
 | May to August comparison | Mandal-years | Hold May (m) | Model without polygons (m) | Model with polygons (m) |
 |---|---:|---:|---:|---:|
@@ -30,7 +47,7 @@ The fixed sample contains 308 mandal-years across 157 mandals and 346 site-years
 
 The watch flags a median anticipated or already observed fall of 2 m, or a median site classifier score of at least 0.35. A watch changes only the alert decision. The July watch issued 39 alerts on the benchmark and missed eight declines. Balayapalle and Vontimitta were the remaining original hard-rock misses. On the new mapped-rock definition it caught 19 of 23 with ten false alerts. The July error advantage over carrying July was indistinguishable from zero (paired difference −0.001 m, interval −0.034 to +0.033). Among all 383 July-eligible groups, 69 had no complete qualifying site, including eight alerts. Six additional groups with observations fell outside the frozen comparison.
 
-The July watch caught 3/3, 4/5 and 18/25 across the three years, with 3, 9 and 2 false alerts respectively. Most additional detections came from one season. May models transferred from AP shallow, deep and state data scored 1.644, 1.626 and 1.764 m. None beat persistence. Keep the May baseline and verify the watch on new outcomes before using it for decisions.
+The July watch caught 3/3, 4/5 and 18/25 across the three years, with 3, 9 and 2 false alerts respectively. Most additional detections came from one season. May models transferred from AP shallow, deep and state data scored 1.644, 1.626 and 1.764 m. None beat persistence. Compare new forecasts with both May baselines before using the watch for decisions.
 
 ## Measurement and modelling
 
@@ -53,6 +70,7 @@ python3 phase3_levels/evaluate_local.py
 python3 phase3_levels/local_transfer.py
 python3 phase3_levels/evaluate_local_power.py
 python3 phase3_levels/audit_local.py
+python3 phase3_levels/evaluate_local_recent.py
 python3 -m pytest -q
 ```
 

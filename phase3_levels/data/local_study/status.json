@@ -3,6 +3,9 @@
     "local-1-cg-2026-11-1.csv": "4c69dac67cb8e612443c82ddd6a6e35fd9ec60b5b4bbefbac36e254f8809e712",
     "local-1-cg-2026-11-2.csv": "2b6b4d1fcb4b9c40e4e8f7ca33ae162c6c90d2abe40083a1c5138a33cc46bace",
     "local-1-cg-2026-11-3.csv": "32a725220756cd4ca0151a4176f0bad62ebd59e7eb84f835a8a23aaa39f5c399",
+    "local-1-cg_recent-2026-11-1.csv": "f2481b33c484a351581a0edee8c325b212fd1b104f1c7de10708ffca72bcde97",
+    "local-1-cg_recent-2026-11-2.csv": "8fbd0748351c222865692fd1483bf3ef4a34345d5e200ec5a503239210d31852",
+    "local-1-cg_recent-2026-11-3.csv": "c48fa386c95dc996340496c942913189be96c4bda990698f00991be778a58da6",
     "local-1-state-2026-11-3.csv": "3e36320dd814f811904e744d7c046b26de6489ca57d21d199bc49dac9398a24e"
   },
   "as_of": "2026-12-28",
@@ -10,11 +13,12 @@
   "incomplete": 0,
   "latest_complete_month": {
     "cg": "2026-11",
+    "cg_recent": "2026-11",
     "deep": "2026-05",
     "shallow": "2026-05",
     "state": "2026-11"
   },
-  "pending": 1018,
+  "pending": 1381,
   "research_only": true,
   "version": "local-1"
 }

@@ -125,3 +125,32 @@ def test_public_power_ratios_and_lag():
     assert pd.read_csv(power.POWER).free_share.between(0, 1).all()
     with pytest.raises(ValueError):
         inputs(pd.DataFrame(), m, 0)
+
+
+def test_final_week_needs_five_good_days_and_ignores_the_next_month():
+    q = pd.DataFrame(
+        {
+            "date": pd.date_range("2026-07-25", periods=14, freq="D"),
+            "site": 1,
+            "dep": [5.0] * 7 + [35.0] * 7,
+            "swing": 0.2,
+            "daily_valid": [3] * 5 + [2] * 2 + [4] * 7,
+        }
+    )
+    q["month"] = q.date.dt.strftime("%Y-%m")
+    latest = tele.recent(q).set_index("month")
+    assert latest.loc["2026-07", "end7"] == 5
+    assert latest.loc["2026-07", "recent_days"] == 5
+    assert pd.isna(tele.recent(q.iloc[1:]).set_index("month").loc["2026-07", "end7"])
+
+
+def test_recent_training_ignores_later_readings():
+    cut = model.period("2026-07")
+    x = model.observations("cg")
+    with threadpool_limits(limits=1):
+
+        def forecast(x):
+            z = model.window(model.history(x), 1)
+            return model.summarize(model.fit_window(z, cut, recent=True))
+
+        pd.testing.assert_frame_equal(forecast(x), forecast(x[x.month <= "2026-07"]))

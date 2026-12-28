@@ -45,8 +45,17 @@ def observations(network):
     raise ValueError(network)
 
 
+RECENT = ["terminal", "within", "dweek", "fortnight", "spread7", "variability", "swing"]
+
+
 def history(x):
     a = x[["boundary", "completion", "site", "month", "depth"]].copy()
+    if "end7" in x:
+        a["terminal"] = x.end7 - x.depth
+        a["within"] = x.end7 - x.first7
+        a["dweek"] = x.end7 - x.prior7
+        a["fortnight"] = x.end14 - x.depth
+        a[["spread7", "variability", "swing"]] = x[["spread7", "variability", "swing"]]
     a["origin"] = pd.PeriodIndex(a.month, freq="M").asi8
     a = a.sort_values(SPOT).reset_index(drop=True)
     w = a.set_index(SPOT).depth
@@ -102,7 +111,7 @@ def window(frame, lead):
     return a
 
 
-def fit_window(a, cutoff, *, ablate=False, full=True):
+def fit_window(a, cutoff, *, ablate=False, full=True, recent=False):
     train = a[(a.target <= cutoff) & a.actual.notna()].copy()
     test = a[a.origin == cutoff].copy()
     if test.empty or len(train) < 150:
@@ -120,6 +129,8 @@ def fit_window(a, cutoff, *, ablate=False, full=True):
     )
     geo = [c for c in a if c.startswith("frac_")] + ["rock_share"]
     cols = BASE + geo
+    if recent:
+        cols = BASE + ["rock_share"] + geo[:-1] + RECENT
 
     def regression(columns, loss="absolute_error", **kw):
         model = HistGradientBoostingRegressor(loss=loss, **params, **kw)

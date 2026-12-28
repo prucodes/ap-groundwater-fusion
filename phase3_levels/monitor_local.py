@@ -50,8 +50,9 @@ def issue(frame, kind, lead, today, folder):
         return
     # Never backfill a missed forecast from revised history. No target-month data are predictors.
     x = window(frame[frame.origin <= cut], lead)
-    z = fit_window(x, cut)
-    out = z[FIELDS].copy()
+    z = fit_window(x, cut, recent=kind == "cg_recent")
+    z["last_week"] = z.seen + z.terminal.fillna(0) if kind == "cg_recent" else np.nan
+    out = z[FIELDS + (["last_week"] if kind == "cg_recent" else [])].copy()
     out.insert(0, "network", kind)
     out.insert(1, "issued", today)
     out.insert(2, "mode", "in_month" if lead == 1 else "forecast")
@@ -77,6 +78,8 @@ def score(calls, frame, as_of):
     z["observed_m"] = np.where(ok, end, np.nan)
     result = summarize(z).set_index(["boundary", "origin"])
     g = z.groupby(["boundary", "origin"])
+    if "last_week" in z:
+        result["last_week"] = g.last_week.median()
     result["scored_sites"] = g.actual.count()
     result["observed"] = g.actual.median()
     result["worst"] = g.actual.max()
@@ -120,10 +123,11 @@ def run(today, folder=DATA):
             "deep": ap[ap.completion == "deep"],
             "shallow": ap[ap.completion == "shallow"],
         }
+        frames["cg_recent"] = frames["cg"]
         for kind, x in frames.items():
             a = history(x[x.month < today[:7]])
             status["latest_complete_month"][kind] = a.month.max()
-            for lead in [3, 2, 1] if kind == "cg" else [3]:
+            for lead in [3, 2, 1] if kind in ("cg", "cg_recent") else [3]:
                 issue(a, kind, lead, today, ledger)
             for path in sorted(ledger.glob(f"{VERSION}-{kind}-*.csv")):
                 status["archives"][path.name] = hashlib.sha256(
