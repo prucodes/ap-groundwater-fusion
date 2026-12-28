@@ -10,14 +10,21 @@ STATION = "Bollupalli_1"
 LAT, LON = 15.7037, 78.9343
 
 
-def points(d, ts, kind):
+SITES = {
+    "bollupalli": (STATION, LAT, LON),
+    "yerrabalem": ("Yerrabalem_1", 15.5606, 79.0154),
+}
+
+
+def points(d, ts, kind, site="bollupalli"):
     """An exact station and rounded coordinate match. Never use the nearby 'Bollupalli' bore."""
     if kind not in ("cg-telemetry", "cg-manual"):
         return {}
-    named = d.Station.eq(STATION)
+    station, lat, lon = SITES[site]
+    named = d.Station.eq(station)
     coords = pd.to_numeric(d.Latitude, errors="coerce").round(4).eq(
-        LAT
-    ) & pd.to_numeric(d.Longitude, errors="coerce").round(4).eq(LON)
+        lat
+    ) & pd.to_numeric(d.Longitude, errors="coerce").round(4).eq(lon)
     if not (named | coords).any():
         return {"status": "absent"}
     if (named != coords).any():
@@ -90,6 +97,46 @@ def circuits(rows, ids=None):
     return out
 
 
+def band_check(timeline):
+    """Summarise the exploratory band. Missing six-hour slots interrupt continuity."""
+    band = timeline.between(48.9, 49.3)
+    runs = band.groupby((~band).cumsum()).cumsum()
+    hits = timeline[band]
+    before = timeline.shift(1).between(0, 48.9, inclusive="neither")
+    after = timeline.shift(-1).between(0, 48.9, inclusive="neither")
+    isolated = timeline[band & before & after]
+    out = {
+        "longest_run_slots": int(runs.max()),
+        "current_run_slots": int(runs.iloc[-1]),
+        "isolated_peaks": int(len(isolated)),
+        "latest_band_slot_local": None,
+        "following_slots": "no_hit_in_window",
+    }
+    if hits.empty:
+        return out
+    last = hits.index[-1]
+    out.update(
+        latest_band_slot_local=str(last),
+        band_min_m=float(hits.min()),
+        band_max_m=float(hits.max()),
+    )
+    # Only the four immediately following slots can confirm a day outside the band.
+    # A value beyond it contradicts a fixed cap at this time, pending instrument review.
+    follow = timeline[timeline.index > last].iloc[:4]
+    if not follow.between(0, 60, inclusive="neither").all():
+        state = "interrupted"
+    elif len(follow) < 4:
+        state = "pending"
+    elif follow.lt(48.9).all():
+        state = "four_shallower"
+    elif follow.gt(49.3).all():
+        state = "four_deeper"
+    else:
+        state = "mixed"
+    out["following_slots"] = state
+    return out
+
+
 def logger_check(observation, seen):
     """A review queue, not a corrected series. Never carry yesterday's reading forward."""
     if observation.get("status") != "observed":
@@ -126,6 +173,9 @@ def logger_check(observation, seen):
     if timeline.diff().eq(0).rolling(7).sum().eq(7).any():
         flags.append("eight_identical")
     band = last_window[last_window.between(48.9, 49.3)]
+    detail = band_check(timeline)
+    if detail["longest_run_slots"] >= 8:
+        flags.append("sustained_near_49m")
     if len(band) >= 3:
         flags.append("possible_limit_near_49m")
     return {
@@ -135,6 +185,7 @@ def logger_check(observation, seen):
         "observed": len(last_window),
         "expected": len(timeline),
         "near_limit_count": len(band),
+        "band_detail": detail,
         "manual_confirmation": False,
     }
 
@@ -215,12 +266,17 @@ def followup(receipts, read):
                 )
             )
         else:
-            site = obj.get("bollupalli", {"status": obj.get("held", "unavailable")})
             if key in sources:
-                site = {"status": "ambiguous_edition"}
-            sources[key] = (meta, site)
-    logmeta, logger = sources.get("cg-telemetry", ({}, {}))
-    manmeta, manual = sources.get("cg-manual", ({}, {}))
-    data["logger"] = {**logmeta, **logger_check(logger, logmeta.get("seen_utc"))}
-    data["manual"] = {**manmeta, **manual_check(manual, logger)}
+                sources[key] = ({}, {"held": "ambiguous_edition"})
+            else:
+                sources[key] = (meta, obj)
+    logmeta, raw = sources.get("cg-telemetry", ({}, {}))
+    manmeta, visits = sources.get("cg-manual", ({}, {}))
+    for site in SITES:
+        logger = raw.get(site, {"status": raw.get("held", "unavailable")})
+        manual = visits.get(site, {"status": visits.get("held", "unavailable")})
+        # Preserve the existing top-level Bollupalli fields for older readers.
+        dest = data if site == "bollupalli" else data.setdefault(site, {})
+        dest["logger"] = {**logmeta, **logger_check(logger, logmeta.get("seen_utc"))}
+        dest["manual"] = {**manmeta, **manual_check(manual, logger)}
     return data

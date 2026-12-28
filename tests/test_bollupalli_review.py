@@ -182,3 +182,61 @@ def test_central_account_reconciliation():
     sample = data("central_months")
     assert sample.groupby("boundary").size().to_dict() == {341: 10, 349: 9}
     assert "2025-12" not in set(sample[sample.boundary.eq(349)].month)
+
+
+def test_two_stations_by_name_and_location():
+    header = ("Station,State,Agency,Latitude,Longitude,Data Acquisition Time,"
+              "Groundwater Level Telemetry 6 Hourly (meter)\n")
+    s = "Yerrabalem_1,Andhra Pradesh,CGWB,15.5606,79.0154,01-01-2027 00:00,-49\n"
+    obj = w.records((header + s).encode(), "cg-telemetry")
+    assert obj["bollupalli"]["status"] == "absent"
+    assert obj["yerrabalem"]["readings"] == [["2027-01-01 00:00", -49]]
+    for bad in (s.replace("_1", ""), s.replace("79.0154", "79.1054")):
+        hold = w.records((header + bad).encode(), "cg-telemetry")
+        assert hold["yerrabalem"]["status"] == "identity_review"
+
+
+def slots(values):
+    t = pd.date_range("2027-01-01", periods=len(values), freq="6h")
+    return record([[str(at)[:16], -v] for at, v in zip(t, values) if v is not None])
+
+
+def test_echo_vs_sustained_spells_and_gaps():
+    now = "2027-01-06T12:00:00Z"
+    echo = m.logger_check(slots([45, 49, 46, 49, 48]), now)
+    assert echo["band_detail"]["isolated_peaks"] == 2
+    assert echo["band_detail"]["following_slots"] == "pending"
+    obs = [49, 49.07] * 4
+    sustained = m.logger_check(slots(obs), now)
+    assert "sustained_near_49m" in sustained["flags"]
+    assert sustained["band_detail"]["current_run_slots"] == 8
+    gapped = m.logger_check(slots(obs[:4] + [None] + obs[4:]), now)
+    assert gapped["band_detail"]["longest_run_slots"] == 4
+    assert "sustained_near_49m" not in gapped["flags"]
+    for tail, label in [
+        ([48] * 4, "four_shallower"),
+        ([51] * 4, "four_deeper"),
+        ([51, 48, 48, 48], "mixed"),
+        ([48, None, 48, 48], "interrupted"),
+        ([48, 0, 48, 48], "interrupted"),
+    ]:
+        out = m.logger_check(slots(obs + tail), now)
+        assert out["band_detail"]["following_slots"] == label
+        assert out["status"] == "review" and not out["manual_confirmation"]
+
+
+def test_manual_review_stays_at_same_well_and_edition():
+    item = {"status": "same", "seen_utc": "2027-01-03T12:00:00Z", "object": "t",
+            "key": "cg-telemetry/file", "url": "gwl_tel_6_hourly_cgwb_ap_2026_2030.csv"}
+    man = dict(item, object="m", key="cg-manual/file", url="gwl_manual_quarterly_cgwb_ap_2026_2030.csv")
+    pool = {"t": {"bollupalli": slots([35]), "yerrabalem": slots([49])},
+            "m": {"yerrabalem": record([["2027-01-01 00:00", 48.5]])}}
+    out = m.followup([item, man], pool.get)
+    assert out["manual"]["status"] == "unavailable"
+    assert out["yerrabalem"]["manual"]["visits"][0]["difference_m"] == 0.5
+    for records, expected in [([item, item], "ambiguous_edition"),
+                              ([dict(item, status="failed")], "failed")]:
+        out = m.followup(records, pool.get)
+        assert out["logger"]["status"] == out["yerrabalem"]["logger"]["status"] == expected
+    del pool["t"]["yerrabalem"]
+    assert m.followup([item], pool.get)["yerrabalem"]["logger"]["status"] == "unavailable"

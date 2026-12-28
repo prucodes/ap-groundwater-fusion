@@ -48,9 +48,12 @@ jobs:
               print("## Groundwater research", file=f)
               print(len(run["checks"]), "checks and", len(failures), "failures", file=f)
               info = json.loads((folder.parent / "bollupalli.json").read_text())
-              print("## Bollupalli review", file=f)
-              print("Logger", info["logger"]["status"], info["logger"].get("flags", []), file=f)
-              print("Manual record", info["manual"]["status"], file=f)
+              for name, site in [("Bollupalli", info), ("Yerrabalem", info["yerrabalem"])]:
+                  print("##", name, "review", file=f)
+                  logger = site["logger"]
+                  print("Logger", logger["status"], logger.get("flags", []), file=f)
+                  print("Last 14 calendar days", logger.get("band_detail", {}), file=f)
+                  print("Manual record", site["manual"]["status"], file=f)
               for report in info["electricity"]:
                   holds = [key for key, entry in report["groups"].items() if entry["held"]]
                   print(report["quarter"], report["status"], "sections held", holds, file=f)
