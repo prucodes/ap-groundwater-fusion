@@ -1,0 +1,5 @@
+code,min,max,size,service_ratio,jul_aug_mu,section,jul_sep_mu,exceeds_quarter,decision
+307311140103,160,468,3,2.925,0.9568,HINDUPUR,0.869,True,review_only
+307322140103,114,719,3,6.3070175,5.5314,MADAKASIRA,11.9467,False,review_only
+307333140402,245,351,3,1.4326531,0.8357,PENUKONDA,0.694113,True,review_only
+307333140502,208,535,3,2.5721154,0.8415,PENUKONDA,0.230027,True,review_only

@@ -14,6 +14,7 @@ from urllib import request
 from urllib.parse import unquote, urlsplit
 
 import certifi
+import evidence_monitor as monitor
 import evidence_water as water
 import pandas as pd
 
@@ -303,7 +304,7 @@ def records(body, kind):
     if not (d.State.eq("Andhra Pradesh") & d.Agency.eq("CGWB")).all():
         raise ValueError("Wrong network")
     ts = pd.to_datetime(d["Data Acquisition Time"], format="%d-%m-%Y %H:%M")
-    # Only release timing and coverage. The existing telemetry pipeline applies its own QC.
+    # Retain research points separately from operational telemetry.
     by = (
         d.assign(day=ts.dt.strftime("%Y-%m-%d"))
         .groupby("day")
@@ -311,6 +312,7 @@ def records(body, kind):
     )
     return {
         "rows": len(d),
+        "bollupalli": monitor.points(d, ts, kind),
         "last_observation_local": str(ts.max()),
         "day_counts": by.to_dict("index"),
     }
@@ -450,6 +452,7 @@ def quarterly_details(body):
         .groupby(["circle", "division", "subdivision"], as_index=False)
         .agg(feeders=("feeder_code", "size"), received_mu=("received_mu", "sum"))
     )
+    summary["circuits"] = monitor.circuits(rows)
     summary["subdivisions"] = json.loads(table.to_json(orient="records"))
     return summary
 
@@ -595,6 +598,12 @@ def run(root=STORE):
         lambda b, t: json.loads(b),
     )
     path = poll.save()
+    focus = monitor.followup(poll.checks, lambda ref: read_object(root, ref))
+    focus["poll"] = path.name
+    (root / "bollupalli.json").write_text(
+        json.dumps(focus, indent=2, allow_nan=False) + "\n"
+    )
+    print("Bollupalli research", focus["logger"], focus["manual"]["status"])
     releases(root).to_csv(root / "first_seen.csv", index=False)
     availability(root).to_csv(root / "availability.csv", index=False)
     print(

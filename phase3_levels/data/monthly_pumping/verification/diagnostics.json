@@ -1,0 +1,24 @@
+{
+  "archives": {
+    "cg21.csv": "395f1aa236d61a680653cc03148892f7d2e6d46d9989725e66b655829f6957c7",
+    "cg26.csv": "b3faf2e687b207dd4eb5d87c9c11eb56b2a46ec282f5f6fb56aa389f351a0f04"
+  },
+  "rows": 4240,
+  "first": "2023-11-21 12:00:00",
+  "last": "2026-12-27 00:00:00",
+  "scheduled": 856,
+  "observed": 827,
+  "days": 212,
+  "distinct": 698,
+  "max_abs_step_6h_m": 2.99,
+  "max_abs_step_daily_m": 1.83,
+  "max_run": 2,
+  "min_november_day_m": 29.76,
+  "max_may_day_m": 13.305,
+  "november_peak_swing_m": 3.06,
+  "dec_1_26_m": 43.0775,
+  "complete_day_count": 201,
+  "decline_2024": -18.9575,
+  "decline_2025": -12.49,
+  "decline_2026": 25.285
+}

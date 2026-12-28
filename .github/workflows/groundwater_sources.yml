@@ -47,6 +47,13 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               print("## Groundwater research", file=f)
               print(len(run["checks"]), "checks and", len(failures), "failures", file=f)
+              info = json.loads((folder.parent / "bollupalli.json").read_text())
+              print("## Bollupalli review", file=f)
+              print("Logger", info["logger"]["status"], info["logger"].get("flags", []), file=f)
+              print("Manual record", info["manual"]["status"], file=f)
+              for report in info["electricity"]:
+                  holds = [key for key, entry in report["groups"].items() if entry["held"]]
+                  print(report["quarter"], report["status"], "sections held", holds, file=f)
               for key in failures:
                   print("-", key, file=f)
           if len(failures) == len(run["checks"]):
