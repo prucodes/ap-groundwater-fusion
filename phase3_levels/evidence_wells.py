@@ -158,6 +158,56 @@ def compare_days(path, checks, r):
     )
 
 
+def subdaily_screen(linked, readings):
+    """Conservative hold on a depth link, never remove the outcome or change a reading."""
+    keys = ["label", "lat", "lon"]
+    candidates = linked.loc[
+        linked.decision.eq("supported"), keys + ["station_code", "depth_m"]
+    ]
+    x = readings.merge(candidates, on=keys, validate="m:1").drop_duplicates()
+    x = x.loc[~x.duplicated(["station_code", "time"], keep=False)].copy()
+    x["water_m"] = -pd.to_numeric(x.raw, errors="coerce")
+    x = x[x.water_m.between(0, 60, inclusive="neither")].copy()
+    x["day"] = x.time.dt.floor("D")
+    x["excess_m"] = x.water_m - x.depth_m
+    x["conflict"] = x.excess_m.gt(1e-8)
+    stats = x.groupby("station_code").agg(
+        readings=("time", "size"),
+        deepest_reading_m=("water_m", "max"),
+        conflicting_readings=("conflict", "sum"),
+    )
+    days = x.groupby(["station_code", "day"])
+    stats["conflicting_dates"] = days.conflict.max().groupby(level=0).sum()
+    stats["conflicting_daily_medians"] = (
+        days.excess_m.median().gt(1e-8).groupby(level=0).sum()
+    )
+    out = linked.merge(
+        stats.reset_index(), on="station_code", how="left", validate="m:1"
+    )
+    if out.loc[out.decision.eq("supported"), "readings"].isna().any():
+        raise ValueError("Missing subdaily history for a supported station")
+    hold = out.conflicting_readings.gt(0)
+    out.loc[hold, "decision"] = "subdaily_conflict"
+    out.loc[hold, "supported_depth_m"] = np.nan
+    conflicts = x.loc[
+        x.conflict, ["station_code", "label", "time", "water_m", "depth_m", "excess_m"]
+    ]
+    return out, conflicts.sort_values(["station_code", "time"]).rename(
+        columns={"time": "observed_ist"}
+    )
+
+
+def subdaily_archive(path):
+    d = pd.read_csv(
+        path, encoding="latin1", usecols=[1, 2, 4, 16, 17, 19, 20], low_memory=False
+    )
+    d.columns = ["label", "agency", "state", "lat", "lon", "time", "raw"]
+    if not (d.agency.eq("CGWB") & d.state.eq("Andhra Pradesh")).all():
+        raise ValueError("Other state or agency")
+    d["time"] = pd.to_datetime(d.time, format="%d-%m-%Y %H:%M")
+    return d.drop(columns=["agency", "state"])
+
+
 def inventory(folder, ids, names, areas, store):
     raw = folder / "manual.csv"
     if (
@@ -191,6 +241,12 @@ def inventory(folder, ids, names, areas, store):
     deepest = m[m.ok].groupby(cols).median_m.max().rename("deepest_m").reset_index()
     tele = tele.merge(deepest, on=cols, how="left", validate="1:1")
     linked = reconcile(tele, cg, overlap)
+    readings = pd.concat(
+        [subdaily_archive(history), subdaily_archive(folder / "tcg26.csv")],
+        ignore_index=True,
+    )
+    linked, conflicts = subdaily_screen(linked, readings)
+    conflicts.to_csv(store / "bottom_conflicts.csv", index=False, float_format="%.6f")
     print("Station matches", linked.decision.value_counts().to_dict())
     # Distinguish supporting inventory locations from the matched telemetry IDs.
     source = pd.DataFrame(archive(folder / "manualcg"))

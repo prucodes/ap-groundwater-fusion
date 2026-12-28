@@ -164,6 +164,42 @@ def test_same_name_or_one_matching_day_is_not_enough():
     )
 
 
+def test_hold_one_bottom_conflict_even_with_plausible_median():
+    linked = pd.DataFrame(
+        [
+            {
+                "label": "Well",
+                "lat": 15.0,
+                "lon": 78.0,
+                "depth_m": 35.0,
+                "station_code": "A",
+                "decision": "supported",
+                "supported_depth_m": 35.0,
+            }
+        ]
+    )
+    readings = pd.DataFrame(
+        {
+            "label": "Well",
+            "lat": 15.0,
+            "lon": 78.0,
+            "time": pd.date_range("2026-05-01", periods=6, freq="6h"),
+            "raw": [-22.0, -23.0, -24.0, -42.0, -999.0, 1.0],
+        }
+    )
+    screened, conflicts = wells.subdaily_screen(linked, readings)
+    row = screened.iloc[0]
+    assert row.decision == "subdaily_conflict" and pd.isna(row.supported_depth_m)
+    assert row.readings == 4 and row.conflicting_daily_medians == 0
+    assert conflicts.excess_m.tolist() == [7.0]
+    other = readings.iloc[[3]].assign(raw=-21.0)
+    screened, conflicts = wells.subdaily_screen(linked, pd.concat([readings, other]))
+    assert screened.iloc[0].readings == 3 and screened.iloc[0].supported_depth_m == 35.0
+    assert conflicts.empty
+    with pytest.raises(ValueError, match="Missing subdaily"):
+        wells.subdaily_screen(linked, readings.assign(label="Other"))
+
+
 def test_reviewed_output_coverage_and_quarantines():
     z = pd.read_csv(FOLDER / "mandal_coverage.csv")
     assert len(z) == z.mandal_id.nunique() == 670
@@ -175,11 +211,20 @@ def test_reviewed_output_coverage_and_quarantines():
     )
     t = pd.read_csv(FOLDER / "cg_links.csv")
     ok = t[t.decision == "supported"]
-    assert len(ok) == 134 == ok.station_code.nunique()
+    assert len(ok) == 132 == ok.station_code.nunique()
     assert ok.test_days.min() >= 2 and ok.max_gap_m.max() <= 0.01
     assert ok.deepest_m.le(ok.supported_depth_m).all()
+    assert ok.deepest_reading_m.le(ok.supported_depth_m).all()
+    assert t.readings.sum() == 570287
+    held = t[t.decision == "subdaily_conflict"]
+    assert len(held) == 2 and held.conflicting_readings.sum() == 19
+    conflicts = pd.read_csv(FOLDER / "bottom_conflicts.csv")
+    assert len(conflicts) == 19 and set(conflicts.station_code) == set(
+        held.station_code
+    )
+    assert conflicts.water_m.gt(conflicts.depth_m).all()
     assert t[t.decision != "supported"].supported_depth_m.isna().all()
-    assert z[z.mapped_rock].cg_matched_locations.sum() == 101
+    assert z[z.mapped_rock].cg_matched_locations.sum() == 99
     f = pd.read_csv(FOLDER / "original_33.csv")
     assert (
         len(f) == 33 and f.supported.sum() == 14 and f.supported.eq(f.sites).sum() == 12
