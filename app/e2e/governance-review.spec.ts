@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import enso from "../data/enso_outlook.json";
 import sensors from "../data/gw_sensors.json";
-import { districts } from "../lib/data";
+import { datasetManifest, districts, groundwaterRecords, mandals } from "../lib/data";
+import { fieldCheckRows } from "../lib/fieldCheck";
+import { holdOutlook } from "../lib/forecastReliability";
 import { districtSlug } from "../lib/districtSlug";
 
 test("every district offered in search has a matching sheet", async ({ request }) => {
@@ -113,9 +115,6 @@ test("the desktop sidebar leaves room for sheets, tables and lab controls", asyn
 });
 
 test("expired targets never appear as outlooks in mandal views or field sheets", async () => {
-  const { groundwaterRecords, mandals, datasetManifest } = await import("../lib/data");
-  const { fieldCheckRows } = await import("../lib/fieldCheck");
-  const { holdOutlook } = await import("../lib/forecastReliability");
   const month = datasetManifest.periods.uiGenerationTimestamp.slice(0, 7);
   for (const [i, record] of groundwaterRecords.entries()) {
     const f = record.forecast;
