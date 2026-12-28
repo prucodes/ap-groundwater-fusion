@@ -23,6 +23,8 @@ On the local 375-pixel viewport, the default Methodology page height fell from 7
 
 ## Data checks
 
+See the [mandal accuracy review](forecast-accuracy-2026-12-27.md) for corrected scores, deep groundwater and the first independent tests still due for the current model.
+
 - The **weekly comparison** previously cut each movement list at 40. The drought source shows 46 worsening and 20 improving. The map, summary and complete lists now agree. The 11 headlines account for seven worse, two better, one contextual change and one same-period revision. The temperature change from 2.53 to 2.31 °C displays as −0.22 °C.
 - The **monthly dataset** covers 670 prototype areas in 28 districts. There are 666 modelled areas, three measured-only areas and one boundary without a value. The 669 history series contain 92,803 rows, of which 87,960 are marked valid. November 2026 is the latest observation month. A modelled depth is an estimate.
 - For **Monsoon Watch**, the [dated audit](../../reports/watch-source-audit.json) reproduced all 612 eligible series from the stored inputs and separately from raw history. Both comparisons had zero differences. The public APWRIMS charts for Rentachintala, Lingapalem and Khajipet matched the November snapshot within the audit tolerance. These three samples do not certify other places.

@@ -69,10 +69,13 @@ test("this week's map shows where the drought reading moved, and switches to las
 test("each released forecast says how such forecasts have fared", async ({ page }) => {
   await page.goto("/");
   const trust = page.getByTestId("forecast-trust").first();
-  await expect(trust).toContainText(/Lower confidence|Backed by its record|Untested conditions/);
+  await expect(trust).toContainText(/Lower confidence|Better in similar conditions|Untested conditions/);
   // A forecast made where the backtest is thin says so instead of quoting an error it does not have.
   if (/Untested conditions/.test((await trust.textContent()) ?? "")) {
     await expect(trust).toContainText("too few forecasts");
+  } else if (/deep groundwater/.test((await trust.textContent()) ?? "")) {
+    await expect(trust).toContainText("20 m or deeper");
+    await expect(trust).toContainText("for no change");
   } else {
     await expect(trust).toContainText("Forecasts made in");
     await expect(trust).toContainText("average error over");

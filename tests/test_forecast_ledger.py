@@ -19,7 +19,7 @@ def builder():
 
 
 def week(issued, forecasts):
-    return ({"issued": issued, "source": "test", "model": "m", "forecasts": forecasts}, "hash")
+    return ({"issued": issued, "source": "test", "model": "m", "sourceIds": {key: key for key in forecasts}, "forecasts": forecasts}, "hash")
 
 
 def test_a_frozen_week_is_never_rewritten(tmp_path, monkeypatch):
@@ -93,3 +93,60 @@ def test_the_next_test_says_what_the_forecasts_expected_and_how_far_the_water_ha
     month = scored["byTarget"]["2026-11"]
     assert (month["origin"], month["expectedChangeM"], month["measuredChangeM"], month["yearAgoMinusMeasuredM"]) == ("2026-08", -1.0, -0.3, -2.7)
     assert [(p["month"], p["changeM"]) for p in month["path"]] == [("2026-10", -0.2), ("2026-11", -0.3)], "the path ends on the measured month"
+
+
+def test_score_follows_the_original_series_when_a_page_moves_or_changes_wells():
+    b = builder()
+    original = week("2026-09-20", {"old": ["2026-08", "2026-11", 21.0, 20.0, 22.0]})
+    original[0]["sourceIds"] = {"old": "source1"}
+    newer = week("2026-10-12", {"new": ["2026-08", "2026-11", 27.0, 22.0, 32.0],
+                               "old": ["2026-08", "2026-11", 5.0, 4.0, 6.0]})
+    newer[0]["sourceIds"] = {"old": "source2", "new": "source1"}
+    newer[0]["model"] = "m2"
+    result = b.summarise([original, newer], {
+        "source1": {"2026-08": 20, "2026-11": 27},
+        "source2": {"2026-08": 4, "2026-11": 6},
+    })
+    assert result["forecastsTracked"] == 2
+    assert result["scored"]["byModel"] == {"m": 1, "m2": 1}
+    assert result["scored"]["maeM"] == 3.5
+    assert result["byVersion"]["m"]["scored"]["maeM"] == 6.0
+    assert result["byVersion"]["m2"]["scored"]["maeM"] == 0.5
+    assert result["byVersion"]["m2"]["scored"]["forecasts"] == 2
+    assert result["scored"]["withinOneMetre"] == 1
+    assert result["scored"]["withinTwoMetres"] == 1
+    assert result["byOriginDepth"]["20plus"]["overFiveMetres"] == 1
+
+
+def test_late_and_unmatched_entries_cannot_improve_the_score():
+    b = builder()
+    frozen = week("2026-11-01", {"a": ["2026-08", "2026-11", 5, 4, 6],
+                                 "b": ["2026-07", "2026-10", 5, 4, 6],
+                                 "c": ["2026-09", "2026-12", 5, 4, 6]})
+    frozen[0]["sourceIds"]["c"] = "missing"
+    seen = {"a": {"2026-11": 5}, "b": {"2026-10": 5}, "c": {"2026-12": 5}}
+    result = b.summarise([frozen], seen)
+    assert result["scored"] is None and result["forecastsTracked"] == 0
+    assert result["excluded"] == {"unmatchedSource": 1, "lateOnly": 2}
+
+
+def test_the_published_score_reproduces_from_the_immutable_archive():
+    b = builder()
+    records = json.load(open(b.RECORDS))["records"]
+    actual = b.summarise(b.frozen_weeks(), b.observed_by_source(records))
+    saved = json.load(open(SUMMARY))
+    for key in ("scored", "byTarget", "byOriginDepth", "byVersion", "pendingByTarget", "excluded", "forecastsTracked"):
+        assert actual[key] == saved[key], key
+    assert sum(actual["pendingByTarget"].values()) + (actual["scored"] or {}).get("forecasts", 0) == actual["forecastsTracked"]
+
+
+def test_freeze_records_only_forward_forecasts_and_their_source_ids():
+    b = builder()
+    def row(mid, target):
+        return {"identity": {"mandalId": mid, "joinedSourceSeriesIds": ["well-" + mid]},
+                "forecast": {"modelVersion": "v", "releaseStatus": "released", "value": 5,
+                             "originPeriod": b.month_add(target, -3), "targetDate": target}}
+    payload = b.freeze_payload([row("past", "2026-10"), row("now", "2026-11"), row("future", "2026-12")],
+                               "2026-11-09", "test")
+    assert list(payload["forecasts"]) == ["future"]
+    assert payload["sourceIds"] == {"future": "well-future"}

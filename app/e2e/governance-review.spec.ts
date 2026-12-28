@@ -111,3 +111,32 @@ test("the desktop sidebar leaves room for sheets, tables and lab controls", asyn
     }
   }
 });
+
+test("expired targets never appear as outlooks in mandal views or field sheets", async () => {
+  const { groundwaterRecords, mandals, datasetManifest } = await import("../lib/data");
+  const { fieldCheckRows } = await import("../lib/fieldCheck");
+  const month = datasetManifest.periods.uiGenerationTimestamp.slice(0, 7);
+  for (const [i, record] of groundwaterRecords.entries()) {
+    const f = record.forecast;
+    const active = f && f.releaseStatus === "released" && f.targetDate > month
+      && f.targetDate > f.issueDate.slice(0, 7) && f.targetDate > (record.observation?.observationPeriod ?? "");
+    const view = mandals[i];
+    expect(view.forecast_mbgl).toBe(active ? f.value : null);
+    expect(view.forecast_target_period).toBe(active ? f.targetDate : null);
+  }
+  expect(fieldCheckRows().every(row => !row.forecastMonth || row.forecastMonth > month)).toBeTruthy();
+});
+
+test("the forecast record separates prior versions and reports large misses", async ({ page }) => {
+  const ledger = JSON.parse(readFileSync("data/forecast_ledger.json", "utf8"));
+  await page.goto("/methodology/#forecast-ledger");
+  const record = page.getByTestId("forecast-ledger");
+  await expect(record).toBeVisible();
+  if (!ledger.byVersion[ledger.latestModel]?.scored) {
+    await expect(record).toContainText("current version has no scored forecasts yet");
+    await expect(page.getByTestId("track-ledger")).toHaveAttribute("data-verdict", "pending");
+  }
+  if (ledger.scored?.forecasts >= 100) {
+    await expect(record.getByTestId("forecast-accuracy")).toContainText(ledger.scored.overFiveMetres + " missed by more than 5 m");
+  }
+});

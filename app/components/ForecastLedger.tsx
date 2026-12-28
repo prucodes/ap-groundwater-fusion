@@ -8,12 +8,15 @@ import { IconActivity } from "./icons";
  * only stated once enough forecasts have been scored to mean something. */
 
 type Block = { forecasts: number; maeM: number; biasM: number; bandCoveragePct: number | null;
-  pairedForecasts?: number; noChangeMaeM?: number; gainPct?: number | null;
+  pairedForecasts?: number; pairedMaeM?: number; noChangeMaeM?: number; gainPct?: number | null;
+  withinOneMetre: number; withinTwoMetres: number; overFiveMetres: number; byModel: Record<string, number>;
   origin?: string; expectedChangeM?: number | null; measuredChangeM?: number | null; yearAgoMinusMeasuredM?: number | null } | null;
 /** The next month with enough forecasts to judge, read against the latest reading since their origin. */
 type NextTest = { target: string; forecasts: number; issued: string | null; origin: string | null; latestMonth: string | null;
   expectedChangeM: number | null; soFarChangeM: number | null; yearAgoMinusLatestM: number | null } | null;
 type Ledger = { weeksFrozen: number; firstIssued: string | null; lastIssued: string | null; forecastsTracked: number;
+  latestModel: string | null; byVersion: Record<string, { scored: Block; pendingByTarget: Record<string, number> }>; byOriginDepth: Record<string, Block>;
+  excluded: { unmatchedSource: number; lateOnly: number };
   scored: Block; byTarget: Record<string, NonNullable<Block>>; pendingByTarget: Record<string, number>; nextTest?: NextTest };
 
 const MIN_TO_JUDGE = 100;
@@ -35,7 +38,7 @@ const day = (iso: string | null) => iso ? new Date(`${iso}T00:00:00Z`).toLocaleD
 export function ledgerFoldNote() {
   const scored = (ledger as unknown as Ledger).scored?.forecasts ?? 0;
   return scored >= MIN_TO_JUDGE
-    ? `Frozen calls against measured months: ${scored.toLocaleString("en-IN")} scored`
+    ? `${scored.toLocaleString("en-IN")} published forecasts checked against readings`
     : "Frozen calls and measured outcomes; still too few to judge";
 }
 
@@ -44,6 +47,10 @@ export function ForecastLedger() {
   if (!data.forecastsTracked) return null;
   const scored = data.scored;
   const judged = scored !== null && scored.forecasts >= MIN_TO_JUDGE;
+  const version = data.latestModel ? data.byVersion[data.latestModel] : null;
+  const current = version?.scored;
+  const due = Object.entries(version?.pendingByTarget ?? {}).filter(([, n]) => n >= MIN_TO_JUDGE).map(([t]) => t).sort()[0];
+  const deep = data.byOriginDepth["20plus"];
   // The earliest month with enough forecasts to judge; a few stale mandals with no
   // reading for an older month should not stand in for the next real test.
   const pending = Object.entries(data.pendingByTarget).sort((a, b) => a[0].localeCompare(b[0]));
@@ -55,32 +62,36 @@ export function ForecastLedger() {
     <section className="card" id="forecast-ledger" aria-labelledby="forecast-ledger-title" data-testid="forecast-ledger">
       <div className="cardHead">
         <div className="cardTitle" id="forecast-ledger-title"><span className="titleIcon"><IconActivity /></span>The forecast track record</div>
-        <span className="cardSub">published forecasts, frozen when issued, scored when measured</span>
       </div>
       <p className="cardLede">
-        Every week the site&rsquo;s 3-month forecasts are written down as published and never changed. When a
-        month&rsquo;s reading arrives, each forecast for that month is scored against it and against simply
-        assuming no change. A backtest says how the method would have done; this says how the forecasts the site
-        actually made did.
+        <strong>{current
+          ? `Scored separately, the current version averaged ${formatNumber(current.maeM)} m error over ${current.forecasts.toLocaleString("en-IN")} forecasts.`
+          : "The current version has no scored forecasts yet."}</strong>
+        {!current && due ? ` Its first large test is for ${monthName(due)}.` : null}
+        {" "}The three months start at the last measurement. Publication can come later.
       </p>
       <div className="monsoonHeadline">
-        <div className="monsoonStat"><span>Forecasts on record</span><strong>{data.forecastsTracked.toLocaleString("en-IN")}</strong><em>since {day(data.firstIssued)}, {data.weeksFrozen} weeks frozen</em></div>
+        <div className="monsoonStat"><span>Forecasts on record</span><strong>{data.forecastsTracked.toLocaleString("en-IN")}</strong><em>since {day(data.firstIssued)}</em></div>
         {judged ? (
           <>
             <div className="monsoonStat"><span>Average error</span><strong>{formatNumber(scored!.maeM)} m</strong><em>{scored!.forecasts.toLocaleString("en-IN")} forecasts scored</em></div>
-            {scored!.noChangeMaeM != null ? <div className="monsoonStat"><span>Assuming no change</span><strong>{formatNumber(scored!.noChangeMaeM)} m</strong><em>{scored!.gainPct != null && scored!.gainPct >= 0 ? `forecast ${formatNumber(scored!.gainPct)}% better` : `forecast ${formatNumber(Math.abs(scored!.gainPct ?? 0))}% worse`}</em></div> : null}
-            {scored!.bandCoveragePct != null ? <div className="monsoonStat"><span>Inside the 80% band</span><strong>{formatNumber(scored!.bandCoveragePct)}%</strong><em>of measured outcomes</em></div> : null}
+            {scored!.noChangeMaeM != null ? <div className="monsoonStat"><span>No change</span><strong>{formatNumber(scored!.noChangeMaeM)} m</strong><em>{scored!.gainPct != null && scored!.gainPct >= 0 ? `model error ${formatNumber(scored!.gainPct)}% lower` : `model error ${formatNumber(Math.abs(scored!.gainPct ?? 0))}% higher`}</em></div> : null}
+            {scored!.bandCoveragePct != null ? <div className="monsoonStat"><span>In the 80% range</span><strong>{formatNumber(scored!.bandCoveragePct)}%</strong><em>of measured outcomes</em></div> : null}
           </>
         ) : (
           <div className="monsoonStat"><span>Scored so far</span><strong>{scored ? scored.forecasts : 0}</strong><em>too few to judge; a verdict needs {MIN_TO_JUDGE} or more</em></div>
         )}
-        {next ? <div className="monsoonStat"><span>Next to be scored</span><strong>{next[1].toLocaleString("en-IN")}</strong><em>forecasts for {monthName(next[0])}, when that month&rsquo;s readings arrive</em></div> : null}
       </div>
+      {scored && judged ? (
+        <p className="cardNote" data-testid="forecast-accuracy">
+          {scored.withinOneMetre} of {scored.forecasts} forecasts were within 1 m, {scored.withinTwoMetres} within 2 m and {scored.overFiveMetres} missed by more than 5 m.
+          {deep?.pairedMaeM != null && deep.noChangeMaeM != null ? <> For the {deep.pairedForecasts} starting at 20 m or deeper, average error was <strong>{deep.pairedMaeM.toFixed(2)} m</strong> against {deep.noChangeMaeM.toFixed(2)} m for no change.</> : null}
+        </p>
+      ) : null}
       {judged && lastJudged && lastJudged[1].origin && lastJudged[1].expectedChangeM != null && lastJudged[1].measuredChangeM != null ? (
         <p className="cardNote" data-testid="forecast-ledger-expected">
-          The forecasts for {monthName(lastJudged[0])} expected the median mandal&rsquo;s water table {moved(lastJudged[1].expectedChangeM)} than
-          in {month(lastJudged[1].origin)}; it came {moved(lastJudged[1].measuredChangeM)}.
-          <Lean target={lastJudged[0]} gapM={lastJudged[1].yearAgoMinusMeasuredM} against={`this ${month(lastJudged[0])}`} />
+          {lastJudged[1].forecasts.toLocaleString("en-IN")} forecasts were for {monthName(lastJudged[0])}. From {month(lastJudged[1].origin)}, the median forecast was {moved(lastJudged[1].expectedChangeM)}.
+          The measured change was {moved(lastJudged[1].measuredChangeM)}.
         </p>
       ) : !judged && test && test.origin && test.issued && test.expectedChangeM != null ? (
         <p className="cardNote" data-testid="forecast-ledger-next">
@@ -90,10 +101,11 @@ export function ForecastLedger() {
           {test.latestMonth ? <Lean target={test.target} gapM={test.yearAgoMinusLatestM} against={`in ${month(test.latestMonth)} this year`} /> : null}
         </p>
       ) : null}
+      {next ? <p className="cardNote"><strong>Next to be scored</strong> · {next[1].toLocaleString("en-IN")} forecasts for {monthName(next[0])}.</p> : null}
       <p className="cardNote">
-        Each mandal is scored on its earliest forecast for a month, the longest lead and the hardest test. Each
-        frozen week carries a SHA-256 fingerprint, and the weekly commit dates it, so the record cannot be
-        rewritten. Latest frozen week: {day(data.lastIssued)}.
+        We score each series&rsquo; first forecast before the target month against the measured depth and compare it with repeating the last reading.
+        We excluded {data.excluded.lateOnly} late entries and {data.excluded.unmatchedSource} unmatched series.
+        Each weekly file has a SHA-256 fingerprint. Last archived {day(data.lastIssued)}.
       </p>
     </section>
   );

@@ -80,7 +80,7 @@ export default async function ConstituencyBriefPage({ params }: { params: Promis
     const view = mandalByMapKey(district, mandal) ?? null;
     const state = stateReadingFor(district, mandal);
     const drought = droughtForMandal(district, mandal);
-    const trust = view && view.forecast_mbgl !== null && view.forecast_mbgl !== undefined ? reliabilityFor(view.id) : null;
+    const trust = view && view.forecast_mbgl !== null && view.forecast_mbgl !== undefined ? reliabilityFor(view.id, view.display_mbgl) : null;
     const index = feature ? mapGeometry.mandals.indexOf(feature) : -1;
     const field = index >= 0 ? agricultureEvidence().mandals[index] ?? null : null;
     const crops = index >= 0 ? cropsShortNow(index) : { short: null, known: 0 };
@@ -139,7 +139,7 @@ export default async function ConstituencyBriefPage({ params }: { params: Promis
   if (forecasts) {
     sentences.push(lowerConfidence
       ? `The three-month groundwater forecast carries lower confidence for ${lowerConfidence} of ${forecasts} mandal${forecasts === 1 ? "" : "s"}: forecasts made in the same month after similar rain have not beaten assuming no change.`
-      : `The three-month groundwater forecast is backed by its record in every mandal here.`);
+      : `In similar conditions the model beat assuming no change for all available forecasts here.`);
   }
 
   return (

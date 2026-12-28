@@ -166,7 +166,7 @@ export default function EstimatesPage() {
               <li><IconInfo /><span>A <strong>modelled estimate</strong> with uncertainty, not a replacement for an official reading.</span></li>
               <li><IconInfo /><span>A mandal with no history of its own is estimated from its neighbours, with a typical error of {modelCard.evaluations.spatialEstimation.reportedMetric.maeM.toFixed(1)} m.</span></li>
               <li><IconInfo /><span>The band is the model&rsquo;s P10 to P90 range, not a guaranteed 80% confidence interval.</span></li>
-              <li><IconInfo /><span>Only the three-month forecast is released; 1, 6 and 12 months did not clear the release gate.</span></li>
+              <li><IconInfo /><span>Only the three-month outlook is published. Longer horizons remain under review.</span></li>
             </ul>
           </div>
         </div>

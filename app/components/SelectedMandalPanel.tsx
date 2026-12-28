@@ -12,7 +12,8 @@ import { inkOn } from "../lib/contrast";
 export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView }) {
   const meta = statusMeta(mandal.status_bucket);
   const history = depthSeriesFor(mandal);
-  const trust = mandal.forecast_mbgl !== null && mandal.forecast_mbgl !== undefined ? reliabilityFor(mandal.id) : null;
+  const hasOutlook = mandal.forecast_mbgl != null;
+  const trust = hasOutlook ? reliabilityFor(mandal.id, mandal.display_mbgl) : null;
   const sample = sampleForMandal(mandal);
 
   return (
@@ -113,10 +114,10 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
             that month describes a different well, and nothing is modelled across the step.
           </div>
         )}
-        {mandal.forecast_mbgl !== null && mandal.forecast_mbgl !== undefined && (
+        {hasOutlook && (
           <div className="kvRow">
             <span className="k">
-              {mandal.forecast_horizon_months}-month outlook · {mandal.forecast_target_period}
+              Outlook · {mandal.forecast_target_period}
             </span>
             <span className="v">
               {formatNumber(mandal.forecast_mbgl)} mbgl
@@ -138,11 +139,11 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
         {mandal.obs_outside_band ? (
           <div className="sideCaveat" style={{ color: "var(--rust)", fontWeight: 600 }}>
             ⚠ The latest measured aggregate sits {formatNumber(mandal.obs_band_excess_m)} m outside the model&rsquo;s own
-            P10–P90 band, further apart than the model says it could be wrong, so review before use.
+            P10–P90 range. Check the local reading before use.
           </div>
         ) : (
           <div className="sideCaveat">
-            Only the three-month horizon is released, on rolling-origin validation. Both ranges are model P10–P90 quantile ranges, not guaranteed confidence intervals.
+            {hasOutlook ? "The outlook is three months from the reading. " : "No future outlook for this edition. "}P10–P90 shows the model range. Actual readings can fall outside it.
           </div>
         )}
       </div>

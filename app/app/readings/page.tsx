@@ -117,7 +117,7 @@ export default function ReadingsPage() {
             : nx ? <>The first verdict is {name(nx.target)}: the forecasts expect {mv(nx.expectedChangeM)} {way(nx.expectedChangeM)}, and by {name(nx.latestMonth)} the water had come {mv(nx.soFarChangeM)}</>
               : <>{month(r.month)} had {f.forecasts === 0 ? "no" : f.forecasts} frozen {f.forecasts === 1 ? "forecast" : "forecasts"} to score: too few to judge</>}</h2>
           {f.judged && b
-            ? <p>Each was frozen the week it was published, from {month(b.origin)} readings, and scored against {name(r.month)}&rsquo;s. On average a forecast missed by <b>{m(b.maeM)}</b>; carrying the {name(b.origin)} reading forward missed by <b>{m(b.noChangeMaeM)}</b>.</p>
+            ? <p>These forecasts used {name(b.origin)} readings. Average error was <b>{m(b.maeM)}</b> against <b>{m(b.noChangeMaeM)}</b> for no change. {f.currentScored ? `${f.currentScored} used the current model version.` : "All used an earlier model version."}</p>
             : nx ? <p data-testid="readings-next-forecast">{nx.forecasts} forecasts frozen on {day(nx.issued)}, from {month(nx.origin)} readings. {name(r.month)} itself had {f.forecasts === 0 ? "none" : f.forecasts} to score, too few to judge: a verdict needs {MIN_TO_JUDGE}.</p> : null}
         </header>
         {f.judged && b && b.path?.length ? (

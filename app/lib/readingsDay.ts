@@ -17,9 +17,9 @@ const series = (seriesJson as unknown as { series: Record<string, { observations
 
 /** The median mandal's move since a forecast's origin, month by month, among that month's forecasts (negative is nearer the surface). */
 export type PathPoint = { month: string; changeM: number; mandals: number };
-type Block = { forecasts: number; maeM: number; biasM: number; bandCoveragePct: number; noChangeMaeM: number; gainPct: number; origin: string; expectedChangeM: number; measuredChangeM: number; yearAgoMinusMeasuredM: number; path?: PathPoint[] };
+type Block = { byModel: Record<string, number>; forecasts: number; maeM: number; biasM: number; bandCoveragePct: number; noChangeMaeM: number; gainPct: number; origin: string; expectedChangeM: number; measuredChangeM: number; yearAgoMinusMeasuredM: number; path?: PathPoint[] };
 type Ledger = {
-  firstIssued: string; weeksFrozen: number; forecastsTracked: number;
+  latestModel: string | null; firstIssued: string; weeksFrozen: number; forecastsTracked: number;
   byTarget: Record<string, Block>; pendingByTarget: Record<string, number>;
   nextTest: { target: string; forecasts: number; issued: string; origin: string; latestMonth: string; expectedChangeM: number; soFarChangeM: number; yearAgoMinusLatestM: number; path?: PathPoint[] } | null;
   weeks: Array<{ issued: string; forecasts: number; sha256: string }>;
@@ -67,7 +67,7 @@ export type ReadingsDay = {
   change: { compared: number; deeper: number; shallower: number; steady: number; medianChangeM: number | null; usualChangeM: number | null; medianNowM: number | null; deeper5: Mover[]; shallower5: Mover[]; doubted: Mover[]; all: Mover[]; bins: Record<MoveKey, number> };
   /** Against each mandal's usual for this month, as the Water Garden counts it (when the garden shows this month). */
   usual: { deeper: number; compared: number; shallower: number; worstSince: number | null } | null;
-  forecast: { judged: boolean; target: string; block: Block | null; forecasts: number; issued: string | null; began: string; next: Ledger["nextTest"] };
+  forecast: { currentScored: number; judged: boolean; target: string; block: Block | null; forecasts: number; issued: string | null; began: string; next: Ledger["nextTest"] };
   sensors: { test: SensorTest | null; nextTest: string; verdict: string; rule: string };
   summer: { anchor: string; beyond: number; dry: number; mandals: number };
   next: { month: string; landsBy: string; forecasts: number; sensorTest: boolean };
@@ -130,7 +130,7 @@ export function readingsDay(): ReadingsDay {
       all: changes, bins,
     },
     usual: g ? { deeper: g.counts.deeper, compared: g.counts.compared, shallower: g.counts.shallower, worstSince: g.worstSince } : null,
-    forecast: { judged: Boolean(block && block.forecasts >= MIN_TO_JUDGE), target: month, block, forecasts: block?.forecasts ?? 0, issued: issuedFor(month), began: ledger.firstIssued, next: ledger.nextTest },
+    forecast: { currentScored: ledger.latestModel ? block?.byModel[ledger.latestModel] ?? 0 : 0, judged: Boolean(block && block.forecasts >= MIN_TO_JUDGE), target: month, block, forecasts: block?.forecasts ?? 0, issued: issuedFor(month), began: ledger.firstIssued, next: ledger.nextTest },
     sensors: { test, nextTest: sensors.nextTest, verdict: sensors.verdict, rule: sensors.rule },
     summer: { anchor: summerOutlook.anchor, beyond: o.beyond, dry: o.dry, mandals: o.mandals },
     next: { month: following, landsBy: nextMonth(following), forecasts: ledger.pendingByTarget[following] ?? 0, sensorTest: sensors.nextTest === following },

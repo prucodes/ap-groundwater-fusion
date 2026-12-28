@@ -5565,6 +5565,10 @@ table.dataTable td.good { color: var(--st-normal-ink); font-weight: 600; }
 }
 @media (max-width: 460px) {
   .monsoonHeadline { grid-template-columns: minmax(0, 1fr); }
+  #forecast-ledger .monsoonHeadline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #forecast-ledger .monsoonStat { padding: 10px; }
+  #forecast-ledger .monsoonStat > span { text-transform: none; letter-spacing: normal; font-size: 12px; }
+  #forecast-ledger .monsoonStat > strong { font-size: 22px; }
 }
 
 /* How an El Nino reaches a well. A chain, not a grid: the arrows carry the
