@@ -5,7 +5,8 @@
 certifi
 pandas
 geopandas
-shapely
+pyogrio
+shapely>=2
 pyproj
 rasterio
 xarray

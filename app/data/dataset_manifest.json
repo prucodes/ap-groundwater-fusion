@@ -122,8 +122,23 @@
     },
     {
       "file": "source_readiness.json",
-      "bytes": 5481,
-      "sha256": "24c0e8521106c85a6926dfcacc68ea515d074f11e98cb80b525324d21f72c932"
+      "bytes": 5824,
+      "sha256": "2d027ebe774002243909d17f18f63bdd394ff12b923650484613356102ca0c8c"
+    },
+    {
+      "file": "nwdp_context.json",
+      "bytes": 78163,
+      "sha256": "6762712cc4ac711d4996e9a7de38899bb315f7415cec450e5d4ec146546fd8df"
+    },
+    {
+      "file": "nwdp_detail.json",
+      "bytes": 2968841,
+      "sha256": "85dddfe8c4e474345813c0f2c3d1cb34a0482a98ca7bcfdb07f419833ed51cca"
+    },
+    {
+      "file": "nwdp_check.json",
+      "bytes": 4785,
+      "sha256": "53c926162e1df5183ed04bdfe2d502820b339d4c4d1657dd4c2934b641ea40f5"
     },
     {
       "file": "satellite_station_samples.json",
@@ -193,8 +208,29 @@
         "file": "app/data/source_readiness.json",
         "status": "active",
         "schemaVersion": "1.0.0",
-        "bytes": 5481,
-        "sha256": "24c0e8521106c85a6926dfcacc68ea515d074f11e98cb80b525324d21f72c932"
+        "bytes": 5824,
+        "sha256": "2d027ebe774002243909d17f18f63bdd394ff12b923650484613356102ca0c8c"
+      },
+      {
+        "file": "app/data/nwdp_context.json",
+        "status": "active",
+        "schemaVersion": "1.0.0",
+        "bytes": 78163,
+        "sha256": "6762712cc4ac711d4996e9a7de38899bb315f7415cec450e5d4ec146546fd8df"
+      },
+      {
+        "file": "app/data/nwdp_detail.json",
+        "status": "active",
+        "schemaVersion": "1.0.0",
+        "bytes": 2968841,
+        "sha256": "85dddfe8c4e474345813c0f2c3d1cb34a0482a98ca7bcfdb07f419833ed51cca"
+      },
+      {
+        "file": "app/data/nwdp_check.json",
+        "status": "active",
+        "schemaVersion": "1.0.0",
+        "bytes": 4785,
+        "sha256": "53c926162e1df5183ed04bdfe2d502820b339d4c4d1657dd4c2934b641ea40f5"
       },
       {
         "file": "app/data/satellite_station_samples.json",

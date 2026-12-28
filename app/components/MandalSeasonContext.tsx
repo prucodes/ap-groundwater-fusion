@@ -100,7 +100,7 @@ export function MandalSeasonContext({ mandalId }: { mandalId: string }) {
         <ul className={styles.reservoirs}>
           {reservoirs.map(r => <li key={r.name}><span>{placeName(r.name)}</span><b>{r.storagePct ?? "?"}%</b><small>{r.lastYearPct ?? "?"}% a year ago</small></li>)}
         </ul>
-        <p className={styles.source}>Storage at the dam, measured. Whether its canals reach this mandal needs the command-area map, which is not public.</p>
+        <p className={styles.source}>Storage is measured at the dam. The irrigation map shows project boundaries. Field deliveries remain unverified.</p>
       </div> : null}
     </div>
     <Link className="linkAction" href="/agriculture#agriculture-watch">Compare across the state <IconArrowRight /></Link>

@@ -61,6 +61,9 @@ STATIC_BY_DESIGN = {
         "the last 48 hours of Himawari-9 over the Bay, rebuilt by phase3_levels/build_live_clouds.py in the cyclone "
         "page's morning job and the sensors' evening job while a storm is near; between storms it stands as the last one left it"
     ),
+    "nwdp_context.json": "Pinned NWDP well and CWC map editions rebuilt with build_nwdp.py on source changes",
+    "nwdp_detail.json": "The same NWDP snapshot, local monthly medians and diagrams only",
+    "nwdp_check.json": "Repeat-site comparison rebuilt by validate_nwdp.py with the frozen historical trial",
     "source_readiness.json": "hand-maintained description of which sources are live",
     "water_quality.json": (
         "habitations the Jal Jeevan Mission marks as quality affected; the public report encrypts its query, "

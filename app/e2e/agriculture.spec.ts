@@ -50,7 +50,7 @@ for (const width of [1440, 390]) {
     await expect(context.getByTestId("context-soil")).toContainText("not measured in a field");
     await expect(context.getByTestId("context-reservoirs")).toContainText("of capacity");
     await context.getByText("Largest canal releases now").click();
-    await expect(context.getByTestId("context-reservoirs")).toContainText("command-area map, which is not public");
+    await expect(context.getByTestId("context-reservoirs")).toContainText("CWC maps show canal routes and project areas. Field deliveries remain unverified.");
     await context.screenshot({ path: testInfo.outputPath(`water-context-${width}.png`) });
     await page.getByRole("combobox", { name: "District filter" }).selectOption("KURNOOL");
     await page.getByRole("searchbox", { name: "Search mandals or districts" }).fill("orvakal");

@@ -67,7 +67,7 @@ export default function RabiPage() {
             <h2 id="rabi-reservoirs">The water in the reservoirs</h2>
             <p>
               {hardest ? <>The {hardest.name} basin is furthest behind last year: <b>{pct(hardest.storagePct)}</b> full against {pct(hardest.lastYearPct)}{hardestMajors.length ? <>, with {hardestMajors.map((r, i) => <span key={r.name}>{i ? " and " : ""}{r.name} at {pct(r.storagePct)}</span>)}</> : null}. </> : null}
-              Storage as APWRIMS reports it on {day(v.asOf.reservoirs, false)}; which mandals a canal reaches is not public, so this is the water, not where it will go.
+              Storage as APWRIMS reports it on {day(v.asOf.reservoirs, false)}. The mapped canal network cannot confirm where releases arrive.
             </p>
           </header>
           <div className={styles.reservoirGrid}>

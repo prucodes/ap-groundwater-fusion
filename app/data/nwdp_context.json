@@ -1,0 +1,3401 @@
+{
+ "sources": {
+  "monthly.csv": {
+   "catalogue": "https://nwdp.nwic.gov.in/en/dataset/andhra-pradesh-gw-sf",
+   "url": "https://nwdp.nwic.gov.in/dataset/91109edb-db40-42e4-a341-ff869667897c/resource/7df4b96d-3af5-4b16-b714-74ff6426ff5f/download/ground_water_level_manual_monthly_andhra_pradesh_2002_2026.csv",
+   "sha256": "a2a1601feb2c002ed844bd686417f64effac9c85ecd40f12a05e9e725a923d0a",
+   "published": "2026-08-24",
+   "retrieved": "2026-12-28"
+  },
+  "canal.zip": {
+   "catalogue": "https://nwdp.nwic.gov.in/en/dataset/canal",
+   "url": "https://nwdp.nwic.gov.in/dataset/dd11dfc1-6723-4603-9426-a03e4c8cf50c/resource/75e4b705-44b3-4b4a-a32f-060eeae7b907/download/canal_network.zip",
+   "sha256": "85626e1cc93f032f1026262fba79f2235eabc7eb0dc7855096b669f8b9a7bf09",
+   "published": "2025-11-17",
+   "retrieved": "2026-12-28"
+  },
+  "cwc.zip": {
+   "catalogue": "https://nwdp.nwic.gov.in/en/dataset/water-resource-project",
+   "url": "https://nwdp.nwic.gov.in/dataset/a4fde712-4a1f-461b-897a-411ebb29a622/resource/19966957-ccfc-4341-ab11-ca72da5953f4/download/command_area.zip",
+   "sha256": "dd2528e40aa211feb6aacc401988596a0c9517d3d09ffcf4c2aec9395dbbcfc2",
+   "published": "2025-11-17",
+   "retrieved": "2026-12-28"
+  }
+ },
+ "archive": {
+  "rows": 253007,
+  "wellIds": 1818,
+  "first": "2002-05",
+  "last": "2026-05",
+  "depthRejected": 4433,
+  "copiedMonths": [
+   "2025-01"
+  ],
+  "copiedRows": 1707,
+  "included": 159821,
+  "unmappedRows": 87046,
+  "includedIds": 1149,
+  "locations": 1118,
+  "mandals": 465
+ },
+ "irrigation": {
+  "features": 6791,
+  "projects": 80,
+  "ongoing": 22,
+  "withCanals": 562,
+  "withCommand": 578
+ },
+ "mandals": {
+  "ap-temp-mandal-parvathipuram-manyam-veeraghattam-001": {
+   "commandPct": 70.3352,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-parvathipuram-manyam-seethampeta-002": {
+   "commandPct": 0.0598,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-parvathipuram-manyam-bhamini-003": {
+   "commandPct": 19.2533,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-kothuru-004": {
+   "commandPct": 33.8591,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-pathapatnam-005": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-meliaputti-006": {
+   "commandPct": 0.0004,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-srikakulam-palasa-007": {
+   "commandPct": 14.9163,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-mandasa-008": {
+   "commandPct": 1.4244,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-kanchili-009": {
+   "commandPct": 4.1891,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-ichchapuram-010": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-kaviti-011": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-sompeta-012": {
+   "commandPct": 37.8756,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-vajrapukothuru-013": {
+   "commandPct": 52.6812,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-nandigam-014": {
+   "commandPct": 38.1308,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-hiramandalam-015": {
+   "commandPct": 14.2477,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-parvathipuram-manyam-palakonda-016": {
+   "commandPct": 77.6508,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-vangara-017": {
+   "commandPct": 62.0446,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-regidi-amadalavalasa-018": {
+   "commandPct": 95.0442,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-lakshminarsupeta-019": {
+   "commandPct": 56.2459,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-saravakota-020": {
+   "commandPct": 10.6083,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-srikakulam-tekkali-021": {
+   "commandPct": 51.1697,
+   "canals": true,
+   "months": 25
+  },
+  "ap-temp-mandal-srikakulam-santhabommali-022": {
+   "commandPct": 92.159,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-srikakulam-kotabommali-023": {
+   "commandPct": 54.5879,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-srikakulam-jalumuru-024": {
+   "commandPct": 72.877,
+   "canals": true,
+   "months": 259
+  },
+  "ap-temp-mandal-srikakulam-sarubujjili-025": {
+   "commandPct": 86.884,
+   "canals": true,
+   "months": 25
+  },
+  "ap-temp-mandal-srikakulam-burja-026": {
+   "commandPct": 15.5891,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-santhakaviti-027": {
+   "commandPct": 98.1265,
+   "canals": true,
+   "months": 247
+  },
+  "ap-temp-mandal-vizianagaram-rajam-028": {
+   "commandPct": 77.8202,
+   "canals": true,
+   "months": 255
+  },
+  "ap-temp-mandal-vizianagaram-ganguvarisigadam-029": {
+   "commandPct": 77.4597,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-amadalavalasa-030": {
+   "commandPct": 90.3266,
+   "canals": true,
+   "months": 275
+  },
+  "ap-temp-mandal-srikakulam-narasannapeta-031": {
+   "commandPct": 97.8933,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-polaki-032": {
+   "commandPct": 96.5394,
+   "canals": true,
+   "months": 259
+  },
+  "ap-temp-mandal-srikakulam-gara-033": {
+   "commandPct": 85.2756,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-srikakulam-034": {
+   "commandPct": 87.9187,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-ponduru-035": {
+   "commandPct": 33.8509,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-laveru-036": {
+   "commandPct": 53.9347,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-srikakulam-ranastalam-037": {
+   "commandPct": 65.4761,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-srikakulam-etcherla-038": {
+   "commandPct": 31.5885,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-parvathipuram-manyam-komarada-039": {
+   "commandPct": 15.477,
+   "canals": true,
+   "months": 145
+  },
+  "ap-temp-mandal-parvathipuram-manyam-gummalakshmipuram-040": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-parvathipuram-manyam-kurupam-041": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-parvathipuram-manyam-jiyyammavalasa-042": {
+   "commandPct": 61.185,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-parvathipuram-manyam-garugubilli-043": {
+   "commandPct": 97.1635,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-parvathipuram-manyam-parvathipuram-044": {
+   "commandPct": 40.1883,
+   "canals": true,
+   "months": 279
+  },
+  "ap-temp-mandal-parvathipuram-manyam-makkuva-045": {
+   "commandPct": 53.3953,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-parvathipuram-manyam-seethanagaram-046": {
+   "commandPct": 60.2658,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-vizianagaram-balijipeta-047": {
+   "commandPct": 97.7372,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-bobbili-048": {
+   "commandPct": 31.85,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-parvathipuram-manyam-salur-049": {
+   "commandPct": 5.744,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-parvathipuram-manyam-pachipenta-050": {
+   "commandPct": 17.2849,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-ramabhadrapuram-051": {
+   "commandPct": 19.8314,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-badangi-052": {
+   "commandPct": 7.8063,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-therlam-053": {
+   "commandPct": 46.1658,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-merakamudidam-054": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-dattirajeru-055": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-mentada-056": {
+   "commandPct": 17.531,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-gajapathinagaram-057": {
+   "commandPct": 10.0398,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-garividi-058": {
+   "commandPct": 26.0766,
+   "canals": true,
+   "months": 40
+  },
+  "ap-temp-mandal-vizianagaram-cheepurupalle-059": {
+   "commandPct": 89.2235,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-gurla-060": {
+   "commandPct": 53.0558,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-vizianagaram-bondapalle-061": {
+   "commandPct": 11.745,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-gantyada-062": {
+   "commandPct": 24.6637,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-srungavarapukota-063": {
+   "commandPct": 11.0072,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-vepada-064": {
+   "commandPct": 4.7155,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-lakkavarapukota-065": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-kothavalasa-066": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-jami-067": {
+   "commandPct": 21.6834,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-vizianagaram-068": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-vizianagaram-nellimarla-069": {
+   "commandPct": 42.6955,
+   "canals": true,
+   "months": 278
+  },
+  "ap-temp-mandal-vizianagaram-pusapatirega-070": {
+   "commandPct": 77.5083,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-vizianagaram-denkada-071": {
+   "commandPct": 58.3057,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-vizianagaram-bhogapuram-072": {
+   "commandPct": 65.7381,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-munchingi-puttu-073": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-peda-bayalu-074": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 284
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-dumbriguda-075": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 284
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-araku-valley-076": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 119
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-ananthagiri-077": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-hukumpeta-078": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-paderu-079": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-g-madugula-080": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-chintapalle-081": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-gudem-kotha-veedhi-082": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-alluri-sitharama-raju-koyyuru-083": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-nathavaram-084": {
+   "commandPct": 38.2267,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-golugonda-085": {
+   "commandPct": 1.0986,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-narsipatnam-086": {
+   "commandPct": 31.37,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-rolugunta-087": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 119
+  },
+  "ap-temp-mandal-anakapalli-ravikamatham-088": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-anakapalli-madugula-089": {
+   "commandPct": 1.582,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-anakapalli-cheedikada-090": {
+   "commandPct": 61.6447,
+   "canals": true,
+   "months": 276
+  },
+  "ap-temp-mandal-anakapalli-devarapalle-091": {
+   "commandPct": 37.1866,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-anakapalli-k-kotapadu-092": {
+   "commandPct": 15.7781,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-sabbavaram-093": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-visakhapatnam-pendurthi-094": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-visakhapatnam-anandapuram-095": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-visakhapatnam-padmanabham-096": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-visakhapatnam-bheemunipatnam-097": {
+   "commandPct": 1.5078,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-visakhapatnam-visakhapatnam-rural-098": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 42
+  },
+  "ap-temp-mandal-visakhapatnam-visakhapatnam-urban-099": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-visakhapatnam-pedagantyada-100": {
+   "commandPct": 93.1479,
+   "canals": false,
+   "months": 113
+  },
+  "ap-temp-mandal-visakhapatnam-gajuwaka-101": {
+   "commandPct": 19.7455,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-anakapalli-paravada-102": {
+   "commandPct": 88.6625,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-anakapalli-anakapalle-103": {
+   "commandPct": 20.2641,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-anakapalli-chodavaram-104": {
+   "commandPct": 23.0344,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-anakapalli-butchayyapeta-105": {
+   "commandPct": 1.2276,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-anakapalli-kotauratla-106": {
+   "commandPct": 21.2491,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-makavarapalem-107": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-anakapalli-kasimkota-108": {
+   "commandPct": 34.3104,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-munagapaka-109": {
+   "commandPct": 100.0,
+   "canals": false,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-atchutapuram-110": {
+   "commandPct": 97.8561,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-anakapalli-yelamanchili-111": {
+   "commandPct": 60.8812,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-anakapalli-nakkapalle-112": {
+   "commandPct": 65.4823,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-anakapalli-payakaraopeta-113": {
+   "commandPct": 96.116,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-anakapalli-s-rayavaram-114": {
+   "commandPct": 97.1225,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-anakapalli-rambilli-115": {
+   "commandPct": 99.9189,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-eluru-nellipaka-116": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-polavaram-kunavaram-117": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 26
+  },
+  "ap-temp-mandal-polavaram-chintur-118": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-polavaram-vararamachandrapuram-119": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-polavaram-maredumilli-120": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 284
+  },
+  "ap-temp-mandal-polavaram-devipatnam-121": {
+   "commandPct": 11.8097,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-polavaram-y-ramavaram-122": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 284
+  },
+  "ap-temp-mandal-polavaram-addateegala-123": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-polavaram-rajavommangi-124": {
+   "commandPct": 0.0001,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-kakinada-kotananduru-125": {
+   "commandPct": 77.56,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-kakinada-tuni-126": {
+   "commandPct": 34.6878,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-kakinada-rowthulapudi-127": {
+   "commandPct": 19.6096,
+   "canals": true,
+   "months": 23
+  },
+  "ap-temp-mandal-kakinada-sankhavaram-128": {
+   "commandPct": 49.5215,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kakinada-yeleswaram-129": {
+   "commandPct": 45.5296,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-polavaram-gangavaram-130": {
+   "commandPct": 18.8338,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-polavaram-rampachodavaram-131": {
+   "commandPct": 10.092,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-east-godavari-seethanagaram-132": {
+   "commandPct": 85.3972,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-gokavaram-133": {
+   "commandPct": 59.2664,
+   "canals": true,
+   "months": 25
+  },
+  "ap-temp-mandal-kakinada-jaggampeta-134": {
+   "commandPct": 79.7957,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kakinada-kirlampudi-135": {
+   "commandPct": 99.9767,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kakinada-prathipadu-136": {
+   "commandPct": 47.309,
+   "canals": true,
+   "months": 118
+  },
+  "ap-temp-mandal-kakinada-thondangi-137": {
+   "commandPct": 71.1709,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-kakinada-gollaprolu-138": {
+   "commandPct": 87.6475,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-kakinada-peddapuram-139": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 118
+  },
+  "ap-temp-mandal-kakinada-gandepalle-140": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-korukonda-141": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-east-godavari-rajahmundry-urban-142": {
+   "commandPct": 24.3411,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-rajahmundry-rural-143": {
+   "commandPct": 70.5962,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-rajanagaram-144": {
+   "commandPct": 99.9082,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-east-godavari-rangampeta-145": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kakinada-samalkota-146": {
+   "commandPct": 95.4767,
+   "canals": true,
+   "months": 119
+  },
+  "ap-temp-mandal-kakinada-pithapuram-147": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 118
+  },
+  "ap-temp-mandal-kakinada-kothapalle-148": {
+   "commandPct": 80.8451,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kakinada-kakinada-rural-149": {
+   "commandPct": 87.2109,
+   "canals": true,
+   "months": 25
+  },
+  "ap-temp-mandal-kakinada-kakinada-urban-150": {
+   "commandPct": 91.3042,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kakinada-pedapudi-151": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 118
+  },
+  "ap-temp-mandal-east-godavari-biccavolu-152": {
+   "commandPct": 85.3631,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-anaparthy-153": {
+   "commandPct": 96.0767,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-east-godavari-kadiam-154": {
+   "commandPct": 86.0116,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-konaseema-atreyapuram-155": {
+   "commandPct": 25.839,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-mandapeta-156": {
+   "commandPct": 98.5183,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-rayavaram-157": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kakinada-karapa-158": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 119
+  },
+  "ap-temp-mandal-kakinada-kajuluru-159": {
+   "commandPct": 99.9969,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-konaseema-ramachandrapuram-160": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-konaseema-alamuru-161": {
+   "commandPct": 73.8163,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-konaseema-ravulapalem-162": {
+   "commandPct": 66.9001,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-konaseema-kothapeta-163": {
+   "commandPct": 69.2465,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-kapileswarapuram-164": {
+   "commandPct": 69.1114,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-konaseema-pamarru-165": {
+   "commandPct": 77.2868,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kakinada-thallarevu-166": {
+   "commandPct": 37.181,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-konaseema-i-polavaram-167": {
+   "commandPct": 36.7927,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-konaseema-mummidivaram-168": {
+   "commandPct": 79.7691,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-konaseema-ainavilli-169": {
+   "commandPct": 69.9981,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-konaseema-p-gannavaram-170": {
+   "commandPct": 67.3037,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-konaseema-ambajipeta-171": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-konaseema-mamidikuduru-172": {
+   "commandPct": 96.5815,
+   "canals": true,
+   "months": 40
+  },
+  "ap-temp-mandal-konaseema-razole-173": {
+   "commandPct": 87.7001,
+   "canals": true,
+   "months": 279
+  },
+  "ap-temp-mandal-konaseema-malikipuram-174": {
+   "commandPct": 61.0654,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-konaseema-sakhinetipalle-175": {
+   "commandPct": 63.8007,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-konaseema-allavaram-176": {
+   "commandPct": 83.4709,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-konaseema-amalapuram-177": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-konaseema-uppalaguptam-178": {
+   "commandPct": 85.7333,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-konaseema-katrenikona-179": {
+   "commandPct": 43.5245,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-eluru-velairpadu-180": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 115
+  },
+  "ap-temp-mandal-eluru-kukunoor-181": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-eluru-chintalapudi-182": {
+   "commandPct": 21.0082,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-eluru-lingapalem-183": {
+   "commandPct": 99.7497,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-eluru-t-narasapuram-184": {
+   "commandPct": 34.8264,
+   "canals": true,
+   "months": 265
+  },
+  "ap-temp-mandal-eluru-jeelugu-milli-185": {
+   "commandPct": 16.7558,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-eluru-buttayagudem-186": {
+   "commandPct": 11.0807,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-eluru-polavaram-187": {
+   "commandPct": 3.3303,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-east-godavari-tallapudi-188": {
+   "commandPct": 50.2493,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-east-godavari-gopalapuram-189": {
+   "commandPct": 86.6944,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-eluru-koyyalagudem-190": {
+   "commandPct": 94.354,
+   "canals": true,
+   "months": 234
+  },
+  "ap-temp-mandal-eluru-jangareddigudem-191": {
+   "commandPct": 89.3447,
+   "canals": true,
+   "months": 265
+  },
+  "ap-temp-mandal-eluru-kamavarapukota-192": {
+   "commandPct": 91.4307,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-east-godavari-dwarakatirumala-193": {
+   "commandPct": 99.9852,
+   "canals": true,
+   "months": 223
+  },
+  "ap-temp-mandal-east-godavari-nallajerla-194": {
+   "commandPct": 91.8913,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-east-godavari-devarapalle-195": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-kovvur-196": {
+   "commandPct": 99.1692,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-east-godavari-chagallu-197": {
+   "commandPct": 99.49,
+   "canals": true,
+   "months": 76
+  },
+  "ap-temp-mandal-east-godavari-nidadavole-198": {
+   "commandPct": 88.5027,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-west-godavari-tadepalligudem-199": {
+   "commandPct": 97.3429,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-eluru-unguturu-200": {
+   "commandPct": 93.5534,
+   "canals": true,
+   "months": 138
+  },
+  "ap-temp-mandal-eluru-bhimadole-201": {
+   "commandPct": 97.8189,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-eluru-pedavegi-202": {
+   "commandPct": 99.7037,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-eluru-pedapadu-203": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-eluru-eluru-204": {
+   "commandPct": 99.4628,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-eluru-denduluru-205": {
+   "commandPct": 84.0746,
+   "canals": true,
+   "months": 132
+  },
+  "ap-temp-mandal-eluru-nidamarru-206": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-west-godavari-pentapadu-207": {
+   "commandPct": 99.5227,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-east-godavari-undrajavaram-208": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-east-godavari-peravali-209": {
+   "commandPct": 86.5899,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-west-godavari-tanuku-210": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-west-godavari-attili-211": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 137
+  },
+  "ap-temp-mandal-west-godavari-ganapavaram-212": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 271
+  },
+  "ap-temp-mandal-west-godavari-akividu-213": {
+   "commandPct": 99.872,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-west-godavari-undi-214": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 138
+  },
+  "ap-temp-mandal-west-godavari-palacoderu-215": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-west-godavari-penumantra-216": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-west-godavari-iragavaram-217": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-west-godavari-penugonda-218": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-west-godavari-achanta-219": {
+   "commandPct": 99.5795,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-west-godavari-poduru-220": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-west-godavari-veeravasaram-221": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 121
+  },
+  "ap-temp-mandal-west-godavari-bhimavaram-222": {
+   "commandPct": 99.5511,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-west-godavari-kalla-223": {
+   "commandPct": 99.1985,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-west-godavari-mogalthur-224": {
+   "commandPct": 91.5131,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-west-godavari-narasapuram-225": {
+   "commandPct": 90.7675,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-west-godavari-palacole-226": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-west-godavari-yelamanchili-227": {
+   "commandPct": 84.1046,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-ntr-vatsavai-228": {
+   "commandPct": 99.5095,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-jaggayyapeta-229": {
+   "commandPct": 95.9942,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-ntr-penuganchiprolu-230": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-nandigama-231": {
+   "commandPct": 99.6446,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-veerullapadu-232": {
+   "commandPct": 97.5911,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-mylavaram-233": {
+   "commandPct": 99.0684,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-gampalagudem-234": {
+   "commandPct": 87.4178,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-tiruvuru-235": {
+   "commandPct": 91.8033,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-a-konduru-236": {
+   "commandPct": 99.9342,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-reddigudem-237": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-ntr-vissannapet-238": {
+   "commandPct": 63.5031,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-eluru-chatrai-239": {
+   "commandPct": 53.5079,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-eluru-musunuru-240": {
+   "commandPct": 99.7649,
+   "canals": true,
+   "months": 273
+  },
+  "ap-temp-mandal-eluru-nuzvid-241": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-eluru-bapulapadu-242": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-eluru-agiripalle-243": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ntr-g-konduru-244": {
+   "commandPct": 99.1782,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-kanchikacherla-245": {
+   "commandPct": 92.661,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-chandarlapadu-246": {
+   "commandPct": 94.7771,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-ibrahimpatnam-247": {
+   "commandPct": 85.7873,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ntr-vijayawada-urban-248": {
+   "commandPct": 98.4472,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ntr-vijayawada-rural-249": {
+   "commandPct": 97.1116,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-krishna-gannavaram-250": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-unguturu-251": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-krishna-nandivada-252": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-eluru-mandavalli-253": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-eluru-kaikalur-254": {
+   "commandPct": 99.5207,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-eluru-kalidindi-255": {
+   "commandPct": 98.9457,
+   "canals": true,
+   "months": 146
+  },
+  "ap-temp-mandal-krishna-kruthivennu-256": {
+   "commandPct": 65.2051,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-bantumilli-257": {
+   "commandPct": 99.9193,
+   "canals": true,
+   "months": 123
+  },
+  "ap-temp-mandal-krishna-mudinepalle-258": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-krishna-gudivada-259": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-krishna-pedaparupudi-260": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-kankipadu-261": {
+   "commandPct": 94.0635,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-penamaluru-262": {
+   "commandPct": 94.1281,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-krishna-thotlavalluru-263": {
+   "commandPct": 62.5301,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-pamidimukkala-264": {
+   "commandPct": 95.8928,
+   "canals": true,
+   "months": 150
+  },
+  "ap-temp-mandal-krishna-vuyyuru-265": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-krishna-pamarru-266": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-krishna-gudlavalleru-267": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-pedana-268": {
+   "commandPct": 99.8742,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-guduru-269": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-movva-270": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-krishna-ghantasala-271": {
+   "commandPct": 92.4739,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-machilipatnam-272": {
+   "commandPct": 92.8919,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-challapalle-273": {
+   "commandPct": 87.7802,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-krishna-mopidevi-274": {
+   "commandPct": 92.6057,
+   "canals": true,
+   "months": 150
+  },
+  "ap-temp-mandal-krishna-avanigadda-275": {
+   "commandPct": 77.3127,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-krishna-nagayalanka-276": {
+   "commandPct": 38.4499,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-krishna-koduru-277": {
+   "commandPct": 95.8527,
+   "canals": true,
+   "months": 150
+  },
+  "ap-temp-mandal-palnadu-macherla-278": {
+   "commandPct": 17.4321,
+   "canals": true,
+   "months": 145
+  },
+  "ap-temp-mandal-palnadu-veldurthi-279": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-palnadu-durgi-280": {
+   "commandPct": 2.0543,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-rentachintala-281": {
+   "commandPct": 80.0526,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-gurazala-282": {
+   "commandPct": 94.8357,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-dachepalle-283": {
+   "commandPct": 94.3726,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-palnadu-karempudi-284": {
+   "commandPct": 57.8757,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-piduguralla-285": {
+   "commandPct": 79.2847,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-machavaram-286": {
+   "commandPct": 98.941,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-bellamkonda-287": {
+   "commandPct": 97.6682,
+   "canals": true,
+   "months": 280
+  },
+  "ap-temp-mandal-palnadu-atchampet-288": {
+   "commandPct": 86.2552,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-palnadu-krosuru-289": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-amaravathi-290": {
+   "commandPct": 61.3267,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-guntur-thullur-291": {
+   "commandPct": 17.0832,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-guntur-tadepalle-292": {
+   "commandPct": 44.156,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-guntur-mangalagiri-293": {
+   "commandPct": 40.4194,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-guntur-tadikonda-294": {
+   "commandPct": 67.1007,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-palnadu-pedakurapadu-295": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-sattenapalle-296": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-palnadu-rajupalem-297": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-palnadu-nekarikallu-298": {
+   "commandPct": 70.847,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-bollapalle-299": {
+   "commandPct": 22.3657,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-palnadu-vinukonda-300": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-palnadu-nuzendla-301": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-savalyapuram-h-o-kanamarlapudi-302": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-ipur-303": {
+   "commandPct": 82.3942,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-rompicherla-304": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-palnadu-narasaraopet-305": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-muppalla-306": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-palnadu-nadendla-307": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-bapatla-chilakaluripet-h-o-purushoth-308": {
+   "commandPct": 41.8961,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-palnadu-edlapadu-309": {
+   "commandPct": 87.5011,
+   "canals": true,
+   "months": 255
+  },
+  "ap-temp-mandal-guntur-phirangipuram-310": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-guntur-medikonduru-311": {
+   "commandPct": 99.0818,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-guntur-guntur-312": {
+   "commandPct": 41.5953,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-guntur-pedakakani-313": {
+   "commandPct": 65.324,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-guntur-duggirala-314": {
+   "commandPct": 95.6529,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-guntur-kollipara-315": {
+   "commandPct": 87.3499,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-guntur-tenali-316": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-bapatla-chebrolu-317": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-guntur-vatticherukuru-318": {
+   "commandPct": 82.1219,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-guntur-prathipadu-319": {
+   "commandPct": 74.9791,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-guntur-pedanandipadu-320": {
+   "commandPct": 47.3429,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-guntur-kakumanu-321": {
+   "commandPct": 88.2324,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-guntur-ponnur-322": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-bapatla-tsundur-323": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-bapatla-amruthalur-324": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-vemuru-325": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-bapatla-kollur-326": {
+   "commandPct": 79.5101,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-bhattiprolu-327": {
+   "commandPct": 97.5793,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-bapatla-cherukupalle-h-o-arumbaka-328": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-pittalavanipalem-329": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-karlapalem-330": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-bapatla-bapatla-331": {
+   "commandPct": 95.2157,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-bapatla-nizampatnam-332": {
+   "commandPct": 92.1071,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-bapatla-nagaram-333": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 140
+  },
+  "ap-temp-mandal-bapatla-repalle-334": {
+   "commandPct": 66.0617,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-markapuram-yerragondapalem-335": {
+   "commandPct": 72.6421,
+   "canals": true,
+   "months": 280
+  },
+  "ap-temp-mandal-markapuram-pullalacheruvu-336": {
+   "commandPct": 5.0977,
+   "canals": true,
+   "months": 279
+  },
+  "ap-temp-mandal-markapuram-tripuranthakam-337": {
+   "commandPct": 65.0989,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-markapuram-dornala-338": {
+   "commandPct": 3.0637,
+   "canals": true,
+   "months": 268
+  },
+  "ap-temp-mandal-markapuram-peda-araveedu-339": {
+   "commandPct": 77.3375,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-donakonda-340": {
+   "commandPct": 42.8479,
+   "canals": true,
+   "months": 280
+  },
+  "ap-temp-mandal-prakasam-kurichedu-341": {
+   "commandPct": 45.3718,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-santhamaguluru-342": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-prakasam-ballikurava-343": {
+   "commandPct": 97.8769,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-bapatla-martur-344": {
+   "commandPct": 94.6769,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-yeddana-pudi-345": {
+   "commandPct": 23.1803,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-bapatla-parchur-346": {
+   "commandPct": 29.6523,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-karamchedu-347": {
+   "commandPct": 99.5325,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-inkollu-348": {
+   "commandPct": 98.362,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-janakavarampanguluru-349": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-addanki-350": {
+   "commandPct": 99.8466,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-prakasam-mundlamuru-351": {
+   "commandPct": 99.9863,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-darsi-352": {
+   "commandPct": 62.9525,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-markapuram-markapur-353": {
+   "commandPct": 91.1372,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-markapuram-ardhaveedu-354": {
+   "commandPct": 6.6506,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-markapuram-cumbum-355": {
+   "commandPct": 82.8802,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-markapuram-tarlupadu-356": {
+   "commandPct": 85.1096,
+   "canals": true,
+   "months": 275
+  },
+  "ap-temp-mandal-markapuram-konakanamitla-357": {
+   "commandPct": 64.414,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-markapuram-podili-358": {
+   "commandPct": 3.7147,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-thallur-359": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-korisapadu-360": {
+   "commandPct": 30.5693,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-bapatla-chirala-361": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-bapatla-vetapalem-362": {
+   "commandPct": 95.3204,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-bapatla-chinaganjam-363": {
+   "commandPct": 94.701,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-bapatla-naguluppala-padu-364": {
+   "commandPct": 85.3548,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-maddipadu-365": {
+   "commandPct": 83.9878,
+   "canals": true,
+   "months": 3
+  },
+  "ap-temp-mandal-prakasam-chimakurthi-366": {
+   "commandPct": 97.9809,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-marripudi-367": {
+   "commandPct": 0.2957,
+   "canals": false,
+   "months": 135
+  },
+  "ap-temp-mandal-markapuram-hanumanthuni-padu-368": {
+   "commandPct": 78.541,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-markapuram-bestawaripeta-369": {
+   "commandPct": 18.9192,
+   "canals": true,
+   "months": 145
+  },
+  "ap-temp-mandal-markapuram-racherla-370": {
+   "commandPct": 0.4293,
+   "canals": true,
+   "months": 141
+  },
+  "ap-temp-mandal-markapuram-giddalur-371": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-markapuram-komarolu-372": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-markapuram-veligandla-373": {
+   "commandPct": 73.4578,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-markapuram-kanigiri-374": {
+   "commandPct": 47.4082,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-kondapi-375": {
+   "commandPct": 4.6601,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-santhanuthala-padu-376": {
+   "commandPct": 99.6674,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-ongole-377": {
+   "commandPct": 88.1548,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-kotha-patnam-378": {
+   "commandPct": 71.7674,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-prakasam-tangutur-379": {
+   "commandPct": 65.1015,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-zarugumilli-380": {
+   "commandPct": 2.239,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-ponnaluru-381": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-markapuram-pedacherlo-palle-382": {
+   "commandPct": 0.0495,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-markapuram-chandra-sekhara-puram-383": {
+   "commandPct": 38.0093,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-markapuram-pamur-384": {
+   "commandPct": 38.6581,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-voletivaripalem-385": {
+   "commandPct": 8.3348,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-kandukur-386": {
+   "commandPct": 1.5874,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-prakasam-singarayakonda-387": {
+   "commandPct": 33.2055,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-prakasam-lingasamudram-388": {
+   "commandPct": 15.4204,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-prakasam-gudluru-389": {
+   "commandPct": 19.2806,
+   "canals": true,
+   "months": 279
+  },
+  "ap-temp-mandal-prakasam-ulavapadu-390": {
+   "commandPct": 0.0327,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-seetharamapuram-391": {
+   "commandPct": 0.6329,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-udayagiri-392": {
+   "commandPct": 40.4006,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-varikuntapadu-393": {
+   "commandPct": 67.0818,
+   "canals": true,
+   "months": 138
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-kondapuram-394": {
+   "commandPct": 15.5321,
+   "canals": true,
+   "months": 137
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-jaladanki-395": {
+   "commandPct": 61.3479,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-kavali-396": {
+   "commandPct": 49.4956,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-bogole-397": {
+   "commandPct": 97.1104,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-kaligiri-398": {
+   "commandPct": 0.1246,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-vinjamur-399": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 42
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-duttalur-400": {
+   "commandPct": 11.6722,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-marripadu-401": {
+   "commandPct": 0.8632,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-atmakur-402": {
+   "commandPct": 33.9677,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-anumasamudrampeta-403": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-dagadarthi-404": {
+   "commandPct": 70.9367,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-allur-405": {
+   "commandPct": 98.8272,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-vidavalur-406": {
+   "commandPct": 85.7858,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-kodavalur-407": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-buchireddipalem-408": {
+   "commandPct": 93.4496,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-sangam-409": {
+   "commandPct": 48.201,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-chejerla-410": {
+   "commandPct": 64.3853,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-ananthasagaram-411": {
+   "commandPct": 46.7126,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-kaluvoya-412": {
+   "commandPct": 24.4993,
+   "canals": true,
+   "months": 137
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-rapur-413": {
+   "commandPct": 35.826,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-podalakur-414": {
+   "commandPct": 45.6366,
+   "canals": true,
+   "months": 136
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-nellore-415": {
+   "commandPct": 78.2463,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-kovur-416": {
+   "commandPct": 89.3353,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-indukurpet-417": {
+   "commandPct": 93.1711,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-thotapalligudur-418": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-muthukur-419": {
+   "commandPct": 96.4024,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-venkatachalam-420": {
+   "commandPct": 63.3471,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-manubolu-421": {
+   "commandPct": 31.8796,
+   "canals": true,
+   "months": 38
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-gudur-422": {
+   "commandPct": 63.6612,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-sydapuram-423": {
+   "commandPct": 93.3188,
+   "canals": true,
+   "months": 277
+  },
+  "ap-temp-mandal-tirupati-dakkili-424": {
+   "commandPct": 83.5476,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-tirupati-venkatagiri-425": {
+   "commandPct": 45.908,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-tirupati-balayapalle-426": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-ojili-427": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-chillakur-428": {
+   "commandPct": 41.5883,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-sri-potti-sriramulu-nellore-kota-429": {
+   "commandPct": 40.0438,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-tirupati-vakadu-430": {
+   "commandPct": 23.0937,
+   "canals": true,
+   "months": 284
+  },
+  "ap-temp-mandal-tirupati-chittamur-431": {
+   "commandPct": 62.5582,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-naidupet-432": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-pellakur-433": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 40
+  },
+  "ap-temp-mandal-tirupati-doravarisatram-434": {
+   "commandPct": 78.8624,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-sullurpeta-435": {
+   "commandPct": 18.0542,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-tada-436": {
+   "commandPct": 0.2297,
+   "canals": false,
+   "months": 268
+  },
+  "ap-temp-mandal-y-s-r-kadapa-kondapuram-437": {
+   "commandPct": 51.3303,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-mylavaram-438": {
+   "commandPct": 18.4905,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-peddamudium-439": {
+   "commandPct": 99.7249,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-y-s-r-kadapa-rajupalem-440": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 41
+  },
+  "ap-temp-mandal-y-s-r-kadapa-duvvur-441": {
+   "commandPct": 62.0027,
+   "canals": true,
+   "months": 41
+  },
+  "ap-temp-mandal-y-s-r-kadapa-s-mydukur-442": {
+   "commandPct": 31.5101,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-brahmamgarimattam-443": {
+   "commandPct": 53.3778,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-sri-avadhutha-kasinayana-444": {
+   "commandPct": 29.4953,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-kalasapadu-445": {
+   "commandPct": 13.7545,
+   "canals": true,
+   "months": 144
+  },
+  "ap-temp-mandal-y-s-r-kadapa-porumamilla-446": {
+   "commandPct": 28.6126,
+   "canals": true,
+   "months": 144
+  },
+  "ap-temp-mandal-y-s-r-kadapa-b-kodur-447": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-badvel-448": {
+   "commandPct": 49.3236,
+   "canals": true,
+   "months": 276
+  },
+  "ap-temp-mandal-y-s-r-kadapa-gopavaram-449": {
+   "commandPct": 16.0204,
+   "canals": true,
+   "months": 260
+  },
+  "ap-temp-mandal-y-s-r-kadapa-khajipet-450": {
+   "commandPct": 48.3561,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-chapad-451": {
+   "commandPct": 90.9547,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-proddatur-452": {
+   "commandPct": 57.0676,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-jammalamadugu-453": {
+   "commandPct": 41.666,
+   "canals": true,
+   "months": 18
+  },
+  "ap-temp-mandal-y-s-r-kadapa-muddanur-454": {
+   "commandPct": 5.5358,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-simhadripuram-455": {
+   "commandPct": 88.3783,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-lingala-456": {
+   "commandPct": 30.8263,
+   "canals": true,
+   "months": 167
+  },
+  "ap-temp-mandal-y-s-r-kadapa-pulivendla-457": {
+   "commandPct": 54.2652,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-vemula-458": {
+   "commandPct": 42.9461,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-thondur-459": {
+   "commandPct": 54.5939,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-veerapunayunipalle-460": {
+   "commandPct": 4.1311,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-yerraguntla-461": {
+   "commandPct": 33.1296,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-y-s-r-kadapa-kamalapuram-462": {
+   "commandPct": 27.1679,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-vallur-463": {
+   "commandPct": 8.4059,
+   "canals": true,
+   "months": 117
+  },
+  "ap-temp-mandal-y-s-r-kadapa-chennur-464": {
+   "commandPct": 35.5394,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-y-s-r-kadapa-atlur-465": {
+   "commandPct": 47.5031,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-vontimitta-466": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 276
+  },
+  "ap-temp-mandal-y-s-r-kadapa-sidhout-467": {
+   "commandPct": 0.0202,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-kadapa-468": {
+   "commandPct": 15.1898,
+   "canals": true,
+   "months": 240
+  },
+  "ap-temp-mandal-y-s-r-kadapa-chinthakommadinne-469": {
+   "commandPct": 14.9742,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-pendlimarri-470": {
+   "commandPct": 0.7998,
+   "canals": false,
+   "months": 255
+  },
+  "ap-temp-mandal-y-s-r-kadapa-vempalle-471": {
+   "commandPct": 22.4806,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-annamayya-chakrayapet-472": {
+   "commandPct": 4.2602,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-galiveedu-473": {
+   "commandPct": 23.7109,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-chinnamandem-474": {
+   "commandPct": 0.4002,
+   "canals": true,
+   "months": 122
+  },
+  "ap-temp-mandal-annamayya-sambepalle-475": {
+   "commandPct": 86.549,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-t-sundupalle-476": {
+   "commandPct": 41.6332,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-rayachoti-477": {
+   "commandPct": 34.2733,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-lakkireddipalle-478": {
+   "commandPct": 25.8014,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-ramapuram-479": {
+   "commandPct": 16.0776,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-veeraballe-480": {
+   "commandPct": 46.697,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-y-s-r-kadapa-nandalur-481": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-y-s-r-kadapa-penagalur-482": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-chitvel-483": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 282
+  },
+  "ap-temp-mandal-y-s-r-kadapa-rajampet-484": {
+   "commandPct": 22.0961,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-pullampeta-485": {
+   "commandPct": 0.8508,
+   "canals": true,
+   "months": 202
+  },
+  "ap-temp-mandal-tirupati-obulavaripalle-486": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 143
+  },
+  "ap-temp-mandal-tirupati-kodur-487": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 49
+  },
+  "ap-temp-mandal-kurnool-mantralayam-488": {
+   "commandPct": 94.7779,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-kosigi-489": {
+   "commandPct": 99.9026,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-kowthalam-490": {
+   "commandPct": 88.052,
+   "canals": true,
+   "months": 117
+  },
+  "ap-temp-mandal-kurnool-pedda-kadubur-491": {
+   "commandPct": 83.9097,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-yemmiganur-492": {
+   "commandPct": 55.7159,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-nandavaram-493": {
+   "commandPct": 95.2453,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-c-belagal-494": {
+   "commandPct": 97.7935,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-gudur-495": {
+   "commandPct": 86.7654,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-kallur-496": {
+   "commandPct": 51.7942,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-kurnool-497": {
+   "commandPct": 48.2693,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-nandikotkur-498": {
+   "commandPct": 24.2032,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-nandyal-pagidyala-499": {
+   "commandPct": 45.6473,
+   "canals": true,
+   "months": 117
+  },
+  "ap-temp-mandal-nandyal-jupadu-bungalow-500": {
+   "commandPct": 17.0037,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-kothapalle-501": {
+   "commandPct": 3.9774,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-srisailam-502": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 253
+  },
+  "ap-temp-mandal-nandyal-atmakur-503": {
+   "commandPct": 11.6837,
+   "canals": true,
+   "months": 27
+  },
+  "ap-temp-mandal-nandyal-pamulapadu-504": {
+   "commandPct": 9.9124,
+   "canals": true,
+   "months": 266
+  },
+  "ap-temp-mandal-nandyal-midthur-505": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-orvakal-506": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 281
+  },
+  "ap-temp-mandal-kurnool-kodumur-507": {
+   "commandPct": 88.5659,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-gonegandla-508": {
+   "commandPct": 58.6869,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-adoni-509": {
+   "commandPct": 28.1491,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-holagunda-510": {
+   "commandPct": 29.1498,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-halaharvi-511": {
+   "commandPct": 38.3183,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-alur-512": {
+   "commandPct": 2.7654,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-aspari-513": {
+   "commandPct": 0.8402,
+   "canals": false,
+   "months": 117
+  },
+  "ap-temp-mandal-kurnool-devanakonda-514": {
+   "commandPct": 32.2224,
+   "canals": true,
+   "months": 87
+  },
+  "ap-temp-mandal-kurnool-krishnagiri-515": {
+   "commandPct": 23.3122,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-kurnool-veldurthi-516": {
+   "commandPct": 0.9042,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-bethamcherla-517": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-panyam-518": {
+   "commandPct": 39.0432,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-gadivemula-519": {
+   "commandPct": 0.0001,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-velgode-520": {
+   "commandPct": 10.5201,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-bandi-atmakur-521": {
+   "commandPct": 24.1988,
+   "canals": true,
+   "months": 278
+  },
+  "ap-temp-mandal-nandyal-nandyal-522": {
+   "commandPct": 89.0248,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-mahanandi-523": {
+   "commandPct": 79.0276,
+   "canals": true,
+   "months": 280
+  },
+  "ap-temp-mandal-nandyal-sirvel-524": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-gospadu-525": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-nandyal-banaganapalle-526": {
+   "commandPct": 43.6448,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-dhone-527": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-pattikonda-528": {
+   "commandPct": 17.9478,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-chippagiri-529": {
+   "commandPct": 34.6754,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-kurnool-maddikera-east-530": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-kurnool-tuggali-531": {
+   "commandPct": 0.3026,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-peapally-532": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-owk-533": {
+   "commandPct": 26.8888,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-koilkuntla-534": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-nandyal-rudravaram-535": {
+   "commandPct": 46.4062,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-nandyal-allagadda-536": {
+   "commandPct": 77.1129,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-dornipadu-537": {
+   "commandPct": 100.0,
+   "canals": true,
+   "months": 116
+  },
+  "ap-temp-mandal-nandyal-sanjamala-538": {
+   "commandPct": 81.7889,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-kolimigundla-539": {
+   "commandPct": 0.0033,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-nandyal-uyyalawada-540": {
+   "commandPct": 96.3916,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-nandyal-chagalamarri-541": {
+   "commandPct": 63.9888,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-ananthapuramu-d-hirehal-542": {
+   "commandPct": 3.6965,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-rayadurg-543": {
+   "commandPct": 0.0002,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-kanekal-544": {
+   "commandPct": 39.764,
+   "canals": true,
+   "months": 150
+  },
+  "ap-temp-mandal-ananthapuramu-bommanahal-545": {
+   "commandPct": 76.3549,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-vidapanakal-546": {
+   "commandPct": 61.8891,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-ananthapuramu-guntakal-547": {
+   "commandPct": 5.1122,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-gooty-548": {
+   "commandPct": 16.0517,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-peddavadugur-549": {
+   "commandPct": 28.8178,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-yadiki-550": {
+   "commandPct": 31.4004,
+   "canals": true,
+   "months": 150
+  },
+  "ap-temp-mandal-ananthapuramu-tadpatri-551": {
+   "commandPct": 41.2753,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-peddapappur-552": {
+   "commandPct": 33.9034,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-pamidi-553": {
+   "commandPct": 46.2888,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-vajrakarur-554": {
+   "commandPct": 4.5231,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-uravakonda-555": {
+   "commandPct": 19.2095,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-ananthapuramu-beluguppa-556": {
+   "commandPct": 79.4351,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-gummagatta-557": {
+   "commandPct": 16.6129,
+   "canals": true,
+   "months": 271
+  },
+  "ap-temp-mandal-ananthapuramu-brahmasamudram-558": {
+   "commandPct": 9.96,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-kalyandurg-559": {
+   "commandPct": 20.3188,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-ananthapuramu-atmakur-560": {
+   "commandPct": 10.5057,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-kudair-561": {
+   "commandPct": 5.3732,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-ananthapuramu-garladinne-562": {
+   "commandPct": 41.474,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-ananthapuramu-singanamala-563": {
+   "commandPct": 20.7982,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-putlur-564": {
+   "commandPct": 28.5304,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-yellanur-565": {
+   "commandPct": 46.6669,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-narpala-566": {
+   "commandPct": 23.7282,
+   "canals": true,
+   "months": 139
+  },
+  "ap-temp-mandal-ananthapuramu-bukkaraya-samudram-567": {
+   "commandPct": 56.2727,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-anantapur-568": {
+   "commandPct": 20.7526,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-raptadu-569": {
+   "commandPct": 29.4658,
+   "canals": true,
+   "months": 41
+  },
+  "ap-temp-mandal-ananthapuramu-settur-570": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-ananthapuramu-kundurpi-571": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-ananthapuramu-kambadur-572": {
+   "commandPct": 14.6286,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-sri-sathya-sai-kanaganapalle-573": {
+   "commandPct": 28.43,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-sathya-sai-dharmavaram-574": {
+   "commandPct": 62.823,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-bathalapalle-575": {
+   "commandPct": 46.9789,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-sathya-sai-tadimarri-576": {
+   "commandPct": 16.6948,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-mudigubba-577": {
+   "commandPct": 61.3399,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-talupula-578": {
+   "commandPct": 21.3251,
+   "canals": true,
+   "months": 113
+  },
+  "ap-temp-mandal-sri-sathya-sai-nambulipulikunta-579": {
+   "commandPct": 33.5456,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-sathya-sai-gandlapenta-580": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-sathya-sai-kadiri-581": {
+   "commandPct": 15.1344,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-nallamada-582": {
+   "commandPct": 26.4689,
+   "canals": false,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-bukkapatnam-583": {
+   "commandPct": 21.8898,
+   "canals": true,
+   "months": 132
+  },
+  "ap-temp-mandal-sri-sathya-sai-kothacheruvu-584": {
+   "commandPct": 28.1703,
+   "canals": true,
+   "months": 138
+  },
+  "ap-temp-mandal-sri-sathya-sai-chennekothapalle-585": {
+   "commandPct": 32.8888,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-sathya-sai-ramagiri-586": {
+   "commandPct": 23.8656,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-roddam-587": {
+   "commandPct": 22.0435,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-madakasira-588": {
+   "commandPct": 65.6113,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-amarapuram-589": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 143
+  },
+  "ap-temp-mandal-sri-sathya-sai-gudibanda-590": {
+   "commandPct": 6.252,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-rolla-591": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 146
+  },
+  "ap-temp-mandal-sri-sathya-sai-agali-592": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 93
+  },
+  "ap-temp-mandal-sri-sathya-sai-parigi-593": {
+   "commandPct": 88.4558,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-sri-sathya-sai-penukonda-594": {
+   "commandPct": 35.2182,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-puttaparthi-595": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 42
+  },
+  "ap-temp-mandal-sri-sathya-sai-obuladevaracheruvu-596": {
+   "commandPct": 21.407,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-sathya-sai-nallacheruvu-597": {
+   "commandPct": 59.1346,
+   "canals": true,
+   "months": 281
+  },
+  "ap-temp-mandal-sri-sathya-sai-tanakal-598": {
+   "commandPct": 24.7967,
+   "canals": true,
+   "months": 136
+  },
+  "ap-temp-mandal-sri-sathya-sai-amadagur-599": {
+   "commandPct": 4.4938,
+   "canals": true,
+   "months": 275
+  },
+  "ap-temp-mandal-sri-sathya-sai-gorantla-600": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 146
+  },
+  "ap-temp-mandal-sri-sathya-sai-somandepalle-601": {
+   "commandPct": 53.1302,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-sri-sathya-sai-hindupur-602": {
+   "commandPct": 56.3818,
+   "canals": true,
+   "months": 282
+  },
+  "ap-temp-mandal-sri-sathya-sai-lepakshi-603": {
+   "commandPct": 78.3136,
+   "canals": true,
+   "months": 146
+  },
+  "ap-temp-mandal-sri-sathya-sai-chilamathur-604": {
+   "commandPct": 0.6756,
+   "canals": true,
+   "months": 279
+  },
+  "ap-temp-mandal-annamayya-mulakalacheruvu-605": {
+   "commandPct": 31.8178,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-thamballapalle-606": {
+   "commandPct": 17.014,
+   "canals": true,
+   "months": 86
+  },
+  "ap-temp-mandal-annamayya-peddamandyam-607": {
+   "commandPct": 62.1823,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-annamayya-gurramkonda-608": {
+   "commandPct": 28.7291,
+   "canals": true,
+   "months": 117
+  },
+  "ap-temp-mandal-annamayya-kalakada-609": {
+   "commandPct": 46.0122,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-annamayya-kambhamvaripalle-610": {
+   "commandPct": 49.2474,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-rompicherla-611": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 120
+  },
+  "ap-temp-mandal-tirupati-yerravaripalem-612": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-tirupati-rural-613": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-renigunta-614": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-tirupati-yerpedu-615": {
+   "commandPct": 29.1903,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-tirupati-srikalahasti-616": {
+   "commandPct": 50.7491,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-tirupati-thottambedu-617": {
+   "commandPct": 81.4264,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-tirupati-buchinaidu-kandriga-618": {
+   "commandPct": 99.686,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-varadaiahpalem-619": {
+   "commandPct": 47.897,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-tirupati-k-v-b-puram-620": {
+   "commandPct": 1.9053,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-tirupati-tirupati-urban-621": {
+   "commandPct": 0.0,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-chandragiri-622": {
+   "commandPct": 2.9911,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-tirupati-chinnagottigallu-623": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-annamayya-pileru-624": {
+   "commandPct": 54.529,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-annamayya-kalikiri-625": {
+   "commandPct": 60.7351,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-annamayya-valmikipuram-626": {
+   "commandPct": 73.1153,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-kurabalakota-627": {
+   "commandPct": 25.0866,
+   "canals": true,
+   "months": 98
+  },
+  "ap-temp-mandal-annamayya-pedda-thippasamudram-628": {
+   "commandPct": 20.2865,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-b-kothakota-629": {
+   "commandPct": 15.1906,
+   "canals": true,
+   "months": 121
+  },
+  "ap-temp-mandal-annamayya-madanapalle-630": {
+   "commandPct": 32.3814,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-annamayya-nimmanapalle-631": {
+   "commandPct": 62.7026,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-annamayya-sodam-632": {
+   "commandPct": 55.4931,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-pulicherla-633": {
+   "commandPct": 23.8198,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-tirupati-pakala-634": {
+   "commandPct": 30.4268,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-chittoor-vedurukuppam-635": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-tirupati-ramachandrapuram-636": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 120
+  },
+  "ap-temp-mandal-tirupati-vadamalapeta-637": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 120
+  },
+  "ap-temp-mandal-tirupati-narayanavanam-638": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-pichatur-639": {
+   "commandPct": 13.9994,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-tirupati-satyavedu-640": {
+   "commandPct": 5.9495,
+   "canals": true,
+   "months": 37
+  },
+  "ap-temp-mandal-tirupati-nagalapuram-641": {
+   "commandPct": 1.6685,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-chittoor-nindra-642": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-vijayapuram-643": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 282
+  },
+  "ap-temp-mandal-chittoor-nagari-644": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-tirupati-puttur-645": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-chittoor-karvetinagar-646": {
+   "commandPct": 10.478,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-penumuru-647": {
+   "commandPct": 45.4586,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-chittoor-puthalapattu-648": {
+   "commandPct": 99.8635,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-chittoor-irala-649": {
+   "commandPct": 53.7934,
+   "canals": true,
+   "months": 268
+  },
+  "ap-temp-mandal-annamayya-somala-650": {
+   "commandPct": 4.5187,
+   "canals": true,
+   "months": 283
+  },
+  "ap-temp-mandal-annamayya-chowdepalle-651": {
+   "commandPct": 39.0914,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-annamayya-ramasamudram-652": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 77
+  },
+  "ap-temp-mandal-annamayya-punganur-653": {
+   "commandPct": 45.3537,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-chittoor-peddapanjani-654": {
+   "commandPct": 54.2048,
+   "canals": true,
+   "months": 120
+  },
+  "ap-temp-mandal-chittoor-gangavaram-655": {
+   "commandPct": 2.1303,
+   "canals": true,
+   "months": 43
+  },
+  "ap-temp-mandal-chittoor-thavanampalle-656": {
+   "commandPct": 37.1347,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-srirangarajapuram-657": {
+   "commandPct": 5.3753,
+   "canals": true,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-gangadhara-nellore-658": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-chittoor-659": {
+   "commandPct": 12.0528,
+   "canals": false,
+   "months": 283
+  },
+  "ap-temp-mandal-chittoor-palamaner-660": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-baireddipalle-661": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-venkatagirikota-662": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-santhipuram-663": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 0
+  },
+  "ap-temp-mandal-chittoor-gudupalle-664": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-chittoor-kuppam-665": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 43
+  },
+  "ap-temp-mandal-chittoor-ramakuppam-666": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 120
+  },
+  "ap-temp-mandal-chittoor-bangarupalem-667": {
+   "commandPct": 0.6659,
+   "canals": true,
+   "months": 148
+  },
+  "ap-temp-mandal-chittoor-yadamarri-668": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 120
+  },
+  "ap-temp-mandal-chittoor-gudipala-669": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 277
+  },
+  "ap-temp-mandal-chittoor-palasamudram-670": {
+   "commandPct": 0.0,
+   "canals": false,
+   "months": 283
+  }
+ },
+ "geometrySha256": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc"
+}

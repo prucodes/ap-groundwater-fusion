@@ -1,0 +1,234 @@
+{
+  "scope": "Retrospective 3-month change, possibly shared state wells. No field certification.",
+  "model": "change-by-depth-1",
+  "inputSha256": "9d11865c628531889b23d0700abce25aa475e0ab4798490fef661b4ea3a2abb4",
+  "archiveSha256": "a2a1601feb2c002ed844bd686417f64effac9c85ecd40f12a05e9e725a923d0a",
+  "all": {
+    "pairs": 10067,
+    "mandals": 465,
+    "months": 23,
+    "first": "2024-01",
+    "last": "2026-05",
+    "clear": 7942,
+    "candidate": {
+      "maeM": 1.8659,
+      "biasM": 0.2882,
+      "directionPct": 79.0
+    },
+    "direct": {
+      "maeM": 2.0868,
+      "biasM": 0.4692,
+      "directionPct": 76.6
+    },
+    "blend": {
+      "maeM": 2.0658,
+      "biasM": 0.4324,
+      "directionPct": 77.6
+    },
+    "cur": {
+      "maeM": 2.3059,
+      "biasM": -0.0251,
+      "directionPct": null
+    }
+  },
+  "threeLocations": {
+    "pairs": 3559,
+    "mandals": 174,
+    "months": 23,
+    "first": "2024-01",
+    "last": "2026-05",
+    "clear": 2807,
+    "candidate": {
+      "maeM": 1.7032,
+      "biasM": 0.4625,
+      "directionPct": 79.2
+    },
+    "direct": {
+      "maeM": 2.0035,
+      "biasM": 0.7667,
+      "directionPct": 76.8
+    },
+    "blend": {
+      "maeM": 1.982,
+      "biasM": 0.6992,
+      "directionPct": 78.0
+    },
+    "cur": {
+      "maeM": 2.1299,
+      "biasM": 0.0046,
+      "directionPct": null
+    }
+  },
+  "deep": {
+    "pairs": 289,
+    "mandals": 34,
+    "months": 23,
+    "first": "2024-01",
+    "last": "2026-05",
+    "clear": 263,
+    "candidate": {
+      "maeM": 4.2267,
+      "biasM": 1.3463,
+      "directionPct": 73.0
+    },
+    "direct": {
+      "maeM": 4.8004,
+      "biasM": 1.0759,
+      "directionPct": 65.8
+    },
+    "blend": {
+      "maeM": 4.6782,
+      "biasM": 0.6077,
+      "directionPct": 67.3
+    },
+    "cur": {
+      "maeM": 5.0793,
+      "biasM": 2.392,
+      "directionPct": null
+    }
+  },
+  "byCommandOverlap": {
+    "False": {
+      "pairs": 365,
+      "mandals": 18,
+      "months": 23,
+      "first": "2024-01",
+      "last": "2026-05",
+      "clear": 323,
+      "candidate": {
+        "maeM": 2.1606,
+        "biasM": 0.5239,
+        "directionPct": 81.7
+      },
+      "direct": {
+        "maeM": 2.3794,
+        "biasM": 1.1111,
+        "directionPct": 79.3
+      },
+      "blend": {
+        "maeM": 2.4329,
+        "biasM": 0.9192,
+        "directionPct": 79.3
+      },
+      "cur": {
+        "maeM": 2.9431,
+        "biasM": -0.1115,
+        "directionPct": null
+      }
+    },
+    "True": {
+      "pairs": 3194,
+      "mandals": 156,
+      "months": 23,
+      "first": "2024-01",
+      "last": "2026-05",
+      "clear": 2484,
+      "candidate": {
+        "maeM": 1.6509,
+        "biasM": 0.4554,
+        "directionPct": 78.9
+      },
+      "direct": {
+        "maeM": 1.9606,
+        "biasM": 0.7274,
+        "directionPct": 76.4
+      },
+      "blend": {
+        "maeM": 1.9304,
+        "biasM": 0.6741,
+        "directionPct": 77.9
+      },
+      "cur": {
+        "maeM": 2.037,
+        "biasM": 0.0179,
+        "directionPct": null
+      }
+    }
+  },
+  "bySeason": {
+    "Jan-May": {
+      "pairs": 1629,
+      "mandals": 174,
+      "months": 11,
+      "first": "2024-01",
+      "last": "2026-05",
+      "clear": 1323,
+      "candidate": {
+        "maeM": 1.5169,
+        "biasM": -0.0752,
+        "directionPct": 87.5
+      },
+      "direct": {
+        "maeM": 1.8861,
+        "biasM": 0.4809,
+        "directionPct": 85.6
+      },
+      "blend": {
+        "maeM": 1.9137,
+        "biasM": 0.487,
+        "directionPct": 85.3
+      },
+      "cur": {
+        "maeM": 2.0678,
+        "biasM": -1.5386,
+        "directionPct": null
+      }
+    },
+    "Jun-Sep": {
+      "pairs": 1291,
+      "mandals": 168,
+      "months": 8,
+      "first": "2024-06",
+      "last": "2025-09",
+      "clear": 956,
+      "candidate": {
+        "maeM": 1.6297,
+        "biasM": 0.6465,
+        "directionPct": 72.0
+      },
+      "direct": {
+        "maeM": 1.8694,
+        "biasM": 0.8662,
+        "directionPct": 68.3
+      },
+      "blend": {
+        "maeM": 1.8316,
+        "biasM": 0.7322,
+        "directionPct": 70.8
+      },
+      "cur": {
+        "maeM": 1.9179,
+        "biasM": 0.9367,
+        "directionPct": null
+      }
+    },
+    "Oct-Dec": {
+      "pairs": 639,
+      "mandals": 168,
+      "months": 4,
+      "first": "2024-10",
+      "last": "2025-11",
+      "clear": 528,
+      "candidate": {
+        "maeM": 2.3268,
+        "biasM": 1.4612,
+        "directionPct": 71.6
+      },
+      "direct": {
+        "maeM": 2.5739,
+        "biasM": 1.2945,
+        "directionPct": 70.1
+      },
+      "blend": {
+        "maeM": 2.4596,
+        "biasM": 1.1734,
+        "directionPct": 72.9
+      },
+      "cur": {
+        "maeM": 2.7166,
+        "biasM": 2.0555,
+        "directionPct": null
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "monthly.csv": {
+    "catalogue": "https://nwdp.nwic.gov.in/en/dataset/andhra-pradesh-gw-sf",
+    "url": "https://nwdp.nwic.gov.in/dataset/91109edb-db40-42e4-a341-ff869667897c/resource/7df4b96d-3af5-4b16-b714-74ff6426ff5f/download/ground_water_level_manual_monthly_andhra_pradesh_2002_2026.csv",
+    "sha256": "a2a1601feb2c002ed844bd686417f64effac9c85ecd40f12a05e9e725a923d0a",
+    "published": "2026-08-24",
+    "retrieved": "2026-12-28"
+  },
+  "canal.zip": {
+    "catalogue": "https://nwdp.nwic.gov.in/en/dataset/canal",
+    "url": "https://nwdp.nwic.gov.in/dataset/dd11dfc1-6723-4603-9426-a03e4c8cf50c/resource/75e4b705-44b3-4b4a-a32f-060eeae7b907/download/canal_network.zip",
+    "sha256": "85626e1cc93f032f1026262fba79f2235eabc7eb0dc7855096b669f8b9a7bf09",
+    "published": "2025-11-17",
+    "retrieved": "2026-12-28"
+  },
+  "cwc.zip": {
+    "catalogue": "https://nwdp.nwic.gov.in/en/dataset/water-resource-project",
+    "url": "https://nwdp.nwic.gov.in/dataset/a4fde712-4a1f-461b-897a-411ebb29a622/resource/19966957-ccfc-4341-ab11-ca72da5953f4/download/command_area.zip",
+    "sha256": "dd2528e40aa211feb6aacc401988596a0c9517d3d09ffcf4c2aec9395dbbcfc2",
+    "published": "2025-11-17",
+    "retrieved": "2026-12-28"
+  }
+}

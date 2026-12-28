@@ -15,8 +15,8 @@ seconds apart; the first run also fills last season to the end of November, so
 this season can be set against last season to the same date.
 
 What it cannot say. A release is measured where water leaves the reservoir or
-barrage, not where it reaches a field, and which mandals a canal serves needs the
-command-area map, which is not public. Many outlets feed the next reservoir in a
+barrage, not where it reaches a field, and the public CWC project maps cannot
+establish service or metered deliveries. Many outlets feed the next reservoir in a
 chain (Srisailam to Pothireddypadu to the Galeru-Nagari reservoirs, for example),
 so outlets are never summed into one State figure; the two delta heads, which
 deliver to fields, lead instead. Reservoirs in neighbouring States are left out. Weekly snapshots miss what happens between
@@ -180,8 +180,8 @@ def main():
         "url": "https://apwrims.ap.gov.in/mis/reservoir",
         "method": ("Releases into each canal at the headworks, read every seventh day from 1 June and added up "
                    "between readings. This season to the latest reading, against last season to the same date."),
-        "caveat": ("Measured where water leaves the reservoir or barrage, not where it reaches a field; which mandals "
-                   "a canal serves is not public. Many outlets feed the next reservoir in a chain, so canals are not "
+        "caveat": ("Measured where water leaves the reservoir or barrage, not where it reaches a field. CWC project maps "
+                   "cannot verify delivery. Many outlets feed the next reservoir in a chain, so canals are not "
                    "added into one State figure. Weekly readings miss changes in between, so these are estimates."),
         "seasonStart": this_start.isoformat(), "asOf": as_of.isoformat(), "lastSeasonTo": last_same.isoformat(),
         "snapshotsThisSeason": len(now_days), "snapshotsLastSeason": len(then_days),
