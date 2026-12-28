@@ -74,9 +74,10 @@ jobs:
         run: |
           failures=0
           python phase3_levels/pump_satellite.py --online || failures=1
-          python phase3_levels/pump_canals.py --online || failures=1
+          python phase3_levels/pump_canals.py --online || { sleep 15; python phase3_levels/pump_canals.py --online || failures=1; }
           python phase3_levels/pump_power.py || failures=1
           python phase3_levels/pump_trial.py || failures=1
+          python phase3_levels/pump_sections.py --online || failures=1
           echo "failures=$failures" >> "$GITHUB_OUTPUT"
       - name: Save only the independent research records
         run: |
@@ -89,4 +90,6 @@ jobs:
             git push origin HEAD:main
           fi
           cat phase3_levels/data/monthly_pumping/prospective/status.json >> "$GITHUB_STEP_SUMMARY"
+          cat phase3_levels/data/monthly_pumping/hydraulics/prospective/status.json >> "$GITHUB_STEP_SUMMARY"
+          cat phase3_levels/data/monthly_pumping/hydraulics/review_queue.json >> "$GITHUB_STEP_SUMMARY"
           test "${{ steps.inputs.outputs.failures }}" = 0

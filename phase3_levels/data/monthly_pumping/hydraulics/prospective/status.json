@@ -1,0 +1,12 @@
+[
+  {
+    "input_month": "2026-11",
+    "kind": "additional_energy_only",
+    "planned": 4,
+    "scored": 0,
+    "pending": 4,
+    "signal_rho": null,
+    "rain_only_rho": null,
+    "contrast_rho": null
+  }
+]
