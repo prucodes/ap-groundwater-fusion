@@ -25,6 +25,7 @@ import { PercentileRing, Sparkline } from "./charts";
 import { FusionExplanationCard } from "./FusionExplanationCard";
 import { LiveMap } from "./LiveMap";
 import { ActionOutputPreview } from "./ActionOutputPreview";
+import { MandalArchive } from "./MandalArchive";
 import { MandalSeasonContext } from "./MandalSeasonContext";
 import { MandalDroughtCheck } from "./drought/MandalDroughtCheck";
 import { MandalStateReading } from "./MandalStateReading";
@@ -275,6 +276,7 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
           </section>
           </PhoneFold>
 
+          <MandalArchive id={mandal.id} />
           <MandalSeasonContext mandalId={mandal.id} />
           <MandalStateReading mandalId={mandal.id} />
 

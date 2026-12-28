@@ -150,7 +150,19 @@
   "official_flag": false
  },
  {
-  "label": "Canal command-area map & delivery records",
+  "label": "AP Ground Water Department monthly well archive via NWDP",
+  "status": "available",
+  "data_label": "nwdp_monthly_archive",
+  "official_flag": false
+ },
+ {
+  "label": "CWC canal routes and irrigation command areas via NWDP",
+  "status": "available",
+  "data_label": "cwc_project_maps",
+  "official_flag": false
+ },
+ {
+  "label": "Verified canal outlet links and field delivery records",
   "status": "pending",
   "data_label": "official_canal_command",
   "official_flag": false

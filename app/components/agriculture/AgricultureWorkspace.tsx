@@ -5,6 +5,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import { agricultureCsv, AGREEMENT_RULES, GEC_CATEGORIES, outlineLabel, VCI_CLASSES, WATER_SIGNALS, type Agreement, type AgricultureEvidence, type AgricultureMandal, type WaterSignal } from "../../lib/agriculture";
 import type { CheckRecord, LiveField } from "../../lib/cropWater";
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconDownload, IconGrid, IconInfo, IconLeaf, IconMap, IconSearch, IconShield } from "../icons";
+import { nwdpFor, footprint } from "../../lib/nwdp";
 import { CropWaterLab } from "./CropWaterLab";
 import { FieldSignalsStrip } from "./FieldSignalsStrip";
 import { LiveCropCheck, type LabPreset } from "./LiveCropCheck";
@@ -85,6 +86,7 @@ function AgreementDots({ agreement }: { agreement: Agreement }) {
 /** Rain, soil and the two links still missing, shown whether or not the groundwater compares. */
 function SeasonContext({ row, evidence }: { row: AgricultureMandal; evidence: AgricultureEvidence }) {
   const context = mandalContext(row, evidence);
+  const archive = nwdpFor(row.id);
   return <dl className={`${styles.evidenceFacts} ${styles.contextFacts}`} aria-label="Season context">
     <div><dt>Signals pointing to stress</dt><dd><AgreementDots agreement={row.agreement} /></dd></div>
     <div><dt>{context.rainLabel}</dt><dd data-tone={row.rain && row.rain.deviationPct <= -20 ? "short" : undefined}>{context.rain}</dd></div>
@@ -92,6 +94,8 @@ function SeasonContext({ row, evidence }: { row: AgricultureMandal; evidence: Ag
     <div><dt>Crop vegetation <small>satellite, 4 weeks</small></dt><dd data-tone={row.vegetation?.cls === "severe" ? "short" : undefined}>{vegetationText(row)}</dd></div>
     <div><dt>Groundwater category <small>{evidence.field?.assessment?.year ?? ""}</small></dt><dd data-tone={row.assessment && ["critical", "over_exploited"].includes(row.assessment.cat) ? "short" : undefined}>{assessmentText(row)}{row.assessment?.prev && row.assessment.prev.cat !== row.assessment.cat ? <small>{GEC_CATEGORIES[row.assessment.prev.cat].label} in {evidence.field?.assessment?.previousYear}</small> : null}</dd></div>
     <div><dt>Crop / sown area</dt><dd>Not connected</dd></div>
+    {archive && row.id && <div><dt>Command area overlap<small>CWC project map</small></dt><dd>{footprint(archive.commandPct)}
+      <small><Link href={`/mandals/${row.id}/#wells-and-canals`} style={{ textDecoration: "underline" }}>Well history &amp; irrigation map</Link></small></dd></div>}
     <div><dt>Canal delivery to this mandal</dt><dd>Not connected</dd></div>
   </dl>;
 }
@@ -346,7 +350,7 @@ export function AgricultureWorkspace({ evidence, mapView, sourceStatus, live = n
             <li data-state={evidence.water.soil ? "on" : "off"}>Soil moisture, modelled<small>{evidence.water.soil ? day(evidence.water.soil.asOf) : "not in this build"}</small></li>
             <li data-state={evidence.water.reservoirs ? "on" : "off"}>Reservoir storage and releases<small>{evidence.water.reservoirs ? day(evidence.water.reservoirs.asOf) : "not in this build"}</small></li>
             <li data-state="pending">IMD forecasts and warnings<small>API key pending</small></li>
-            <li data-state="off">Canal delivery to mandals<small>command-area map not public</small></li>
+            <li data-state="off">Canal delivery to mandals<small>CWC maps available · field receipts missing</small></li>
           </ul>
           <a href="https://imdagrimet.gov.in/cropAdvisory_3.php" target="_blank" rel="noreferrer">IMD crop advisories <IconArrowRight /></a></div>
         <div><span className={styles.stepNumber}>04</span><h3>Verified action</h3><span>Not issued</span><p>Agronomist review, named authority, validity window and field feedback before a farmer-facing recommendation.</p><Link href="/irrigation">AWARE integration preview <IconArrowRight /></Link></div>

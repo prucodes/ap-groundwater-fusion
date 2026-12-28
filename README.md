@@ -124,8 +124,9 @@ as the groundwater pull. Three details matter:
 - The portal's own rainfall headline divides a mandal-average actual by a
   district-average normal. The page reports the area-weighted figure instead.
 
-Releases are not deliveries. Which mandals a canal reaches needs the canal
-command-area map, which is not public. The same portal has crop-sown and
+The [NWDP archive and CWC maps](docs/nwdp.md) add historical monthly well
+depths, canal routes and project footprints. Field delivery still needs outlet links
+and metered records. The same portal has crop-sown and
 crop-stress dashboards behind a login; read access to their mandal-by-crop
 aggregates is the specific thing to ask the state for. The Agriculture page counts, per mandal,
 how many of three stated tests point to stress: a flagged groundwater shortfall,

@@ -1,3 +1,4 @@
+import { nwdpFor, nwdp } from "./nwdp";
 import type { MonsoonWatch, RainCategory, ReservoirTotals, WaterContext } from "./data";
 import type { MandalGroundwaterRecordV2 } from "./types";
 
@@ -358,7 +359,7 @@ export function agricultureCsv(rows: AgricultureMandal[], evidence: Pick<Agricul
   return [
     "# Agriculture water watch - PROTOTYPE; not a crop-loss estimate or irrigation instruction.",
     `# Period: ${evidence.startPeriod} to ${evidence.period}. One row per boundary unit; unresolved joins retained. outline: official = the State's outline (AWARE, rebuilt), prototype = public prototype.`,
-    "# Positive change means deeper groundwater. Crop area, crop stage and canal delivery records are not connected.",
+    `# Positive change means deeper groundwater. Crop area, crop stage and canal delivery records are not connected. NWDP via AP Ground Water Department through ${nwdp.archive.last}. CWC map overlap includes ongoing projects (${nwdp.sources["cwc.zip"].published}).`,
     soil ? `# Soil moisture: APWRIMS copy of the NRSC VIC model (modelled, not measured), ${soil.depthCm} cm, as of ${soil.asOf ?? "unconfirmed date"}; rank 1 = driest for that date since ${soil.baselineYears?.[0] ?? "record start"}.` : "# Soil moisture: not available in this build.",
     rain ? `# Gauge rainfall: APWRIMS / AP DES mandal rain gauges, ${rain.start} to ${rain.end}, against the department's normal for the same window.` : "# Gauge rainfall: not available in this build.",
     `# Signals pointing to stress (0-3), each a stated test, not a score: ${AGREEMENT_RULES.groundwater}; ${AGREEMENT_RULES.rain}; ${AGREEMENT_RULES.soil}.`,
@@ -368,12 +369,12 @@ export function agricultureCsv(rows: AgricultureMandal[], evidence: Pick<Agricul
     ["district", "mandal", "mandal_id", "water_signal", "depth_mbgl", "season_change_m", "typical_change_m", "shortfall_m", "comparable_years", "source_status", "outline", "missing_reason",
       "soil_moisture_pct", "soil_moisture_week_ago_pct", "soil_moisture_same_date_median_pct", "soil_moisture_rank_driest", "soil_moisture_of_years",
       "gauge_rain_mm", "gauge_rain_normal_mm", "gauge_rain_departure_pct", "gauge_rain_category",
-      "signals_pointing_to_stress", "signals_known",
+      "signals_pointing_to_stress", "signals_known", "nwdp_archive_months", "cwc_canal_mapped", "cwc_command_overlap_pct",
       "vci_cropland_4wk", "vci_class", "cropland_pct", "gec_unit", "gec_category", "gec_stage_of_extraction_pct", "gec_previous_category", "crop_exposure_ha"].join(","),
     ...rows.map(row => [row.district, row.mandal, row.id, row.signal, row.depthM, row.changeM, row.typicalM, row.shortfallM, row.comparableYears, row.sourceStatus, row.officialOutline ? "official" : "prototype", row.reason,
       row.soil?.pct, row.soil?.weekAgoPct, row.soil?.median, row.soil?.rankDriest, row.soil?.ofYears,
       row.rain?.actualMm, row.rain?.normalMm, row.rain?.deviationPct, row.rain?.category,
-      row.agreement.stressed, row.agreement.known,
+      row.agreement.stressed, row.agreement.known, nwdpFor(row.id)?.months, nwdpFor(row.id)?.canals, nwdpFor(row.id)?.commandPct,
       row.vegetation?.vci, row.vegetation?.cls, row.vegetation?.croplandPct, row.assessment?.unit, row.assessment?.cat, row.assessment?.stagePct, row.assessment?.prev?.cat, null].map(cell).join(",")),
   ].join("\n");
 }

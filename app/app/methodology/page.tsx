@@ -4,6 +4,8 @@ import { MethodFilmPlayer } from "../../components/film/MethodFilm";
 import { methodFilm, methodFilmSeconds } from "../../lib/methodFilm";
 import { DataProvenanceDates } from "../../components/DataProvenanceDates";
 import { WatchEvidenceStatus } from "../../components/WatchEvidenceStatus";
+import check from "../../data/nwdp_check.json";
+import { nwdp } from "../../lib/nwdp";
 import monitor from "../../data/forecast_monitor.json";
 import { ForecastLedger, ledgerFoldNote } from "../../components/ForecastLedger";
 import { TrackRecord } from "../../components/TrackRecord";
@@ -21,6 +23,7 @@ import rainFilm from "../../data/rain_film.json";
 import { sensors } from "../../lib/sensors";
 
 const study = monitor.historical;
+const matched = check.threeLocations;
 
 const labels = [
   { code: "APWRIMS (AP-GWD)", text: "Recorded mandal depth history. Modelled nowcasts are separate derived values; neither is presented as a certified official output." },
@@ -71,7 +74,7 @@ const signals = [
   {
     name: "Reservoir storage and releases (measured, via APWRIMS)",
     can: "Gives storage against capacity and last year, and the release into each canal at the headworks.",
-    cant: "Cannot say which mandals a canal reaches or how much arrives: the command-area map and delivery records are not public.",
+    cant: "CWC maps show canal routes and project areas. Field delivery requires verified links to outlets and metered volumes.",
     tone: "var(--cyan)",
   },
   {
@@ -287,6 +290,21 @@ export default function MethodologyPage() {
       </section></details>
 
       <details className="foldMore"><summary><span>Independent well-network validation</span><span>How forecasts compare with CGWB observations</span></summary><CrossNetworkCheck /></details>
+      <details className="foldMore" id="archive-check">
+        <summary><span>Do the same wells show the predicted change?</span><span>{matched.mandals} mandals · state archive</span></summary>
+        <section className="card">
+          <div className="cardHead"><div className="cardTitle">Three-month change at repeat sites</div></div>
+          <p className="cardLede">For {matched.pairs.toLocaleString("en-IN")} historical comparisons across {matched.months} target months from {matched.first} to {matched.last},
+            the parallel model missed the change by <strong>{matched.candidate.maeM.toFixed(2)} m</strong> on average.
+            The historical replay missed by {matched.blend.maeM.toFixed(2)} m and assuming no change missed by {matched.cur.maeM.toFixed(2)} m.
+            At starting depths of 20 m or more, the parallel model missed by {check.deep.candidate.maeM.toFixed(2)} m.</p>
+          <p className="cardNote">We matched each well at both dates, took the median change per location, then the median across at least three locations per mandal.
+            The archive may share wells with APWRIMS. This checks consistency of changes. It cannot certify depth at an individual well.</p>
+          <p className="cardNote">The <a href={nwdp.sources["monthly.csv"].catalogue}>AP monthly archive</a> contributed {nwdp.archive.included.toLocaleString("en-IN")} of {nwdp.archive.rows.toLocaleString("en-IN")} readings.
+            We required a unique outline and matching block name or reviewed alias. We excluded unusable depths, readings at or beyond 60 m, readings below a known well bottom and suspected copied months ({nwdp.archive.copiedMonths.join(", ")}).
+            Neither the archive nor CWC maps change forecasts. <a href="https://github.com/prucodes/ap-groundwater-fusion/blob/main/docs/nwdp.md">Methods and limitations</a></p>
+        </section>
+      </details>
       <details className="foldMore"><summary><span>Prospective forecast record</span><span>{ledgerFoldNote()}</span></summary><ForecastLedger /></details>
       <details className="foldMore" id="depth-trial"><summary><span>Depth-specific model trial</span><span>Research only · excluded from published outlooks</span></summary>
         <section className="card" data-testid="depth-trial">

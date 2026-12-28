@@ -14,8 +14,7 @@ the Agriculture page could previously only mark "not connected":
   that way whatever start date is requested.
 - Reservoirs: storage, inflow and outflow at every major and medium reservoir,
   and the release into each canal or other outlet, measured at the headworks.
-  A release is not water delivered to a mandal: the canal-to-command-area map
-  that would say which mandals a canal reaches is not public.
+  CWC maps show projects, but cannot tie an outlet release to a field delivery.
 
 These are the endpoints behind the public dashboards, with the same
 authorisation-pending status as the groundwater pull: technically open is not
@@ -610,8 +609,7 @@ def build_reservoirs(today, fetch=reservoir_component):
         "asOf": stamps[-1] if stamps else None,
         "oldestObservation": stamps[0] if stamps else None,
         "units": {"storage": "TMC (thousand million cubic feet)", "flow": "cusecs"},
-        "releaseNote": ("Releases are measured where water leaves the reservoir. Which mandals a canal reaches, "
-                        "and how much arrives, needs the canal command-area map, which is not public."),
+        "releaseNote": "Releases are measured where water leaves the reservoir. CWC maps show project areas. Field deliveries remain unverified.",
         "staleAfterDays": STALE_AFTER_DAYS,
         "staleCount": sum(1 for row in rows if row["stale"]),
         "state": totals(rows),

@@ -15,7 +15,7 @@ export function ReservoirPanel({ data }: { data: Pick<DroughtWatch, "reservoirs"
   return (
     <div className={styles.chartCard}>
       <h3>Reservoirs against their last ten years</h3>
-      <p>Live storage on {shortDate(rsi.date, true)} against the average for the same date in {rsi.years[0]}–{rsi.years[rsi.years.length - 1]}. Measured at the dam. The manual applies this only where farming depends on reservoir water; which mandals each one serves is not public.</p>
+      <p>Live storage on {shortDate(rsi.date, true)} against the average for the same date in {rsi.years[0]}–{rsi.years[rsi.years.length - 1]}. Measured at the dam. The manual applies this only where farming depends on reservoir water. Project maps alone cannot establish that dependence.</p>
       <span className={styles.statChip}><b>{rsi.state.storageTmc.toFixed(0)}</b> TMC now</span>
       <span className={styles.statChip}><b>{rsi.state.averageTmc.toFixed(0)}</b> TMC usual</span>
       <span className={styles.statChip} style={{ borderColor: rsi.state.band ? BAND_COLOR[rsi.state.band] : undefined }}>
@@ -132,7 +132,7 @@ export function StateActions({ data, builtOn }: { data: Pick<DroughtWatch, "seas
         <div className={styles.action} data-owner="state">
           <span className={styles.owner}>Water Resources</span>
           <h4>Irrigated share by mandal</h4>
-          <p>Above 75% irrigated, the State may move a mandal down one rank. The share is not public; canal command areas would also tell which mandals the reservoirs serve.</p>
+          <p>Above 75% irrigated, the State may move a mandal down one rank. We lack that share. A mapped command area may include farmland that received no water.</p>
         </div>
         <div className={styles.action} data-owner="state">
           <span className={styles.owner}>Revenue (Disaster Management)</span>

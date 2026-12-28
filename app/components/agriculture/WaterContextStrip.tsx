@@ -59,7 +59,7 @@ export function WaterContextStrip({ evidence }: { evidence: AgricultureEvidence 
         {reservoirs.topCanalReleases.length ? <details className={styles.releases}>
           <summary>Largest canal releases now</summary>
           <ol>{reservoirs.topCanalReleases.map(release => <li key={`${release.reservoir}:${release.outlet}`}><span>{placeName(release.reservoir)} <IconArrowRight /> {release.outlet}</span><b>{thousands(release.cusecs)} cusecs</b></li>)}</ol>
-          <p>Measured where water leaves the reservoir. Which mandals a canal reaches, and how much arrives, needs the canal command-area map, which is not public.</p>
+          <p>Measured at the reservoir outlet. CWC maps show canal routes and project areas. Field deliveries remain unverified.</p>
         </details> : null}
         <a href={reservoirs.url} target="_blank" rel="noreferrer">Water Resources Dept via APWRIMS <IconArrowRight /></a>
       </> : <p className={styles.missing}>Reservoir storage is not available in this build.</p>}
