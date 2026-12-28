@@ -141,6 +141,8 @@ STEPS = [
     ("refresh CGWB research telemetry", [PY, os.path.join(HERE, "local_telemetry.py"), "--online"], False, 600),
     ("collect monthly electricity reports", [PY, os.path.join(HERE, "local_power.py"), "--online"], False, 360),
     ("freeze and score local research forecasts", [PY, os.path.join(HERE, "monitor_local.py")], False, 600),
+    # Calendar-month lead validation stays separate from all public forecasts.
+    ("freeze in-month three-month research calls", [PY, os.path.join(HERE, "three_month_monitor.py"), "--online"], False, 600),
     ("import authorised agricultural observations", [PY, os.path.join(HERE, "import_agriculture_inputs.py")], False),
     ("preserve private observations by availability date", [PY, os.path.join(HERE, "agriculture_trial_inputs.py")], False),
     # Whether the State's daily sensors could stand in for the monthly wells: scored each

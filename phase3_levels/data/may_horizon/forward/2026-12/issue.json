@@ -1,0 +1,25 @@
+{
+  "cg": 148,
+  "files": {
+    "cg-sites.csv": "74d11a3a569e8e518e650ae78600f5125c3cc028558fd3c53cd357ddcf247f43",
+    "cg.csv": "17a195fc3deeb5b39202ebda3b576ca93052456da09f9e6f7b819145133da69e",
+    "state-sites.csv": "a3fa55fd775569ce4bdf0eed6d3b88a5c85522cb20891dfe1967cf2cefc1ee47",
+    "state.csv": "d66bf81c27e712ea04575ca73d8839ed21aa830abb043416896fac013af2c122"
+  },
+  "initial_inputs": {
+    "cpc.csv.gz": "765f05c3125f27434a1011d2e4e70c57a726cbe1d43bbee723aeed260cbce2b8",
+    "cpc_vintages.csv": "59e434010a72fb72c394217d56c88832601441d7cfb068a308d2a7c94d6c8561",
+    "day24.csv.gz": "c514d7a9a131562686fb6b6a662c5645833b6978a8d253fc6683e6c2f518cc68"
+  },
+  "inputs": {
+    "apwrims/apwrims_gw_history.csv": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
+    "data/local_study/aquifers.csv": "02f47fa7c653afef8bd4e9e182f314801184bde4b10103c5d7f90f035e5501f1",
+    "data/local_study/cg_months.csv.gz": "7925ed27b4ba3016fec0d0c270f042a40a46b2270b556a1bf675475f5ebafaf0"
+  },
+  "issued_ist": "2026-12-28T13:02:08+05:30",
+  "origin": "2026-12",
+  "research_only": true,
+  "state": 655,
+  "target": "2027-03",
+  "version": "may-horizon-1"
+}
