@@ -55,3 +55,15 @@ def history_carried_forward(path=HISTORY):
         with open(path) as handle:
             _CACHE[key] = carried_forward_months(csv.DictReader(handle))
     return _CACHE[key]
+
+
+def screened(path=HISTORY):
+    """Latest source months outside the existing ingestion range. Queue for review."""
+    latest = {}
+    carried = set(history_carried_forward(path))
+    with open(path) as stream:
+        for row in csv.DictReader(stream):
+            sid, month = row["mandal_uuid"], row["date"]
+            if month not in carried and month > latest.get(sid, ("",))[0]:
+                latest[sid] = (month, float(row["level_mbgl"]))
+    return {sid: period for sid, (period, value) in latest.items() if not 0 < value < 60}

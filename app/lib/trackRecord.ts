@@ -39,7 +39,9 @@ type Card = { evaluations: {
   directForecast: { horizons: Array<{ horizonMonths: number; rollingOrigin?: { validated?: boolean; sampleCount: number; originCount: number; maeM: number; baselines: { noChange: { maeM: number } } } }> };
 } };
 type Cross = { overall: { bySeason: { usual: { clearMoves: number; forecast: number; measured: number }; broke: { clearMoves: number; forecast: number; measured: number } } } };
-type Ledger = { forecastsTracked: number; firstIssued: string | null; scored: { forecasts: number; maeM: number; noChangeMaeM?: number; gainPct?: number | null } | null;
+type Ledger = { forecastsTracked: number; firstIssued: string | null; latestModel: string | null;
+  byVersion: Record<string, { scored: { forecasts: number; maeM: number; gainPct?: number | null } | null }>;
+  scored: { forecasts: number; maeM: number; noChangeMaeM?: number; gainPct?: number | null } | null;
   nextTest?: { target: string; forecasts: number } | null };
 type Crop = { firstFrozen: string; scored: number; record: Record<string, { verdict: string }> };
 type Sensors = { verdict: string; nextTest: string | null; tests: Array<{ month: string; sameMonth: boolean; sensorYear?: { maeM: number; carryMaeM: number; mandals: number }; sensorMonth?: { maeM: number; carryMaeM: number; mandals: number } }> };
@@ -78,13 +80,16 @@ export function trackRecord(): TrackEntry[] {
   const ledger = ledgerJson as unknown as Ledger;
   if (ledger.forecastsTracked) {
     const scored = ledger.scored, judged = scored && scored.forecasts >= JUDGE;
+    const current = ledger.latestModel ? ledger.byVersion[ledger.latestModel].scored : null;
     out.push({
       id: "ledger", product: "Forecasts as published", href: "/methodology/#forecast-ledger", kind: "frozen as published",
-      verdict: !judged ? "pending" : (scored!.gainPct ?? 0) >= 0 ? "holds" : "not yet",
+      verdict: !judged || !current || current.forecasts < JUDGE ? "pending" : (current.gainPct ?? 0) >= 0 ? "mixed" : "not yet",
       headline: judged
         ? `${n(scored!.forecasts)} published forecasts scored: off by ${m(scored!.maeM)} against ${m(scored!.noChangeMaeM ?? 0)} for assuming no change.`
         : `${n(ledger.forecastsTracked)} published forecasts frozen since ${day(ledger.firstIssued!)}${ledger.nextTest ? `; the first ${n(ledger.nextTest.forecasts)} are scored when ${monthYear(ledger.nextTest.target)}'s readings arrive` : ""}.`,
-      detail: "Each week's forecasts written down as published, fingerprinted, and never changed: the one record that cannot be fitted after the fact.",
+      detail: current
+        ? `Scored separately, the current version averaged ${m(current.maeM)} error over ${n(current.forecasts)} forecasts. The overall score uses the first forecast across versions.`
+        : "The current model version has no scored forecasts yet. Earlier results cannot establish its accuracy.",
     });
   }
   const crop = cropJson as unknown as Crop;

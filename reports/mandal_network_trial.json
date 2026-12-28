@@ -1,0 +1,300 @@
+{
+  "scope": "Exploratory change check on CGWB, using matched state series only",
+  "stations": 868,
+  "clearThresholdM": 0.5,
+  "manualSha256": "00aa781465a44e473fe83e6567c243811f16c59876de3a68760b4e1d2827e497",
+  "overall": {
+    "pairs": 1729,
+    "mandals": 403,
+    "clear": 1214,
+    "candidate": {
+      "maeChangeM": 2.1023,
+      "directionPct": 73.89
+    },
+    "local": {
+      "maeChangeM": 2.0795,
+      "directionPct": 75.12
+    },
+    "blend": {
+      "maeChangeM": 3.2422,
+      "directionPct": 72.82
+    },
+    "target": {
+      "maeChangeM": 2.7658,
+      "directionPct": 76.94
+    },
+    "seasonal_base": {
+      "maeChangeM": 3.6371,
+      "directionPct": 72.08
+    },
+    "cur": {
+      "maeChangeM": 1.8617,
+      "directionPct": null
+    }
+  },
+  "years": {
+    "2018": {
+      "pairs": 625,
+      "mandals": 326,
+      "clear": 423,
+      "candidate": {
+        "maeChangeM": 2.1795,
+        "directionPct": 68.32
+      },
+      "local": {
+        "maeChangeM": 2.1746,
+        "directionPct": 69.03
+      },
+      "blend": {
+        "maeChangeM": 3.4058,
+        "directionPct": 68.09
+      },
+      "target": {
+        "maeChangeM": 2.278,
+        "directionPct": 76.6
+      },
+      "seasonal_base": {
+        "maeChangeM": 3.9807,
+        "directionPct": 69.27
+      },
+      "cur": {
+        "maeChangeM": 1.7017,
+        "directionPct": null
+      }
+    },
+    "2019": {
+      "pairs": 628,
+      "mandals": 324,
+      "clear": 454,
+      "candidate": {
+        "maeChangeM": 2.1389,
+        "directionPct": 82.16
+      },
+      "local": {
+        "maeChangeM": 2.0985,
+        "directionPct": 82.38
+      },
+      "blend": {
+        "maeChangeM": 2.9766,
+        "directionPct": 82.38
+      },
+      "target": {
+        "maeChangeM": 2.7639,
+        "directionPct": 82.38
+      },
+      "seasonal_base": {
+        "maeChangeM": 3.2885,
+        "directionPct": 80.4
+      },
+      "cur": {
+        "maeChangeM": 2.21,
+        "directionPct": null
+      }
+    },
+    "2020": {
+      "pairs": 21,
+      "mandals": 21,
+      "clear": 10,
+      "candidate": {
+        "maeChangeM": 1.7289,
+        "directionPct": 80.0
+      },
+      "local": {
+        "maeChangeM": 1.8185,
+        "directionPct": 90.0
+      },
+      "blend": {
+        "maeChangeM": 1.7292,
+        "directionPct": 80.0
+      },
+      "target": {
+        "maeChangeM": 2.1904,
+        "directionPct": 90.0
+      },
+      "seasonal_base": {
+        "maeChangeM": 2.207,
+        "directionPct": 80.0
+      },
+      "cur": {
+        "maeChangeM": 1.7098,
+        "directionPct": null
+      }
+    },
+    "2022": {
+      "pairs": 181,
+      "mandals": 181,
+      "clear": 123,
+      "candidate": {
+        "maeChangeM": 2.026,
+        "directionPct": 70.73
+      },
+      "local": {
+        "maeChangeM": 2.0604,
+        "directionPct": 72.36
+      },
+      "blend": {
+        "maeChangeM": 3.9377,
+        "directionPct": 59.35
+      },
+      "target": {
+        "maeChangeM": 3.7388,
+        "directionPct": 70.73
+      },
+      "seasonal_base": {
+        "maeChangeM": 4.1736,
+        "directionPct": 63.41
+      },
+      "cur": {
+        "maeChangeM": 1.5238,
+        "directionPct": null
+      }
+    },
+    "2023": {
+      "pairs": 274,
+      "mandals": 274,
+      "clear": 204,
+      "candidate": {
+        "maeChangeM": 1.9214,
+        "directionPct": 68.63
+      },
+      "local": {
+        "maeChangeM": 1.852,
+        "directionPct": 72.55
+      },
+      "blend": {
+        "maeChangeM": 3.1342,
+        "directionPct": 69.12
+      },
+      "target": {
+        "maeChangeM": 3.2841,
+        "directionPct": 68.63
+      },
+      "seasonal_base": {
+        "maeChangeM": 3.4073,
+        "directionPct": 64.22
+      },
+      "cur": {
+        "maeChangeM": 1.6632,
+        "directionPct": null
+      }
+    }
+  },
+  "windows": {
+    "aug_nov": {
+      "pairs": 643,
+      "mandals": 325,
+      "clear": 427,
+      "candidate": {
+        "maeChangeM": 2.4321,
+        "directionPct": 70.49
+      },
+      "local": {
+        "maeChangeM": 2.4089,
+        "directionPct": 70.96
+      },
+      "blend": {
+        "maeChangeM": 3.5303,
+        "directionPct": 71.66
+      },
+      "target": {
+        "maeChangeM": 2.7094,
+        "directionPct": 79.63
+      },
+      "seasonal_base": {
+        "maeChangeM": 3.9023,
+        "directionPct": 70.49
+      },
+      "cur": {
+        "maeChangeM": 2.0715,
+        "directionPct": null
+      }
+    },
+    "may_aug": {
+      "pairs": 1086,
+      "mandals": 400,
+      "clear": 787,
+      "candidate": {
+        "maeChangeM": 1.9071,
+        "directionPct": 75.73
+      },
+      "local": {
+        "maeChangeM": 1.8845,
+        "directionPct": 77.38
+      },
+      "blend": {
+        "maeChangeM": 3.0716,
+        "directionPct": 73.44
+      },
+      "target": {
+        "maeChangeM": 2.7992,
+        "directionPct": 75.48
+      },
+      "seasonal_base": {
+        "maeChangeM": 3.48,
+        "directionPct": 72.94
+      },
+      "cur": {
+        "maeChangeM": 1.7375,
+        "directionPct": null
+      }
+    }
+  },
+  "atLeastThreeWells": {
+    "pairs": 315,
+    "mandals": 112,
+    "clear": 214,
+    "candidate": {
+      "maeChangeM": 1.6891,
+      "directionPct": 76.64
+    },
+    "local": {
+      "maeChangeM": 1.6545,
+      "directionPct": 78.5
+    },
+    "blend": {
+      "maeChangeM": 2.8849,
+      "directionPct": 76.17
+    },
+    "target": {
+      "maeChangeM": 2.4365,
+      "directionPct": 80.37
+    },
+    "seasonal_base": {
+      "maeChangeM": 3.2203,
+      "directionPct": 75.7
+    },
+    "cur": {
+      "maeChangeM": 1.3822,
+      "directionPct": null
+    }
+  },
+  "oppositeToPriorYear": {
+    "pairs": 522,
+    "mandals": 303,
+    "clear": 338,
+    "candidate": {
+      "maeChangeM": 2.6428,
+      "directionPct": 20.12
+    },
+    "local": {
+      "maeChangeM": 2.6451,
+      "directionPct": 21.89
+    },
+    "blend": {
+      "maeChangeM": 3.9744,
+      "directionPct": 22.49
+    },
+    "target": {
+      "maeChangeM": 2.9755,
+      "directionPct": 50.0
+    },
+    "seasonal_base": {
+      "maeChangeM": 4.976,
+      "directionPct": 0.0
+    },
+    "cur": {
+      "maeChangeM": 1.4163,
+      "directionPct": null
+    }
+  }
+}

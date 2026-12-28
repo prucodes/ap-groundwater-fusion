@@ -1,0 +1,20 @@
+{
+  "status": "screened outcomes, sensitivity only",
+  "screened": 29,
+  "eligible": 11,
+  "screenedOnly": {
+    "cur": 17.9315,
+    "direct": 24.1466,
+    "candidate": 19.933
+  },
+  "withScreened": {
+    "cur": 2.2514,
+    "direct": 1.8509,
+    "candidate": 1.7151
+  },
+  "withoutScreened": {
+    "cur": 2.2441,
+    "direct": 1.8406,
+    "candidate": 1.7066
+  }
+}

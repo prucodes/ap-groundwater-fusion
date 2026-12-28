@@ -22,7 +22,7 @@ export function MandalSensors({ mandalId }: { mandalId: string }) {
   return (
     <section className="card" aria-labelledby="mandal-sensors-title" data-testid="mandal-sensors">
       <div className="cardHead">
-        <div className="cardTitle" id="mandal-sensors-title">The water table today, from {mine.length === 1 ? "the sensor" : `the ${mine.length} sensors`} in this mandal</div>
+        <div className="cardTitle" id="mandal-sensors-title">Latest water level from {mine.length === 1 ? "the sensor" : `the ${mine.length} sensors`} in this mandal</div>
         <span className="cardSub">APWRIMS automatic recorders · latest {at(sensors.latestReading)} IST</span>
       </div>
       <ol className={styles.list}>
@@ -33,7 +33,7 @@ export function MandalSensors({ mandalId }: { mandalId: string }) {
             <span className={styles.name}>{st[0].replace(/_gw$|\(GW\)$/i, "").replace(/_/g, " ")}</span>
             <b>{st[5].toFixed(1)} m</b>
             <em data-tone={change === null ? undefined : change > 0.1 ? "deeper" : change < -0.1 ? "higher" : undefined}>
-              {change === null ? "no reading a year ago" : Math.abs(change) <= 0.1 ? `level with a year ago (${(st[6] as number).toFixed(1)} m)`
+              {change === null ? "no reading a year ago" : Math.round(Math.abs(change) * 100) <= 10 ? `level with a year ago (${(st[6] as number).toFixed(1)} m)`
                 : `${Math.abs(change).toFixed(1)} m ${change > 0 ? "deeper" : "higher"} than a year ago (${(st[6] as number).toFixed(1)} m)`}
             </em>
             {showRise && r !== undefined ? <em data-tone={r > 0.1 ? "higher" : undefined}>{r > 0.1 ? `risen ${r.toFixed(1)} m since ${akvan.name}` : `${signed(-r)} since ${akvan.name}`}</em> : null}

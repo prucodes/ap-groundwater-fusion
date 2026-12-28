@@ -1,0 +1,12 @@
+.results { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); min-width: 0; }
+.results h3 { margin: 0; font-size: 15px; }
+.filters, .metrics { display: grid; gap: 14px; margin: 12px 0; grid-template-columns: repeat(auto-fit,minmax(min(168px,100%),1fr)); }
+.filters label, .metrics span, .results p { color: var(--muted); font-size: 13px; line-height: 1.5; min-width: 0; }
+.filters select { display: block; width: 100%; background: var(--field); color: var(--ink); font: inherit; font-size: 14px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; margin-top: 4px; }
+.metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.metrics b { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.results p { margin-bottom: 0; }
+@media (max-width: 690px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .filters select { font-size: 16px; }
+}

@@ -68,7 +68,7 @@
     "task": "rolling_origin",
     "originCount": 12,
     "sampleCount": 22280,
-    "maeM": 1.8012,
+    "maeM": 1.8634,
     "baselines": {
       "noChange": {
         "maeM": 2.2205
@@ -80,21 +80,21 @@
     "terrainCohorts": {
       "alluvial": {
         "sampleCount": 6621,
-        "maeM": 1.4342,
+        "maeM": 1.4938,
         "noChangeMaeM": 1.6816,
-        "improvementPct": 14.71
+        "improvementPct": 11.16
       },
       "coastal": {
         "sampleCount": 7495,
-        "maeM": 1.3873,
+        "maeM": 1.4349,
         "noChangeMaeM": 1.9719,
-        "improvementPct": 29.65
+        "improvementPct": 27.24
       },
       "hard_rock": {
         "sampleCount": 8164,
-        "maeM": 2.4788,
+        "maeM": 2.5566,
         "noChangeMaeM": 2.8857,
-        "improvementPct": 14.1
+        "improvementPct": 11.4
       }
     },
     "beatsBothBaselinesByFivePct": true,

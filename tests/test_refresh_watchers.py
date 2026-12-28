@@ -122,3 +122,24 @@ def test_health_report_reads_receipts_that_exist():
     # A renamed receipt would silence its section of the report without failing anything.
     for _, name in health.KEEPERS:
         assert os.path.exists(os.path.join(health.RECEIPTS, name)), name
+
+
+def test_weekly_export_keeps_every_mover_and_counts_neutral_changes():
+    movers = [{"i": i} for i in range(68)]
+    before = {"enso_outlook.json": {"issued": "2026-11-12", "peak": {"medianC": 2.53}}}
+    after = {"enso_outlook.json": {"issued": "2026-12-10", "peak": {"medianC": 2.31}},
+             "drought_watch_summary.json": {"state": {"changes": {"worse": movers, "better": movers[::-1]}}}}
+    built = changes.build(load_before=before.get, load_after=after.get)
+    assert built["drought"]["worse"] == movers
+    assert built["drought"]["better"] == movers[::-1]
+    assert built["counts"]["moved"] == 1
+    assert sum(built["counts"].values()) == len(built["items"])
+    assert next(i for i in built["items"] if i["key"] == "ensoPeak")["change"] == -0.22
+
+    def rows(status):
+        return {"records": [{"identity": {"mandalId": str(i)}, "assessment": {"monitoringStatus": status}}
+                            for i in range(68)]}
+
+    _, summary = changes.groundwater_items(rows("watch"), rows("stress"))
+    assert len(summary["moved"]) == summary["worse"] == 68
+    assert not summary["truncated"]

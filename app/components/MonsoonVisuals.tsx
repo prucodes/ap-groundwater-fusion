@@ -550,7 +550,7 @@ export function ElNinoChain() {
       eyebrow: "4 · The aquifer",
       value: `${w.recharge.fallingPct}%`,
       lead: "of mandals lower than they were in May",
-      body: "Derived from monthly source-series depth changes. The baseline inherits model-history eligibility filters; hydrological review is pending. This is not measured recharge or a crop-loss forecast.",
+      body: "Derived from monthly source-series depth changes. The baseline excludes carried-forward months. Hydrological review is pending. This is not measured recharge or a crop-loss forecast.",
       source: "APWRIMS monthly readings",
     },
   ];

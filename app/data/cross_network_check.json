@@ -1,7 +1,7 @@
 {
  "contractVersion": "cross-network-v1",
  "source": "CGWB National Hydrograph Network, manual readings, via India Data Portal (ISB)",
- "forecast": "Released three-month forecast (model blended with the year-ago level), rolling-origin backtest",
+ "forecast": "Historical three-month blend before the November 2026 adjustment, rolling-origin backtest",
  "years": [
   2018,
   2019,
@@ -9,8 +9,8 @@
   2022,
   2023
  ],
- "mandals": 398,
- "stations": 862,
+ "mandals": 414,
+ "stations": 902,
  "minMoveM": 0.5,
  "frozenMonths": [
   "2021-03",
@@ -22,33 +22,33 @@
   "2021-12"
  ],
  "overall": {
-  "mandalWindows": 1717,
-  "clearMoves": 1199,
+  "mandalWindows": 1788,
+  "clearMoves": 1251,
   "direction": {
-   "forecast": 0.7464553794829024,
-   "measured": 0.76814011676397,
-   "seasonal": 0.7231025854879066
+   "forecast": 0.7250199840127898,
+   "measured": 0.7657873701039168,
+   "seasonal": 0.718625099920064
   },
   "errorM": {
-   "forecast": 2.847793334701514,
-   "measured": 2.758665695981363,
-   "seasonal": 3.619985730926034,
-   "noChange": 1.8334143855562026
+   "forecast": 3.2203496214103335,
+   "measured": 2.7499429530201343,
+   "seasonal": 3.613344239373602,
+   "noChange": 1.8325349552572705
   },
   "correlation": {
-   "forecast": 0.2707611818545798,
-   "measured": 0.3184121673213114
+   "forecast": 0.23569057657807574,
+   "measured": 0.3150648926434602
   },
   "bySeason": {
    "usual": {
-    "clearMoves": 867,
-    "forecast": 0.8881199538638985,
-    "measured": 0.8742791234140715
+    "clearMoves": 899,
+    "forecast": 0.9232480533926585,
+    "measured": 0.8720800889877642
    },
    "broke": {
-    "clearMoves": 332,
-    "forecast": 0.37650602409638556,
-    "measured": 0.49096385542168675
+    "clearMoves": 352,
+    "forecast": 0.21875,
+    "measured": 0.4943181818181818
    }
   }
  },
@@ -60,22 +60,22 @@
     2019,
     2020
    ],
-   "mandalWindows": 641,
-   "clearMoves": 424,
+   "mandalWindows": 665,
+   "clearMoves": 443,
    "direction": {
-    "forecast": 0.7358490566037735,
-    "measured": 0.7924528301886793,
-    "seasonal": 0.7028301886792453
+    "forecast": 0.7110609480812641,
+    "measured": 0.7923250564334086,
+    "seasonal": 0.6997742663656885
    },
    "errorM": {
-    "forecast": 2.9804915870646314,
-    "measured": 2.73107488299532,
-    "seasonal": 3.8870039001560057,
-    "noChange": 2.056774570982839
+    "forecast": 3.5049029146337407,
+    "measured": 2.7084135338345865,
+    "seasonal": 3.8729210526315794,
+    "noChange": 2.0511390977443607
    },
    "correlation": {
-    "forecast": 0.32888221919198485,
-    "measured": 0.4035301677285724
+    "forecast": 0.25969499651963407,
+    "measured": 0.4034667761229413
    }
   },
   "may_aug": {
@@ -86,24 +86,24 @@
     2022,
     2023
    ],
-   "mandalWindows": 1076,
-   "clearMoves": 775,
+   "mandalWindows": 1123,
+   "clearMoves": 808,
    "direction": {
-    "forecast": 0.752258064516129,
-    "measured": 0.7548387096774194,
-    "seasonal": 0.7341935483870968
+    "forecast": 0.7326732673267327,
+    "measured": 0.7512376237623762,
+    "seasonal": 0.7289603960396039
    },
    "errorM": {
-    "forecast": 2.768741680645047,
-    "measured": 2.7751022304832715,
-    "seasonal": 3.4609163568773234,
-    "noChange": 1.700353159851301
+    "forecast": 3.0518474486645046,
+    "measured": 2.7745351736420303,
+    "seasonal": 3.459632235084595,
+    "noChange": 1.7030854853072128
    },
    "correlation": {
-    "forecast": 0.19893262934717051,
-    "measured": 0.23377142486915456
+    "forecast": 0.19359371163653225,
+    "measured": 0.2308229396141987
    }
   }
  },
- "caveat": "CGWB's wells are mostly shallow dug wells and APWRIMS's are piezometers, so depths are not compared, only the change over each window. The State's own measured change is the benchmark: no model can be expected to agree with CGWB more often than the State's wells do."
+ "caveat": "CGWB's wells are mostly shallow dug wells and APWRIMS's are piezometers, so depths are not compared, only the change over each window. The State's own measured change is a benchmark. Physical overlap between the networks has not been independently audited."
 }

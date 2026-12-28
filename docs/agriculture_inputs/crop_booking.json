@@ -1,0 +1,26 @@
+{
+  "source": "AP_AGRICULTURE_EPANTA",
+  "measure": "registered_crop_area",
+  "grain": "mandal_crop_season",
+  "unit": "ha",
+  "exportId": "",
+  "crosswalkId": "",
+  "periodStart": "",
+  "periodEnd": "",
+  "availableAt": "",
+  "rowCount": null,
+  "sha256": "",
+  "sourceFields": {
+    "sourceSeriesId": "",
+    "mandalLgdCode": "",
+    "fieldCount": "",
+    "cropCode": "",
+    "season": "",
+    "seasonYear": "",
+    "bookedAreaHa": "",
+    "sowingStart": "",
+    "sowingEnd": "",
+    "observedStage": "",
+    "stageObservedOn": ""
+  }
+}

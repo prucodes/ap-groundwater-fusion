@@ -43,7 +43,7 @@ export function SheetView({ s, lang, caveat }: { s: DistrictSheet; lang: Lang; c
 
   return (
     <div className="pageWrap">
-      <div className={brief.viewer}>
+      <div className={`sheetPreview ${brief.viewer}`}>
         <div className={brief.toolbar}>
           <p>
             {te ? <>{s.name} ఒక A4 పేజీలో, ప్రతి సోమవారం డేటాతో నవీకరణ. </> : <>{s.name} on one A4 page, rebuilt from each Monday&rsquo;s data. </>}

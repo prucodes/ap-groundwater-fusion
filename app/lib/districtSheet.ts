@@ -1,3 +1,5 @@
+import { districtSlug } from "./districtSlug";
+export { districtSlug } from "./districtSlug";
 import fieldQueueJson from "../data/field_queue.json";
 import { MAP_VIEW, mandalByMapKey, mapGeometry, monsoonWatch, titleCase } from "./data";
 import { droughtSummary } from "./droughtSummary";
@@ -17,9 +19,6 @@ import type { WaterDistrictContext } from "./data";
 
 /** A district's name with everything but its letters dropped: how the sources' spellings are matched. */
 export const districtKey = (name: string) => name.toUpperCase().replace(/[^A-Z]/g, "");
-/** The sheet's address: "Y.S.R Kadapa" is ysr-kadapa, "Sri Potti Sriramulu Nellore" is sri-potti-sriramulu-nellore. */
-export const districtSlug = (name: string) => name.toLowerCase().replace(/^y\.s\.r\s*/, "ysr ").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-
 /** Where the deploy prints a district's sheet, beside its page. */
 export const pdfName = (slug: string, lang: "en" | "te" = "en") => `ap-${slug}-district-sheet${lang === "te" ? "-te" : ""}.pdf`;
 

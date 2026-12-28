@@ -5,8 +5,8 @@ data lake) showed the forecast made from June expecting the usual monsoon rise
 in a year when the water table kept falling. This is the long backtest that
 checks whether that is a pattern, and tests fixes against it.
 
-Long rolling origin: retrain every quarter from LONG_START on targets strictly
-before the cut, score the quarter that follows -- the release gate's own
+Long rolling origin: retrain every quarter from LONG_START using targets known
+by the first measured origin, score the target quarter -- the release gate's own
 procedure, run back far enough to include the dry years in the record. Each
 scored row is classed by the rain that actually fell in its forecast window
 against that mandal's normal for those months (a label for the analysis only,
@@ -35,7 +35,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build_levels_engine import BLEND_EDGES, build_frame, depth_band_index, reset_mandal_base  # noqa: E402
-from train_multihorizon import CAT, NUM, est, make_horizon  # noqa: E402
+from train_multihorizon import CAT, NUM, est, history_at_origin, make_horizon  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "reports", "forecast_bias_experiment.json")
@@ -142,7 +142,8 @@ def fold(train, test):
     train, test = add_anomalies(train, test)
     months = sorted(train.target_date.unique())
     split = months[-12] if len(months) > 24 else months[len(months) // 2]
-    early, late = train[train.target_date < split], train[train.target_date >= split]
+    late = train[train.target_date >= split]
+    early, late = reset_mandal_base(history_at_origin(train, late), late)
 
     out = pd.DataFrame(index=test.index)
     # Known at the origin: kept so corrections can be learned from earlier folds.
@@ -208,9 +209,11 @@ def main():
     collected, weights = [], []
     for index, cut in enumerate(cuts):
         stop = cuts[index + 1] if index + 1 < len(cuts) else None
-        train = frame[frame.target_date < cut]
         test = frame[(frame.target_date >= cut) & ((frame.target_date < stop) if stop else True)]
-        if len(test) < 200 or train.empty:
+        if len(test) < 200:
+            continue
+        train = history_at_origin(frame, test)
+        if train.empty:
             continue
         predictions, w = fold(train, test)
         predictions["target_date"] = test.target_date.to_numpy()

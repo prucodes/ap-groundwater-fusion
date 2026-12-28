@@ -157,7 +157,7 @@
    "after": 2.31,
    "beforeAsOf": "2026-11-12",
    "afterAsOf": "2026-12-10",
-   "change": -0.2,
+   "change": -0.22,
    "direction": "moved",
    "refreshed": true,
    "note": "El Niño Advisory"
@@ -454,6 +454,48 @@
     "m": "VATTICHERUKURU",
     "from": "normal",
     "to": "moderate"
+   },
+   {
+    "i": 318,
+    "d": "GUNTUR",
+    "m": "PRATHIPADU",
+    "from": "normal|moderate",
+    "to": "moderate|severe"
+   },
+   {
+    "i": 323,
+    "d": "BAPATLA",
+    "m": "AMRUTHALUR",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 326,
+    "d": "BAPATLA",
+    "m": "BHATTIPROLU",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 327,
+    "d": "BAPATLA",
+    "m": "CHERUKUPALLE H/O ARUMBAKA",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 379,
+    "d": "PRAKASAM",
+    "m": "ZARUGUMILLI",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 384,
+    "d": "PRAKASAM",
+    "m": "VOLETIVARIPALEM",
+    "from": "normal",
+    "to": "moderate"
    }
   ],
   "better": [
@@ -603,6 +645,7 @@
  "counts": {
   "better": 2,
   "worse": 7,
+  "moved": 1,
   "same": 0,
   "revised": 1,
   "unknown": 0

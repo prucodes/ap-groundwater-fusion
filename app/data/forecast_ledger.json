@@ -1,61 +1,129 @@
 {
- "contractVersion": "1.1.0",
- "generatedAt": "2026-12-21T09:34:22+00:00",
+ "contractVersion": "1.2.0",
+ "generatedAt": "2026-12-27T23:55:05+00:00",
  "kind": "prospective_track_record",
- "rule": "Each mandal's earliest-issued 3-month forecast for a target month, frozen the week it was published and never changed, against the reading later measured for that month. The no-change rule repeats the reading at the forecast's origin. Bias is forecast minus measured, metres below ground: negative means more water was forecast than came.",
+ "rule": "The first forecast for a source series and target month, issued before the month began, scored against that series after measurement. Each version is also scored separately using its own first issue, so version counts can overlap. The horizon runs from the last reading. The no-change rule repeats the reading at the forecast's origin. Bias is forecast minus measured, metres below ground: negative means more water was forecast than came.",
  "weeksFrozen": 20,
  "firstIssued": "2026-09-28",
  "lastIssued": "2026-12-21",
- "forecastsTracked": 2631,
+ "forecastsTracked": 2593,
+ "excluded": {
+  "unmatchedSource": 9,
+  "lateOnly": 14
+ },
+ "latestModel": "phase0-forecast-3m-1.1.0",
+ "byOriginDepth": {
+  "under5": {
+   "forecasts": 183,
+   "maeM": 0.754,
+   "withinOneMetre": 132,
+   "withinTwoMetres": 169,
+   "overFiveMetres": 1,
+   "byModel": {
+    "phase0-forecast-3m-1.0.0": 183
+   },
+   "biasM": 0.105,
+   "bandCoveragePct": 80.3,
+   "pairedForecasts": 183,
+   "pairedMaeM": 0.754,
+   "noChangeMaeM": 1.203,
+   "gainPct": 37.3,
+   "origin": "2026-08",
+   "expectedChangeM": -0.86,
+   "measuredChangeM": -0.89,
+   "yearAgoMinusMeasuredM": -0.26
+  },
+  "5to10": {
+   "forecasts": 222,
+   "maeM": 1.557,
+   "withinOneMetre": 98,
+   "withinTwoMetres": 161,
+   "overFiveMetres": 8,
+   "byModel": {
+    "phase0-forecast-3m-1.0.0": 222
+   },
+   "biasM": -0.015,
+   "bandCoveragePct": 79.3,
+   "pairedForecasts": 222,
+   "pairedMaeM": 1.557,
+   "noChangeMaeM": 2.287,
+   "gainPct": 31.9,
+   "origin": "2026-08",
+   "expectedChangeM": -1.46,
+   "measuredChangeM": -1.33,
+   "yearAgoMinusMeasuredM": -1.58
+  },
+  "10to20": {
+   "forecasts": 155,
+   "maeM": 2.905,
+   "withinOneMetre": 47,
+   "withinTwoMetres": 75,
+   "overFiveMetres": 21,
+   "byModel": {
+    "phase0-forecast-3m-1.0.0": 155
+   },
+   "biasM": -1.06,
+   "bandCoveragePct": 73.5,
+   "pairedForecasts": 155,
+   "pairedMaeM": 2.905,
+   "noChangeMaeM": 3.253,
+   "gainPct": 10.7,
+   "origin": "2026-08",
+   "expectedChangeM": -1.72,
+   "measuredChangeM": -0.74,
+   "yearAgoMinusMeasuredM": -5.2
+  },
+  "20plus": {
+   "forecasts": 76,
+   "maeM": 6.123,
+   "withinOneMetre": 16,
+   "withinTwoMetres": 26,
+   "overFiveMetres": 36,
+   "byModel": {
+    "phase0-forecast-3m-1.0.0": 76
+   },
+   "biasM": -3.309,
+   "bandCoveragePct": 57.9,
+   "pairedForecasts": 76,
+   "pairedMaeM": 6.123,
+   "noChangeMaeM": 5.242,
+   "gainPct": -16.8,
+   "origin": "2026-08",
+   "expectedChangeM": -4.05,
+   "measuredChangeM": -1.47,
+   "yearAgoMinusMeasuredM": -9.13
+  }
+ },
  "scored": {
-  "forecasts": 624,
-  "maeM": 2.305,
-  "biasM": -0.724,
-  "bandCoveragePct": 74.4,
-  "pairedForecasts": 624,
-  "pairedMaeM": 2.305,
-  "noChangeMaeM": 2.563,
-  "gainPct": 10.1,
+  "forecasts": 636,
+  "maeM": 2.2,
+  "withinOneMetre": 293,
+  "withinTwoMetres": 431,
+  "overFiveMetres": 66,
+  "byModel": {
+   "phase0-forecast-3m-1.0.0": 636
+  },
+  "biasM": -0.629,
+  "bandCoveragePct": 75.6,
+  "pairedForecasts": 636,
+  "pairedMaeM": 2.2,
+  "noChangeMaeM": 2.564,
+  "gainPct": 14.2,
   "origin": "2026-08",
   "expectedChangeM": -1.31,
-  "measuredChangeM": -0.96,
-  "yearAgoMinusMeasuredM": -1.63
+  "measuredChangeM": -0.99,
+  "yearAgoMinusMeasuredM": -1.69
  },
  "byTarget": {
-  "2026-09": {
-   "forecasts": 3,
-   "maeM": 2.657,
-   "biasM": -0.41,
-   "bandCoveragePct": 33.3,
-   "pairedForecasts": 3,
-   "pairedMaeM": 2.657,
-   "noChangeMaeM": 1.406,
-   "gainPct": -89.0,
-   "origin": "2026-06",
-   "expectedChangeM": -0.88,
-   "measuredChangeM": -0.06,
-   "yearAgoMinusMeasuredM": -2.94,
-   "path": [
-    {
-     "month": "2026-07",
-     "changeM": 0.02,
-     "mandals": 3
-    },
-    {
-     "month": "2026-08",
-     "changeM": 0.54,
-     "mandals": 3
-    },
-    {
-     "month": "2026-09",
-     "changeM": -0.06,
-     "mandals": 3
-    }
-   ]
-  },
   "2026-10": {
    "forecasts": 1,
    "maeM": 27.04,
+   "withinOneMetre": 0,
+   "withinTwoMetres": 0,
+   "overFiveMetres": 1,
+   "byModel": {
+    "phase0-forecast-3m-1.0.0": 1
+   },
    "biasM": -27.04,
    "bandCoveragePct": 0.0,
    "pairedForecasts": 1,
@@ -75,42 +143,47 @@
    ]
   },
   "2026-11": {
-   "forecasts": 620,
-   "maeM": 2.263,
-   "biasM": -0.683,
-   "bandCoveragePct": 74.7,
-   "pairedForecasts": 620,
-   "pairedMaeM": 2.263,
-   "noChangeMaeM": 2.567,
-   "gainPct": 11.8,
+   "forecasts": 635,
+   "maeM": 2.161,
+   "withinOneMetre": 293,
+   "withinTwoMetres": 431,
+   "overFiveMetres": 65,
+   "byModel": {
+    "phase0-forecast-3m-1.0.0": 635
+   },
+   "biasM": -0.587,
+   "bandCoveragePct": 75.7,
+   "pairedForecasts": 635,
+   "pairedMaeM": 2.161,
+   "noChangeMaeM": 2.562,
+   "gainPct": 15.7,
    "origin": "2026-08",
    "expectedChangeM": -1.31,
-   "measuredChangeM": -0.96,
-   "yearAgoMinusMeasuredM": -1.63,
+   "measuredChangeM": -0.98,
+   "yearAgoMinusMeasuredM": -1.67,
    "path": [
     {
      "month": "2026-09",
      "changeM": -0.12,
-     "mandals": 620
+     "mandals": 635
     },
     {
      "month": "2026-10",
      "changeM": -0.41,
-     "mandals": 620
+     "mandals": 635
     },
     {
      "month": "2026-11",
-     "changeM": -0.96,
-     "mandals": 620
+     "changeM": -0.98,
+     "mandals": 635
     }
    ]
   }
  },
  "pendingByTarget": {
-  "2026-09": 11,
-  "2026-11": 22,
+  "2026-11": 3,
   "2026-12": 650,
-  "2027-01": 672,
+  "2027-01": 652,
   "2027-02": 652
  },
  "nextTest": {
@@ -119,19 +192,19 @@
   "issued": "2026-10-05",
   "origin": "2026-09",
   "latestMonth": "2026-11",
-  "expectedChangeM": -1.07,
-  "soFarChangeM": -0.69,
+  "expectedChangeM": -1.08,
+  "soFarChangeM": -0.68,
   "yearAgoMinusLatestM": -1.31,
   "path": [
    {
     "month": "2026-10",
     "changeM": -0.16,
-    "mandals": 630
+    "mandals": 650
    },
    {
     "month": "2026-11",
     "changeM": -0.69,
-    "mandals": 627
+    "mandals": 647
    }
   ]
  },
@@ -256,5 +329,202 @@
    "source": "weekly refresh",
    "sha256": "c628f1de4304924c671de82b3ecebff44be6fe2baf0ab1ffe3df016c72770e2e"
   }
- ]
+ ],
+ "byVersion": {
+  "phase0-forecast-3m-1.0.0": {
+   "firstIssued": "2026-09-28",
+   "lastIssued": "2026-11-23",
+   "forecastsTracked": 1941,
+   "scored": {
+    "forecasts": 636,
+    "maeM": 2.2,
+    "withinOneMetre": 293,
+    "withinTwoMetres": 431,
+    "overFiveMetres": 66,
+    "byModel": {
+     "phase0-forecast-3m-1.0.0": 636
+    },
+    "biasM": -0.629,
+    "bandCoveragePct": 75.6,
+    "pairedForecasts": 636,
+    "pairedMaeM": 2.2,
+    "noChangeMaeM": 2.564,
+    "gainPct": 14.2,
+    "origin": "2026-08",
+    "expectedChangeM": -1.31,
+    "measuredChangeM": -0.99,
+    "yearAgoMinusMeasuredM": -1.69
+   },
+   "byTarget": {
+    "2026-10": {
+     "forecasts": 1,
+     "maeM": 27.04,
+     "withinOneMetre": 0,
+     "withinTwoMetres": 0,
+     "overFiveMetres": 1,
+     "byModel": {
+      "phase0-forecast-3m-1.0.0": 1
+     },
+     "biasM": -27.04,
+     "bandCoveragePct": 0.0,
+     "pairedForecasts": 1,
+     "pairedMaeM": 27.04,
+     "noChangeMaeM": 3.25,
+     "gainPct": -732.0,
+     "origin": "2026-07",
+     "expectedChangeM": -30.29,
+     "measuredChangeM": -3.25,
+     "yearAgoMinusMeasuredM": -25.39,
+     "path": [
+      {
+       "month": "2026-10",
+       "changeM": -3.25,
+       "mandals": 1
+      }
+     ]
+    },
+    "2026-11": {
+     "forecasts": 635,
+     "maeM": 2.161,
+     "withinOneMetre": 293,
+     "withinTwoMetres": 431,
+     "overFiveMetres": 65,
+     "byModel": {
+      "phase0-forecast-3m-1.0.0": 635
+     },
+     "biasM": -0.587,
+     "bandCoveragePct": 75.7,
+     "pairedForecasts": 635,
+     "pairedMaeM": 2.161,
+     "noChangeMaeM": 2.562,
+     "gainPct": 15.7,
+     "origin": "2026-08",
+     "expectedChangeM": -1.31,
+     "measuredChangeM": -0.98,
+     "yearAgoMinusMeasuredM": -1.67,
+     "path": [
+      {
+       "month": "2026-09",
+       "changeM": -0.12,
+       "mandals": 635
+      },
+      {
+       "month": "2026-10",
+       "changeM": -0.41,
+       "mandals": 635
+      },
+      {
+       "month": "2026-11",
+       "changeM": -0.98,
+       "mandals": 635
+      }
+     ]
+    }
+   },
+   "pendingByTarget": {
+    "2026-11": 3,
+    "2026-12": 650,
+    "2027-01": 652
+   },
+   "byOriginDepth": {
+    "under5": {
+     "forecasts": 183,
+     "maeM": 0.754,
+     "withinOneMetre": 132,
+     "withinTwoMetres": 169,
+     "overFiveMetres": 1,
+     "byModel": {
+      "phase0-forecast-3m-1.0.0": 183
+     },
+     "biasM": 0.105,
+     "bandCoveragePct": 80.3,
+     "pairedForecasts": 183,
+     "pairedMaeM": 0.754,
+     "noChangeMaeM": 1.203,
+     "gainPct": 37.3,
+     "origin": "2026-08",
+     "expectedChangeM": -0.86,
+     "measuredChangeM": -0.89,
+     "yearAgoMinusMeasuredM": -0.26
+    },
+    "5to10": {
+     "forecasts": 222,
+     "maeM": 1.557,
+     "withinOneMetre": 98,
+     "withinTwoMetres": 161,
+     "overFiveMetres": 8,
+     "byModel": {
+      "phase0-forecast-3m-1.0.0": 222
+     },
+     "biasM": -0.015,
+     "bandCoveragePct": 79.3,
+     "pairedForecasts": 222,
+     "pairedMaeM": 1.557,
+     "noChangeMaeM": 2.287,
+     "gainPct": 31.9,
+     "origin": "2026-08",
+     "expectedChangeM": -1.46,
+     "measuredChangeM": -1.33,
+     "yearAgoMinusMeasuredM": -1.58
+    },
+    "10to20": {
+     "forecasts": 155,
+     "maeM": 2.905,
+     "withinOneMetre": 47,
+     "withinTwoMetres": 75,
+     "overFiveMetres": 21,
+     "byModel": {
+      "phase0-forecast-3m-1.0.0": 155
+     },
+     "biasM": -1.06,
+     "bandCoveragePct": 73.5,
+     "pairedForecasts": 155,
+     "pairedMaeM": 2.905,
+     "noChangeMaeM": 3.253,
+     "gainPct": 10.7,
+     "origin": "2026-08",
+     "expectedChangeM": -1.72,
+     "measuredChangeM": -0.74,
+     "yearAgoMinusMeasuredM": -5.2
+    },
+    "20plus": {
+     "forecasts": 76,
+     "maeM": 6.123,
+     "withinOneMetre": 16,
+     "withinTwoMetres": 26,
+     "overFiveMetres": 36,
+     "byModel": {
+      "phase0-forecast-3m-1.0.0": 76
+     },
+     "biasM": -3.309,
+     "bandCoveragePct": 57.9,
+     "pairedForecasts": 76,
+     "pairedMaeM": 6.123,
+     "noChangeMaeM": 5.242,
+     "gainPct": -16.8,
+     "origin": "2026-08",
+     "expectedChangeM": -4.05,
+     "measuredChangeM": -1.47,
+     "yearAgoMinusMeasuredM": -9.13
+    }
+   }
+  },
+  "phase0-forecast-3m-1.1.0": {
+   "firstIssued": "2026-11-30",
+   "lastIssued": "2026-12-21",
+   "forecastsTracked": 1304,
+   "scored": null,
+   "byTarget": {},
+   "pendingByTarget": {
+    "2027-01": 652,
+    "2027-02": 652
+   },
+   "byOriginDepth": {
+    "under5": null,
+    "5to10": null,
+    "10to20": null,
+    "20plus": null
+   }
+  }
+ }
 }

@@ -6,12 +6,12 @@ export type PageBrief = { what: string; now?: React.ReactNode; use: string };
 
 export const BRIEFS = {
   "/": {
-    what: "The State at a glance: every mandal's groundwater on one map, with the places that need attention first.",
-    use: "Start here; open a district or mandal for its record, or This Week for what changed.",
+    what: "A research prototype combining daily sensors, monthly well readings and seasonal estimates.",
+    use: "Select a mandal on the map for its readings. Open This Week to see what changed.",
   },
   "/changes": {
     what: "What moved since the previous weekly refresh: rain, soil, reservoirs, the drought manual, groundwater and El Niño, each with its own reading dates.",
-    use: "Send field teams to the listed mandals and forward the one-page digest.",
+    use: "Use the register to plan field checks and the one-page digest to brief a team.",
   },
   "/map": {
     what: "Every mandal coloured by one measure at a time: groundwater, rain, water balance, crop vegetation or the official category.",
@@ -58,11 +58,11 @@ export const BRIEFS = {
     use: "Show where the water table stands now against its usual, and where next May may sink past its record.",
   },
   "/methodology": {
-    what: "How every figure on this site is made, tested and limited.",
-    use: "Check here before quoting a figure.",
+    what: "Look up the data, calculations and limits behind each figure.",
+    use: "Check the track record before quoting an estimate.",
   },
   "/readiness": {
-    what: "Which sources are live, which are pending, and how fresh each one is.",
+    what: "When each source was measured, collected or retained.",
     use: "Know which figures rest on this week's data and which on older snapshots.",
   },
   "/estimates": {

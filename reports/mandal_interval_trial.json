@@ -1,0 +1,35 @@
+{
+  "status": "post-hoc sensitivity only",
+  "all": {
+    "n": 23713,
+    "coveragePct": 82.634,
+    "meanWidth": 5.377,
+    "intervalScore": 9.1139
+  },
+  "depth": {
+    "10to20": {
+      "n": 4682,
+      "coveragePct": 79.111,
+      "meanWidth": 7.9447,
+      "intervalScore": 13.8835
+    },
+    "20plus": {
+      "n": 1784,
+      "coveragePct": 75.785,
+      "meanWidth": 15.3317,
+      "intervalScore": 28.2184
+    },
+    "5to10": {
+      "n": 7741,
+      "coveragePct": 81.592,
+      "meanWidth": 4.655,
+      "intervalScore": 7.7153
+    },
+    "under5": {
+      "n": 9506,
+      "coveragePct": 86.503,
+      "meanWidth": 2.8322,
+      "intervalScore": 4.3184
+    }
+  }
+}

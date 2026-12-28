@@ -1,10 +1,8 @@
 """Publish the released 3-month groundwater forecast, one row per mandal.
 
-Only the 3-month horizon clears the release gate (`train_multihorizon.py`):
-under rolling-origin validation it is 20.4% better than assuming no change and
-23.7% better than looking up the same month a year earlier, and it improves in
-every aquifer and every depth band. The 1, 6 and 12-month horizons do not, and
-nothing here publishes them.
+Only the 3-month horizon is authorised for publication. It must clear the
+rolling-origin gate in train_multihorizon.py. A pass on a longer horizon
+does not switch it on.
 
 The published number is the model blended with the same month a year before the
 target, at a weight fitted per depth band on a held-out year -- at this range

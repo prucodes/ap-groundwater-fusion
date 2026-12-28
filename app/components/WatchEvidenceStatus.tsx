@@ -28,12 +28,12 @@ export function WatchEvidenceStatus() {
     <details>
       <summary>
         <span className={styles.tag}>RESEARCH SNAPSHOT</span>
-        <strong>Dated source snapshots; separate update clocks.</strong>
+        <strong>Each source has its own date.</strong>
         <span className={styles.pendingTag}><strong>Baseline review pending.</strong> Seasonal flags are provisional.</span>
         <span className={styles.through}>Groundwater through {month(newest)}</span>
         <span className={styles.open}>Sources, checks and release gates</span>
       </summary>
-      <p className={styles.pending}>Seasonal flags are provisional, not operational advisories.{check ? ` ${check.flagDifferences} source-series flags change with an unfiltered history baseline.` : ""}</p>
+      <p className={styles.pending}>Seasonal flags are provisional, not operational advisories.{check?.flagDifferences ? ` ${check.flagDifferences} source-series flags change with an unfiltered history baseline.` : ""}</p>
       <div className={styles.sources}>
         <div><span>GROUNDWATER</span><strong>APWRIMS monthly series</strong><p>{month(newest)} observations{newest > w.season.latestMonth ? `; the season figures read the ${w.season.year} season, closed at ${month(w.season.latestMonth)}` : ""}. Not live telemetry: monthly hand-read history. Retained research history; source-use authorization pending.</p><a href="https://apwrims.ap.gov.in/mis/groundwater/levels" target="_blank" rel="noreferrer">APWRIMS source</a></div>
         <div><span>RAINFALL</span><strong>{w.rainfall ? w.rainfall.product.split(" monthly")[0] : "CHIRPS"} estimates and AP gauges</strong><p>{w.rainfall ? `${monthSpan(w.rainfall.months)} ${w.season.year}` : "Period unavailable"} monthly satellite-and-gauge product, equal-weight mandal means, for the history since {w.rainfall?.firstYear ?? 1981}.{rain ? ` AP DES mandal gauges to ${day(rain.end)}: ${signed(rain.deviationPct)} against the department's normal, area-weighted.` : " Not an official state rainfall total."}</p><a href={w.rainfall?.source ?? "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/"} target="_blank" rel="noreferrer">Publisher catalogue</a></div>
@@ -44,7 +44,7 @@ export function WatchEvidenceStatus() {
         {check ? ` Public portal check ${check.date}: ${check.matched}/${check.total} sampled series matched. This does not verify every mandal.` : " No current source-verification receipt available for this snapshot."}</p>
       <div className={styles.gates}>
         <div><strong>Useful now</strong><p>Briefings, historical comparison and selecting records for field verification. Groundwater flags are not crop-loss or drought declarations.</p></div>
-        <div><strong>Baseline review required</strong><p>Seasonal comparisons inherit model-history eligibility filters. {check ? `${check.baselineDifferences} source-series comparisons change when unfiltered valid history is used. ` : "Some usable observations are omitted. "}Departmental baseline approval and a versioned data/film refresh are required.</p></div>
+        <div><strong>Baseline review required</strong><p>The seasonal baseline uses all genuine readings and excludes months carried forward by the source. {check ? `${check.baselineDifferences} source-series comparisons change when checked against raw history. ` : "The comparison with raw history is unverified for this snapshot. "}Independent hydrological approval is pending.</p></div>
         <div><strong>Operational release pending</strong><p>Authorised feeds, official location IDs, validated thresholds, crop/supply joins, a named approving officer and an auditable action log. No allocation or farmer advisory is issued here.</p></div>
       </div>
     </details>

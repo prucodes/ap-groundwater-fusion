@@ -86,7 +86,7 @@ export function SensorPulse() {
           </g>
           {live.map(st => <circle key={`${st[0]}-${st[1]}`} cx={x(st[2])} cy={y(st[1])} r={2.6} fill={tone(st[5] - (st[6] as number))}
             className={styles.dot} data-pair={listed.get(st)} data-side={side(st[5] - (st[6] as number))} style={{ "--order": order.get(st), ...moved(st) } as CSSProperties}>
-            <title>{`${st[0]}, ${st[4]} (${st[3].replace(" (d)", "")}): ${st[5].toFixed(1)} m today, ${(st[6] as number).toFixed(1)} m a year ago`}</title>
+            <title>{`${st[0]}, ${st[4]} (${st[3].replace(" (d)", "")}): ${st[5].toFixed(1)} m at last reading, ${(st[6] as number).toFixed(1)} m a year ago`}</title>
           </circle>)}
           {biggest.map((st, i) => <circle key={`ring-${i}`} cx={x(st[2])} cy={y(st[1])} r={9} className={styles.ring} data-ring={`f${i}`} aria-hidden="true" style={moved(st) as CSSProperties} />)}
         </svg>
@@ -102,8 +102,8 @@ export function SensorPulse() {
       <div className={styles.side}>
         <div className={styles.big}><b>{deeperPct}%</b><span>of the State&rsquo;s reporting sensors are deeper than on the same date last year: <strong>{s.deeperThanYearAgo.toLocaleString("en-IN")}</strong> of {s.compared.toLocaleString("en-IN")}</span></div>
         <ul className={styles.tiles}>
-          <li><span>Median today</span><b>{s.medianM.toFixed(1)} m</b><em>below ground</em></li>
-          <li><span>Same sensors, a year ago</span><b>{s.medianYearAgoM.toFixed(1)} m</b><em>{(s.medianM - s.medianYearAgoM).toFixed(1)} m deeper now</em></li>
+          <li><span>Median depth</span><b>{s.medianM.toFixed(1)} m</b><em>below ground</em></li>
+          <li><span>Same sensors, a year ago</span><b>{s.medianYearAgoM.toFixed(1)} m</b><em>{s.medianM === s.medianYearAgoM ? "same depth" : `${Math.abs(s.medianM - s.medianYearAgoM).toFixed(1)} m ${s.medianM > s.medianYearAgoM ? "deeper" : "shallower"} now`}</em></li>
           <li><span>Reporting</span><b>{s.active.toLocaleString("en-IN")}</b><em>of {s.stations.toLocaleString("en-IN")} sensors, last {sensors.activeHours} h</em></li>
         </ul>
         <h3>Fallen furthest since a year ago</h3>

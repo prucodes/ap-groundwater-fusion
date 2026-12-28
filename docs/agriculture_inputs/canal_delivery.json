@@ -1,0 +1,21 @@
+{
+  "source": "AP_WATER_RESOURCES",
+  "measure": "metered_field_inlet_volume",
+  "grain": "mandal_canal_command",
+  "unit": "m3",
+  "exportId": "",
+  "crosswalkId": "",
+  "periodStart": "",
+  "periodEnd": "",
+  "availableAt": "",
+  "rowCount": null,
+  "sha256": "",
+  "sourceFields": {
+    "sourceSeriesId": "",
+    "mandalLgdCode": "",
+    "fieldCount": "",
+    "canalId": "",
+    "commandAreaId": "",
+    "deliveredVolumeM3": ""
+  }
+}

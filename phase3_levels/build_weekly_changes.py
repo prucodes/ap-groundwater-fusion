@@ -18,7 +18,6 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "app", "data")
 OUT = os.path.join(DATA, "weekly_changes.json")
 CONTRACT_VERSION = "1.0.0"
-MOVED_LIMIT = 40
 
 FILES = {
     "water": "water_context_summary.json",
@@ -103,7 +102,7 @@ def direction(before, after, better):
 def item(key, label, unit, better, href, before, after, before_as_of, after_as_of, note=None):
     out = {"key": key, "label": label, "unit": unit, "better": better, "href": href,
            "before": before, "after": after, "beforeAsOf": before_as_of, "afterAsOf": after_as_of,
-           "change": round(after - before, 1) if isinstance(before, (int, float)) and isinstance(after, (int, float)) else None,
+           "change": round(after - before, 2 if unit == "°C" else 1) if isinstance(before, (int, float)) and isinstance(after, (int, float)) else None,
            "direction": direction(before, after, better),
            "refreshed": before_as_of != after_as_of if before_as_of and after_as_of else None}
     # The same reading period on both sides with a different figure is a revision of that
@@ -169,7 +168,7 @@ def groundwater_items(old, new):
     items = [item("gwStress", "Mandals whose groundwater reads stress", "mandals", "lower", "/map/",
                   stress(before), stress(after), month(before), month(after))]
     summary = {"worse": sum(1 for r in moved if r["worse"]), "better": sum(1 for r in moved if not r["worse"]),
-               "moved": moved[:MOVED_LIMIT], "truncated": len(moved) > MOVED_LIMIT,
+               "moved": moved, "truncated": False,
                "latestMonth": {"before": month(before), "after": month(after)}}
     return items, summary
 
@@ -201,6 +200,7 @@ def build(load_before=None, load_after=current, baseline=None):
     gw_items, gw_summary = groundwater_items(old["groundwater"], new["groundwater"])
     items = (water_items(old["water"], new["water"]) + drought_items(old["drought"], new["drought"])
              + gw_items + field_items(old["field"], new["field"]) + enso_items(old["enso"], new["enso"]))
+    # The map and headline counts consume the complete lists. Only the UI folds rows.
     drought_changes = dig(new["drought"], "state", "changes") or {"worse": [], "better": []}
     return {
         "contractVersion": CONTRACT_VERSION,
@@ -209,12 +209,13 @@ def build(load_before=None, load_after=current, baseline=None):
                          if baseline else {"label": "the data the site was showing before this refresh", **(head_commit() or {})}),
         "items": items,
         "groundwater": gw_summary,
-        "drought": {"worse": drought_changes.get("worse", [])[:MOVED_LIMIT],
-                    "better": drought_changes.get("better", [])[:MOVED_LIMIT],
+        "drought": {"worse": drought_changes.get("worse", []),
+                    "better": drought_changes.get("better", []),
                     "basis": "each mandal's manual reading now against the same reading one week of rain earlier"},
         "counts": {
             "better": sum(1 for i in items if i["direction"] == "better"),
             "worse": sum(1 for i in items if i["direction"] == "worse"),
+            "moved": sum(1 for i in items if i["direction"] == "moved"),
             "same": sum(1 for i in items if i["direction"] == "same"),
             "revised": sum(1 for i in items if i["direction"] == "revised"),
             "unknown": sum(1 for i in items if i["direction"] is None),

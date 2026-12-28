@@ -221,8 +221,9 @@
     },
     "directForecast": {
       "task": "direct_multi_horizon_forecast",
-      "generatedAt": "2026-12-21T09:33:31+00:00",
-      "featureTiming": "features available at forecast origin; no future rainfall",
+      "generatedAt": "2026-12-28T00:06:39+00:00",
+      "featureTiming": "features available at forecast origin; no future rainfall. Training outcomes end by the earliest forecast origin in each test block. Historical inputs can include later revisions.",
+      "testScope": "Direct point estimator on the historical archive. Published blends and interval coverage are scored separately in the forecast ledger.",
       "baselineDefinitions": {
         "noChange": "the level at the forecast origin",
         "seasonal": "the level twelve months before the target month, known at the origin; identical to noChange at h=12"
@@ -248,9 +249,9 @@
           },
           "sampleCount": 22328,
           "model": {
-            "maeM": 1.3109,
-            "rmseM": 2.3438,
-            "r2": 0.9173
+            "maeM": 1.3057,
+            "rmseM": 2.3308,
+            "r2": 0.9182
           },
           "baselines": {
             "noChange": {
@@ -284,9 +285,9 @@
           },
           "sampleCount": 22280,
           "model": {
-            "maeM": 2.2911,
-            "rmseM": 3.7238,
-            "r2": 0.7896
+            "maeM": 2.2859,
+            "rmseM": 3.7023,
+            "r2": 0.7921
           },
           "baselines": {
             "noChange": {
@@ -304,67 +305,91 @@
             "origins": [
               {
                 "cut": "2024-01",
+                "firstOrigin": "2023-10",
+                "lastTrainingTarget": "2023-08",
                 "trainRows": 33099,
                 "testRows": 1388
               },
               {
                 "cut": "2024-04",
-                "trainRows": 34487,
+                "firstOrigin": "2024-01",
+                "lastTrainingTarget": "2024-01",
+                "trainRows": 33454,
                 "testRows": 1388
               },
               {
                 "cut": "2024-07",
-                "trainRows": 35875,
+                "firstOrigin": "2024-04",
+                "lastTrainingTarget": "2024-04",
+                "trainRows": 34842,
                 "testRows": 1991
               },
               {
                 "cut": "2024-10",
-                "trainRows": 37866,
+                "firstOrigin": "2024-07",
+                "lastTrainingTarget": "2024-07",
+                "trainRows": 36528,
                 "testRows": 2023
               },
               {
                 "cut": "2025-01",
-                "trainRows": 39889,
+                "firstOrigin": "2024-10",
+                "lastTrainingTarget": "2024-10",
+                "trainRows": 38535,
                 "testRows": 2039
               },
               {
                 "cut": "2025-04",
-                "trainRows": 41928,
+                "firstOrigin": "2025-01",
+                "lastTrainingTarget": "2025-01",
+                "trainRows": 40569,
                 "testRows": 2031
               },
               {
                 "cut": "2025-07",
-                "trainRows": 43959,
+                "firstOrigin": "2025-04",
+                "lastTrainingTarget": "2025-04",
+                "trainRows": 42607,
                 "testRows": 2020
               },
               {
                 "cut": "2025-10",
-                "trainRows": 45979,
+                "firstOrigin": "2025-07",
+                "lastTrainingTarget": "2025-07",
+                "trainRows": 44631,
                 "testRows": 2035
               },
               {
                 "cut": "2026-01",
-                "trainRows": 48014,
+                "firstOrigin": "2025-10",
+                "lastTrainingTarget": "2025-10",
+                "trainRows": 46657,
                 "testRows": 2034
               },
               {
                 "cut": "2026-04",
-                "trainRows": 50048,
+                "firstOrigin": "2026-01",
+                "lastTrainingTarget": "2026-01",
+                "trainRows": 48692,
                 "testRows": 2027
               },
               {
                 "cut": "2026-07",
-                "trainRows": 52075,
+                "firstOrigin": "2026-04",
+                "lastTrainingTarget": "2026-04",
+                "trainRows": 50724,
                 "testRows": 1982
               },
               {
                 "cut": "2026-10",
-                "trainRows": 54057,
+                "firstOrigin": "2026-07",
+                "lastTrainingTarget": "2026-07",
+                "trainRows": 52735,
                 "testRows": 1322
               }
             ],
             "sampleCount": 22280,
-            "maeM": 1.8012,
+            "maeM": 1.8634,
             "baselines": {
               "noChange": {
                 "maeM": 2.2205
@@ -377,21 +402,21 @@
             "terrainCohorts": {
               "alluvial": {
                 "sampleCount": 6621,
-                "maeM": 1.4342,
+                "maeM": 1.4938,
                 "noChangeMaeM": 1.6816,
-                "improvementPct": 14.71
+                "improvementPct": 11.16
               },
               "coastal": {
                 "sampleCount": 7495,
-                "maeM": 1.3873,
+                "maeM": 1.4349,
                 "noChangeMaeM": 1.9719,
-                "improvementPct": 29.65
+                "improvementPct": 27.24
               },
               "hard_rock": {
                 "sampleCount": 8164,
-                "maeM": 2.4788,
+                "maeM": 2.5566,
                 "noChangeMaeM": 2.8857,
-                "improvementPct": 14.1
+                "improvementPct": 11.4
               }
             },
             "everyTerrainCohortImproves": true
@@ -405,7 +430,7 @@
           "task": "direct_forecast",
           "trainingOriginPeriod": {
             "start": "2015-12",
-            "end": "2023-02"
+            "end": "2023-01"
           },
           "evaluationOriginPeriod": {
             "start": "2023-07",
@@ -413,9 +438,9 @@
           },
           "sampleCount": 22238,
           "model": {
-            "maeM": 3.1475,
-            "rmseM": 4.9286,
-            "r2": 0.6331
+            "maeM": 3.3158,
+            "rmseM": 5.1701,
+            "r2": 0.5963
           },
           "baselines": {
             "noChange": {
@@ -433,67 +458,91 @@
             "origins": [
               {
                 "cut": "2024-01",
-                "trainRows": 33711,
+                "firstOrigin": "2023-07",
+                "lastTrainingTarget": "2023-07",
+                "trainRows": 33383,
                 "testRows": 1365
               },
               {
                 "cut": "2024-04",
-                "trainRows": 35076,
+                "firstOrigin": "2023-10",
+                "lastTrainingTarget": "2023-08",
+                "trainRows": 33711,
                 "testRows": 1386
               },
               {
                 "cut": "2024-07",
-                "trainRows": 36462,
+                "firstOrigin": "2024-01",
+                "lastTrainingTarget": "2024-01",
+                "trainRows": 34053,
                 "testRows": 2000
               },
               {
                 "cut": "2024-10",
-                "trainRows": 38462,
+                "firstOrigin": "2024-04",
+                "lastTrainingTarget": "2024-04",
+                "trainRows": 35430,
                 "testRows": 2023
               },
               {
                 "cut": "2025-01",
-                "trainRows": 40485,
+                "firstOrigin": "2024-07",
+                "lastTrainingTarget": "2024-07",
+                "trainRows": 37117,
                 "testRows": 2025
               },
               {
                 "cut": "2025-04",
-                "trainRows": 42510,
+                "firstOrigin": "2024-10",
+                "lastTrainingTarget": "2024-10",
+                "trainRows": 39135,
                 "testRows": 2030
               },
               {
                 "cut": "2025-07",
-                "trainRows": 44540,
+                "firstOrigin": "2025-01",
+                "lastTrainingTarget": "2025-01",
+                "trainRows": 41158,
                 "testRows": 2023
               },
               {
                 "cut": "2025-10",
-                "trainRows": 46563,
+                "firstOrigin": "2025-04",
+                "lastTrainingTarget": "2025-04",
+                "trainRows": 43188,
                 "testRows": 2030
               },
               {
                 "cut": "2026-01",
-                "trainRows": 48593,
+                "firstOrigin": "2025-07",
+                "lastTrainingTarget": "2025-07",
+                "trainRows": 45212,
                 "testRows": 2031
               },
               {
                 "cut": "2026-04",
-                "trainRows": 50624,
+                "firstOrigin": "2025-10",
+                "lastTrainingTarget": "2025-10",
+                "trainRows": 47239,
                 "testRows": 2022
               },
               {
                 "cut": "2026-07",
-                "trainRows": 52646,
+                "firstOrigin": "2026-01",
+                "lastTrainingTarget": "2026-01",
+                "trainRows": 49271,
                 "testRows": 1981
               },
               {
                 "cut": "2026-10",
-                "trainRows": 54627,
+                "firstOrigin": "2026-04",
+                "lastTrainingTarget": "2026-04",
+                "trainRows": 51297,
                 "testRows": 1322
               }
             ],
             "sampleCount": 22238,
-            "maeM": 2.2831,
+            "maeM": 2.5109,
             "baselines": {
               "noChange": {
                 "maeM": 2.9902
@@ -502,31 +551,33 @@
                 "maeM": 2.433
               }
             },
-            "beatsBothBaselinesByFivePct": true,
+            "beatsBothBaselinesByFivePct": false,
             "terrainCohorts": {
               "alluvial": {
                 "sampleCount": 6612,
-                "maeM": 1.677,
+                "maeM": 1.8591,
                 "noChangeMaeM": 2.1955,
-                "improvementPct": 23.62
+                "improvementPct": 15.32
               },
               "coastal": {
                 "sampleCount": 7481,
-                "maeM": 1.7255,
+                "maeM": 1.9284,
                 "noChangeMaeM": 2.6598,
-                "improvementPct": 35.13
+                "improvementPct": 27.5
               },
               "hard_rock": {
                 "sampleCount": 8145,
-                "maeM": 3.2872,
+                "maeM": 3.5749,
                 "noChangeMaeM": 3.9387,
-                "improvementPct": 16.54
+                "improvementPct": 9.24
               }
             },
             "everyTerrainCohortImproves": true
           },
           "rollingOriginValidated": true,
-          "releaseBlockers": [],
+          "releaseBlockers": [
+            "does_not_beat_both_baselines_by_five_pct_under_rolling_origin"
+          ],
           "releaseStatus": "research_only"
         },
         {
@@ -534,7 +585,7 @@
           "task": "direct_forecast",
           "trainingOriginPeriod": {
             "start": "2015-06",
-            "end": "2022-08"
+            "end": "2021-08"
           },
           "evaluationOriginPeriod": {
             "start": "2023-01",
@@ -542,9 +593,9 @@
           },
           "sampleCount": 22345,
           "model": {
-            "maeM": 4.0428,
-            "rmseM": 6.4248,
-            "r2": 0.3813
+            "maeM": 4.6653,
+            "rmseM": 7.7352,
+            "r2": 0.1031
           },
           "baselines": {
             "noChange": {
@@ -613,13 +664,10 @@
       "requiresReconciledTerrainCohorts": true
     },
     "horizonsClearingTheGate": [
-      3,
-      6
+      3
     ],
-    "heldHorizons": [
-      6
-    ],
-    "reason": "Released horizons: [3]. A horizon is published only when it both clears the gate and is listed in RELEASED_FORECAST_HORIZONS; clearing the gate alone does not publish it. Held: [6] clear the gate but are not yet released, until they hold over several weekly runs."
+    "heldHorizons": [],
+    "reason": "Released horizons: [3]. A horizon is published only when it both clears the gate and is listed in RELEASED_FORECAST_HORIZONS; clearing the gate alone does not publish it."
   },
   "cohortDefinitions": {
     "temporalNowcast": "source-UUID mandal-months with exact calendar lag1 and lag12 and a resolved location; missing rainfall stays missing",
@@ -662,11 +710,11 @@
     "apwrimsHistory": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
     "nowcasts": "1b528e75d1632a3896f9725ba070571c4ea26796e7adf8237cac55aaac7b0e5a",
     "geometry": "4ef01e0616be0f395c85b6d4bac386768f469c998af74fb09a7f2c6714698afc",
-    "districtSignals": "5b3ab7da22724e0438198821c226cf436692a36609803360a01f93572672190e",
+    "districtSignals": "5255a0c0423d86808902e98e41d388a1616fec7404c534eb595d5fb4c5b9072d",
     "climateContext": "833a121c9ad08e5b9f01f73e4a99d792cdcd6338335c498dfdb30bc6ffbaedd9",
-    "graceProvenance": "f53091682cb6a1c2b9e586816cc4969af85ddf6a876ea525d8c4036ff6697f74",
+    "graceProvenance": "b133f9229993a1623ee05a0c839fa7db2045c3e71739b915cd01028bbb0ac1da",
     "extractionCategories": "72c07dd37afe92af99dd414fab9866c55043b49ae147678f8a82cf7eac5b358e",
-    "evaluations": "6d31bf176e83a136177dd80de6adf85fdd2d100ffcfa876891f15bcabac71665"
+    "evaluations": "5d6ac15df90dcf456ae1299ff23a95f6a85e22dc04999e397db7b13af20bc8c3"
   },
-  "generatedAt": "2026-12-21T09:34:07+00:00"
+  "generatedAt": "2026-12-28T00:16:21+00:00"
 }

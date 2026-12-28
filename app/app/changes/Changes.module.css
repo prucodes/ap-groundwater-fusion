@@ -208,3 +208,20 @@
 
 /* Phone floor for the steady-card badge. */
 @media screen and (max-width: 640px) { .cardsSteady .badge { font-size: 11px; } }
+
+.today h2 { display: flex; align-items: baseline; gap: 5px 14px; flex-wrap: wrap; }
+.today h2 span { font: 500 13px var(--font-mono); color: var(--muted); }
+.brief :global(.heroBriefNow a) { color: var(--teal); }
+.summary { margin: 20px 0 6px; padding-block: 18px; }
+.summaryText { font: 600 19px var(--font-display); }
+.summaryText small { margin-top: 5px; font: 400 12px var(--font-sans); }
+.tally li { font-size: 12px; }
+@media (max-width: 640px) {
+  .summaryText small { display: block; margin-left: 0; }
+  .tally { gap: 8px 14px; }
+  .mastheadLinks { width: 100%; }
+  .digestLink { flex: auto; justify-content: center; padding: 12px 6px; font-size: 12px; gap: 6px; }
+  .digestLink svg:last-child { display: none; }
+  .brief { padding: 0; }
+  .today { margin-top: 6px; }
+}

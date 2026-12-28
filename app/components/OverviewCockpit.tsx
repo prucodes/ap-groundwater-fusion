@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { monthSpan } from "./agriculture/waterContextFormat";
 import { HeaderHero } from "./HeaderHero";
 import { KpiCard } from "./KpiCard";
 import { LiveMap } from "./LiveMap";
@@ -48,7 +49,7 @@ export type OverviewSummer = { beyond: number; beyondDeep: number; deepM: number
 
 export type OverviewProof = {
   tanksBelowPct: number | null; tanksEmptier: number; tanksScored: number; drinkingGroundwaterPct: number;
-  crossForecastPct: number; crossMeasuredPct: number; ledgerTracked: number; ledgerScored?: number;
+  crossForecastPct: number; crossTurnPct: number; ledgerTracked: number; ledgerScored?: number;
 };
 
 /** The two cyclones on one count, worked out on the server (the cyclone file carries three maps). */
@@ -57,7 +58,8 @@ export type OverviewCyclones = { from: string; to: string; rainTmc: number; deep
 /** The State's automatic sensors today, summarised on the server (lib/sensors.ts). */
 export type OverviewSensors = { latest: string; active: number; stations: number; medianM: number; yearAgoM: number; deeperPct: number };
 
-export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof = null, cyclones = null, sensors = null }: {
+export function OverviewCockpit({ fieldCount, agreement, summer, droughtWeek = null, proof = null, cyclones = null, sensors = null }: {
+  fieldCount: number;
   agreement: OverviewAgreement | null; summer?: OverviewSummer | null;
   cyclones?: OverviewCyclones | null;
   sensors?: OverviewSensors | null;
@@ -108,22 +110,23 @@ export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof =
   const seasonFailing = priorSeasons.length >= 3 && watch.recharge.fallingPct > priorFallingHigh;
 
   return (
-    <div className="pageWrap">
+    <div className="pageWrap overviewPage">
       <HeaderHero
         title="Andhra Pradesh water this week"
-        brief={brief("/", `Monthly groundwater through ${formatPeriod(datasetManifest.periods.latestObservationPeriod)}; daily sensor conditions and seasonal outlooks below.`)}
+        eyebrow="Groundwater · Research prototype"
+        brief={brief("/", fieldCount ? <><b>{fieldCount} {fieldCount === 1 ? "mandal" : "mandals"}</b> {fieldCount === 1 ? "shows" : "show"} four or more signs of water stress. Verify in the field before acting.</> : <>No mandal shows four or more stress signals in this update. Check local readings before acting.</>)}
         showBanner={false}
         showChips={false}
         variant="compact"
         actions={
           <>
-            <Link className="heroAction heroActionLead" href="/changes/#field-teams">
+            <Link prefetch={false} className="heroAction heroActionLead" href="/changes/#field-teams">
               <span className="heroActionLabel">Field-team register</span>
-              <span className="heroActionSub">Review the complete list and record a visit</span>
+              <span className="heroActionSub">Review signals and record a visit</span>
             </Link>
-            <Link className="heroAction" href="/agriculture">
+            <Link prefetch={false} className="heroAction" href="/agriculture">
               <span className="heroActionLabel">Agriculture &amp; Water</span>
-              <span className="heroActionSub">Crop context and district verification</span>
+              <span className="heroActionSub">Check crop water by district</span>
             </Link>
           </>
         }
@@ -133,17 +136,17 @@ export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof =
           summer ahead, one figure each. The full set of numbers waits below. */}
       <section className="overviewHeadlines evidenceStrip" aria-label="This week in four lines">
         {sensors ? (
-          <Link className="headlineCard" href="/changes/#sensors-today" data-testid="state-network-cell">
+          <Link prefetch={false} className="headlineCard" href="/changes/#sensors-today" data-testid="state-network-cell">
             <span className="headlineKicker"><IconDroplet /> Daily groundwater snapshot</span>
             <strong>{sensors.deeperPct}%<small>of the State&rsquo;s sensors deeper than a year ago</small></strong>
             <DepthPair yearAgo={sensors.yearAgoM} today={sensors.medianM} />
             <span className="headlineText">
-              {`Median ${sensors.medianM.toFixed(1)} m below ground against ${sensors.yearAgoM.toFixed(1)} m on the same date last year, across ${sensors.active.toLocaleString("en-IN")} automatic recorders; latest reading ${new Date(sensors.latest).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })}.`}
+              Median depth below ground · {sensors.active.toLocaleString("en-IN")} reporting sensors · {shortDay(sensors.latest)}
             </span>
-            <span className="headlineGo">Today&rsquo;s sensors <IconArrowRight /></span>
+            <span className="headlineGo">Sensor map <IconArrowRight /></span>
           </Link>
         ) : (
-        <Link className="headlineCard" href="/map/">
+        <Link prefetch={false} className="headlineCard" href="/map/">
           <span className="headlineKicker"><IconDroplet /> Groundwater</span>
           <strong>{stateSummary.state?.currentM != null ? <>{stateSummary.state.currentM.toFixed(1)}<small>m below ground</small></> : "No reading"}</strong>
           <span className="headlineText">
@@ -152,17 +155,17 @@ export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof =
           <span className="headlineGo">Mandal Map <IconArrowRight /></span>
         </Link>
         )}
-        <Link className="headlineCard" href="/monsoon/">
+        <Link prefetch={false} className="headlineCard" href="/monsoon/">
           <span className="headlineKicker"><IconCloudRain /> Monsoon</span>
-          <strong>{formatNumber(watch.recharge.fallingPct)}%<small>of mandal series lower than in May</small></strong>
+          <strong>{formatNumber(watch.recharge.fallingPct)}%<small>of groundwater records show a drop since May</small></strong>
           {watch.trajectory?.length ? <SeasonRise trajectory={watch.trajectory} delay={140} /> : null}
           <span className="headlineText">
-            {watch.rainfall ? `Rain ${formatNumber(Math.abs(watch.rainfall.anomalyPct))}% ${watch.rainfall.anomalyPct < 0 ? "below" : "above"} normal, the ${watch.rainfall.rankDriest === 1 ? "driest" : `${watch.rainfall.rankDriest}${watch.rainfall.rankDriest === 2 ? "nd" : watch.rainfall.rankDriest === 3 ? "rd" : "th"} driest`} of ${watch.rainfall.ofYears} years.` : "The season's recharge, mandal by mandal."}
+            {watch.rainfall ? `${monthSpan(watch.rainfall.months)} rain ${formatNumber(Math.abs(watch.rainfall.anomalyPct))}% ${watch.rainfall.anomalyPct < 0 ? "below" : "above"} normal, the ${watch.rainfall.rankDriest === 1 ? "driest" : `${watch.rainfall.rankDriest}${watch.rainfall.rankDriest === 2 ? "nd" : watch.rainfall.rankDriest === 3 ? "rd" : "th"} driest`} of ${watch.rainfall.ofYears} years.` : "The season's recharge, mandal by mandal."}
             {seasonFailing ? ` More than any past season, which ranged ${formatNumber(priorFallingLow)} to ${formatNumber(priorFallingHigh)}%.` : ""}
           </span>
           <span className="headlineGo">Monsoon Watch <IconArrowRight /></span>
         </Link>
-        <Link className="headlineCard" href="/drought/">
+        <Link prefetch={false} className="headlineCard" href="/drought/">
           <span className="headlineKicker"><IconShield /> Drought manual</span>
           <strong>{droughtSummary.state.trigger1}<small>mandals meet the rainfall trigger</small></strong>
           <ShareBar delay={280} label="Mandals by the manual's impact reading" parts={[
@@ -179,7 +182,7 @@ export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof =
           <span className="headlineGo">Drought Watch <IconArrowRight /></span>
         </Link>
         {summer ? (
-          <Link className="headlineCard" href="/summer/">
+          <Link prefetch={false} className="headlineCard" href="/summer/">
             <span className="headlineKicker"><IconWaves /> Next summer</span>
             <strong>{summer.beyond}<small>mandals heading past their deepest May</small></strong>
             {summer.dry !== undefined && summer.within !== undefined ? <ShareBar delay={420} label="Mandals by next May's outlook" parts={[
@@ -208,7 +211,7 @@ export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof =
               </span>
               Statewide mandal status
               <span className="cardSub" style={{ marginLeft: 6 }}>
-                click a mandal for evidence
+                {formatPeriod(datasetManifest.periods.latestObservationPeriod)} · select a mandal
               </span>
             </div>
             <div className="segmented">
@@ -290,8 +293,8 @@ export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof =
                 </span>
                 Status Summary
               </div>
-              <Link className="linkAction" href="/changes/#field-teams">
-                Field-team register <IconArrowRight />
+              <Link className="linkAction" href="/map/">
+                Explore the map <IconArrowRight />
               </Link>
             </div>
             <StatusSummaryCard />
@@ -483,16 +486,20 @@ export function OverviewCockpit({ agreement, summer, droughtWeek = null, proof =
       </div>
       {proof ? (
         <p className="overviewProof" data-testid="overview-proof">
-          <b>Checked on wells it never saw.</b>{" "}In usual seasons the forecast called the direction of CGWB&rsquo;s own
-          wells right {proof.crossForecastPct}% of the time, as often as the two measured networks agree with each
-          other ({proof.crossMeasuredPct}%). <b>And on the record:</b>{" "}{proof.ledgerTracked.toLocaleString("en-IN")} published
+          <b>Comparison with CGWB readings.</b>{" "}The historical forecast got the direction right for {proof.crossForecastPct}% of
+          clear changes and {proof.crossTurnPct}% of changes against the seasonal pattern.{" "}{proof.ledgerTracked.toLocaleString("en-IN")} published
           forecasts are frozen{(proof.ledgerScored ?? 0) >= 100 ? `, and ${proof.ledgerScored!.toLocaleString("en-IN")} have been scored against the readings for their month` : " and will be scored as their months are measured"}.{" "}
           <Link href="/methodology/#forecast-ledger">How both are kept</Link> · <Link href="/methodology/#track-record">Every part&rsquo;s track record</Link>.
         </p>
       ) : null}
       </details>
 
-      <p className="cardNote"><Link href="/changes/#field-teams">Open the complete field-team register →</Link> · <Link href="/facts/">In Numbers →</Link> · <Link href="/digest/">Weekly digest →</Link></p>
+      <nav aria-label="Briefing tools" className="briefingLinks">
+        <Link href="/changes/#field-teams">Open the complete field-team register →</Link>
+        <Link href="/facts/">In Numbers →</Link>
+        <Link href="/digest/">Weekly digest →</Link>
+        <Link href="/readiness/#sources">Source dates →</Link>
+      </nav>
       <details className="foldMore"><summary><span>Satellite context and source readiness</span><span>Supporting evidence and coverage</span></summary>
       <div className="overviewSupportGrid">
         <div className="contentGrid">

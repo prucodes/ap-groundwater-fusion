@@ -94,13 +94,15 @@ function buildRabi() {
     .map(r => ({ name: display(r.name).replace(/\bR\b$/, "").replace(/ Reservoir$| Project$| Dam$/i, "").trim(), district: r.district ? display(r.district) : null, basin: BASIN_NAMES[r.basin] ?? r.basin, capacityTmc: r.capacityTmc, storageTmc: r.storageTmc, storagePct: r.storagePct, lastYearPct: r.lastYearPct, observedAt: r.observedAt }));
 
   const outlook = outlookJson as unknown as EnsoOutlook;
-  const ond = outlook.probabilities.find(p => p.season === "OND") ?? null;
+  // Once October–December drops out of the bulletin, use its first
+  // available season and carry the label with the probability.
+  const period = outlook.probabilities.find(p => p.season === "OND") ?? outlook.probabilities[0];
   return {
     asOf: { soil: soil?.asOf ?? null, reservoirs: reservoirs?.asOf ?? null, rain: waterSummary.rain?.end ?? null, outlook: outlook.issued },
     reservoirs: reservoirs ? { state: reservoirs.state as ReservoirTotals, basins, major, source: reservoirs.source, url: reservoirs.url, releaseNote: reservoirs.releaseNote } : null,
     rain: waterSummary.rain ? { deviationPct: waterSummary.rain.deviationPct, start: waterSummary.rain.start, end: waterSummary.rain.end, ne: waterSummary.rain.neMonsoon ?? null } : null,
     enso: {
-      alert: outlook.alert, issued: outlook.issued, synopsis: outlook.synopsis, ondElNinoPct: ond?.elNino ?? null,
+      alert: outlook.alert, issued: outlook.issued, synopsis: outlook.synopsis, period: period?.label ?? null, elNinoPct: period?.elNino ?? null,
       peak: (outlook as unknown as { peak?: { label: string; medianC: number } }).peak ?? null,
       past: ne ? { elNinoYears: ne.elNinoYears, anomalyPct: ne.elNinoAnomalyPct, belowNormal: ne.elNinoBelowNormal, belowNormalAll: ne.belowNormalAllYears, allYears: ne.allYears, range: ne.elNinoRangePct } : null,
     },

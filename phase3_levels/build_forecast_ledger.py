@@ -15,8 +15,8 @@ Each weekly refresh, after the V2 records are published:
 2. score: for each mandal and target month, the earliest-issued forecast (the
    longest lead, so the hardest test) against the mandal's measured reading for
    that month, beside the no-change rule (the reading at the forecast's origin).
-   A forecast counts only if its target month was later than the last month the
-   mandal had measured when it was issued, which is true by construction.
+   The target must be after the issue month. Match by the original source
+   series, since a district correction can change or reassign a page ID.
 3. summarise into app/data/forecast_ledger.json (small, client-safe).
 
 --backfill seeds the ledger from the weekly snapshots already in git history:
@@ -39,6 +39,7 @@ APP = os.path.join(ROOT, "app", "data")
 RECORDS = os.path.join(APP, "mandal_groundwater_records_v2.json")
 SERIES = os.path.join(APP, "mandal_observation_series_v2.json")
 LEDGER = os.path.join(HERE, "data", "forecast_ledger")
+IDENTITIES = os.path.join(HERE, "data", "forecast_ledger_identity.json")
 OUT = os.path.join(APP, "forecast_ledger.json")
 RECORDS_IN_GIT = "app/data/mandal_groundwater_records_v2.json"
 # The fewest scored forecasts the site states a verdict on (components/ForecastLedger.tsx).
@@ -56,15 +57,20 @@ def median_or_none(values):
 
 
 def freeze_payload(records, issued, source):
-    forecasts = {}
+    forecasts, ids = {}, {}
     for record in records:
         f = record.get("forecast")
         if not f or f.get("releaseStatus") != "released" or f.get("value") is None:
             continue
-        forecasts[record["identity"]["mandalId"]] = [
+        if f["targetDate"] <= issued[:7]:
+            continue
+        mid = record["identity"]["mandalId"]
+        sources = record["identity"]["joinedSourceSeriesIds"]
+        ids[mid] = sources[0] if len(sources) == 1 else None
+        forecasts[mid] = [
             f["originPeriod"], f["targetDate"], f["value"], f.get("lower"), f.get("upper")]
     model = next((r["forecast"].get("modelVersion") for r in records if r.get("forecast")), None)
-    return {"issued": issued, "source": source, "model": model,
+    return {"issued": issued, "source": source, "model": model, "sourceIds": ids,
             "fields": ["origin", "target", "valueM", "p10M", "p90M"], "forecasts": forecasts}
 
 
@@ -103,10 +109,19 @@ def backfill():
     return added
 
 
-def observed_by_mandal():
+def observed_by_source(records):
     series = json.load(open(SERIES))["series"]
-    return {mid: {o["period"]: o["value"] for o in s.get("observations", []) if o.get("value") is not None}
-            for mid, s in series.items()}
+    observed = {}
+    for record in records:
+        identity = record["identity"]
+        ids = identity["joinedSourceSeriesIds"]
+        if len(ids) != 1:
+            continue
+        if ids[0] in observed:
+            raise ValueError("A source belongs to multiple mandals")
+        readings = series.get(identity["mandalId"], {}).get("observations", [])
+        observed[ids[0]] = {o["period"]: o["value"] for o in readings if o.get("value") is not None}
+    return observed
 
 
 def moves_since(seen, origin, until):
@@ -128,27 +143,60 @@ def path(rows, origin, until):
 
 
 def frozen_weeks():
-    weeks = []
+    weeks, mapping = [], {}
+    legacy = json.load(open(IDENTITIES))
     if os.path.isdir(LEDGER):
         for name in sorted(os.listdir(LEDGER)):
             if name.endswith(".json"):
                 path = os.path.join(LEDGER, name)
                 blob = open(path, "rb").read()
-                weeks.append((json.loads(blob), hashlib.sha256(blob).hexdigest()))
+                week, digest = json.loads(blob), hashlib.sha256(blob).hexdigest()
+                if "sourceIds" not in week:
+                    entry = legacy[week["issued"]]
+                    if entry["sha256"] != digest:
+                        raise ValueError(f"Identity index does not match {name}")
+                    mapping.update(entry["changes"])
+                    week["sourceIds"] = {mid: mapping[mid] for mid in week["forecasts"]}
+                weeks.append((week, digest))
+    if set(legacy) - {w["issued"] for w, _ in weeks}:
+        raise ValueError("Incomplete historical forecast ledger")
     return weeks
 
 
 def summarise(weeks, observed):
-    first = {}  # (mandal, target) -> earliest-issued forecast
+    """Keep the first-issued score intact even when two versions share a target."""
+    result = _score(weeks, observed)
+    grouped = collections.defaultdict(list)
+    for week, digest in weeks:
+        grouped[week["model"]].append((week, digest))
+    result["byVersion"] = {}
+    for model, runs in grouped.items():
+        score = _score(runs, observed)
+        result["byVersion"][model] = {k: score[k] for k in (
+            "firstIssued", "lastIssued", "forecastsTracked", "scored",
+            "byTarget", "pendingByTarget", "byOriginDepth")}
+    return result
+
+
+def _score(weeks, observed):
+    first = {}  # (stable source series, target) -> earliest-issued forecast
+    unmatched, late = set(), set()
     for week, _ in weeks:
         for mid, (origin, target, value, lower, upper) in week["forecasts"].items():
-            key = (mid, target)
+            source = week["sourceIds"].get(mid)
+            key = (source or mid, target)
+            if target <= week["issued"][:7]:
+                late.add(key)
+                continue
+            if source not in observed:
+                unmatched.add(key)
+                continue
             if key not in first or week["issued"] < first[key]["issued"]:
-                first[key] = {"issued": week["issued"], "origin": origin, "value": value,
+                first[key] = {"issued": week["issued"], "model": week["model"], "origin": origin, "value": value,
                               "lower": lower, "upper": upper}
     scored, pending, waiting = [], {}, collections.defaultdict(list)
-    for (mid, target), f in first.items():
-        seen = observed.get(mid, {})
+    for (source, target), f in first.items():
+        seen = observed[source]
         actual = seen.get(target)
         start = seen.get(f["origin"])
         year_ago = seen.get(month_add(target, -12))
@@ -164,7 +212,8 @@ def summarise(weeks, observed):
                 "yearAgoGap": None if year_ago is None or latest is None else year_ago - seen[latest],
                 "moves": moves_since(seen, f["origin"], month_add(target, -1))})
             continue
-        scored.append({"target": target, "origin": f["origin"], "error": f["value"] - actual,
+        scored.append({"target": target, "origin": f["origin"], "model": f["model"], "start": start,
+                       "error": f["value"] - actual,
                        "noChange": None if start is None else start - actual,
                        "inBand": None if f["lower"] is None or f["upper"] is None
                        else f["lower"] <= actual <= f["upper"],
@@ -181,7 +230,12 @@ def summarise(weeks, observed):
         paired = [r for r in rows if r["noChange"] is not None]
         banded = [r for r in rows if r["inBand"] is not None]
         mae = sum(abs(r["error"]) for r in rows) / len(rows)
+        errors = [round(abs(r["error"]), 6) for r in rows]
         out = {"forecasts": len(rows), "maeM": round(mae, 3),
+               "withinOneMetre": sum(e <= 1 for e in errors),
+               "withinTwoMetres": sum(e <= 2 for e in errors),
+               "overFiveMetres": sum(e > 5 for e in errors),
+               "byModel": dict(collections.Counter(r["model"] for r in rows)),
                "biasM": round(sum(r["error"] for r in rows) / len(rows), 3),
                "bandCoveragePct": round(100 * sum(r["inBand"] for r in banded) / len(banded), 1) if banded else None}
         if paired:
@@ -215,17 +269,25 @@ def summarise(weeks, observed):
 
     by_target = {t: block([r for r in scored if r["target"] == t], t) for t in sorted({r["target"] for r in scored})}
     return {
-        "contractVersion": "1.1.0",
+        "contractVersion": "1.2.0",
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "kind": "prospective_track_record",
-        "rule": ("Each mandal's earliest-issued 3-month forecast for a target month, frozen the week it was "
-                 "published and never changed, against the reading later measured for that month. The no-change "
+        "rule": ("The first forecast for a source series and target month, issued before the month began, "
+                 "scored against that series after measurement. Each version is also scored separately using its "
+                 "own first issue, so version counts can overlap. The horizon runs from the last reading. The no-change "
                  "rule repeats the reading at the forecast's origin. Bias is forecast minus measured, metres below "
                  "ground: negative means more water was forecast than came."),
         "weeksFrozen": len(weeks),
         "firstIssued": weeks[0][0]["issued"] if weeks else None,
         "lastIssued": weeks[-1][0]["issued"] if weeks else None,
         "forecastsTracked": len(first),
+        "excluded": {"unmatchedSource": len(unmatched), "lateOnly": len(late - first.keys() - unmatched)},
+        "latestModel": weeks[-1][0]["model"] if weeks else None,
+        "byOriginDepth": {
+            label: block([r for r in scored if r["start"] is not None and lo <= r["start"] < hi])
+            for label, lo, hi in [("under5", 0, 5), ("5to10", 5, 10), ("10to20", 10, 20),
+                                  ("20plus", 20, float("inf"))]
+        },
         "scored": block(scored),
         "byTarget": by_target,
         "pendingByTarget": dict(sorted(pending.items())),
@@ -245,7 +307,7 @@ def main():
     issued = records_issue_date(records)
     if issued and write_once(freeze_payload(records, issued, "weekly refresh")):
         print(f"froze {issued}")
-    payload = summarise(frozen_weeks(), observed_by_mandal())
+    payload = summarise(frozen_weeks(), observed_by_source(records))
     with open(OUT, "w") as handle:
         json.dump(payload, handle, indent=1)
     s = payload["scored"]

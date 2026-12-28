@@ -103,7 +103,7 @@
   background: transparent;
 }
 .accessBar label { flex: none; color: #a9c0d0; font-size: 11px; font-weight: 600; }
-.accessBar select { flex: 1; max-width: 440px; min-height: 32px; padding: 0 10px; }
+.accessBar select { flex: 1; min-width: 0; max-width: 440px; min-height: 32px; padding: 0 10px; }
 .accessBar > span { margin-left: auto; color: #70889a; font: 10px/1.35 var(--font-mono); text-align: right; }
 
 .mainGrid {
@@ -306,6 +306,12 @@
 .diagnostics div { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 7px; padding: 9px 11px; border: 1px solid var(--lwt-line); border-radius: 9px; background: rgba(6,20,35,.7); }
 
 @media (max-width: 1180px) {
+  .header { flex-direction: column; }
+  .headerControls { width: 100%; }
+  .headerControls button { flex: 1; }
+  .accessBar { align-items: stretch; flex-direction: column; }
+  .accessBar select { max-width: none; }
+  .accessBar > span { margin-left: 0; text-align: left; }
   .mainGrid { grid-template-columns: 1fr; }
   .rightRail { display: grid; grid-template-columns: 1fr 1fr; }
   .canvasHost { height: 620px; }
@@ -313,14 +319,8 @@
 
 @media (max-width: 820px) {
   .page { padding: 15px; }
-  .header { flex-direction: column; }
-  .headerControls { width: 100%; }
-  .headerControls button { flex: 1; }
   .summaryStrip { grid-template-columns: repeat(2, 1fr); }
   .summaryStrip > div { border-bottom: 1px solid var(--lwt-line); }
-  .accessBar { align-items: stretch; flex-direction: column; }
-  .accessBar select { max-width: none; }
-  .accessBar > span { margin-left: 0; text-align: left; }
   .rightRail, .disclosure { grid-template-columns: 1fr; }
   .canvasHost { min-height: 570px; }
   .legend { top: 10px; left: 10px; width: 180px; }
@@ -342,7 +342,10 @@
    minimum, so four controls run past the screen and drag the page sideways.
    Let the row wrap and the select share the width instead. */
 @media (max-width: 560px) {
-  .headerControls { flex-wrap: wrap; gap: 8px; }
+  .headerControls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .headerControls label { grid-column: 1 / -1; }
+  .headerControls button { min-height: 44px; overflow-wrap: anywhere; }
+  .titleRow, .stageTopline { flex-wrap: wrap; }
   .headerControls select { min-width: 0; width: 100%; }
   .headerControls > * { flex: 1 1 auto; min-width: 0; }
   .summaryStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

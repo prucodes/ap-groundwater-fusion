@@ -36,8 +36,10 @@ import {
 } from "./icons";
 import { OrbitGlobe3D } from "./OrbitGlobe3D";
 import { ThemeToggle } from "./ThemeToggle";
-import { CommandPalette } from "./CommandPalette";
-import { datasetManifest, formatPeriod } from "../lib/data";
+import dynamic from "next/dynamic";
+import { openFold } from "./ChapterFold";
+import datasetManifest from "../data/dataset_manifest.json";
+import { formatPeriod } from "../lib/formatPeriod";
 import { waterSummary } from "../lib/waterSummary";
 import { stateSummary } from "../lib/stateSummary";
 import sensorsState from "../data/gw_sensors_state.json";
@@ -48,6 +50,8 @@ import { CREATOR_NAME } from "../lib/creator";
 import { countEvent } from "../lib/visit-counter";
 import { arrived } from "../lib/viewTransition";
 
+const CommandPalette = dynamic(() => import("./CommandPalette").then(m => m.CommandPalette), { ssr: false });
+
 type NavItem = { href: string; label: string; Icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactNode; desc: string };
 
 // The menu, grouped by the question an official brings to it. `desc` is the one-line explainer.
@@ -55,14 +59,14 @@ type NavItem = { href: string; label: string; Icon: (props: React.SVGProps<SVGSV
 // field-teams list on This Week and the weekly digest do their jobs. Their pages still open.
 const navGroups: Array<{ label: string; items: NavItem[] }> = [
   { label: "This week", items: [
-      { href: "/", label: "Overview", Icon: IconLayers, desc: "Executive cockpit: status map, priority mandals, source readiness and selected-area evidence." },
+      { href: "/", label: "Overview", Icon: IconLayers, desc: "Statewide summary and map. Select a mandal to see its evidence." },
       { href: "/changes", label: "This Week", Icon: IconCalendar, desc: "What moved since the previous weekly refresh: rain, soil, reservoirs, drought triggers, groundwater and the El Niño outlook, each with its own reading dates." },
       { href: "/readings", label: "Readings Day", Icon: IconActivity, desc: "The newest month of hand-read wells: what moved since the month before, whether the frozen forecasts held, and whether the sensors could stand in for the wells." },
       { href: "/map", label: "Mandal Map", Icon: IconMap, desc: "Full mandal/district map with status, rainfall and water-balance layers." },
       { href: "/garden", label: "Water Garden", Icon: IconLeaf, desc: "Every mandal as a sorghum plant whose roots reach its water table: full where the water stands above its usual for the month, drooping where it stands below. Every year on record, and a film." },
   ] },
   { label: "Watches", items: [
-      { href: "/cyclones", label: "Cyclones", Icon: IconCyclone, desc: "Akvan's landfall from Himawari; Arnab, Murasu and Akvan: where the rain fell, where the water went, and whether the water table rose where it had room. Updated daily." },
+      { href: "/cyclones", label: "Cyclones", Icon: IconCyclone, desc: "Akvan's landfall from Himawari; Arnab, Murasu and Akvan: where the rain fell, where the water went, and whether the water table rose where it had room. Includes the archived storm tracks." },
       { href: "/monsoon", label: "Monsoon Watch", Icon: IconCloudRain, desc: "Is this season recharging? Measured per mandal against its own past seasons, with the ENSO state beside it." },
       { href: "/drought", label: "Drought Watch", Icon: IconSun, desc: "Every mandal through the national drought manual's triggers, with the declaration calendar. Not a declaration." },
   ] },
@@ -74,7 +78,7 @@ const navGroups: Array<{ label: string; items: NavItem[] }> = [
       { href: "/agriculture", label: "Agriculture & Water", Icon: IconLeaf, desc: "Crop-water planning lab and observed groundwater evidence. Not a field irrigation advisory." },
   ] },
   { label: "Places", items: [
-      { href: "/districts", label: "Districts", Icon: IconGrid, desc: "District roll-ups with an auto + AI situation brief per district." },
+      { href: "/districts", label: "Districts", Icon: IconGrid, desc: "District summaries, evidence and printable sheets." },
       { href: "/constituencies", label: "Constituencies", Icon: IconTarget, desc: "Groundwater, the State's latest well readings, the drought manual and rain, by assembly and parliamentary constituency." },
       { href: "/mandals", label: "Mandal Insights", Icon: IconCompass, desc: "Per-mandal deep dive: readings, satellite context, trend and agreement." },
   ] },
@@ -115,7 +119,8 @@ const REFRESH_OVERDUE_MS = 9 * 24 * 60 * 60 * 1000;
 const { periods } = datasetManifest;
 
 /** Every listed page, so an entry inside another (District sheets inside Districts) lights alone. */
-const allHrefs = [...navGroups.flatMap(group => group.items), ...evidenceNav].map(item => item.href);
+const allPages = [...navGroups.flatMap(group => group.items), ...evidenceNav];
+const allHrefs = allPages.map(item => item.href);
 
 const isActive = (href: string, pathname: string) => href === "/" ? pathname === href
   : pathname.startsWith(href) && !allHrefs.some(other => other.length > href.length && other.startsWith(href) && pathname.startsWith(other));
@@ -124,7 +129,7 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
   const { href, label, Icon, desc } = item;
   const active = isActive(href, pathname);
   return (
-    <Link className={`navItem ${active ? "active" : ""}`} href={href} title={`${label}: ${desc}`} aria-current={active ? "page" : undefined}>
+    <Link className={`navItem ${active ? "active" : ""}`} href={href} prefetch={false} aria-label={label} title={`${label}: ${desc}`} aria-current={active ? "page" : undefined}>
       <span className="navIcon" aria-hidden="true">
         <Icon />
       </span>
@@ -136,8 +141,36 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const showWelcome = useWelcome();
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
+  const [compact, setCollapsed] = useState(false);
+  const [phone, setPhone] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const collapsed = compact && !phone;
+  const [searchOpen, setSearchOpen] = useState(false);
+  function openSearch() {
+    setNavOpen(false);
+    setSearchOpen(true);
+  }
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 880px)");
+    const update = () => {
+      setPhone(media.matches);
+      if (!media.matches) setNavOpen(false);
+    };
+    function shortcut(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setNavOpen(false);
+        setSearchOpen(open => !open);
+      }
+    }
+    update();
+    media.addEventListener("change", update);
+    window.addEventListener("keydown", shortcut);
+    return () => {
+      media.removeEventListener("change", update);
+      window.removeEventListener("keydown", shortcut);
+    };
+  }, []);
   // The source dates fold to one line so the whole menu fits on a laptop screen;
   // a tall screen has room for both, so it opens there.
   const [statusOpen, setStatusOpen] = useState(false);
@@ -145,7 +178,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [overdue, setOverdue] = useState(false);
   const onEvidencePage = evidenceNav.some(item => pathname.startsWith(item.href));
   const [evidenceOpen, setEvidenceOpen] = useState(false);
-  const evidenceShown = evidenceOpen || onEvidencePage;
+  const [foldedPath, setFoldedPath] = useState<string | null>(null);
+  const evidenceShown = evidenceOpen || (onEvidencePage && foldedPath !== pathname);
 
   useEffect(() => {
     try {
@@ -164,9 +198,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
       const target = document.getElementById(id);
       if (!target) return;
-      let parent = target.parentElement;
+      let parent: HTMLElement | null = target;
       while (parent) {
-        if (parent instanceof HTMLDetailsElement) parent.open = true;
+        if (parent instanceof HTMLDetailsElement) openFold(parent);
         parent = parent.parentElement;
       }
       target.scrollIntoView({ block: "start" });
@@ -178,7 +212,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   // On phones the sidebar is an off-canvas drawer. Navigating should dismiss it,
   // or the new page loads hidden behind the still-open menu.
-  useEffect(() => setNavOpen(false), [pathname]);
+  useEffect(() => { setNavOpen(false); setFoldedPath(null); }, [pathname]);
   // A view transition into a new page waits for it to be in place (lib/viewTransition.ts).
   useEffect(() => arrived(), [pathname]);
 
@@ -207,27 +241,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setNavOpen(false);
     };
+    const trigger = document.querySelector<HTMLElement>(".mobileNavBtn");
+    document.querySelector<HTMLElement>(".sidebarCloseBtn")?.focus({ preventScroll: true });
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previousOverflow;
+      trigger?.focus({ preventScroll: true });
       window.removeEventListener("keydown", onKey);
     };
   }, [navOpen]);
 
   function toggleEvidence() {
-    setEvidenceOpen(current => {
-      const next = !(current || onEvidencePage);
-      try { window.localStorage.setItem("ap-groundwater-evidence", next ? "open" : "closed"); } catch { /* storage unavailable */ }
-      return next;
-    });
+    setFoldedPath(evidenceShown ? pathname : null);
+    setEvidenceOpen(!evidenceShown);
+    try { window.localStorage.setItem("ap-groundwater-evidence", evidenceShown ? "closed" : "open"); } catch { /* storage unavailable */ }
   }
 
   function toggleSidebar() {
     setCollapsed((current) => {
       const next = !current;
-      window.localStorage.setItem("ap-groundwater-sidebar", next ? "collapsed" : "expanded");
+      try { window.localStorage.setItem("ap-groundwater-sidebar", next ? "collapsed" : "expanded"); } catch { /* session only */ }
       return next;
     });
   }
@@ -236,6 +271,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className={`shell ${collapsed ? "shellCollapsed" : ""} ${navOpen ? "navOpen" : ""}`}>
       {/* Phone-only bar. The sidebar becomes a drawer below the breakpoint, so
           without this there would be no way to reach navigation. */}
+      <a className="skipContent" href="#app-content">Skip to content</a>
       <header className="mobileBar">
         <button
           type="button"
@@ -253,6 +289,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </span>
           <strong>AP Water Intelligence</strong>
         </Link>
+        <button type="button" className="mobileSearch" aria-label="Search pages and places" onClick={openSearch}><IconSearch /></button>
       </header>
 
       {/* Dismiss layer. aria-hidden because Escape and the close button already
@@ -263,7 +300,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         aria-hidden="true"
       />
 
-      <aside className="sidebar" id="app-sidebar">
+      <aside className="sidebar" id="app-sidebar" inert={phone && !navOpen}
+        onClick={event => { if ((event.target as Element).closest("a")) setNavOpen(false); }}>
         <button
           type="button"
           className="sidebarCloseBtn"
@@ -286,7 +324,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             className="utilBtn searchBtn"
             type="button"
-            onClick={() => (window as unknown as { __openPalette?: () => void }).__openPalette?.()}
+            onClick={openSearch}
             title="Search (⌘K)"
             aria-label="Search"
           >
@@ -302,11 +340,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             const links = group.items.map(item => <NavLink key={item.href} item={item} pathname={pathname} />);
             return OPEN_GROUPS.has(group.label) ? <div className="navGroup" key={group.label}><div className="navGroupLabel"><span>{group.label}</span></div>{links}</div> :
               <details className="navGroup" key={`${group.label}-${pathname}`} open={collapsed || group.items.some(item => isActive(item.href, pathname))}>
-                <summary className="navGroupLabel navGroupToggle"><span>{group.label}</span><IconChevronRight /></summary>{links}
+                <summary aria-label={group.label} className="navGroupLabel navGroupToggle"><span>{group.label}</span><IconChevronRight /></summary>{links}
               </details>;
           })}
 
-          <button type="button" className="navGroupLabel navGroupToggle" aria-expanded={evidenceShown} onClick={toggleEvidence}>
+          <button type="button" className="navGroupLabel navGroupToggle" aria-label="Evidence & tools" aria-expanded={evidenceShown} onClick={toggleEvidence}>
             <span>Evidence &amp; tools</span>
             <IconChevronRight className={evidenceShown ? "navChevronOpen" : undefined} />
           </button>
@@ -325,14 +363,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button type="button" className={`statusLive ${overdue ? "statusOverdue" : ""}`} aria-expanded={statusOpen}
             onClick={() => setStatusOpen(open => !open)} title={statusOpen ? "Hide the source dates" : "Show each source's date"}>
             <span className="liveDot" />
-            {overdue ? "Refresh overdue" : "Refreshed"} · {formatDay(periods.uiGenerationTimestamp)}
+            {overdue ? "Weekly update overdue" : "Weekly data"} · {formatDay(periods.uiGenerationTimestamp)}
             <span className="statusChevron" aria-hidden="true" />
           </button>
           <div className="statusFeed">
             <span className="feedDot" /> Monthly well readings · {formatPeriod(periods.latestObservationPeriod)}
           </div>
           <div className="statusFeed">
-            <span className="feedDot" /> NASA GRACE-DA · {formatDay(periods.graceFetchDate)}
+            <span className="feedDot" /> GRACE-DA fetched · {formatDay(periods.graceFetchDate)}
           </div>
           <div className="statusFeed">
             <span className="feedDot" /> CHIRPS rainfall · {formatPeriod(periods.rainfallValidPeriod)}
@@ -363,7 +401,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="feedDot" /> State wells (data lake) · {formatDay(stateSummary.readingDates.last)}
             </div>
           ) : null}
-          {statusOpen ? <OrbitGlobe3D /> : null}
+          {statusOpen ? <><Link className="sourceLedgerLink" href="/readiness/#sources" prefetch={false}>Check source updates →</Link><OrbitGlobe3D /></> : null}
         </div>
 
         <button
@@ -377,8 +415,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </button>
       </aside>
 
-      <main className="main" tabIndex={-1}><ChartReveal /><PageTransition>{children}</PageTransition><footer className="appCreatorFooter"><span>AP Water Intelligence · Created by <strong>{CREATOR_NAME}</strong> · &copy; 2026</span><button type="button" onClick={showWelcome}>The story behind the project <span aria-hidden="true">↗</span></button></footer></main>
-      <CommandPalette />
+      <main id="app-content" className="main" tabIndex={-1} inert={navOpen}><ChartReveal /><PageTransition>{children}</PageTransition><footer className="appCreatorFooter"><span>AP Water Intelligence · Created by <strong>{CREATOR_NAME}</strong> · &copy; 2026</span><button type="button" onClick={showWelcome}>The story behind the project <span aria-hidden="true">↗</span></button></footer></main>
+      {searchOpen && <CommandPalette pages={allPages} close={() => setSearchOpen(false)} />}
     </div>
   );
 }

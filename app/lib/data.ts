@@ -1,3 +1,4 @@
+import { holdOutlook } from "./forecastReliability";
 import dashboardSummaryJson from "../data/dashboard_summary.json";
 import groundwaterRecordsJson from "../data/mandal_groundwater_records_v2.json";
 import observationSeriesJson from "../data/mandal_observation_series_v2.json";
@@ -627,7 +628,23 @@ function viewStatus(record: MandalGroundwaterRecordV2): {
   return { bucket: "Normal", status: "Stable monitoring indicator", action: "Continue routine monitoring." };
 }
 
+/** Only months still ahead of this edition and its last measurement are outlooks.
+ * Keep the original, dated records available to the historical ledger. */
+function futureOutlook(record?: MandalGroundwaterRecordV2) {
+  const f = record?.forecast;
+  if (!f || record?.assessment.depthReviewPeriod || f.releaseStatus !== "released" || f.targetDate <= f.issueDate.slice(0, 7)
+    || f.targetDate <= datasetManifest.periods.uiGenerationTimestamp.slice(0, 7)
+    || f.targetDate <= (record?.observation?.observationPeriod ?? "")) return null;
+  return f;
+}
+
+export function currentOutlook(record?: MandalGroundwaterRecordV2) {
+  const f = futureOutlook(record);
+  return record && f && holdOutlook(record.identity.mandalId, record.observation?.latestMeasuredValue, f.originPeriod) ? null : f;
+}
+
 export const mandals: MandalGroundwaterView[] = groundwaterRecords.map((record, index) => {
+  const outlook = currentOutlook(record);
   const series = observationSeries[record.identity.mandalId]?.observations ?? [];
   const values = series.map((row) => row.value);
   const historicalMedian = values.length ? median(values) : null;
@@ -656,11 +673,13 @@ export const mandals: MandalGroundwaterView[] = groundwaterRecords.map((record, 
     estimate_band_p90: record.nowcast?.upper ?? null,
     obs_model_gap_m:
       measured !== null && nowcast !== null ? Math.round(Math.abs(measured - nowcast) * 100) / 100 : null,
-    forecast_mbgl: record.forecast?.value ?? null,
-    forecast_band_p10: record.forecast?.lower ?? null,
-    forecast_band_p90: record.forecast?.upper ?? null,
-    forecast_target_period: record.forecast?.targetDate ?? null,
-    forecast_horizon_months: record.forecast?.horizonMonths ?? null,
+    forecast_withheld: !outlook && !!futureOutlook(record),
+    forecast_mbgl: outlook?.value ?? null,
+    forecast_band_p10: outlook?.lower ?? null,
+    forecast_band_p90: outlook?.upper ?? null,
+    forecast_target_period: outlook?.targetDate ?? null,
+    forecast_horizon_months: outlook?.horizonMonths ?? null,
+    depth_review_period: record.assessment.depthReviewPeriod,
     series_regime_start: record.assessment.seriesRegimeStart ?? null,
     obs_outside_band: bandCheck?.outsideModelBand ?? null,
     obs_band_excess_m: bandCheck?.excessBeyondBandM ?? null,
@@ -1023,18 +1042,7 @@ export function wetnessTier(percentile: number | null | undefined): {
   return { className: "dry", label: "Dry", color: "#d79b2e" };
 }
 
-const MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** "2026.04" -> "Apr 2026"; "2026-04" -> "Apr 2026"; "2025" -> "2025"; passthrough. */
-export function formatPeriod(period: string | null | undefined): string {
-  if (!period) return "";
-  const m = String(period).match(/^(\d{4})[.\-](\d{1,2})$/);
-  if (m) {
-    const idx = Number(m[2]) - 1;
-    return idx >= 0 && idx < 12 ? `${MONTH_ABBR[idx]} ${m[1]}` : period;
-  }
-  return String(period);
-}
+export { formatPeriod } from "./formatPeriod";
 
 /** Latest measured-observation period; other sources retain their own dates. */
 export const latestObservationPeriod =

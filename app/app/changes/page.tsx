@@ -13,6 +13,7 @@ import { fieldSignals } from "../../lib/fieldSignalsServer";
 import styles from "./Changes.module.css";
 import { RowFold, foldAt } from "../../components/RowFold";
 import { brief } from "../../lib/pageBriefs";
+import { sensors } from "../../lib/sensors";
 import { SensorPulse } from "../../components/SensorPulse";
 
 export const metadata: Metadata = {
@@ -81,7 +82,6 @@ export default function ChangesPage() {
         <div>
           <span className={styles.kicker}>Andhra Pradesh / Weekly water briefing · Prototype</span>
           <h1>This Week<span className={styles.issueDate}><IconCalendar />{shortDate(changes.generatedAt, true)}</span></h1>
-          <p>The changes. The places. The next field check.</p>
         </div>
         <div className={styles.mastheadLinks}>
           <Link href="/weekly-film/" className={styles.digestLink} data-testid="film-link"><IconPlay />Watch in a minute<IconArrowRight /></Link>
@@ -89,23 +89,30 @@ export default function ChangesPage() {
         </div>
       </header>
       <div className={styles.brief}>
-        <PageBriefList brief={brief("/changes", first ? <>No earlier headline snapshot to compare yet; <b>{priorityCount} mandals</b> have four or more stress signals.</> : <>{changes.counts.worse} headlines worse and {changes.counts.better} better since the previous weekly refresh; <b>{priorityCount} mandals</b> have four or more stress signals.</>)} />
+        <PageBriefList brief={brief("/changes", first ? <>No earlier headline snapshot to compare yet; <b>{priorityCount} mandals</b> have four or more stress signals.</> : <><a href="#field-teams"><b>{priorityCount} mandals</b> show four or more signs of water stress. Open the field register →</a></>)} />
       </div>
-      <section className={styles.summary} aria-label="Week at a glance">
-        <span className={styles.summaryText}>Headline changes <small>since the previous weekly refresh</small></span>
+      <nav className="jumpNav reviewNav" aria-label="Weekly sections">
+        <a href="#sensors-today">Daily sensors</a>
+        <a href="#weekly-comparison">Weekly changes</a>
+        <a href="#week-moves-title">Drought map</a>
+        <a href="#field-teams">Field register</a>
+      </nav>
+      <section className={styles.today} id="sensors-today" aria-labelledby="sensors-today-title">
+        <h2 id="sensors-today-title">Daily groundwater <span>{shortDate(sensors.latestReading, true)}</span></h2>
+        <p>Each recorder is compared with its own reading a year earlier. Deeper means the water table fell.</p>
+        <SensorPulse />
+      </section>
+      <section id="weekly-comparison" className={styles.summary} aria-label="Week at a glance">
+        <span className={styles.summaryText}>Weekly changes · {items.length} headlines <small>{changes.comparedWith.committedAt ? `Compared with ${shortDate(changes.comparedWith.committedAt, true)}` : changes.comparedWith.label}</small></span>
         <ul className={styles.tally} aria-label="Headline comparison counts">
           <li data-tone="worse"><b>{changes.counts.worse}</b>worse</li>
           <li data-tone="better"><b>{changes.counts.better}</b>better</li>
+          {changes.counts.moved ? <li data-tone="moved"><b>{changes.counts.moved}</b>context only</li> : null}
           {changes.counts.revised ? <li data-tone="same"><b>{changes.counts.revised}</b>revised</li> : null}
           <li data-tone="same"><b>{changes.counts.same}</b>unchanged</li>
-          <li data-tone="unknown"><b>{changes.counts.unknown}</b>new</li>
+          {changes.counts.unknown ? <li data-tone="unknown"><b>{changes.counts.unknown}</b>unpaired</li> : null}
         </ul>
         {steady.length ? <a href="#weekly-register" className={styles.registerLink}>Source register <IconArrowRight /></a> : null}
-      </section>
-      <section className={styles.today} id="sensors-today" aria-labelledby="sensors-today-title">
-        <h2 id="sensors-today-title">Today, from the State&rsquo;s sensors</h2>
-        <p>The comparisons below use each source’s previous published snapshot; their date ranges differ. The State&rsquo;s automatic water-level recorders report every few hours: this is where the water table stands today, sensor by sensor, against the same date last year.</p>
-        <SensorPulse />
       </section>
       <section className={styles.headlines} aria-label="Headlines this week" data-testid="weekly-changes">
       <div className={styles.briefingGrid}>
@@ -148,7 +155,7 @@ export default function ChangesPage() {
               <RowFold id="moved-drought-rows" total={droughtMoves.length} visible={8} noun="mandals">
               <ul>
                 {droughtMoves.map((m, i) => (
-                  <li key={`${m.d}-${m.m}`} data-worse={m.worse} {...foldAt(i, 8)}>
+                  <li key={m.i ?? `${m.d}-${m.m}`} data-worse={m.worse} {...foldAt(i, 8)}>
                     <span className={styles.mark}>{m.worse ? "▲" : "▼"}</span>
                     <span className={styles.where}><b>{place(m.m ?? "")}</b><small>{place(m.d ?? "")}</small></span>
                     <span className={styles.move}>{categoryLabel(m.from)} → <b>{categoryLabel(m.to)}</b></span>
@@ -225,7 +232,7 @@ function ChangeCard({ item, order }: { item: Item; order?: number }) {
         <strong className={styles.value}>{format(item.after, item.unit)}</strong>
         <span className={styles.badge}>
           {change && item.direction !== "same" ? <b>{change}</b> : null}
-          {item.direction ? DIRECTION_TEXT[item.direction] : "First reading"}
+          {item.direction ? DIRECTION_TEXT[item.direction] : item.after === null ? "No current reading" : "First reading"}
         </span>
       </span>
       {comparable
@@ -250,14 +257,19 @@ function FieldTeams() {
   const shown = rows.filter(row => row.lit >= 4);
   const tally = [6, 5, 4].map(n => ({ n, count: rows.filter(row => row.lit === n).length }));
   const veg = fieldSignals.vegetation, gw = fieldSignals.assessment;
-  if (!shown.length) return null;
+  if (!shown.length) return (
+    <section className={styles.teams} id="field-teams" aria-labelledby="field-teams-title" data-testid="field-teams">
+      <h2 id="field-teams-title">Field-team register</h2>
+      <p>No mandal meets the four-signal threshold in this update. Check local conditions where observations are missing.</p>
+    </section>
+  );
   return (
     <section className={styles.teams} id="field-teams" aria-labelledby="field-teams-title" data-testid="field-teams">
       <div className={styles.teamsHead}>
         <div>
           <span className={styles.kicker}>Where field teams would learn most this week</span>
-          <h2 id="field-teams-title">Mandals where most signals point to water stress at once</h2>
-          <p>Six published signals, each a stated test on a figure this site already shows. Where four or more agree, a visit can confirm or rule out stress quickly. A list for verification visits: not a ranking of need, an allocation or a declaration. The signals are not all independent: soil moisture is modelled from rain, and the crop check starts from the soil moisture.</p>
+          <h2 id="field-teams-title">Field-team register</h2>
+          <p>Four or more of six signals suggest a field visit. This is not a ranking of need, an allocation or a declaration. The signals are not all independent. Rain feeds the soil moisture model, which informs the crop check.</p>
         </div>
         <ul className={styles.teamsTally} aria-label="Mandals by how many signals agree">
           {tally.map(t => <li key={t.n}><b>{t.count}</b>{t.n === 6 ? "all six" : `${t.n} of 6`}</li>)}

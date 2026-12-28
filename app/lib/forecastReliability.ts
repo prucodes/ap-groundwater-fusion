@@ -2,6 +2,7 @@
  *  rolling-origin backtest. Built by phase3_levels/build_forecast_reliability.py;
  *  nothing here changes a forecast. */
 import json from "../data/forecast_reliability.json";
+import ledger from "../data/forecast_ledger.json";
 
 export type ReliabilityVerdict = "beats" | "level" | "worse" | "untested";
 
@@ -40,8 +41,24 @@ export type Reliability = {
   rainPct: number | null;
 };
 
+function deepLoss(measuredDepth?: number | null) {
+  const deep = ledger.byOriginDepth["20plus"] as {
+    forecasts: number; pairedMaeM?: number; noChangeMaeM?: number; pairedForecasts?: number;
+  } | null;
+  if (measuredDepth == null || measuredDepth < 20 || !deep || (deep.pairedForecasts ?? 0) < 30
+      || deep.pairedMaeM == null || deep.noChangeMaeM == null || deep.pairedMaeM <= deep.noChangeMaeM) return null;
+  return { forecasts: deep.pairedForecasts, error: deep.pairedMaeM, baseline: deep.noChangeMaeM };
+}
+
+/** Conservative display policy. Never remove a prediction from prospective scoring. */
+export function holdOutlook(id: string, depth: number | null | undefined, origin: string) {
+  const key = forecastReliability.mandals[id]?.[1];
+  const cell = key ? forecastReliability.cells[key] : null;
+  return !!deepLoss(depth) && cell?.originMonth === Number(origin.slice(5, 7)) && cell.verdict === "worse";
+}
+
 /** One mandal's forecast, set against how such forecasts have done. */
-export function reliabilityFor(id: string): Reliability | null {
+export function reliabilityFor(id: string, measuredDepth?: number | null): Reliability | null {
   const entry = forecastReliability.mandals[id];
   if (!entry) return null;
   const [rainPct, key] = entry;
@@ -49,6 +66,13 @@ export function reliabilityFor(id: string): Reliability | null {
   if (!cell) {
     return { verdict: "untested", tone: "muted", rainPct, headline: "Untested conditions",
       detail: "The backtest has too few forecasts made in this month after similar rain to say how far to trust it." };
+  }
+  const deep = deepLoss(measuredDepth);
+  if (deep) {
+    return {
+      verdict: "worse", tone: "caution", rainPct, headline: "Lower confidence · deep groundwater",
+      detail: `Across ${deep.forecasts} published forecasts starting at 20 m or deeper, average error was ${deep.error.toFixed(2)} m versus ${deep.baseline.toFixed(2)} m for no change. Check a local reading.`,
+    };
   }
   const month = MONTHS[cell.originMonth - 1];
   const scored = `${cell.forecastMaeM.toFixed(2)} m against ${cell.noChangeMaeM.toFixed(2)} m average error over ${cell.years} years`;
@@ -63,7 +87,7 @@ export function reliabilityFor(id: string): Reliability | null {
     verdict: cell.verdict,
     tone: cell.verdict === "beats" ? "good" : "caution",
     rainPct,
-    headline: cell.verdict === "beats" ? "Backed by its record" : "Lower confidence",
+    headline: cell.verdict === "beats" ? "Better in similar conditions" : "Lower confidence",
     detail: `Forecasts made in ${month} after ${RAIN_WORDS[cell.rain]} rain ${outcome} (${scored}).${bias}`,
   };
 }

@@ -80,7 +80,7 @@ export default async function ConstituencyBriefPage({ params }: { params: Promis
     const view = mandalByMapKey(district, mandal) ?? null;
     const state = stateReadingFor(district, mandal);
     const drought = droughtForMandal(district, mandal);
-    const trust = view && view.forecast_mbgl !== null && view.forecast_mbgl !== undefined ? reliabilityFor(view.id) : null;
+    const trust = view && view.forecast_mbgl !== null && view.forecast_mbgl !== undefined ? reliabilityFor(view.id, view.display_mbgl) : null;
     const index = feature ? mapGeometry.mandals.indexOf(feature) : -1;
     const field = index >= 0 ? agricultureEvidence().mandals[index] ?? null : null;
     const crops = index >= 0 ? cropsShortNow(index) : { short: null, known: 0 };
@@ -139,7 +139,7 @@ export default async function ConstituencyBriefPage({ params }: { params: Promis
   if (forecasts) {
     sentences.push(lowerConfidence
       ? `The three-month groundwater forecast carries lower confidence for ${lowerConfidence} of ${forecasts} mandal${forecasts === 1 ? "" : "s"}: forecasts made in the same month after similar rain have not beaten assuming no change.`
-      : `The three-month groundwater forecast is backed by its record in every mandal here.`);
+      : `In similar conditions the model beat assuming no change for all available forecasts here.`);
   }
 
   return (
@@ -218,7 +218,7 @@ export default async function ConstituencyBriefPage({ params }: { params: Promis
                 <td>{r.drought?.rain?.dev !== null && r.drought?.rain?.dev !== undefined ? signedPct(r.drought.rain.dev) : "–"}</td>
                 <td>{r.view?.forecast_mbgl !== null && r.view?.forecast_mbgl !== undefined
                   ? <>{metres(r.view.forecast_mbgl, 2)}<small>{`${formatPeriod(r.view.forecast_target_period)}${r.trust && r.trust.verdict !== "beats" ? " · lower confidence" : ""}`}</small></>
-                  : "–"}</td>
+                  : r.view?.forecast_withheld ? <small>Withheld for review</small> : "–"}</td>
                 <td>{r.crops.short !== null ? `${r.crops.short} of ${r.crops.known}` : "–"}</td>
                 <td>{r.vegetation ? <span className={styles.chip}><i style={{ background: VCI_CLASSES[r.vegetation.cls].color }} />{r.vegetation.vci.toFixed(0)}<small>{VCI_CLASSES[r.vegetation.cls].short}</small></span> : "–"}</td>
                 <td>{r.assessment ? <><span className={styles.chip}><i style={{ background: GEC_CATEGORIES[r.assessment.cat].color }} />{GEC_CATEGORIES[r.assessment.cat].label}</span>{r.assessment.stagePct !== null ? <small>{`${r.assessment.stagePct.toFixed(0)}% drawn`}</small> : null}</> : "–"}</td>

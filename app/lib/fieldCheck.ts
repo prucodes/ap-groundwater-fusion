@@ -1,4 +1,4 @@
-import { fieldQueue, groundwaterRecords, titleCase } from "./data";
+import { currentOutlook, fieldQueue, groundwaterRecords, titleCase } from "./data";
 import { csvBanner } from "./csv";
 import { summerPriority } from "./summerPriority";
 
@@ -31,7 +31,7 @@ export function fieldCheckRows(): FieldCheckRow[] {
   const records = new Map(groundwaterRecords.map(r => [key(r.identity.districtName, r.identity.mandalName), r]));
   return [...why.entries()].map(([k, row]) => {
     const record = records.get(k);
-    const forecast = record?.forecast;
+    const forecast = currentOutlook(record);
     return {
       district: place(row.district), mandal: place(row.mandal), why: row.why,
       readingM: record?.observation?.latestMeasuredValue ?? null, readingMonth: record?.observation?.observationPeriod ?? null,

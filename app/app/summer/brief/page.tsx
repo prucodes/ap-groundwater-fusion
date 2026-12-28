@@ -86,7 +86,7 @@ export default function SummerBriefPage() {
 
   return (
     <div className="pageWrap">
-      <div className={styles.viewer}>
+      <div className={`sheetPreview ${styles.viewer}`}>
         <div className={styles.toolbar}>
           <p>The summer outlook on one A4 page, rebuilt from each Monday&rsquo;s data. The full list, with every reason, is on <Link href="/summer/#summer-priority">Summer Water Outlook</Link>.</p>
           <a className={styles.download} href={`${basePath}/summer/brief/${PDF}`} download={`AP-summer-water-brief-${target}.pdf`} data-testid="summer-brief-pdf">Download PDF</a>

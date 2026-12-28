@@ -12,7 +12,8 @@ import { inkOn } from "../lib/contrast";
 export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView }) {
   const meta = statusMeta(mandal.status_bucket);
   const history = depthSeriesFor(mandal);
-  const trust = mandal.forecast_mbgl !== null && mandal.forecast_mbgl !== undefined ? reliabilityFor(mandal.id) : null;
+  const hasOutlook = mandal.forecast_mbgl != null;
+  const trust = hasOutlook || mandal.forecast_withheld ? reliabilityFor(mandal.id, mandal.display_mbgl) : null;
   const sample = sampleForMandal(mandal);
 
   return (
@@ -24,11 +25,15 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
           <span className="badge" style={{ background: meta.color, color: inkOn(meta.color) }}>
             {meta.label}
           </span>
-          <span className="badge">{mandal.confidence_label} Confidence</span>
+          {!mandal.depth_review_period && <span className="badge">{mandal.confidence_label} Confidence</span>}
           <ExtractionBadge category={mandal.extraction_category} size="sm" />
         </div>
       </div>
 
+      {mandal.depth_review_period && <p className="sideCaveat" data-testid="depth-review">
+        The {mandal.depth_review_period} reading falls outside the model&rsquo;s accepted depth range.
+        The history ends at the last accepted reading. Verify the newer measurement before using this estimate.
+      </p>}
       {history.length >= 2 ? (
         <div className="sideSection">
           <div className="sideSectionTitle">
@@ -113,10 +118,10 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
             that month describes a different well, and nothing is modelled across the step.
           </div>
         )}
-        {mandal.forecast_mbgl !== null && mandal.forecast_mbgl !== undefined && (
+        {hasOutlook && (
           <div className="kvRow">
             <span className="k">
-              {mandal.forecast_horizon_months}-month outlook · {mandal.forecast_target_period}
+              Outlook · {mandal.forecast_target_period}
             </span>
             <span className="v">
               {formatNumber(mandal.forecast_mbgl)} mbgl
@@ -128,8 +133,9 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
         )}
         {trust ? (
           <div className={`forecastTrust ${trust.tone}`} data-testid="forecast-trust">
-            <strong>{trust.headline}</strong>
+            <strong>{mandal.forecast_withheld ? "Outlook withheld · deep groundwater" : trust.headline}</strong>
             <span>
+              {mandal.forecast_withheld && "Forecasts also performed worse than no change after similar rain. "}
               {trust.detail}
               {trust.rainPct !== null ? ` Rain here over the three months to the forecast: ${trust.rainPct > 0 ? "+" : ""}${trust.rainPct}% against normal.` : ""}
             </span>
@@ -138,11 +144,11 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
         {mandal.obs_outside_band ? (
           <div className="sideCaveat" style={{ color: "var(--rust)", fontWeight: 600 }}>
             ⚠ The latest measured aggregate sits {formatNumber(mandal.obs_band_excess_m)} m outside the model&rsquo;s own
-            P10–P90 band, further apart than the model says it could be wrong, so review before use.
+            P10–P90 range. Check the local reading before use.
           </div>
         ) : (
           <div className="sideCaveat">
-            Only the three-month horizon is released, on rolling-origin validation. Both ranges are model P10–P90 quantile ranges, not guaranteed confidence intervals.
+            {hasOutlook ? "The outlook is three months from the reading. " : mandal.forecast_withheld ? "" : "No future outlook for this edition. "}P10–P90 shows the model range. Actual readings can fall outside it.
           </div>
         )}
       </div>

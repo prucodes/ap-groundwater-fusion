@@ -15,8 +15,13 @@
 .legend { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 10px 0; color: var(--muted); font-size: 11px; }
 .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
 .ledger { display: grid; gap: 0; }
-.source { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.6fr; align-items: start; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.source { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: start; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
 .source strong { font-size: 13px; display: block; margin-bottom: 5px; }
+.source summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+.source details[open] summary { margin-bottom: 8px; }
+.source[data-status="retained"], .source[data-status="unavailable"] { background: color-mix(in srgb, var(--amber) 8%, transparent); }
+.source[data-status="retained"] > div:nth-child(3) strong, .source[data-status="unavailable"] > div:nth-child(3) strong { color: var(--rust); }
+@media print { .source details::details-content { display: contents; content-visibility: visible; } }
 .source small, .source p { display: block; font-size: 11px; line-height: 1.6; color: var(--muted); margin: 0; }
 .source a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
 .gates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }

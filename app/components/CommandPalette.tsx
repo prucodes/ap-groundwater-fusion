@@ -3,194 +3,109 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { mandals, statusMeta, titleCase } from "../lib/data";
-import {
-  IconActivity,
-  IconCloudRain,
-  IconColumns,
-  IconCompass,
-  IconDatabase,
-  IconDroplet,
-  IconFile,
-  IconFlow,
-  IconGrid,
-  IconLayers,
-  IconLeaf,
-  IconMap,
-  IconSatellite,
-  IconSearch,
-  IconWaves,
-} from "./icons";
+import { districtSlug } from "../lib/districtSlug";
+import { IconFile, IconLayers, IconSearch, IconX } from "./icons";
 
-type Item = {
-  label: string;
-  sub: string;
-  href: string;
-  kind: "page" | "mandal";
-  color?: string;
-};
+type Destination = { label: string; href: string; desc: string };
+type Item = Destination & { kind: "page" | "mandal" | "district"; color?: string };
 
-const PAGES: Item[] = [
-  { label: "Overview", sub: "Executive cockpit: map, triage, evidence", href: "/", kind: "page" },
-  { label: "Mandal Map", sub: "Status, rainfall & balance map layers", href: "/map", kind: "page" },
-  { label: "Mandal Insights", sub: "Per-mandal deep dive", href: "/mandals", kind: "page" },
-  { label: "Field-team register", sub: "All qualifying mandals and their verification signals", href: "/changes/#field-teams", kind: "page" },
-  { label: "Districts", sub: "Roll-ups + AI situation brief", href: "/districts", kind: "page" },
-  { label: "Agriculture & Water", sub: "Crop-water lab, fieldbook and seasonal evidence", href: "/agriculture", kind: "page" },
-  { label: "Weekly Digest", sub: "This week on one A4 page, with the PDF", href: "/digest", kind: "page" },
-  { label: "Field Report", sub: "For teams on the field-teams list, and the field check sheet", href: "/field-report", kind: "page" },
-  { label: "In Numbers", sub: "Figures to quote, with source and date", href: "/facts", kind: "page" },
-  { label: "Rabi Outlook", sub: "Reservoirs, rainfed seedbed, northeast monsoon", href: "/rabi", kind: "page" },
-  { label: "Summer Water Outlook", sub: "May water table against each mandal's record", href: "/summer", kind: "page" },
-  { label: "Modelled Groundwater Levels β", sub: "Calculated mandal depth in metres + model bands", href: "/estimates", kind: "page" },
-  { label: "NASA Signals", sub: "Raw GRACE-DA context + provenance", href: "/nasa", kind: "page" },
-  { label: "Climate & Balance", sub: "Rainfall vs ET: the water budget", href: "/climate", kind: "page" },
-  { label: "Data Readiness", sub: "Which sources are live vs pending", href: "/readiness", kind: "page" },
-  { label: "Methodology", sub: "How fusion works and what not to claim", href: "/methodology", kind: "page" },
-  { label: "Weekly digest", sub: "Current weekly printable summary", href: "/digest/", kind: "page" },
-  { label: "This week in a minute", sub: "The week's figures as a short film, with video downloads", href: "/weekly-film/", kind: "page" },
-  { label: "Water Garden", sub: "Every mandal a plant: roots to the water table, drooping where it stands below its usual", href: "/garden", kind: "page" },
-  { label: "Readings Day", sub: "The newest month of hand-read wells: what moved, and whether the forecasts held", href: "/readings", kind: "page" },
-  { label: "Presenter", sub: "Eight steps for a meeting, full screen, in English or Telugu", href: "/present", kind: "page" },
-  { label: "District sheets", sub: "One A4 page for each Collector, with PDFs, in English and Telugu", href: "/districts/sheets", kind: "page" },
-  { label: "Compare", sub: "Side-by-side of two areas", href: "/compare", kind: "page" },
-  { label: "Scenario Lab", sub: "Monsoon what-if + drought sim", href: "/scenario", kind: "page" },
-  { label: "AWARE Preview", sub: "Monitor, review and field-verify + AWARE bridge", href: "/irrigation", kind: "page" },
-  { label: "Model Evidence Lab", sub: "Advanced measured-versus-model comparison", href: "/living-water-table", kind: "page" },
-  { label: "Water Depth 3D", sub: "Depth now against its usual, every May, and next May's outlook", href: "/crystal", kind: "page" },
+// All primary destinations come from the navigation. Only secondary actions
+// belong here, so a new watch or outlook automatically becomes searchable.
+const EXTRA: Destination[] = [
+  { label: "Field-team register", desc: "All mandals flagged for verification", href: "/changes/#field-teams" },
+  { label: "Weekly digest", desc: "One-page summary and PDF", href: "/digest/" },
+  { label: "Field report", desc: "Record a visit or collect shared reports", href: "/field-report/" },
+  { label: "Field check pilot", desc: "Well verification plan and protocol", href: "/field-check/" },
+  { label: "Field check sheet", desc: "Printable field protocol", href: "/field-check/sheet/" },
+  { label: "This week in a minute", desc: "Weekly film and video downloads", href: "/weekly-film/" },
+  { label: "Summer brief", desc: "Drinking water priorities and PDF", href: "/summer/brief/" },
+  { label: "Technical brief", desc: "Project methods, maps and PDF", href: "/brief/" },
+  { label: "Reports and downloads", desc: "CSV exports and evidence pack", href: "/readiness/#exports" },
+  { label: "Source dates", desc: "Refresh status and data coverage", href: "/readiness/#sources" },
+  { label: "Model Evidence Lab", desc: "Advanced measured-versus-model comparison", href: "/living-water-table" },
 ];
+const normalise = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-const PAGE_ICON: Record<string, React.ReactNode> = {
-  "/": <IconLayers />,
-  "/map": <IconMap />,
-  "/estimates": <IconDroplet />,
-  "/nasa": <IconSatellite />,
-  "/climate": <IconWaves />,
-  "/living-water-table": <IconDroplet />,
-  "/crystal": <IconWaves />,
-  "/mandals": <IconCompass />,
-  "/alerts": <IconActivity />,
-  "/districts": <IconGrid />,
-  "/districts/sheets": <IconFile />,
-  "/scenario": <IconCloudRain />,
-  "/irrigation": <IconLeaf />,
-  "/agriculture": <IconLeaf />,
-  "/compare": <IconColumns />,
-  "/snapshot": <IconFile />,
-  "/readiness": <IconDatabase />,
-  "/methodology": <IconFlow />,
-};
-
-export function CommandPalette() {
+export function CommandPalette({ pages, close }: { pages: Destination[]; close: () => void }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const allItems: Item[] = useMemo(() => {
-    const mandalItems: Item[] = mandals.map((m) => ({
-      label: `${titleCase(m.mandal_name)}`,
-      sub: `${titleCase(m.district_name)} · ${statusMeta(m.status_bucket).label}`,
-      href: `/mandals/${m.id}`,
-      kind: "mandal",
-      color: statusMeta(m.status_bucket).color,
-    }));
-    return [...PAGES, ...mandalItems];
-  }, []);
+  const items = useMemo(() => {
+    const places = new Set(mandals.map(m => titleCase(m.district_name)));
+    const index: Item[] = [
+      ...[...pages, ...EXTRA].map(p => ({ ...p, kind: "page" as const })),
+      ...Array.from(places, name => ({
+        label: name, desc: "District sheet · English and Telugu", kind: "district" as const,
+        href: `/districts/${districtSlug(name)}/sheet/`,
+      })),
+      ...mandals.map(m => ({
+        label: titleCase(m.mandal_name), desc: `${titleCase(m.district_name)} · ${statusMeta(m.status_bucket).label}`,
+        href: `/mandals/${m.id}/`, color: statusMeta(m.status_bucket).color, kind: "mandal" as const,
+      })),
+    ];
+    return index.map(item => ({ item, name: normalise(item.label), words: normalise([item.label, item.desc, item.kind].join(" ")) }));
+  }, [pages]);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return allItems.slice(0, 8);
-    return allItems
-      .filter((i) => `${i.label} ${i.sub}`.toLowerCase().includes(q))
-      .slice(0, 12);
-  }, [query, allItems]);
+    const q = normalise(query);
+    if (!q) return query.trim() ? [] : items.slice(0, 8);
+    const terms = q.split(" ");
+    const score = (name: string) => name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;
+    return items.filter(row => terms.every(t => row.words.includes(t)))
+      .sort((a, b) => score(a.name) - score(b.name)).slice(0, 16);
+  }, [query, items]);
 
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-      if (e.key === "Escape") setOpen(false);
-    }
-    window.addEventListener("keydown", onKey);
-    (window as unknown as { __openPalette?: () => void }).__openPalette = () => setOpen(true);
-    return () => window.removeEventListener("keydown", onKey);
+    const el = dialog.current!;
+    el.showModal();
+    el.querySelector("input")?.focus();
+    return () => el.close();
   }, []);
-
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActive(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
-    }
-  }, [open]);
-
-  useEffect(() => setActive(0), [query]);
-
-  if (!open) return null;
+    dialog.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+  }, [active, query]);
 
   function go(item: Item) {
-    setOpen(false);
+    close();
     router.push(item.href);
   }
-
   return (
-    <div className="cmdkOverlay" onClick={() => setOpen(false)}>
-      <div className="cmdkPanel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Command palette">
-        <div className="cmdkInputRow">
-          <IconSearch />
-          <input
-            ref={inputRef}
-            className="cmdkInput"
-            placeholder="Search mandals and pages…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowDown") {
-                e.preventDefault();
-                setActive((a) => Math.min(a + 1, results.length - 1));
-              } else if (e.key === "ArrowUp") {
-                e.preventDefault();
-                setActive((a) => Math.max(a - 1, 0));
-              } else if (e.key === "Enter" && results[active]) {
-                go(results[active]);
-              }
-            }}
-          />
-          <kbd className="cmdkKbd">ESC</kbd>
-        </div>
-        <div className="cmdkList">
-          {results.length === 0 && <div className="cmdkEmpty">No matches.</div>}
-          {results.map((item, i) => (
-            <button
-              key={item.href}
-              className={`cmdkItem ${i === active ? "active" : ""}`}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => go(item)}
-            >
-              <span className="cmdkIcon" style={item.color ? { color: item.color } : undefined}>
-                {item.kind === "mandal" ? (
-                  <span className="cmdkDot" style={{ background: item.color }} />
-                ) : (
-                  PAGE_ICON[item.href] ?? <IconLayers />
-                )}
-              </span>
-              <span className="cmdkText">
-                <span className="cmdkLabel">{item.label}</span>
-                <span className="cmdkSub">{item.sub}</span>
-              </span>
-              <span className="cmdkKind">{item.kind}</span>
-            </button>
-          ))}
-        </div>
-        <div className="cmdkFoot">
-          <span><kbd className="cmdkKbd">↑</kbd><kbd className="cmdkKbd">↓</kbd> navigate</span>
-          <span><kbd className="cmdkKbd">↵</kbd> open</span>
-          <span><kbd className="cmdkKbd">⌘K</kbd> toggle</span>
-        </div>
+    <dialog ref={dialog} className="cmdkPanel" aria-label="Search pages and places" onCancel={close}
+      onClick={event => { if (event.target === event.currentTarget) close(); }}>
+      <div className="cmdkInputRow">
+        <IconSearch />
+        <input className="cmdkInput" placeholder="Find a page or place" aria-label="Find a page or place"
+          role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="search-results"
+          aria-activedescendant={results[active] ? `result-${active}` : undefined}
+          value={query} onChange={e => { setQuery(e.target.value); setActive(0); }}
+          onKeyDown={e => {
+            if (!results.length || e.nativeEvent.isComposing) return;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              setActive(i => (i + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length);
+            } else if (e.key === "Enter") go(results[active].item);
+          }} />
+        <button type="button" className="cmdkClose" aria-label="Close search" onClick={close}><IconX /></button>
       </div>
-    </div>
+      {!results.length && <div role="status" className="cmdkEmpty">No matches. Try a district name or a shorter spelling.</div>}
+      <div className="cmdkList" id="search-results" role="listbox" aria-label="Search results">
+        {results.map(({ item }, i) => (
+          <button type="button" key={item.href} id={`result-${i}`} role="option" aria-selected={i === active} tabIndex={-1}
+            className={`cmdkItem ${i === active ? "active" : ""}`} onClick={() => go(item)}>
+            <span className="cmdkIcon" aria-hidden="true">
+              {item.color ? <span className="cmdkDot" style={{ background: item.color }} /> : item.kind === "district" ? <IconFile /> : <IconLayers />}
+            </span>
+            <span className="cmdkText"><span className="cmdkLabel">{item.label}</span><span className="cmdkSub">{item.desc}</span></span>
+            <span className="cmdkKind">{item.kind}</span>
+          </button>
+        ))}
+      </div>
+      <div className="cmdkFoot">
+        <span><kbd className="cmdkKbd">↑</kbd><kbd className="cmdkKbd">↓</kbd> navigate</span>
+        <span><kbd className="cmdkKbd">↵</kbd> open</span>
+        <span><kbd className="cmdkKbd">Esc</kbd> close</span>
+      </div>
+    </dialog>
   );
 }

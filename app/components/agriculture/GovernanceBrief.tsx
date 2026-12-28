@@ -52,7 +52,7 @@ export function GovernanceBrief({ evidence, onInspect }: { evidence: Agriculture
       ...leads.map(item => `${name(item.mandal)} | ${WATER_SIGNALS[item.signal].label} | depth ${item.depthM === null ? "unavailable" : `${item.depthM.toFixed(2)} m bgl`} | shortfall ${item.shortfallM === null ? "unavailable" : `${item.shortfallM.toFixed(2)} m`} | gauge rain ${item.rain ? signed(item.rain.deviationPct) : "unavailable"} | soil ${item.soil?.rankDriest && item.soil.ofYears ? `${item.soil.rankDriest} driest of ${item.soil.ofYears} years` : "unavailable"} | signals ${item.agreement.stressed} of ${item.agreement.known} | ${item.reason ?? item.sourceStatus}`),
       "",
       "RELEASE GATES",
-      "Seasonal baseline review pending: source-history eligibility filters omit valid observations.",
+      "Seasonal baseline review pending. Months carried forward by the source are excluded.",
       "Official geography, source-use authorisation and crop/supply joins pending. No crop-loss ranking.",
       "Scenario crop-water inputs and AI illustrations are excluded from this evidence brief.",
       "Primary groundwater source: https://apwrims.ap.gov.in/mis/groundwater/levels",

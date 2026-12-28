@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T10:10:46+00:00",
-  "onlineCheckedAt": "2026-12-21T10:10:46+00:00",
+  "checkedAt": "2026-12-27T23:20:05+00:00",
+  "onlineCheckedAt": "2026-12-27T23:20:05+00:00",
   "snapshotPeriod": "2026-11",
   "snapshotHash": "0217875fbc777502a1fa873c4edff09c729330b46bc9dd39527781d59ecb2d01",
   "historyHash": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
@@ -25,9 +25,11 @@
       "snapshotMatches": true
     },
     "rainfall": {
-      "status": "unavailable",
+      "status": "availability_checked",
       "source": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/",
-      "error": "HTTP Error 429: Too Many Requests"
+      "latest": "2026.11",
+      "snapshotMonthAvailable": true,
+      "scope": "Publisher file listing checked; historical raster pixel values not re-downloaded in this audit."
     },
     "groundwater": {
       "source": "https://apwrims.ap.gov.in/api/v2/gwlevels/chart",
@@ -37,8 +39,12 @@
           "mandal": "Rentachintala",
           "district": "Palnadu",
           "sourceSeriesId": "0766db38-2384-4607-954c-1dfbc6c8637b",
-          "status": "unavailable",
-          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+          "status": "checked",
+          "latestPeriod": "2026-11",
+          "portalDepthM": 11.26,
+          "snapshotDepthM": 11.26,
+          "snapshotMatches": true,
+          "responseSha256": "486db6a7814543c75cd73d8e17f70fb57b8aec958b492af5489411788af87528"
         },
         {
           "mandal": "Lingapalem",

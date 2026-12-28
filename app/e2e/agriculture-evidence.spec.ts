@@ -25,7 +25,7 @@ for (const route of ["agriculture", "monsoon"]) {
       await expect(evidence).toContainText(`${current.unfilteredHistoryComparison.mismatches.length} source-series comparisons change`);
     } else {
       await expect(evidence).toContainText("No current source-verification receipt available for this snapshot");
-      await expect(evidence).toContainText("Some usable observations are omitted");
+      await expect(evidence).toContainText("The comparison with raw history is unverified");
     }
     await expect(evidence).toContainText("Not connected");
     await expect(evidence).toContainText("Operational release pending");

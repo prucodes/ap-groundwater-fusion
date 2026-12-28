@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GEC_CATEGORIES, VCI_CLASSES, type AgricultureEvidence, type GecCategory, type VciClass } from "../../lib/agriculture";
 import { IconArrowRight, IconLeaf, IconLayers } from "../icons";
 import { day, thousands } from "./waterContextFormat";
@@ -45,7 +46,7 @@ export function FieldSignalsStrip({ evidence }: { evidence: AgricultureEvidence 
         <p className={styles.line}><b>{stressed}</b> of {gw.state.units} assessment units semi-critical or worse{stressedBefore !== null ? `, against ${stressedBefore} in ${gw.previousYear}` : ""} · <b>{gw.state.movedWorse}</b> mandals moved to a worse category, {gw.state.movedBetter} to a better one</p>
         {gw.state.extractionMcm !== null && gw.state.resourceMcm !== null ? <p className={styles.line}>{thousands(gw.state.extractionMcm)} million m³ drawn a year{gw.state.irrigationMcm !== null ? `, ${Math.round((gw.state.irrigationMcm / gw.state.extractionMcm) * 100)}% for irrigation` : ""}, of {thousands(gw.state.resourceMcm)} million m³ extractable</p> : null}
         <p className={styles.note}>The Dynamic Ground Water Resources assessment, made each year by CGWB and the State Ground Water Department under the GEC-2015 method; in Andhra Pradesh the assessment unit is the mandal. Safe up to 70% drawn, semi-critical 70–90%, critical 90–100%, over-exploited above 100%; saline where the water is too salty to use. {gw.state.matched} of our 670 boundaries are matched to their unit; city wards that INGRES assesses separately are left unmatched.</p>
-        <a href={gw.url} target="_blank" rel="noreferrer">INGRES, CGWB <IconArrowRight /></a>
+        <Link href="/readiness/#sources">INGRES, CGWB · Check refresh status <IconArrowRight /></Link>
       </> : <p className={styles.missing}>The groundwater assessment is not available in this build.</p>}
     </article>
   </div>;
