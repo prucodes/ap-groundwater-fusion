@@ -38,3 +38,27 @@ test("every sensor is a point of light on the night map, lit where its water tab
   if (akvan.timeline.length > 1 || akvan.sensors.risen) await expect(response).toContainText("The water table’s answer");
   else await expect(response).toHaveCount(0);
 });
+
+test("the satellite caption preserves the server time and phone theme across locale differences", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  // WebKit can insert "at" where Node inserts a comma for an en-GB date and time.
+  const last = liveClouds.frames[liveClouds.frames.length - 1];
+  await page.addInitScript(stamp => {
+    const format = Date.prototype.toLocaleString;
+    Date.prototype.toLocaleString = function (locales, options) {
+      if (this.getTime() === stamp && options?.timeZone === "Asia/Kolkata") return "browser-specific date";
+      return format.call(this, locales, options);
+    };
+  }, Date.parse(last));
+  await page.goto("/cyclones/?theme=dark");
+  await page.waitForLoadState("networkidle");
+  const live = page.getByTestId("akvan-live");
+  const label = await live.locator("figcaption b").innerText();
+  expect(label).toMatch(/\d+:\d\d .*IST$/);
+  expect(await live.locator("video").getAttribute("aria-label")).toContain(label);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(errors).toEqual([]);
+});

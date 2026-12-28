@@ -3,7 +3,7 @@ import liveJson from "../data/live_clouds.json";
 import { MAP_VIEW, mapGeometry } from "../lib/data";
 import { STATIC_MAP_VIEW } from "../lib/staticMap";
 import { StateOutlineMap } from "./StateOutlineMap";
-import { LiveLoop, type LiveClouds } from "./LiveLoop";
+import { LiveLoop } from "./LiveLoop";
 import styles from "./CycloneAkvan.module.css";
 
 /* The third cyclone, as it came (phase3_levels/build_cyclone_akvan.py), on the same
@@ -117,6 +117,11 @@ function Response({ a }: { a: Akvan }) {
 const day = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const at = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
 
+// Format once on the server so browser-specific punctuation cannot change
+// the caption or accessible label during hydration.
+const { frames, ...loop } = liveJson;
+const clouds = { ...loop, frameLabels: frames.map(at) };
+
 export function CycloneAkvan() {
   const counting = a.state !== null && a.rainWindow.to !== null;
   const n = mapGeometry.mandals.length;
@@ -160,7 +165,7 @@ export function CycloneAkvan() {
       </div>
 
       <div className={styles.panels}>
-        <LiveLoop d={liveJson as unknown as LiveClouds} />
+        <LiveLoop d={clouds} />
         <div className={styles.night}>
           <StateOutlineMap testId="akvan-map" aspect={STATIC_MAP_VIEW.width / STATIC_MAP_VIEW.height} keys={keys} colors={colors} notes={notes}
             marks={counting ? a.missed : undefined} points={points}
