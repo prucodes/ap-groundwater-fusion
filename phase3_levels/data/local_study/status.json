@@ -1,0 +1,20 @@
+{
+  "archives": {
+    "local-1-cg-2026-11-1.csv": "4c69dac67cb8e612443c82ddd6a6e35fd9ec60b5b4bbefbac36e254f8809e712",
+    "local-1-cg-2026-11-2.csv": "2b6b4d1fcb4b9c40e4e8f7ca33ae162c6c90d2abe40083a1c5138a33cc46bace",
+    "local-1-cg-2026-11-3.csv": "32a725220756cd4ca0151a4176f0bad62ebd59e7eb84f835a8a23aaa39f5c399",
+    "local-1-state-2026-11-3.csv": "3e36320dd814f811904e744d7c046b26de6489ca57d21d199bc49dac9398a24e"
+  },
+  "as_of": "2026-12-28",
+  "complete": 0,
+  "incomplete": 0,
+  "latest_complete_month": {
+    "cg": "2026-11",
+    "deep": "2026-05",
+    "shallow": "2026-05",
+    "state": "2026-11"
+  },
+  "pending": 1018,
+  "research_only": true,
+  "version": "local-1"
+}
