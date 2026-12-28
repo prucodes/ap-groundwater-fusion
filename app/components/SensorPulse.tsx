@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { districtGeometry } from "../lib/data";
-import { sensors, sensorHistory } from "../lib/sensors";
+import { sensors, sensorHistory, sensorFlags, largestFalls, maxRankedDepth } from "../lib/sensors";
 import { SensorView } from "./SensorView";
 import styles from "./SensorPulse.module.css";
 
@@ -10,7 +10,6 @@ import styles from "./SensorPulse.module.css";
    difference in wells between networks does not enter. Server rendered. */
 
 const W = 640, PAD = 10;
-const MAX_LEVEL_M = 100, MAX_CHANGE_M = 50;
 const [west, south, east, north] = districtGeometry.bbox as unknown as [number, number, number, number];
 const k = Math.cos(((south + north) / 2) * Math.PI / 180);
 const H = Math.round(((north - south) / ((east - west) * k)) * (W - 2 * PAD) + 2 * PAD);
@@ -45,13 +44,8 @@ export function SensorPulse() {
   const s = sensors.state;
   const live = sensors.stations.filter(st => st[7] !== null && st[7] <= sensors.activeHours && st[6] !== null);
   const outlines = districtGeometry.districts.flatMap(d => d.rings.map(r => "M" + r.map(([lng, lat]) => `${x(lng).toFixed(1)},${y(lat).toFixed(1)}`).join("L") + "Z"));
-  // A reading past 100 m, or a change of more than 50 m in a year, is more often a dry well or a faulty sensor
-  // than water: kept on the map, left out of the list a reader would quote.
-  const plausible = live.filter(st => st[5] <= MAX_LEVEL_M && Math.abs(st[5] - (st[6] as number)) <= MAX_CHANGE_M);
-  const doubtful = live.length - plausible.length;
-  // One row per village: two sensors in the same place read as a duplicate, so the larger fall stands for both.
-  const biggest = [...plausible].sort((a, b) => (b[5] - (b[6] ?? 0)) - (a[5] - (a[6] ?? 0)))
-    .filter((st, i, all) => all.findIndex(other => other[4] === st[4] && other[3] === st[3]) === i).slice(0, 5);
+  const q = sensors.quality;
+  const biggest = largestFalls(live, 5);
   const days = sensorHistory.days;
   const deeperPct = Math.round((100 * s.deeperThanYearAgo) / Math.max(s.compared, 1));
   // The dots arrive deepest-fallen first, so the spread of rust across the State is what the eye meets.
@@ -84,9 +78,9 @@ export function SensorPulse() {
             <line x1={STRIP_X} x2={W - STRIP_X} y1={BASELINE + 1.5} y2={BASELINE + 1.5} />
             {[-5, 0, 5, 10, 15].map(m => <line key={m} x1={metreX(m)} x2={metreX(m)} y1={BASELINE + 1.5} y2={BASELINE + 7} />)}
           </g>
-          {live.map(st => <circle key={`${st[0]}-${st[1]}`} cx={x(st[2])} cy={y(st[1])} r={2.6} fill={tone(st[5] - (st[6] as number))}
+          {live.map(st => <circle key={`${st[0]}-${st[1]}-${st[2]}`} data-review={sensorFlags.has(st) || undefined} cx={x(st[2])} cy={y(st[1])} r={2.6} fill={tone(st[5] - (st[6] as number))}
             className={styles.dot} data-pair={listed.get(st)} data-side={side(st[5] - (st[6] as number))} style={{ "--order": order.get(st), ...moved(st) } as CSSProperties}>
-            <title>{`${st[0]}, ${st[4]} (${st[3].replace(" (d)", "")}): ${st[5].toFixed(1)} m at last reading, ${(st[6] as number).toFixed(1)} m a year ago`}</title>
+            <title>{`${st[0]}, ${st[4]} (${st[3].replace(" (d)", "")}): ${st[5].toFixed(1)} m at last reading, ${(st[6] as number).toFixed(1)} m a year ago${sensorFlags.has(st) ? " · Review requested · " + sensorFlags.get(st) : ""}`}</title>
           </circle>)}
           {biggest.map((st, i) => <circle key={`ring-${i}`} cx={x(st[2])} cy={y(st[1])} r={9} className={styles.ring} data-ring={`f${i}`} aria-hidden="true" style={moved(st) as CSSProperties} />)}
         </svg>
@@ -100,7 +94,7 @@ export function SensorPulse() {
         </div>
       </SensorView>
       <div className={styles.side}>
-        <div className={styles.big}><b>{deeperPct}%</b><span>of the State&rsquo;s reporting sensors are deeper than on the same date last year: <strong>{s.deeperThanYearAgo.toLocaleString("en-IN")}</strong> of {s.compared.toLocaleString("en-IN")}</span></div>
+        <div className={styles.big}><b>{deeperPct}%</b><span>of sensors with year comparisons are deeper than on the same date last year: <strong>{s.deeperThanYearAgo.toLocaleString("en-IN")}</strong> of {s.compared.toLocaleString("en-IN")}</span></div>
         <ul className={styles.tiles}>
           <li><span>Median depth</span><b>{s.medianM.toFixed(1)} m</b><em>below ground</em></li>
           <li><span>Same sensors, a year ago</span><b>{s.medianYearAgoM.toFixed(1)} m</b><em>{s.medianM === s.medianYearAgoM ? "same depth" : `${Math.abs(s.medianM - s.medianYearAgoM).toFixed(1)} m ${s.medianM > s.medianYearAgoM ? "deeper" : "shallower"} now`}</em></li>
@@ -108,14 +102,18 @@ export function SensorPulse() {
         </ul>
         <h3>Fallen furthest since a year ago</h3>
         <ol className={styles.list}>
-          {biggest.map(st => <li key={st[0]} data-pair={listed.get(st)}><span>{st[4]}<small>{st[3].replace(" (d)", "")}</small></span><b>{(st[5] - (st[6] as number)).toFixed(1)} m</b><em>{(st[6] as number).toFixed(1)} → {st[5].toFixed(1)} m</em></li>)}
+          {biggest.map(st => <li key={`${st[0]}-${st[1]}-${st[2]}`} data-pair={listed.get(st)}><span>{st[4]}<small>{st[3].replace(" (d)", "")}</small></span><b>{(st[5] - (st[6] as number)).toFixed(1)} m</b><em>{(st[6] as number).toFixed(1)} → {st[5].toFixed(1)} m</em></li>)}
         </ol>
         <p className={styles.key} aria-hidden="true"><i className={styles.deeper} />deeper than a year ago<i className={styles.shallower} />shallower</p>
+        <details className={styles.checks} data-testid="sensor-checks">
+          <summary>Sensor checks · {q.held} held out · {q.review} for review</summary>
+          <p>Of {q.received.toLocaleString("en-IN")} records, {q.held} failed depth, time or identity checks and {q.stale} were over {sensors.activeHours} hours old. Neither group enters today&rsquo;s figures.</p>
+          <p>Unusual readings stay in the totals. The list of largest falls excludes readings under review and depths over {maxRankedDepth} m. A flag alone cannot confirm a fault.</p>
+        </details>
         <p className={styles.note}>
-          {doubtful ? `${doubtful} readings past ${MAX_LEVEL_M} m or ${MAX_CHANGE_M} m from a year ago are left out of the list, as more likely a dry well or a faulty sensor. ` : ""}
-          Latest reading {when(sensors.latestReading)} IST{days.length > 1 ? `; read daily since ${new Date(`${days[0][0]}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}` : "; read daily from today"}. Each sensor is set against itself a
-          year ago: the sensors stand in different wells from the monthly hand readings the rest of the site uses, so the two are not mixed.
-          APWRIMS telemetry, as its public dashboard shows it; a research sample pending authorisation, not official data.
+          Latest reading {when(sensors.latestReading)} IST{days.length > 1 ? ` · daily series since ${new Date(`${days[0][0]}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}` : ""}.
+          {" "}Each sensor is compared with itself. Monthly hand readings come from different wells.
+          APWRIMS research sample pending authorisation, not official data.
         </p>
       </div>
     </div>

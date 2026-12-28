@@ -1,0 +1,101 @@
+{
+  "minJumpCm": 200,
+  "start": "2026-11-11",
+  "through": "2026-12-28",
+  "days": 45,
+  "stations": 1747,
+  "counts": {
+    "snapshots": 69848,
+    "review": 6775,
+    "outsideRange": 42,
+    "adjacentPairs": 62537,
+    "jumpWithFollowup": 363,
+    "returnedWithin25cm": 26
+  },
+  "flags": {
+    "large_annual_change": 5281,
+    "zero_depth": 14,
+    "invalid_year_reference": 19,
+    "abrupt_change": 364,
+    "prior_spike": 53,
+    "flat_week": 1309
+  },
+  "injected": {
+    "offset300cm": {
+      "trials": 108802,
+      "caught": 103024
+    },
+    "offset500cm": {
+      "trials": 99212,
+      "caught": 96194
+    },
+    "frozenWeek": {
+      "trials": 44291,
+      "caught": 44291
+    }
+  },
+  "comparison300cm": {
+    "minJumpCm": 300,
+    "start": "2026-11-11",
+    "through": "2026-12-28",
+    "days": 45,
+    "stations": 1747,
+    "counts": {
+      "snapshots": 69848,
+      "review": 6650,
+      "outsideRange": 42,
+      "adjacentPairs": 62537,
+      "jumpWithFollowup": 217,
+      "returnedWithin25cm": 11
+    },
+    "flags": {
+      "large_annual_change": 5281,
+      "zero_depth": 14,
+      "invalid_year_reference": 19,
+      "abrupt_change": 217,
+      "prior_spike": 21,
+      "flat_week": 1309
+    },
+    "injected": {
+      "offset300cm": {
+        "trials": 108802,
+        "caught": 55056
+      },
+      "offset500cm": {
+        "trials": 99212,
+        "caught": 96032
+      },
+      "frozenWeek": {
+        "trials": 44291,
+        "caught": 44291
+      }
+    }
+  },
+  "sameMonth": {
+    "2026-11": {
+      "sensorYear": {
+        "available": 616,
+        "original": {
+          "mandals": 616,
+          "maeM": 1.82,
+          "medianErrorM": 0.5,
+          "biasM": -1.18,
+          "withinOneMetrePct": 68.5,
+          "carryMaeM": 1.48,
+          "gainPct": -23.0
+        },
+        "dropFlags": {
+          "mandals": 616,
+          "maeM": 1.82,
+          "medianErrorM": 0.5,
+          "biasM": -1.21,
+          "withinOneMetrePct": 69.2,
+          "carryMaeM": 1.48,
+          "gainPct": -22.6
+        }
+      }
+    }
+  },
+  "archiveSha256": "c1160511c8fdc0c4ff86328d6d9de4023d0a0d64fae74fecfb2ba2b45255d30f",
+  "scope": "Stored snapshots only. Reversions and injected faults cannot establish field precision."
+}

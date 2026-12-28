@@ -37,6 +37,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import fetch_apwrims_history as apwrims  # noqa: E402
+import sensor_archive  # noqa: E402
+import sensor_quality  # noqa: E402
 
 APP = os.path.join(ROOT, "app", "data")
 OUT = os.path.join(APP, "gw_sensors.json")
@@ -86,19 +88,19 @@ def locate(stations):
     out = []
     for s in stations:
         hits = tree.query(Point(s["lng"], s["lat"]), predicate="within")
-        out.append(int(hits[0]) if len(hits) else None)
+        out.append(int(hits[0]) if len(hits) == 1 else None)
     return out
 
 
-def main():
-    now = datetime.datetime.now(datetime.timezone.utc)
-    raw = request(int(now.timestamp() * 1000))
-    stations = [s for s in raw if isinstance(s, dict) and s.get("lat") and s.get("lng") and isinstance(s.get("averageLevel"), (int, float))]
-    for s in stations:
-        s["hours"] = round((now.timestamp() * 1000 - s["egt"]) / 3_600_000, 1) if s.get("egt") else None
-    active = [s for s in stations if s["hours"] is not None and s["hours"] <= ACTIVE_HOURS]
-    if len(active) < MIN_ACTIVE:
-        sys.exit(f"Only {len(active)} of {len(stations)} stations reported in {ACTIVE_HOURS} h; the published file is untouched.")
+def publish(raw, now):
+    archive = sensor_archive.load()
+    stations, latest, quality, held = sensor_quality.prepare(raw, now, archive, MIN_ACTIVE, ACTIVE_HOURS)
+    active = [s for s in stations if s["hours"] <= ACTIVE_HOURS]
+    if os.path.exists(OUT):
+        with open(OUT) as source:
+            previous = datetime.datetime.fromisoformat(json.load(source)["latestReading"])
+        if latest < previous:
+            raise ValueError("Sensor snapshot regressed within the day")
     where = locate(stations)
 
     by_mandal = {}
@@ -109,21 +111,24 @@ def main():
     for index, mine in sorted(by_mandal.items()):
         level = statistics.median(s["averageLevel"] for s in mine)
         year = [s["lastYearLevel"] for s in mine if isinstance(s.get("lastYearLevel"), (int, float))]
-        mandals.append([index, len(mine), round(level, 2), round(statistics.median(year), 2) if year else None])
+        mandals.append([index, len(mine), round(level, 2), round(statistics.median(year), 2) if len(year) == len(mine) else None])
     sides = [moved(s["averageLevel"], s["lastYearLevel"]) for s in active if isinstance(s.get("lastYearLevel"), (int, float))]
-    latest = max(s["egt"] for s in active)
+    paired = [s for s in active if s["lastYearLevel"] is not None]
+    if len(paired) < MIN_ACTIVE:
+        raise ValueError("Too few matched stations to publish the year comparison")
     payload = {
         "contractVersion": "1.0.0",
         "fetchedAt": now.isoformat(timespec="seconds"),
-        "latestReading": datetime.datetime.fromtimestamp(latest / 1000, datetime.timezone.utc).isoformat(timespec="minutes"),
+        "latestReading": latest.isoformat(timespec="minutes"),
         "source": "APWRIMS groundwater telemetry (automatic water-level recorders), as its public dashboard reads it",
         "url": apwrims.BASE + "/mis/groundwater/levels",
         "authorizationStatus": "research_pending",
         "activeHours": ACTIVE_HOURS,
+        "quality": quality,
         "state": {
             "stations": len(stations), "active": len(active),
-            "medianM": round(statistics.median(s["averageLevel"] for s in active), 2),
-            "medianYearAgoM": round(statistics.median(s["lastYearLevel"] for s in active if isinstance(s.get("lastYearLevel"), (int, float))), 2),
+            "medianM": round(statistics.median(s["averageLevel"] for s in paired), 2),
+            "medianYearAgoM": round(statistics.median(s["lastYearLevel"] for s in paired), 2),
             "deeperThanYearAgo": sides.count(1), "shallowerThanYearAgo": sides.count(-1),
             "compared": len(sides),
             "mandalsReporting": len(mandals),
@@ -145,22 +150,29 @@ def main():
         json.dump({"latestReading": payload["latestReading"], "state": st}, handle, separators=(",", ":"))
         handle.write("\n")
     # The State's line, a point a day by the date of the latest reading in India.
-    day = (datetime.datetime.fromtimestamp(latest / 1000, datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+    day = sensor_archive.ist_day(payload["latestReading"])
     history = json.load(open(HISTORY)) if os.path.exists(HISTORY) else {"note": "one point a day from fetch_apwrims_sensors.py", "days": []}
     history["days"] = [d for d in history["days"] if d[0] != day] + [[day, st["active"], st["medianM"], st["medianYearAgoM"], st["deeperThanYearAgo"], st["compared"]]]
-    history["fields"] = ["date (IST)", "stations reporting", "median level m", "same stations a year ago m", "deeper than a year ago", "compared"]
+    history["fields"] = ["date (IST)", "stations reporting", "paired median level m", "same stations a year ago m", "deeper than a year ago", "compared"]
     with open(HISTORY, "w") as handle:
         json.dump(history, handle, separators=(",", ":"))
         handle.write("\n")
     # Each station's own reading, kept a day at a time: the service gives no history, and the
     # test of whether the sensors can stand in for the monthly wells needs one (sensor_archive.py).
-    import sensor_archive  # noqa: E402
-    archive = sensor_archive.load()
     sensor_archive.add_day(archive, payload)
+    # Retain original held values for investigation, outside all aggregates.
+    archive["days"][day]["held"] = held
+    print(f"Sensor QA {day}: {len(held)} held, {quality['stale']} stale, {quality['review']} for review")
     sensor_archive.save(archive)
     print(f"{len(active)} of {len(stations)} stations reporting; State median {st['medianM']} m against {st['medianYearAgoM']} m a year ago; "
           f"{st['deeperThanYearAgo']} of {st['compared']} deeper; {st['mandalsDeeperThanYearAgo']} of {st['mandalsReporting']} mandals deeper than a year ago")
     return 0
+
+
+def main():
+    now = datetime.datetime.now(datetime.timezone.utc)
+    raw = request(int(now.timestamp() * 1000))
+    return publish(raw, now)
 
 
 if __name__ == "__main__":

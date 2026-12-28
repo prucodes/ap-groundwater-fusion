@@ -1,0 +1,1867 @@
+{
+  "scope": "Exploratory site model. Needs a current CGWB measurement in each well.",
+  "calibration": {
+    "pairs": 7547,
+    "stations": 816,
+    "lastYear": 2020
+  },
+  "stations": 942,
+  "earlierReplay": {
+    "2017-08": {
+      "n": 375,
+      "mandals": 375,
+      "rounds": 1,
+      "clear": 279,
+      "falls2": 10,
+      "large": 133,
+      "localTree": {
+        "mae": 1.3408,
+        "bias": 0.2374,
+        "rmse": 2.5966,
+        "within1": 219,
+        "over5": 16,
+        "directionPct": 90.7,
+        "largeMoveMAE": 2.4847,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 2.0107,
+        "bias": 1.4734,
+        "rmse": 3.2372,
+        "within1": 152,
+        "over5": 31,
+        "directionPct": null,
+        "largeMoveMAE": 4.2452,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2017-11": {
+      "n": 379,
+      "mandals": 379,
+      "rounds": 1,
+      "clear": 268,
+      "falls2": 12,
+      "large": 134,
+      "localTree": {
+        "mae": 1.9247,
+        "bias": 1.2326,
+        "rmse": 3.5166,
+        "within1": 194,
+        "over5": 33,
+        "directionPct": 82.1,
+        "largeMoveMAE": 4.2234,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 2.2776,
+        "bias": 1.7251,
+        "rmse": 3.9734,
+        "within1": 183,
+        "over5": 48,
+        "directionPct": null,
+        "largeMoveMAE": 5.2237,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2018-08": {
+      "n": 379,
+      "mandals": 379,
+      "rounds": 1,
+      "clear": 295,
+      "falls2": 30,
+      "large": 135,
+      "localTree": {
+        "mae": 1.3526,
+        "bias": -0.0874,
+        "rmse": 2.7519,
+        "within1": 226,
+        "over5": 14,
+        "directionPct": 84.4,
+        "largeMoveMAE": 2.508,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 2.0722,
+        "bias": 1.0245,
+        "rmse": 3.502,
+        "within1": 147,
+        "over5": 28,
+        "directionPct": null,
+        "largeMoveMAE": 4.2961,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2018-11": {
+      "n": 380,
+      "mandals": 380,
+      "rounds": 1,
+      "clear": 220,
+      "falls2": 32,
+      "large": 58,
+      "localTree": {
+        "mae": 1.3984,
+        "bias": -0.8836,
+        "rmse": 2.1447,
+        "within1": 203,
+        "over5": 17,
+        "directionPct": 73.2,
+        "largeMoveMAE": 3.465,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 1.1806,
+        "bias": -0.0957,
+        "rmse": 2.0847,
+        "within1": 252,
+        "over5": 15,
+        "directionPct": null,
+        "largeMoveMAE": 4.2909,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2019-08": {
+      "n": 379,
+      "mandals": 379,
+      "rounds": 1,
+      "clear": 261,
+      "falls2": 12,
+      "large": 99,
+      "localTree": {
+        "mae": 1.1254,
+        "bias": -0.3401,
+        "rmse": 1.8648,
+        "within1": 241,
+        "over5": 5,
+        "directionPct": 83.5,
+        "largeMoveMAE": 1.8609,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 1.4724,
+        "bias": 1.0282,
+        "rmse": 2.2665,
+        "within1": 192,
+        "over5": 13,
+        "directionPct": null,
+        "largeMoveMAE": 3.6304,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2019-11": {
+      "n": 376,
+      "mandals": 376,
+      "rounds": 1,
+      "clear": 286,
+      "falls2": 2,
+      "large": 170,
+      "localTree": {
+        "mae": 2.226,
+        "bias": 1.9757,
+        "rmse": 4.7578,
+        "within1": 165,
+        "over5": 28,
+        "directionPct": 90.9,
+        "largeMoveMAE": 3.9982,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 2.9756,
+        "bias": 2.8447,
+        "rmse": 5.5386,
+        "within1": 124,
+        "over5": 63,
+        "directionPct": null,
+        "largeMoveMAE": 5.6431,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2020-11": {
+      "n": 25,
+      "mandals": 25,
+      "rounds": 1,
+      "clear": 14,
+      "falls2": 0,
+      "large": 7,
+      "localTree": {
+        "mae": 1.0362,
+        "bias": 1.0362,
+        "rmse": 1.7466,
+        "within1": 18,
+        "over5": 1,
+        "directionPct": 92.9,
+        "largeMoveMAE": 2.2887,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 1.8694,
+        "bias": 1.7982,
+        "rmse": 3.1219,
+        "within1": 12,
+        "over5": 3,
+        "directionPct": null,
+        "largeMoveMAE": 4.9943,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    }
+  },
+  "withoutCurrentReading": {
+    "overall": {
+      "n": 427,
+      "mandals": 312,
+      "rounds": 2,
+      "clear": 304,
+      "falls2": 31,
+      "large": 100,
+      "noChange": {
+        "mae": 1.5796,
+        "bias": 0.4505,
+        "rmse": 2.6033,
+        "within1": 228,
+        "over5": 24,
+        "conditionalDepthMAE": 1.6195,
+        "directionPct": null,
+        "largeMoveMAE": 4.2747,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "raw": {
+        "mae": 1.9697,
+        "bias": -0.5056,
+        "rmse": 3.0768,
+        "within1": 186,
+        "over5": 42,
+        "conditionalDepthMAE": 2.0003,
+        "directionPct": 68.8,
+        "largeMoveMAE": 3.6333,
+        "fallHits": 5,
+        "falseAlarms": 5
+      },
+      "scaled": {
+        "mae": 1.5596,
+        "bias": 0.0294,
+        "rmse": 2.5592,
+        "within1": 233,
+        "over5": 29,
+        "conditionalDepthMAE": 1.5974,
+        "directionPct": 68.8,
+        "largeMoveMAE": 3.8724,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "stateOnly": {
+        "mae": 1.5487,
+        "bias": -0.3135,
+        "rmse": 2.5375,
+        "within1": 226,
+        "over5": 24,
+        "conditionalDepthMAE": 1.5846,
+        "directionPct": 61.8,
+        "largeMoveMAE": 3.7503,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "earlierOnly": {
+        "mae": 1.5017,
+        "bias": -0.3346,
+        "rmse": 2.5208,
+        "within1": 244,
+        "over5": 22,
+        "conditionalDepthMAE": 1.5121,
+        "directionPct": 67.8,
+        "largeMoveMAE": 3.3805,
+        "fallHits": 0,
+        "falseAlarms": 5
+      },
+      "withEarlier": {
+        "mae": 1.4178,
+        "bias": -0.2178,
+        "rmse": 2.4196,
+        "within1": 254,
+        "over5": 20,
+        "conditionalDepthMAE": 1.4425,
+        "directionPct": 64.5,
+        "largeMoveMAE": 3.4682,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtEarlier": {
+        "mae": 1.4151,
+        "bias": -0.2218,
+        "rmse": 2.4197,
+        "within1": 251,
+        "over5": 21,
+        "conditionalDepthMAE": 1.4355,
+        "directionPct": 66.8,
+        "largeMoveMAE": 3.4476,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "trainingRounds": {
+      "2018-08": 304,
+      "2019-08": 308
+    },
+    "three": {
+      "n": 60,
+      "mandals": 53,
+      "rounds": 2,
+      "clear": 43,
+      "falls2": 2,
+      "large": 8,
+      "noChange": {
+        "mae": 1.0591,
+        "bias": 0.2086,
+        "rmse": 1.4873,
+        "within1": 38,
+        "over5": 0,
+        "conditionalDepthMAE": 1.3125,
+        "directionPct": null,
+        "largeMoveMAE": 3.3131,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "raw": {
+        "mae": 1.3984,
+        "bias": -0.6445,
+        "rmse": 2.023,
+        "within1": 27,
+        "over5": 1,
+        "conditionalDepthMAE": 1.5888,
+        "directionPct": 74.4,
+        "largeMoveMAE": 1.408,
+        "fallHits": 2,
+        "falseAlarms": 1
+      },
+      "scaled": {
+        "mae": 1.0378,
+        "bias": -0.1672,
+        "rmse": 1.3818,
+        "within1": 37,
+        "over5": 0,
+        "conditionalDepthMAE": 1.2764,
+        "directionPct": 74.4,
+        "largeMoveMAE": 2.1947,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "stateOnly": {
+        "mae": 1.1323,
+        "bias": -0.5961,
+        "rmse": 1.4959,
+        "within1": 34,
+        "over5": 0,
+        "conditionalDepthMAE": 1.3603,
+        "directionPct": 62.8,
+        "largeMoveMAE": 2.3293,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "earlierOnly": {
+        "mae": 1.0479,
+        "bias": -0.455,
+        "rmse": 1.4515,
+        "within1": 35,
+        "over5": 0,
+        "conditionalDepthMAE": 1.0937,
+        "directionPct": 72.1,
+        "largeMoveMAE": 2.505,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "withEarlier": {
+        "mae": 0.9576,
+        "bias": -0.4496,
+        "rmse": 1.3072,
+        "within1": 39,
+        "over5": 0,
+        "conditionalDepthMAE": 1.1031,
+        "directionPct": 58.1,
+        "largeMoveMAE": 2.2818,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtEarlier": {
+        "mae": 0.9721,
+        "bias": -0.4341,
+        "rmse": 1.3018,
+        "within1": 38,
+        "over5": 0,
+        "conditionalDepthMAE": 1.0869,
+        "directionPct": 69.8,
+        "largeMoveMAE": 2.1921,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "topTenth": {
+      "raw": {
+        "review": 44,
+        "hits": 7,
+        "missed": 24,
+        "falseAlarms": 37
+      },
+      "withEarlier": {
+        "review": 44,
+        "hits": 2,
+        "missed": 29,
+        "falseAlarms": 42
+      },
+      "districtEarlier": {
+        "review": 44,
+        "hits": 5,
+        "missed": 26,
+        "falseAlarms": 39
+      }
+    },
+    "historyAvailable": {
+      "n": 360,
+      "mandals": 255,
+      "rounds": 2,
+      "clear": 254,
+      "falls2": 19,
+      "large": 80,
+      "noChange": {
+        "mae": 1.493,
+        "bias": 0.5849,
+        "rmse": 2.3336,
+        "within1": 197,
+        "over5": 18,
+        "conditionalDepthMAE": 1.5389,
+        "directionPct": null,
+        "largeMoveMAE": 4.0876,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "raw": {
+        "mae": 1.9348,
+        "bias": -0.5434,
+        "rmse": 2.994,
+        "within1": 161,
+        "over5": 37,
+        "conditionalDepthMAE": 1.961,
+        "directionPct": 68.1,
+        "largeMoveMAE": 3.4624,
+        "fallHits": 1,
+        "falseAlarms": 3
+      },
+      "scaled": {
+        "mae": 1.4869,
+        "bias": 0.0879,
+        "rmse": 2.3342,
+        "within1": 200,
+        "over5": 24,
+        "conditionalDepthMAE": 1.5276,
+        "directionPct": 68.1,
+        "largeMoveMAE": 3.6625,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "stateOnly": {
+        "mae": 1.4376,
+        "bias": -0.2266,
+        "rmse": 2.2346,
+        "within1": 196,
+        "over5": 19,
+        "conditionalDepthMAE": 1.4793,
+        "directionPct": 65.4,
+        "largeMoveMAE": 3.4373,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "earlierOnly": {
+        "mae": 1.3636,
+        "bias": -0.2068,
+        "rmse": 2.1826,
+        "within1": 216,
+        "over5": 16,
+        "conditionalDepthMAE": 1.379,
+        "directionPct": 72.0,
+        "largeMoveMAE": 2.9324,
+        "fallHits": 0,
+        "falseAlarms": 5
+      },
+      "withEarlier": {
+        "mae": 1.3019,
+        "bias": -0.1991,
+        "rmse": 2.0857,
+        "within1": 222,
+        "over5": 14,
+        "conditionalDepthMAE": 1.3299,
+        "directionPct": 68.1,
+        "largeMoveMAE": 3.0775,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtEarlier": {
+        "mae": 1.2992,
+        "bias": -0.21,
+        "rmse": 2.0905,
+        "within1": 220,
+        "over5": 15,
+        "conditionalDepthMAE": 1.3222,
+        "directionPct": 70.1,
+        "largeMoveMAE": 3.0594,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "rounds": {
+      "2022-08": {
+        "n": 175,
+        "mandals": 175,
+        "rounds": 1,
+        "clear": 119,
+        "falls2": 9,
+        "large": 37,
+        "noChange": {
+          "mae": 1.5934,
+          "bias": 0.7157,
+          "rmse": 2.8575,
+          "within1": 100,
+          "over5": 11,
+          "conditionalDepthMAE": 1.6533,
+          "directionPct": null,
+          "largeMoveMAE": 4.7386,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "raw": {
+          "mae": 2.1452,
+          "bias": -0.5412,
+          "rmse": 3.232,
+          "within1": 70,
+          "over5": 22,
+          "conditionalDepthMAE": 2.1813,
+          "directionPct": 70.6,
+          "largeMoveMAE": 4.1611,
+          "fallHits": 0,
+          "falseAlarms": 2
+        },
+        "scaled": {
+          "mae": 1.5887,
+          "bias": 0.1621,
+          "rmse": 2.7932,
+          "within1": 100,
+          "over5": 13,
+          "conditionalDepthMAE": 1.6447,
+          "directionPct": 70.6,
+          "largeMoveMAE": 4.2727,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "stateOnly": {
+          "mae": 1.547,
+          "bias": -0.1537,
+          "rmse": 2.8241,
+          "within1": 99,
+          "over5": 13,
+          "conditionalDepthMAE": 1.5946,
+          "directionPct": 64.7,
+          "largeMoveMAE": 4.2271,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "earlierOnly": {
+          "mae": 1.4493,
+          "bias": -0.0851,
+          "rmse": 2.6835,
+          "within1": 103,
+          "over5": 9,
+          "conditionalDepthMAE": 1.4413,
+          "directionPct": 74.8,
+          "largeMoveMAE": 3.4431,
+          "fallHits": 0,
+          "falseAlarms": 3
+        },
+        "withEarlier": {
+          "mae": 1.4086,
+          "bias": -0.0213,
+          "rmse": 2.638,
+          "within1": 111,
+          "over5": 9,
+          "conditionalDepthMAE": 1.4286,
+          "directionPct": 73.9,
+          "largeMoveMAE": 3.7561,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "districtEarlier": {
+          "mae": 1.4096,
+          "bias": -0.0379,
+          "rmse": 2.6411,
+          "within1": 108,
+          "over5": 9,
+          "conditionalDepthMAE": 1.4207,
+          "directionPct": 71.4,
+          "largeMoveMAE": 3.7463,
+          "fallHits": 0,
+          "falseAlarms": 0
+        }
+      },
+      "2023-08": {
+        "n": 252,
+        "mandals": 252,
+        "rounds": 1,
+        "clear": 185,
+        "falls2": 22,
+        "large": 63,
+        "noChange": {
+          "mae": 1.5701,
+          "bias": 0.2663,
+          "rmse": 2.4111,
+          "within1": 128,
+          "over5": 13,
+          "conditionalDepthMAE": 1.596,
+          "directionPct": null,
+          "largeMoveMAE": 4.0022,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "raw": {
+          "mae": 1.8479,
+          "bias": -0.4809,
+          "rmse": 2.9642,
+          "within1": 116,
+          "over5": 20,
+          "conditionalDepthMAE": 1.8747,
+          "directionPct": 67.6,
+          "largeMoveMAE": 3.3234,
+          "fallHits": 5,
+          "falseAlarms": 3
+        },
+        "scaled": {
+          "mae": 1.5394,
+          "bias": -0.0628,
+          "rmse": 2.3833,
+          "within1": 133,
+          "over5": 16,
+          "conditionalDepthMAE": 1.5646,
+          "directionPct": 67.6,
+          "largeMoveMAE": 3.6373,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "stateOnly": {
+          "mae": 1.5499,
+          "bias": -0.4244,
+          "rmse": 2.3178,
+          "within1": 127,
+          "over5": 11,
+          "conditionalDepthMAE": 1.5777,
+          "directionPct": 60.0,
+          "largeMoveMAE": 3.4703,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "earlierOnly": {
+          "mae": 1.5382,
+          "bias": -0.508,
+          "rmse": 2.4014,
+          "within1": 141,
+          "over5": 13,
+          "conditionalDepthMAE": 1.5612,
+          "directionPct": 63.2,
+          "largeMoveMAE": 3.3437,
+          "fallHits": 0,
+          "falseAlarms": 2
+        },
+        "withEarlier": {
+          "mae": 1.4242,
+          "bias": -0.3542,
+          "rmse": 2.2555,
+          "within1": 143,
+          "over5": 11,
+          "conditionalDepthMAE": 1.4522,
+          "directionPct": 58.4,
+          "largeMoveMAE": 3.2992,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "districtEarlier": {
+          "mae": 1.4189,
+          "bias": -0.3495,
+          "rmse": 2.2531,
+          "within1": 143,
+          "over5": 12,
+          "conditionalDepthMAE": 1.4458,
+          "directionPct": 63.8,
+          "largeMoveMAE": 3.2721,
+          "fallHits": 0,
+          "falseAlarms": 0
+        }
+      }
+    }
+  },
+  "unseenStations": {
+    "n": 571,
+    "mandals": 197,
+    "rounds": 3,
+    "clear": 434,
+    "falls2": 80,
+    "large": 225,
+    "noHistory": {
+      "mae": 2.4665,
+      "bias": -0.2236,
+      "rmse": 4.2676,
+      "within1": 253,
+      "over5": 75,
+      "conditionalDepthMAE": 2.4665,
+      "directionPct": 64.1,
+      "largeMoveMAE": 4.9567,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "noChange": {
+      "mae": 2.6166,
+      "bias": 0.5551,
+      "rmse": 4.4188,
+      "within1": 247,
+      "over5": 80,
+      "conditionalDepthMAE": 2.6166,
+      "directionPct": null,
+      "largeMoveMAE": 5.507,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "seasonalMedian": {
+      "mae": 2.6419,
+      "bias": 0.0027,
+      "rmse": 4.4274,
+      "within1": 236,
+      "over5": 81,
+      "conditionalDepthMAE": 2.6419,
+      "directionPct": 63.4,
+      "largeMoveMAE": 5.4082,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "ownHistory": {
+      "mae": 2.6419,
+      "bias": 0.0027,
+      "rmse": 4.4274,
+      "within1": 236,
+      "over5": 81,
+      "conditionalDepthMAE": 2.6419,
+      "directionPct": 63.4,
+      "largeMoveMAE": 5.4082,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "localTree": {
+      "mae": 2.4951,
+      "bias": 0.1008,
+      "rmse": 4.3296,
+      "within1": 255,
+      "over5": 73,
+      "conditionalDepthMAE": 2.4951,
+      "directionPct": 68.4,
+      "largeMoveMAE": 5.2018,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "districtTree": {
+      "mae": 2.497,
+      "bias": 0.05,
+      "rmse": 4.3416,
+      "within1": 258,
+      "over5": 70,
+      "conditionalDepthMAE": 2.497,
+      "directionPct": 67.1,
+      "largeMoveMAE": 5.1866,
+      "fallHits": 0,
+      "falseAlarms": 0
+    }
+  },
+  "topTenth": {
+    "sameCases": {
+      "risk": {
+        "review": 44,
+        "hits": 3,
+        "missed": 28,
+        "falseAlarms": 41
+      },
+      "districtRisk": {
+        "review": 44,
+        "hits": 5,
+        "missed": 26,
+        "falseAlarms": 39
+      },
+      "localTree": {
+        "review": 44,
+        "hits": 2,
+        "missed": 29,
+        "falseAlarms": 42
+      },
+      "raw": {
+        "review": 44,
+        "hits": 7,
+        "missed": 24,
+        "falseAlarms": 37
+      }
+    },
+    "all": {
+      "risk": {
+        "review": 114,
+        "hits": 6,
+        "missed": 40,
+        "falseAlarms": 108
+      },
+      "districtRisk": {
+        "review": 114,
+        "hits": 9,
+        "missed": 37,
+        "falseAlarms": 105
+      },
+      "localTree": {
+        "review": 114,
+        "hits": 6,
+        "missed": 40,
+        "falseAlarms": 108
+      }
+    },
+    "rounds": {
+      "2022-08": {
+        "risk": {
+          "review": 41,
+          "hits": 1,
+          "missed": 14,
+          "falseAlarms": 40
+        },
+        "districtRisk": {
+          "review": 41,
+          "hits": 2,
+          "missed": 13,
+          "falseAlarms": 39
+        },
+        "localTree": {
+          "review": 41,
+          "hits": 2,
+          "missed": 13,
+          "falseAlarms": 39
+        }
+      },
+      "2022-11": {
+        "risk": {
+          "review": 42,
+          "hits": 2,
+          "missed": 6,
+          "falseAlarms": 40
+        },
+        "districtRisk": {
+          "review": 42,
+          "hits": 2,
+          "missed": 6,
+          "falseAlarms": 40
+        },
+        "localTree": {
+          "review": 42,
+          "hits": 2,
+          "missed": 6,
+          "falseAlarms": 40
+        }
+      },
+      "2023-08": {
+        "risk": {
+          "review": 31,
+          "hits": 3,
+          "missed": 20,
+          "falseAlarms": 28
+        },
+        "districtRisk": {
+          "review": 31,
+          "hits": 5,
+          "missed": 18,
+          "falseAlarms": 26
+        },
+        "localTree": {
+          "review": 31,
+          "hits": 2,
+          "missed": 21,
+          "falseAlarms": 29
+        }
+      }
+    }
+  },
+  "sameCases": {
+    "n": 427,
+    "mandals": 312,
+    "rounds": 2,
+    "clear": 304,
+    "falls2": 31,
+    "large": 100,
+    "noHistory": {
+      "mae": 1.356,
+      "bias": -0.23,
+      "rmse": 2.3886,
+      "within1": 265,
+      "over5": 20,
+      "conditionalDepthMAE": 1.3851,
+      "directionPct": 67.1,
+      "largeMoveMAE": 3.3114,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "noChange": {
+      "mae": 1.5796,
+      "bias": 0.4505,
+      "rmse": 2.6033,
+      "within1": 228,
+      "over5": 24,
+      "conditionalDepthMAE": 1.6195,
+      "directionPct": null,
+      "largeMoveMAE": 4.2747,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "seasonalMedian": {
+      "mae": 1.5828,
+      "bias": -0.2995,
+      "rmse": 2.5815,
+      "within1": 217,
+      "over5": 26,
+      "conditionalDepthMAE": 1.6141,
+      "directionPct": 65.1,
+      "largeMoveMAE": 3.9897,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "ownHistory": {
+      "mae": 1.5048,
+      "bias": -0.3843,
+      "rmse": 2.4644,
+      "within1": 233,
+      "over5": 21,
+      "conditionalDepthMAE": 1.5127,
+      "directionPct": 67.8,
+      "largeMoveMAE": 3.4012,
+      "fallHits": 1,
+      "falseAlarms": 4
+    },
+    "localTree": {
+      "mae": 1.3239,
+      "bias": -0.0067,
+      "rmse": 2.2901,
+      "within1": 253,
+      "over5": 18,
+      "conditionalDepthMAE": 1.3562,
+      "directionPct": 71.7,
+      "largeMoveMAE": 3.314,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "districtTree": {
+      "mae": 1.3359,
+      "bias": -0.0105,
+      "rmse": 2.2886,
+      "within1": 256,
+      "over5": 17,
+      "conditionalDepthMAE": 1.3684,
+      "directionPct": 71.4,
+      "largeMoveMAE": 3.2828,
+      "fallHits": 0,
+      "falseAlarms": 0
+    }
+  },
+  "sameThree": {
+    "n": 60,
+    "mandals": 53,
+    "rounds": 2,
+    "clear": 43,
+    "falls2": 2,
+    "large": 8,
+    "noHistory": {
+      "mae": 0.9434,
+      "bias": -0.3757,
+      "rmse": 1.4004,
+      "within1": 41,
+      "over5": 0,
+      "conditionalDepthMAE": 1.126,
+      "directionPct": 60.5,
+      "largeMoveMAE": 2.4667,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "noChange": {
+      "mae": 1.0591,
+      "bias": 0.2086,
+      "rmse": 1.4873,
+      "within1": 38,
+      "over5": 0,
+      "conditionalDepthMAE": 1.3125,
+      "directionPct": null,
+      "largeMoveMAE": 3.3131,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "seasonalMedian": {
+      "mae": 1.1774,
+      "bias": -0.5414,
+      "rmse": 1.569,
+      "within1": 32,
+      "over5": 0,
+      "conditionalDepthMAE": 1.3689,
+      "directionPct": 58.1,
+      "largeMoveMAE": 2.9381,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "ownHistory": {
+      "mae": 1.1456,
+      "bias": -0.5818,
+      "rmse": 1.5151,
+      "within1": 34,
+      "over5": 0,
+      "conditionalDepthMAE": 1.1739,
+      "directionPct": 60.5,
+      "largeMoveMAE": 2.7347,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "localTree": {
+      "mae": 0.8746,
+      "bias": -0.1699,
+      "rmse": 1.344,
+      "within1": 42,
+      "over5": 0,
+      "conditionalDepthMAE": 1.0793,
+      "directionPct": 72.1,
+      "largeMoveMAE": 2.616,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "districtTree": {
+      "mae": 0.8701,
+      "bias": -0.1605,
+      "rmse": 1.3466,
+      "within1": 42,
+      "over5": 0,
+      "conditionalDepthMAE": 1.0739,
+      "directionPct": 74.4,
+      "largeMoveMAE": 2.6427,
+      "fallHits": 0,
+      "falseAlarms": 0
+    }
+  },
+  "all": {
+    "n": 1129,
+    "mandals": 456,
+    "rounds": 3,
+    "clear": 759,
+    "falls2": 46,
+    "large": 251,
+    "noHistory": {
+      "mae": 1.1528,
+      "bias": 0.1305,
+      "rmse": 2.1559,
+      "within1": 754,
+      "over5": 38,
+      "conditionalDepthMAE": 1.1701,
+      "directionPct": 78.5,
+      "largeMoveMAE": 2.9662,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "noChange": {
+      "mae": 1.4748,
+      "bias": 0.8032,
+      "rmse": 2.4879,
+      "within1": 632,
+      "over5": 57,
+      "conditionalDepthMAE": 1.5,
+      "directionPct": null,
+      "largeMoveMAE": 4.1165,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "seasonalMedian": {
+      "mae": 1.3835,
+      "bias": 0.2439,
+      "rmse": 2.3886,
+      "within1": 650,
+      "over5": 53,
+      "conditionalDepthMAE": 1.4046,
+      "directionPct": 76.9,
+      "largeMoveMAE": 3.7719,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "ownHistory": {
+      "mae": 1.3727,
+      "bias": -0.0601,
+      "rmse": 2.3543,
+      "within1": 665,
+      "over5": 51,
+      "conditionalDepthMAE": 1.3938,
+      "directionPct": 74.7,
+      "largeMoveMAE": 3.0954,
+      "fallHits": 1,
+      "falseAlarms": 8
+    },
+    "localTree": {
+      "mae": 1.2158,
+      "bias": 0.4049,
+      "rmse": 2.1989,
+      "within1": 706,
+      "over5": 41,
+      "conditionalDepthMAE": 1.2382,
+      "directionPct": 70.0,
+      "largeMoveMAE": 3.083,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "districtTree": {
+      "mae": 1.2257,
+      "bias": 0.4027,
+      "rmse": 2.1939,
+      "within1": 718,
+      "over5": 40,
+      "conditionalDepthMAE": 1.2466,
+      "directionPct": 69.6,
+      "largeMoveMAE": 3.0681,
+      "fallHits": 0,
+      "falseAlarms": 0
+    }
+  },
+  "allThree": {
+    "n": 170,
+    "mandals": 92,
+    "rounds": 3,
+    "clear": 110,
+    "falls2": 3,
+    "large": 29,
+    "noHistory": {
+      "mae": 0.9168,
+      "bias": 0.0718,
+      "rmse": 1.6053,
+      "within1": 122,
+      "over5": 2,
+      "conditionalDepthMAE": 1.014,
+      "directionPct": 77.3,
+      "largeMoveMAE": 2.5565,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "noChange": {
+      "mae": 1.1709,
+      "bias": 0.6885,
+      "rmse": 1.8255,
+      "within1": 108,
+      "over5": 3,
+      "conditionalDepthMAE": 1.3285,
+      "directionPct": null,
+      "largeMoveMAE": 3.6205,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "seasonalMedian": {
+      "mae": 1.0767,
+      "bias": 0.1434,
+      "rmse": 1.7106,
+      "within1": 109,
+      "over5": 3,
+      "conditionalDepthMAE": 1.2021,
+      "directionPct": 76.4,
+      "largeMoveMAE": 3.1871,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "ownHistory": {
+      "mae": 1.0252,
+      "bias": -0.08,
+      "rmse": 1.6629,
+      "within1": 111,
+      "over5": 2,
+      "conditionalDepthMAE": 1.1515,
+      "directionPct": 76.4,
+      "largeMoveMAE": 2.6354,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "localTree": {
+      "mae": 0.9593,
+      "bias": 0.3287,
+      "rmse": 1.672,
+      "within1": 122,
+      "over5": 3,
+      "conditionalDepthMAE": 1.0944,
+      "directionPct": 72.7,
+      "largeMoveMAE": 2.7716,
+      "fallHits": 0,
+      "falseAlarms": 0
+    },
+    "districtTree": {
+      "mae": 0.9705,
+      "bias": 0.3491,
+      "rmse": 1.6567,
+      "within1": 118,
+      "over5": 3,
+      "conditionalDepthMAE": 1.0955,
+      "directionPct": 73.6,
+      "largeMoveMAE": 2.7879,
+      "fallHits": 0,
+      "falseAlarms": 0
+    }
+  },
+  "rounds": {
+    "2022-08": {
+      "n": 405,
+      "mandals": 405,
+      "rounds": 1,
+      "clear": 298,
+      "falls2": 15,
+      "large": 101,
+      "noHistory": {
+        "mae": 1.2707,
+        "bias": 0.3289,
+        "rmse": 2.5332,
+        "within1": 264,
+        "over5": 16,
+        "conditionalDepthMAE": 1.2848,
+        "directionPct": 83.2,
+        "largeMoveMAE": 3.025,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 1.6765,
+        "bias": 1.1001,
+        "rmse": 2.8555,
+        "within1": 205,
+        "over5": 23,
+        "conditionalDepthMAE": 1.7065,
+        "directionPct": null,
+        "largeMoveMAE": 4.2909,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "seasonalMedian": {
+        "mae": 1.4583,
+        "bias": 0.3501,
+        "rmse": 2.6582,
+        "within1": 224,
+        "over5": 18,
+        "conditionalDepthMAE": 1.4741,
+        "directionPct": 82.6,
+        "largeMoveMAE": 3.7636,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "ownHistory": {
+        "mae": 1.3894,
+        "bias": 0.1255,
+        "rmse": 2.5674,
+        "within1": 238,
+        "over5": 15,
+        "conditionalDepthMAE": 1.388,
+        "directionPct": 79.2,
+        "largeMoveMAE": 2.9206,
+        "fallHits": 0,
+        "falseAlarms": 6
+      },
+      "localTree": {
+        "mae": 1.2733,
+        "bias": 0.5612,
+        "rmse": 2.5243,
+        "within1": 245,
+        "over5": 16,
+        "conditionalDepthMAE": 1.2912,
+        "directionPct": 71.5,
+        "largeMoveMAE": 3.0349,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtTree": {
+        "mae": 1.2933,
+        "bias": 0.5766,
+        "rmse": 2.522,
+        "within1": 251,
+        "over5": 18,
+        "conditionalDepthMAE": 1.3102,
+        "directionPct": 70.1,
+        "largeMoveMAE": 3.0394,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2022-11": {
+      "n": 414,
+      "mandals": 414,
+      "rounds": 1,
+      "clear": 246,
+      "falls2": 8,
+      "large": 79,
+      "noHistory": {
+        "mae": 0.9567,
+        "bias": 0.336,
+        "rmse": 1.8078,
+        "within1": 299,
+        "over5": 12,
+        "conditionalDepthMAE": 0.9652,
+        "directionPct": 87.4,
+        "largeMoveMAE": 2.9741,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 1.295,
+        "bias": 0.9042,
+        "rmse": 2.2526,
+        "within1": 259,
+        "over5": 20,
+        "conditionalDepthMAE": 1.3059,
+        "directionPct": null,
+        "largeMoveMAE": 4.0763,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "seasonalMedian": {
+        "mae": 1.1989,
+        "bias": 0.6742,
+        "rmse": 2.1705,
+        "within1": 272,
+        "over5": 19,
+        "conditionalDepthMAE": 1.213,
+        "directionPct": 85.8,
+        "largeMoveMAE": 3.8928,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "ownHistory": {
+        "mae": 1.3311,
+        "bias": 0.1494,
+        "rmse": 2.2693,
+        "within1": 252,
+        "over5": 22,
+        "conditionalDepthMAE": 1.3626,
+        "directionPct": 79.7,
+        "largeMoveMAE": 3.2619,
+        "fallHits": 0,
+        "falseAlarms": 1
+      },
+      "localTree": {
+        "mae": 1.1831,
+        "bias": 0.7549,
+        "rmse": 2.0666,
+        "within1": 264,
+        "over5": 16,
+        "conditionalDepthMAE": 1.1962,
+        "directionPct": 66.3,
+        "largeMoveMAE": 3.3965,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtTree": {
+        "mae": 1.1782,
+        "bias": 0.7361,
+        "rmse": 2.0574,
+        "within1": 272,
+        "over5": 15,
+        "conditionalDepthMAE": 1.1886,
+        "directionPct": 67.1,
+        "largeMoveMAE": 3.3578,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "2023-08": {
+      "n": 310,
+      "mandals": 310,
+      "rounds": 1,
+      "clear": 215,
+      "falls2": 23,
+      "large": 71,
+      "noHistory": {
+        "mae": 1.2609,
+        "bias": -0.403,
+        "rmse": 2.0442,
+        "within1": 191,
+        "over5": 10,
+        "conditionalDepthMAE": 1.2938,
+        "directionPct": 61.9,
+        "largeMoveMAE": 2.8738,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 1.4514,
+        "bias": 0.2805,
+        "rmse": 2.2613,
+        "within1": 168,
+        "over5": 14,
+        "conditionalDepthMAE": 1.4895,
+        "directionPct": null,
+        "largeMoveMAE": 3.9132,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "seasonalMedian": {
+        "mae": 1.5323,
+        "bias": -0.4695,
+        "rmse": 2.2925,
+        "within1": 154,
+        "over5": 16,
+        "conditionalDepthMAE": 1.5696,
+        "directionPct": 59.1,
+        "largeMoveMAE": 3.6491,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "ownHistory": {
+        "mae": 1.4064,
+        "bias": -0.5822,
+        "rmse": 2.1673,
+        "within1": 175,
+        "over5": 14,
+        "conditionalDepthMAE": 1.4429,
+        "directionPct": 62.8,
+        "largeMoveMAE": 3.1587,
+        "fallHits": 1,
+        "falseAlarms": 1
+      },
+      "localTree": {
+        "mae": 1.1844,
+        "bias": -0.2667,
+        "rmse": 1.8923,
+        "within1": 197,
+        "over5": 9,
+        "conditionalDepthMAE": 1.2251,
+        "directionPct": 72.1,
+        "largeMoveMAE": 2.8026,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtTree": {
+        "mae": 1.2009,
+        "bias": -0.2699,
+        "rmse": 1.8884,
+        "within1": 195,
+        "over5": 7,
+        "conditionalDepthMAE": 1.2408,
+        "directionPct": 71.6,
+        "largeMoveMAE": 2.7866,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    }
+  },
+  "byWellTypeAtStation": {
+    "Bore Well": {
+      "n": 699,
+      "mandals": 199,
+      "rounds": 3,
+      "clear": 533,
+      "falls2": 88,
+      "large": 266,
+      "noHistory": {
+        "mae": 2.4495,
+        "bias": 0.0188,
+        "rmse": 4.2604,
+        "within1": 314,
+        "over5": 90,
+        "conditionalDepthMAE": 2.4495,
+        "directionPct": 65.7,
+        "largeMoveMAE": 5.0788,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 2.609,
+        "bias": 0.7384,
+        "rmse": 4.4421,
+        "within1": 306,
+        "over5": 99,
+        "conditionalDepthMAE": 2.609,
+        "directionPct": null,
+        "largeMoveMAE": 5.6425,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "seasonalMedian": {
+        "mae": 2.6335,
+        "bias": 0.2005,
+        "rmse": 4.4317,
+        "within1": 288,
+        "over5": 100,
+        "conditionalDepthMAE": 2.6335,
+        "directionPct": 64.4,
+        "largeMoveMAE": 5.5295,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "ownHistory": {
+        "mae": 2.8818,
+        "bias": -0.0648,
+        "rmse": 4.848,
+        "within1": 265,
+        "over5": 109,
+        "conditionalDepthMAE": 2.8818,
+        "directionPct": 62.9,
+        "largeMoveMAE": 5.5591,
+        "fallHits": 1,
+        "falseAlarms": 12
+      },
+      "localTree": {
+        "mae": 2.5562,
+        "bias": 0.4334,
+        "rmse": 4.3719,
+        "within1": 294,
+        "over5": 90,
+        "conditionalDepthMAE": 2.5562,
+        "directionPct": 61.9,
+        "largeMoveMAE": 5.3672,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtTree": {
+        "mae": 2.5621,
+        "bias": 0.3885,
+        "rmse": 4.3754,
+        "within1": 297,
+        "over5": 87,
+        "conditionalDepthMAE": 2.5621,
+        "directionPct": 61.2,
+        "largeMoveMAE": 5.3499,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "Dug Well": {
+      "n": 1224,
+      "mandals": 345,
+      "rounds": 3,
+      "clear": 781,
+      "falls2": 34,
+      "large": 237,
+      "noHistory": {
+        "mae": 0.8272,
+        "bias": 0.0948,
+        "rmse": 1.3094,
+        "within1": 906,
+        "over5": 9,
+        "conditionalDepthMAE": 0.8272,
+        "directionPct": 85.0,
+        "largeMoveMAE": 2.0205,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 1.2017,
+        "bias": 0.7849,
+        "rmse": 1.7975,
+        "within1": 744,
+        "over5": 30,
+        "conditionalDepthMAE": 1.2017,
+        "directionPct": null,
+        "largeMoveMAE": 3.3979,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "seasonalMedian": {
+        "mae": 1.0706,
+        "bias": 0.2299,
+        "rmse": 1.6251,
+        "within1": 790,
+        "over5": 22,
+        "conditionalDepthMAE": 1.0706,
+        "directionPct": 81.8,
+        "largeMoveMAE": 2.9574,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "ownHistory": {
+        "mae": 1.0258,
+        "bias": -0.1077,
+        "rmse": 1.5226,
+        "within1": 790,
+        "over5": 20,
+        "conditionalDepthMAE": 1.0258,
+        "directionPct": 77.6,
+        "largeMoveMAE": 2.021,
+        "fallHits": 1,
+        "falseAlarms": 1
+      },
+      "localTree": {
+        "mae": 0.8703,
+        "bias": 0.3239,
+        "rmse": 1.3002,
+        "within1": 852,
+        "over5": 10,
+        "conditionalDepthMAE": 0.8703,
+        "directionPct": 74.8,
+        "largeMoveMAE": 1.9363,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtTree": {
+        "mae": 0.8813,
+        "bias": 0.3427,
+        "rmse": 1.3028,
+        "within1": 844,
+        "over5": 11,
+        "conditionalDepthMAE": 0.8813,
+        "directionPct": 73.4,
+        "largeMoveMAE": 1.9115,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    },
+    "Tube Well": {
+      "n": 21,
+      "mandals": 8,
+      "rounds": 3,
+      "clear": 18,
+      "falls2": 2,
+      "large": 11,
+      "noHistory": {
+        "mae": 2.02,
+        "bias": -0.5019,
+        "rmse": 2.5042,
+        "within1": 7,
+        "over5": 1,
+        "conditionalDepthMAE": 2.02,
+        "directionPct": 72.2,
+        "largeMoveMAE": 2.1955,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "noChange": {
+        "mae": 2.324,
+        "bias": 1.3117,
+        "rmse": 2.8457,
+        "within1": 6,
+        "over5": 0,
+        "conditionalDepthMAE": 2.324,
+        "directionPct": null,
+        "largeMoveMAE": 3.6945,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "seasonalMedian": {
+        "mae": 2.1564,
+        "bias": 0.7598,
+        "rmse": 2.5963,
+        "within1": 6,
+        "over5": 0,
+        "conditionalDepthMAE": 2.1564,
+        "directionPct": 72.2,
+        "largeMoveMAE": 3.2645,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "ownHistory": {
+        "mae": 2.7662,
+        "bias": -1.6357,
+        "rmse": 3.6266,
+        "within1": 5,
+        "over5": 2,
+        "conditionalDepthMAE": 2.7662,
+        "directionPct": 77.8,
+        "largeMoveMAE": 2.5873,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "localTree": {
+        "mae": 2.1245,
+        "bias": -0.6105,
+        "rmse": 2.8657,
+        "within1": 7,
+        "over5": 2,
+        "conditionalDepthMAE": 2.1245,
+        "directionPct": 77.8,
+        "largeMoveMAE": 2.3836,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtTree": {
+        "mae": 2.1486,
+        "bias": -0.7731,
+        "rmse": 2.9832,
+        "within1": 7,
+        "over5": 2,
+        "conditionalDepthMAE": 2.1486,
+        "directionPct": 77.8,
+        "largeMoveMAE": 2.2139,
+        "fallHits": 0,
+        "falseAlarms": 0
+      }
+    }
+  },
+  "mapControl": {
+    "supported": {
+      "n": 3251,
+      "candidate": {
+        "mae": 2.03641,
+        "bias": -1.54327,
+        "over5": 265,
+        "within1": 1337
+      },
+      "vintage": {
+        "mae": 1.97258,
+        "bias": -1.41085,
+        "over5": 256,
+        "within1": 1406
+      },
+      "maskOnly": {
+        "mae": 2.00347,
+        "bias": -1.44543,
+        "over5": 259,
+        "within1": 1372
+      },
+      "cur": {
+        "mae": 1.99308,
+        "bias": -0.36524,
+        "over5": 280,
+        "within1": 1431
+      }
+    },
+    "2026-07": {
+      "n": 652,
+      "candidate": {
+        "mae": 1.47672,
+        "bias": -1.0166,
+        "over5": 28,
+        "within1": 344
+      },
+      "vintage": {
+        "mae": 1.41839,
+        "bias": -0.89726,
+        "over5": 25,
+        "within1": 362
+      },
+      "maskOnly": {
+        "mae": 1.43358,
+        "bias": -0.93914,
+        "over5": 25,
+        "within1": 349
+      },
+      "cur": {
+        "mae": 1.57988,
+        "bias": -1.01335,
+        "over5": 33,
+        "within1": 346
+      }
+    },
+    "2026-08": {
+      "n": 651,
+      "candidate": {
+        "mae": 2.02373,
+        "bias": -1.83577,
+        "over5": 43,
+        "within1": 216
+      },
+      "vintage": {
+        "mae": 1.9527,
+        "bias": -1.73774,
+        "over5": 40,
+        "within1": 233
+      },
+      "maskOnly": {
+        "mae": 1.97612,
+        "bias": -1.77491,
+        "over5": 40,
+        "within1": 231
+      },
+      "cur": {
+        "mae": 1.61512,
+        "bias": -0.84428,
+        "over5": 37,
+        "within1": 322
+      }
+    },
+    "2026-09": {
+      "n": 648,
+      "candidate": {
+        "mae": 2.60981,
+        "bias": -2.43575,
+        "over5": 73,
+        "within1": 189
+      },
+      "vintage": {
+        "mae": 2.51904,
+        "bias": -2.32408,
+        "over5": 67,
+        "within1": 196
+      },
+      "maskOnly": {
+        "mae": 2.58156,
+        "bias": -2.39516,
+        "over5": 70,
+        "within1": 194
+      },
+      "cur": {
+        "mae": 2.22038,
+        "bias": -1.00416,
+        "over5": 61,
+        "within1": 266
+      }
+    },
+    "2026-10": {
+      "n": 651,
+      "candidate": {
+        "mae": 2.1236,
+        "bias": -1.74859,
+        "over5": 59,
+        "within1": 256
+      },
+      "vintage": {
+        "mae": 2.01225,
+        "bias": -1.56263,
+        "over5": 60,
+        "within1": 295
+      },
+      "maskOnly": {
+        "mae": 2.05336,
+        "bias": -1.61064,
+        "over5": 59,
+        "within1": 282
+      },
+      "cur": {
+        "mae": 2.02557,
+        "bias": -0.03518,
+        "over5": 60,
+        "within1": 272
+      }
+    },
+    "2026-11": {
+      "n": 649,
+      "candidate": {
+        "mae": 1.95144,
+        "bias": -0.68191,
+        "over5": 62,
+        "within1": 332
+      },
+      "vintage": {
+        "mae": 1.96384,
+        "bias": -0.53484,
+        "over5": 64,
+        "within1": 320
+      },
+      "maskOnly": {
+        "mae": 1.97621,
+        "bias": -0.50958,
+        "over5": 65,
+        "within1": 316
+      },
+      "cur": {
+        "mae": 2.52779,
+        "bias": 1.07325,
+        "over5": 89,
+        "within1": 225
+      }
+    }
+  }
+}

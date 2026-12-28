@@ -98,3 +98,7 @@
   .strip i,
   .tiles span { font-size: 11px !important; }
 }
+
+.checks { color: rgba(232, 241, 250, .8); font-size: 12px; line-height: 1.55; }
+.checks summary { cursor: pointer; color: #d2e8f5; font-weight: 600; }
+.checks p { margin: 6px 0 0; }

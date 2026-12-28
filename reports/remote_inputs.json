@@ -1,0 +1,1082 @@
+{
+  "scope": "Historical sensitivity only, no changes to either forecast",
+  "before": "2014-06",
+  "rolling": {
+    "overall": {
+      "n": 23713,
+      "sources": 688,
+      "months": 35,
+      "candidate": {
+        "mae": 1.70663,
+        "bias": -0.02611,
+        "over5": 1630,
+        "within1": 12810
+      },
+      "cur": {
+        "mae": 2.24408,
+        "bias": -0.1531,
+        "over5": 2314,
+        "within1": 9528
+      },
+      "wells": {
+        "mae": 1.7044,
+        "bias": -0.03763,
+        "over5": 1618,
+        "within1": 12839
+      },
+      "maps": {
+        "mae": 1.70795,
+        "bias": -0.02698,
+        "over5": 1629,
+        "within1": 12831
+      },
+      "both": {
+        "mae": 1.70588,
+        "bias": -0.03047,
+        "over5": 1632,
+        "within1": 12849
+      },
+      "vintage": {
+        "mae": 1.69785,
+        "bias": -0.00805,
+        "over5": 1621,
+        "within1": 12881
+      }
+    },
+    "history": {
+      "n": 9834,
+      "sources": 286,
+      "months": 35,
+      "candidate": {
+        "mae": 1.71052,
+        "bias": -0.03075,
+        "over5": 660,
+        "within1": 5268
+      },
+      "cur": {
+        "mae": 2.31481,
+        "bias": -0.15177,
+        "over5": 962,
+        "within1": 3637
+      },
+      "wells": {
+        "mae": 1.68449,
+        "bias": -0.04328,
+        "over5": 634,
+        "within1": 5318
+      },
+      "maps": {
+        "mae": 1.7117,
+        "bias": -0.032,
+        "over5": 656,
+        "within1": 5287
+      },
+      "both": {
+        "mae": 1.68788,
+        "bias": -0.03755,
+        "over5": 635,
+        "within1": 5340
+      },
+      "vintage": {
+        "mae": 1.70225,
+        "bias": -0.01279,
+        "over5": 652,
+        "within1": 5291
+      }
+    },
+    "mapped": {
+      "n": 23078,
+      "sources": 669,
+      "months": 35,
+      "candidate": {
+        "mae": 1.72491,
+        "bias": -0.03119,
+        "over5": 1623,
+        "within1": 12408
+      },
+      "cur": {
+        "mae": 2.26451,
+        "bias": -0.15717,
+        "over5": 2303,
+        "within1": 9239
+      },
+      "wells": {
+        "mae": 1.7226,
+        "bias": -0.04286,
+        "over5": 1610,
+        "within1": 12428
+      },
+      "maps": {
+        "mae": 1.72635,
+        "bias": -0.03175,
+        "over5": 1622,
+        "within1": 12419
+      },
+      "both": {
+        "mae": 1.72406,
+        "bias": -0.03565,
+        "over5": 1624,
+        "within1": 12448
+      },
+      "vintage": {
+        "mae": 1.71592,
+        "bias": -0.01254,
+        "over5": 1614,
+        "within1": 12477
+      }
+    },
+    "deep": {
+      "n": 1784,
+      "sources": 135,
+      "months": 35,
+      "candidate": {
+        "mae": 5.23586,
+        "bias": 0.46114,
+        "over5": 642,
+        "within1": 323
+      },
+      "cur": {
+        "mae": 6.09913,
+        "bias": 1.82814,
+        "over5": 727,
+        "within1": 337
+      },
+      "wells": {
+        "mae": 5.27212,
+        "bias": 0.44532,
+        "over5": 639,
+        "within1": 321
+      },
+      "maps": {
+        "mae": 5.26172,
+        "bias": 0.44682,
+        "over5": 637,
+        "within1": 327
+      },
+      "both": {
+        "mae": 5.28578,
+        "bias": 0.4913,
+        "over5": 643,
+        "within1": 337
+      },
+      "vintage": {
+        "mae": 5.19988,
+        "bias": 0.52258,
+        "over5": 636,
+        "within1": 334
+      }
+    },
+    "seasons": {
+      "Jan-May": {
+        "n": 10222,
+        "sources": 688,
+        "months": 15,
+        "candidate": {
+          "mae": 1.49889,
+          "bias": -0.43885,
+          "over5": 551,
+          "within1": 6197
+        },
+        "cur": {
+          "mae": 2.23659,
+          "bias": -1.58637,
+          "over5": 942,
+          "within1": 3933
+        },
+        "wells": {
+          "mae": 1.50103,
+          "bias": -0.45044,
+          "over5": 549,
+          "within1": 6203
+        },
+        "maps": {
+          "mae": 1.50052,
+          "bias": -0.43853,
+          "over5": 559,
+          "within1": 6206
+        },
+        "both": {
+          "mae": 1.50066,
+          "bias": -0.44552,
+          "over5": 559,
+          "within1": 6193
+        },
+        "vintage": {
+          "mae": 1.49889,
+          "bias": -0.43885,
+          "over5": 551,
+          "within1": 6197
+        }
+      },
+      "Jun-Sep": {
+        "n": 8087,
+        "sources": 687,
+        "months": 12,
+        "candidate": {
+          "mae": 1.71128,
+          "bias": -0.09527,
+          "over5": 510,
+          "within1": 4086
+        },
+        "cur": {
+          "mae": 2.02018,
+          "bias": 0.40367,
+          "over5": 644,
+          "within1": 3617
+        },
+        "wells": {
+          "mae": 1.70489,
+          "bias": -0.11072,
+          "over5": 497,
+          "within1": 4085
+        },
+        "maps": {
+          "mae": 1.7066,
+          "bias": -0.10058,
+          "over5": 497,
+          "within1": 4091
+        },
+        "both": {
+          "mae": 1.70742,
+          "bias": -0.09687,
+          "over5": 499,
+          "within1": 4105
+        },
+        "vintage": {
+          "mae": 1.69355,
+          "bias": -0.0689,
+          "over5": 498,
+          "within1": 4130
+        }
+      },
+      "Oct-Dec": {
+        "n": 5404,
+        "sources": 688,
+        "months": 8,
+        "candidate": {
+          "mae": 2.09262,
+          "bias": 0.85812,
+          "over5": 569,
+          "within1": 2527
+        },
+        "cur": {
+          "mae": 2.59329,
+          "bias": 1.72483,
+          "over5": 728,
+          "within1": 1978
+        },
+        "wells": {
+          "mae": 2.08837,
+          "bias": 0.85259,
+          "over5": 572,
+          "within1": 2551
+        },
+        "maps": {
+          "mae": 2.10236,
+          "bias": 0.86165,
+          "over5": 573,
+          "within1": 2534
+        },
+        "both": {
+          "mae": 2.09177,
+          "bias": 0.85398,
+          "over5": 574,
+          "within1": 2551
+        },
+        "vintage": {
+          "mae": 2.08063,
+          "bias": 0.89791,
+          "over5": 572,
+          "within1": 2554
+        }
+      }
+    },
+    "terrain": {
+      "alluvial": {
+        "n": 6943,
+        "sources": 201,
+        "months": 35,
+        "candidate": {
+          "mae": 1.27468,
+          "bias": -0.0373,
+          "over5": 289,
+          "within1": 4502
+        },
+        "cur": {
+          "mae": 1.70401,
+          "bias": -0.01229,
+          "over5": 418,
+          "within1": 3656
+        },
+        "wells": {
+          "mae": 1.27404,
+          "bias": -0.04968,
+          "over5": 281,
+          "within1": 4536
+        },
+        "maps": {
+          "mae": 1.27469,
+          "bias": -0.03946,
+          "over5": 284,
+          "within1": 4510
+        },
+        "both": {
+          "mae": 1.27505,
+          "bias": -0.04399,
+          "over5": 290,
+          "within1": 4543
+        },
+        "vintage": {
+          "mae": 1.2682,
+          "bias": -0.02583,
+          "over5": 289,
+          "within1": 4524
+        }
+      },
+      "coastal": {
+        "n": 8123,
+        "sources": 237,
+        "months": 35,
+        "candidate": {
+          "mae": 1.33265,
+          "bias": 0.10189,
+          "over5": 281,
+          "within1": 4837
+        },
+        "cur": {
+          "mae": 1.96654,
+          "bias": -0.00098,
+          "over5": 522,
+          "within1": 3277
+        },
+        "wells": {
+          "mae": 1.33491,
+          "bias": 0.09605,
+          "over5": 296,
+          "within1": 4843
+        },
+        "maps": {
+          "mae": 1.33445,
+          "bias": 0.10134,
+          "over5": 287,
+          "within1": 4846
+        },
+        "both": {
+          "mae": 1.33765,
+          "bias": 0.1008,
+          "over5": 294,
+          "within1": 4843
+        },
+        "vintage": {
+          "mae": 1.32695,
+          "bias": 0.12188,
+          "over5": 279,
+          "within1": 4858
+        }
+      },
+      "hard_rock": {
+        "n": 8647,
+        "sources": 250,
+        "months": 35,
+        "candidate": {
+          "mae": 2.40477,
+          "bias": -0.13736,
+          "over5": 1060,
+          "within1": 3471
+        },
+        "cur": {
+          "mae": 2.93844,
+          "bias": -0.40906,
+          "over5": 1374,
+          "within1": 2595
+        },
+        "wells": {
+          "mae": 2.39706,
+          "bias": -0.15354,
+          "over5": 1041,
+          "within1": 3460
+        },
+        "maps": {
+          "mae": 2.4067,
+          "bias": -0.13749,
+          "over5": 1058,
+          "within1": 3475
+        },
+        "both": {
+          "mae": 2.39774,
+          "bias": -0.14294,
+          "over5": 1048,
+          "within1": 3463
+        },
+        "vintage": {
+          "mae": 2.39126,
+          "bias": -0.11582,
+          "over5": 1053,
+          "within1": 3499
+        }
+      }
+    },
+    "wellsVintage": {
+      "known": 280,
+      "supported": 0,
+      "maxTraining": 0,
+      "results": null
+    },
+    "mapsVintage": {
+      "known": 6579,
+      "supported": 3251,
+      "maxTraining": 3980,
+      "results": {
+        "n": 3251,
+        "sources": 653,
+        "months": 5,
+        "candidate": {
+          "mae": 2.03641,
+          "bias": -1.54327,
+          "over5": 265,
+          "within1": 1337
+        },
+        "cur": {
+          "mae": 1.99308,
+          "bias": -0.36524,
+          "over5": 280,
+          "within1": 1431
+        },
+        "wells": {
+          "mae": 2.04982,
+          "bias": -1.53024,
+          "over5": 272,
+          "within1": 1340
+        },
+        "maps": {
+          "mae": 2.03417,
+          "bias": -1.54337,
+          "over5": 258,
+          "within1": 1342
+        },
+        "both": {
+          "mae": 2.05621,
+          "bias": -1.54345,
+          "over5": 275,
+          "within1": 1333
+        },
+        "vintage": {
+          "mae": 1.97258,
+          "bias": -1.41085,
+          "over5": 256,
+          "within1": 1406
+        }
+      }
+    },
+    "deltaMaeVsCandidate": {
+      "wells": [
+        {
+          "blockMonths": 3,
+          "deltaMaeM": -0.0022,
+          "percentile95M": [
+            -0.0094,
+            0.005
+          ]
+        },
+        {
+          "blockMonths": 6,
+          "deltaMaeM": -0.0022,
+          "percentile95M": [
+            -0.0096,
+            0.0048
+          ]
+        },
+        {
+          "blockMonths": 12,
+          "deltaMaeM": -0.0022,
+          "percentile95M": [
+            -0.0082,
+            0.0038
+          ]
+        }
+      ],
+      "maps": [
+        {
+          "blockMonths": 3,
+          "deltaMaeM": 0.0013,
+          "percentile95M": [
+            -0.0034,
+            0.0059
+          ]
+        },
+        {
+          "blockMonths": 6,
+          "deltaMaeM": 0.0013,
+          "percentile95M": [
+            -0.0035,
+            0.0057
+          ]
+        },
+        {
+          "blockMonths": 12,
+          "deltaMaeM": 0.0013,
+          "percentile95M": [
+            -0.0023,
+            0.0042
+          ]
+        }
+      ],
+      "both": [
+        {
+          "blockMonths": 3,
+          "deltaMaeM": -0.0007,
+          "percentile95M": [
+            -0.0078,
+            0.0067
+          ]
+        },
+        {
+          "blockMonths": 6,
+          "deltaMaeM": -0.0007,
+          "percentile95M": [
+            -0.0075,
+            0.0061
+          ]
+        },
+        {
+          "blockMonths": 12,
+          "deltaMaeM": -0.0007,
+          "percentile95M": [
+            -0.0068,
+            0.0053
+          ]
+        }
+      ],
+      "vintage": [
+        {
+          "blockMonths": 3,
+          "deltaMaeM": -0.0088,
+          "percentile95M": [
+            -0.0239,
+            0.0003
+          ]
+        },
+        {
+          "blockMonths": 6,
+          "deltaMaeM": -0.0088,
+          "percentile95M": [
+            -0.0252,
+            0.0003
+          ]
+        },
+        {
+          "blockMonths": 12,
+          "deltaMaeM": -0.0088,
+          "percentile95M": [
+            -0.0237,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "unseenDistricts": {
+    "overall": {
+      "n": 23713,
+      "sources": 688,
+      "months": 35,
+      "candidate": {
+        "mae": 2.11671,
+        "bias": -0.19417,
+        "over5": 2219,
+        "within1": 10266
+      },
+      "cur": {
+        "mae": 2.24408,
+        "bias": -0.1531,
+        "over5": 2314,
+        "within1": 9528
+      },
+      "wells": {
+        "mae": 2.10333,
+        "bias": -0.17188,
+        "over5": 2184,
+        "within1": 10111
+      },
+      "maps": {
+        "mae": 2.11685,
+        "bias": -0.18611,
+        "over5": 2198,
+        "within1": 10160
+      },
+      "both": {
+        "mae": 2.11072,
+        "bias": -0.16833,
+        "over5": 2181,
+        "within1": 10005
+      }
+    },
+    "history": {
+      "n": 9834,
+      "sources": 286,
+      "months": 35,
+      "candidate": {
+        "mae": 2.15362,
+        "bias": -0.18799,
+        "over5": 940,
+        "within1": 4220
+      },
+      "cur": {
+        "mae": 2.31481,
+        "bias": -0.15177,
+        "over5": 962,
+        "within1": 3637
+      },
+      "wells": {
+        "mae": 2.10673,
+        "bias": -0.17775,
+        "over5": 902,
+        "within1": 4234
+      },
+      "maps": {
+        "mae": 2.16325,
+        "bias": -0.18467,
+        "over5": 933,
+        "within1": 4189
+      },
+      "both": {
+        "mae": 2.11299,
+        "bias": -0.17411,
+        "over5": 904,
+        "within1": 4190
+      }
+    },
+    "mapped": {
+      "n": 23078,
+      "sources": 669,
+      "months": 35,
+      "candidate": {
+        "mae": 2.14125,
+        "bias": -0.21663,
+        "over5": 2212,
+        "within1": 9926
+      },
+      "cur": {
+        "mae": 2.26451,
+        "bias": -0.15717,
+        "over5": 2303,
+        "within1": 9239
+      },
+      "wells": {
+        "mae": 2.12723,
+        "bias": -0.19371,
+        "over5": 2176,
+        "within1": 9778
+      },
+      "maps": {
+        "mae": 2.14129,
+        "bias": -0.20845,
+        "over5": 2191,
+        "within1": 9816
+      },
+      "both": {
+        "mae": 2.13449,
+        "bias": -0.19012,
+        "over5": 2174,
+        "within1": 9675
+      }
+    },
+    "deep": {
+      "n": 1784,
+      "sources": 135,
+      "months": 35,
+      "candidate": {
+        "mae": 7.78868,
+        "bias": -5.34667,
+        "over5": 1131,
+        "within1": 111
+      },
+      "cur": {
+        "mae": 6.09913,
+        "bias": 1.82814,
+        "over5": 727,
+        "within1": 337
+      },
+      "wells": {
+        "mae": 7.63453,
+        "bias": -5.08766,
+        "over5": 1104,
+        "within1": 127
+      },
+      "maps": {
+        "mae": 7.73091,
+        "bias": -5.29308,
+        "over5": 1112,
+        "within1": 113
+      },
+      "both": {
+        "mae": 7.64873,
+        "bias": -5.14503,
+        "over5": 1103,
+        "within1": 112
+      }
+    },
+    "seasons": {
+      "Jan-May": {
+        "n": 10222,
+        "sources": 688,
+        "months": 15,
+        "candidate": {
+          "mae": 1.98359,
+          "bias": -0.69025,
+          "over5": 895,
+          "within1": 5047
+        },
+        "cur": {
+          "mae": 2.23659,
+          "bias": -1.58637,
+          "over5": 942,
+          "within1": 3933
+        },
+        "wells": {
+          "mae": 1.96604,
+          "bias": -0.65473,
+          "over5": 869,
+          "within1": 4973
+        },
+        "maps": {
+          "mae": 1.98783,
+          "bias": -0.67523,
+          "over5": 884,
+          "within1": 4996
+        },
+        "both": {
+          "mae": 1.97583,
+          "bias": -0.65206,
+          "over5": 874,
+          "within1": 4946
+        }
+      },
+      "Jun-Sep": {
+        "n": 8087,
+        "sources": 687,
+        "months": 12,
+        "candidate": {
+          "mae": 2.1493,
+          "bias": -0.12932,
+          "over5": 758,
+          "within1": 3343
+        },
+        "cur": {
+          "mae": 2.02018,
+          "bias": 0.40367,
+          "over5": 644,
+          "within1": 3617
+        },
+        "wells": {
+          "mae": 2.12855,
+          "bias": -0.12171,
+          "over5": 738,
+          "within1": 3285
+        },
+        "maps": {
+          "mae": 2.14175,
+          "bias": -0.12438,
+          "over5": 745,
+          "within1": 3315
+        },
+        "both": {
+          "mae": 2.14581,
+          "bias": -0.12191,
+          "over5": 747,
+          "within1": 3214
+        }
+      },
+      "Oct-Dec": {
+        "n": 5404,
+        "sources": 688,
+        "months": 8,
+        "candidate": {
+          "mae": 2.31976,
+          "bias": 0.64717,
+          "over5": 566,
+          "within1": 1876
+        },
+        "cur": {
+          "mae": 2.59329,
+          "bias": 1.72483,
+          "over5": 728,
+          "within1": 1978
+        },
+        "wells": {
+          "mae": 2.3253,
+          "bias": 0.66641,
+          "over5": 577,
+          "within1": 1853
+        },
+        "maps": {
+          "mae": 2.32364,
+          "bias": 0.6467,
+          "over5": 569,
+          "within1": 1849
+        },
+        "both": {
+          "mae": 2.31337,
+          "bias": 0.67721,
+          "over5": 560,
+          "within1": 1845
+        }
+      }
+    },
+    "terrain": {
+      "alluvial": {
+        "n": 6943,
+        "sources": 201,
+        "months": 35,
+        "candidate": {
+          "mae": 1.97062,
+          "bias": -0.2253,
+          "over5": 601,
+          "within1": 3170
+        },
+        "cur": {
+          "mae": 1.70401,
+          "bias": -0.01229,
+          "over5": 418,
+          "within1": 3656
+        },
+        "wells": {
+          "mae": 1.97989,
+          "bias": -0.18368,
+          "over5": 586,
+          "within1": 2988
+        },
+        "maps": {
+          "mae": 1.96402,
+          "bias": -0.22363,
+          "over5": 599,
+          "within1": 3150
+        },
+        "both": {
+          "mae": 1.96914,
+          "bias": -0.15574,
+          "over5": 572,
+          "within1": 2943
+        }
+      },
+      "coastal": {
+        "n": 8123,
+        "sources": 237,
+        "months": 35,
+        "candidate": {
+          "mae": 1.68922,
+          "bias": 0.423,
+          "over5": 392,
+          "within1": 3806
+        },
+        "cur": {
+          "mae": 1.96654,
+          "bias": -0.00098,
+          "over5": 522,
+          "within1": 3277
+        },
+        "wells": {
+          "mae": 1.65916,
+          "bias": 0.42063,
+          "over5": 390,
+          "within1": 3884
+        },
+        "maps": {
+          "mae": 1.69948,
+          "bias": 0.43977,
+          "over5": 394,
+          "within1": 3752
+        },
+        "both": {
+          "mae": 1.68759,
+          "bias": 0.42968,
+          "over5": 398,
+          "within1": 3780
+        }
+      },
+      "hard_rock": {
+        "n": 8647,
+        "sources": 250,
+        "months": 35,
+        "candidate": {
+          "mae": 2.63561,
+          "bias": -0.74894,
+          "over5": 1226,
+          "within1": 3290
+        },
+        "cur": {
+          "mae": 2.93844,
+          "bias": -0.40906,
+          "over5": 1374,
+          "within1": 2595
+        },
+        "wells": {
+          "mae": 2.61971,
+          "bias": -0.719,
+          "over5": 1208,
+          "within1": 3239
+        },
+        "maps": {
+          "mae": 2.63165,
+          "bias": -0.74394,
+          "over5": 1205,
+          "within1": 3258
+        },
+        "both": {
+          "mae": 2.62189,
+          "bias": -0.74021,
+          "over5": 1211,
+          "within1": 3282
+        }
+      }
+    },
+    "folds": {
+      "0": {
+        "n": 5232,
+        "sources": 151,
+        "months": 35,
+        "candidate": {
+          "mae": 1.49303,
+          "bias": 0.48752,
+          "over5": 198,
+          "within1": 2577
+        },
+        "cur": {
+          "mae": 1.61572,
+          "bias": -0.05344,
+          "over5": 243,
+          "within1": 2683
+        },
+        "wells": {
+          "mae": 1.48069,
+          "bias": 0.51113,
+          "over5": 185,
+          "within1": 2569
+        },
+        "maps": {
+          "mae": 1.46789,
+          "bias": 0.48955,
+          "over5": 186,
+          "within1": 2589
+        },
+        "both": {
+          "mae": 1.49809,
+          "bias": 0.52243,
+          "over5": 193,
+          "within1": 2482
+        }
+      },
+      "1": {
+        "n": 5819,
+        "sources": 169,
+        "months": 35,
+        "candidate": {
+          "mae": 2.52779,
+          "bias": -0.44036,
+          "over5": 682,
+          "within1": 2255
+        },
+        "cur": {
+          "mae": 2.79389,
+          "bias": -0.24316,
+          "over5": 775,
+          "within1": 1744
+        },
+        "wells": {
+          "mae": 2.48691,
+          "bias": -0.46449,
+          "over5": 692,
+          "within1": 2315
+        },
+        "maps": {
+          "mae": 2.53264,
+          "bias": -0.44304,
+          "over5": 684,
+          "within1": 2242
+        },
+        "both": {
+          "mae": 2.52381,
+          "bias": -0.47622,
+          "over5": 703,
+          "within1": 2299
+        }
+      },
+      "2": {
+        "n": 5385,
+        "sources": 155,
+        "months": 35,
+        "candidate": {
+          "mae": 1.80683,
+          "bias": -0.01217,
+          "over5": 378,
+          "within1": 2512
+        },
+        "cur": {
+          "mae": 1.70937,
+          "bias": -0.05034,
+          "over5": 291,
+          "within1": 2476
+        },
+        "wells": {
+          "mae": 1.81146,
+          "bias": 0.03326,
+          "over5": 362,
+          "within1": 2306
+        },
+        "maps": {
+          "mae": 1.79108,
+          "bias": 0.05245,
+          "over5": 373,
+          "within1": 2447
+        },
+        "both": {
+          "mae": 1.79973,
+          "bias": 0.05155,
+          "over5": 355,
+          "within1": 2288
+        }
+      },
+      "3": {
+        "n": 7277,
+        "sources": 213,
+        "months": 35,
+        "candidate": {
+          "mae": 2.46572,
+          "bias": -0.62211,
+          "over5": 961,
+          "within1": 2922
+        },
+        "cur": {
+          "mae": 2.65188,
+          "bias": -0.22877,
+          "over5": 1005,
+          "within1": 2625
+        },
+        "wells": {
+          "mae": 2.46026,
+          "bias": -0.58076,
+          "over5": 945,
+          "within1": 2921
+        },
+        "maps": {
+          "mae": 2.49203,
+          "bias": -0.64298,
+          "over5": 955,
+          "within1": 2882
+        },
+        "both": {
+          "mae": 2.451,
+          "bias": -0.58149,
+          "over5": 930,
+          "within1": 2936
+        }
+      }
+    }
+  },
+  "hashes": {
+    "rolling.csv": "f0887fe61d003a8ccd259d47ee59c520fb8f0ab89ad3d25709e00e6ad16a5858",
+    "spatial.csv": "39de2dd55310fb4c64c2d6cfa58ff71cba0c168d7ad0f7b3d2ebc46704a06997",
+    "nwdp_context.json": "6762712cc4ac711d4996e9a7de38899bb315f7415cec450e5d4ec146546fd8df",
+    "inputs.csv": "f08d0101e957ec22e5315fcc6faa629e3759c1ef74f788781c2ad9ce88c27444"
+  }
+}

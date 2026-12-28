@@ -49,7 +49,7 @@ export default function ReadinessPage() {
   const { weather, assessment, vegetation } = fieldSignals;
   const sources: Array<{ name: string; type: string; period: string; fetch?: string | null; link?: string; detail: string; status?: string }> = [
     { name: "Automatic groundwater sensors", type: "Measured depth · daily", period: sensors.latestReading.slice(0, 10), fetch: sensors.fetchedAt.slice(0, 10), link: sensors.url,
-      detail: `${sensors.state.active.toLocaleString("en-IN")} of ${sensors.state.stations.toLocaleString("en-IN")} recorders reported within ${sensors.activeHours} hours of collection. The map compares each station with its own reading a year earlier.` },
+      detail: `${sensors.state.active.toLocaleString("en-IN")} of ${sensors.state.stations.toLocaleString("en-IN")} recorders reported within ${sensors.activeHours} hours of collection. ${sensors.quality.held} records held out and ${sensors.quality.review} active readings flagged for review.` },
     { name: "Groundwater assessment (INGRES)", type: "Annual extraction and recharge", period: assessment?.year ?? "No assessment", ...feed(field, "assessment"),
       link: field.status("assessment") === "refreshed" ? assessment?.url : undefined,
       detail: `CGWB and the State Ground Water Department. ${field.status("assessment") === "retained" ? "The last check on " + field.date + " failed. The previous annual figures remain in use." : "Annual extraction pressure is separate from measured water depth."}` },

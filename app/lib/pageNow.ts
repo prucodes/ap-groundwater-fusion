@@ -24,7 +24,7 @@ export function wellsNow() {
   const live = sensorsState?.state;
   if (live && live.compared) {
     const deeper = Math.round((100 * live.deeperThanYearAgo) / live.compared);
-    return `The State's ${live.active.toLocaleString("en-IN")} reporting sensors read a median ${metres(live.medianM)} below ground on ${day(sensorsState.latestReading)}; ${deeper}% are deeper than on the same date last year.`;
+    return `The State's ${live.compared.toLocaleString("en-IN")} sensors with year comparisons read a median ${metres(live.medianM)} below ground on ${day(sensorsState.latestReading)}; ${deeper}% are deeper than on the same date last year.`;
   }
   const s = stateSummary.state;
   if (!s || s.currentM === null) return null;

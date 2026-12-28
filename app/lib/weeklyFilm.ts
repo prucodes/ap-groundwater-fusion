@@ -4,7 +4,7 @@ import { mondayOf } from "./week";
 import { CATEGORY_META, shortDate } from "./drought";
 import { droughtSummary } from "./droughtSummary";
 import { facts, type Fact } from "./facts";
-import { sensors } from "./sensors";
+import { sensors, largestFalls } from "./sensors";
 import { lakhs, summerOutlook } from "./summer";
 import { changes, delta, format, sortedItems } from "./weeklyChanges";
 
@@ -52,7 +52,6 @@ export type WeeklyFilm = {
 const FULL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const longDate = (iso: string) => `${Number(iso.slice(8, 10))} ${FULL_MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 const SITE = "prucodes.github.io/ap-groundwater-fusion";
-const MAX_LEVEL_M = 100, MAX_CHANGE_M = 50;
 
 /** The number a printed figure counts up to: "6.1 m" is 6.1 with one decimal and " m" after it. */
 function counting(big: string): Words["count"] {
@@ -91,9 +90,7 @@ export function weeklyFilm(): WeeklyFilm {
     const live = sensors.stations.filter(st => st[7] !== null && st[7] <= sensors.activeHours && st[6] !== null);
     const fall = (st: (typeof live)[number]) => st[5] - (st[6] as number);
     const ordered = [...live].sort((a, b) => fall(b) - fall(a));
-    // As This Week lists them: one row per village, readings that look like a dry well or a faulty sensor left out.
-    const top = ordered.filter(st => st[5] <= MAX_LEVEL_M && Math.abs(fall(st)) <= MAX_CHANGE_M)
-      .filter((st, i, list) => list.findIndex(other => other[4] === st[4] && other[3] === st[3]) === i).slice(0, 3);
+    const top = largestFalls(live, 3);
     scenes.push({
       kind: "sensors", seconds: 9,
       dots: ordered.flatMap(st => { const [x, y] = MAP_VIEW.project(st[2], st[1]); return [Math.round(x), Math.round(y), Math.round(fall(st) * 10) / 10]; }),
