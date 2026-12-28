@@ -52,3 +52,41 @@ jobs:
           if len(failures) == len(run["checks"]):
               raise SystemExit("All sources unavailable")
           PY
+
+  pressure:
+    if: always() && github.ref == 'refs/heads/main'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install readers for the research sample
+        run: |
+          python -m pip install certifi 'pandas>=2.2,<3' numpy rasterio
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+      - name: Retain dated inputs and evaluate only closed targets
+        id: inputs
+        run: |
+          failures=0
+          python phase3_levels/pump_satellite.py --online || failures=1
+          python phase3_levels/pump_canals.py --online || failures=1
+          python phase3_levels/pump_power.py || failures=1
+          python phase3_levels/pump_trial.py || failures=1
+          echo "failures=$failures" >> "$GITHUB_OUTPUT"
+      - name: Save only the independent research records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- phase3_levels/data/monthly_pumping
+          if ! git diff --cached --quiet; then
+            git commit -m "Record satellite, irrigation and pumping proxy checks"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          cat phase3_levels/data/monthly_pumping/prospective/status.json >> "$GITHUB_STEP_SUMMARY"
+          test "${{ steps.inputs.outputs.failures }}" = 0
