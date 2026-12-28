@@ -1,6 +1,6 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-12-28T10:01:20+00:00",
+ "generatedAt": "2026-12-28T12:08:11+00:00",
  "authorizationStatus": "research_pending",
  "rain": {
   "start": "2026-06-01",
@@ -225,18 +225,18 @@
   }
  },
  "soil": {
-  "asOf": "2026-12-26",
-  "ageDays": 2,
-  "weekAgo": "2026-12-19",
+  "asOf": "2026-12-27",
+  "ageDays": 1,
+  "weekAgo": "2026-12-20",
   "depthCm": 30,
   "firstYear": 2014,
   "lastYear": 2025,
   "url": "https://apwrims.ap.gov.in/mis/soilmoisture",
   "mandals": 686,
-  "medianPct": 28.3,
-  "belowOwnMedian": 538,
+  "medianPct": 27.4,
+  "belowOwnMedian": 539,
   "withBaseline": 667,
-  "driestOnRecord": 95
+  "driestOnRecord": 109
  },
  "reservoirs": {
   "asOf": "2026-12-28T10:51+05:30",
@@ -286,7 +286,7 @@
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 20.3,
+    "medianPct": 19.5,
     "withBaseline": 11,
     "belowOwnMedian": 11,
     "driestOnRecord": 0
@@ -310,7 +310,7 @@
    },
    "soil": {
     "mandals": 24,
-    "medianPct": 36.5,
+    "medianPct": 35.5,
     "withBaseline": 24,
     "belowOwnMedian": 19,
     "driestOnRecord": 0
@@ -334,10 +334,10 @@
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 1.4,
+    "medianPct": 1.3,
     "withBaseline": 31,
     "belowOwnMedian": 31,
-    "driestOnRecord": 12
+    "driestOnRecord": 13
    },
    "reservoirs": {
     "count": 9,
@@ -358,10 +358,10 @@
    },
    "soil": {
     "mandals": 25,
-    "medianPct": 25.3,
+    "medianPct": 24.6,
     "withBaseline": 25,
     "belowOwnMedian": 25,
-    "driestOnRecord": 0
+    "driestOnRecord": 1
    },
    "reservoirs": {
     "count": 6,
@@ -382,9 +382,9 @@
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 65.0,
+    "medianPct": 64.0,
     "withBaseline": 20,
-    "belowOwnMedian": 11,
+    "belowOwnMedian": 13,
     "driestOnRecord": 0
    }
   },
@@ -399,10 +399,10 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 22.3,
+    "medianPct": 21.5,
     "withBaseline": 27,
     "belowOwnMedian": 27,
-    "driestOnRecord": 11
+    "driestOnRecord": 12
    },
    "reservoirs": {
     "count": 2,
@@ -423,7 +423,7 @@
    },
    "soil": {
     "mandals": 22,
-    "medianPct": 38.2,
+    "medianPct": 37.2,
     "withBaseline": 22,
     "belowOwnMedian": 12,
     "driestOnRecord": 0
@@ -447,7 +447,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 44.0,
+    "medianPct": 43.0,
     "withBaseline": 27,
     "belowOwnMedian": 19,
     "driestOnRecord": 0
@@ -471,7 +471,7 @@
    },
    "soil": {
     "mandals": 18,
-    "medianPct": 61.8,
+    "medianPct": 61.0,
     "withBaseline": 16,
     "belowOwnMedian": 6,
     "driestOnRecord": 0
@@ -488,9 +488,9 @@
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 36.5,
+    "medianPct": 35.5,
     "withBaseline": 21,
-    "belowOwnMedian": 18,
+    "belowOwnMedian": 17,
     "driestOnRecord": 0
    },
    "reservoirs": {
@@ -512,7 +512,7 @@
    },
    "soil": {
     "mandals": 19,
-    "medianPct": 56.5,
+    "medianPct": 55.6,
     "withBaseline": 19,
     "belowOwnMedian": 19,
     "driestOnRecord": 0
@@ -536,7 +536,7 @@
    },
    "soil": {
     "mandals": 26,
-    "medianPct": 51.6,
+    "medianPct": 50.8,
     "withBaseline": 25,
     "belowOwnMedian": 17,
     "driestOnRecord": 0
@@ -577,10 +577,10 @@
    },
    "soil": {
     "mandals": 21,
-    "medianPct": 11.2,
+    "medianPct": 10.7,
     "withBaseline": 21,
     "belowOwnMedian": 21,
-    "driestOnRecord": 4
+    "driestOnRecord": 5
    },
    "reservoirs": {
     "count": 3,
@@ -601,7 +601,7 @@
    },
    "soil": {
     "mandals": 17,
-    "medianPct": 17.0,
+    "medianPct": 16.3,
     "withBaseline": 16,
     "belowOwnMedian": 12,
     "driestOnRecord": 0
@@ -625,7 +625,7 @@
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 7.8,
+    "medianPct": 7.5,
     "withBaseline": 29,
     "belowOwnMedian": 29,
     "driestOnRecord": 10
@@ -649,7 +649,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 17.6,
+    "medianPct": 16.9,
     "withBaseline": 28,
     "belowOwnMedian": 26,
     "driestOnRecord": 3
@@ -673,7 +673,7 @@
    },
    "soil": {
     "mandals": 15,
-    "medianPct": 22.0,
+    "medianPct": 21.0,
     "withBaseline": 15,
     "belowOwnMedian": 7,
     "driestOnRecord": 1
@@ -697,7 +697,7 @@
    },
    "soil": {
     "mandals": 12,
-    "medianPct": 18.7,
+    "medianPct": 18.0,
     "withBaseline": 11,
     "belowOwnMedian": 7,
     "driestOnRecord": 0
@@ -721,7 +721,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 38.9,
+    "medianPct": 38.0,
     "withBaseline": 27,
     "belowOwnMedian": 25,
     "driestOnRecord": 4
@@ -745,7 +745,7 @@
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 74.4,
+    "medianPct": 73.0,
     "withBaseline": 34,
     "belowOwnMedian": 34,
     "driestOnRecord": 8
@@ -769,10 +769,10 @@
    },
    "soil": {
     "mandals": 32,
-    "medianPct": 1.9,
+    "medianPct": 1.8,
     "withBaseline": 32,
     "belowOwnMedian": 32,
-    "driestOnRecord": 9
+    "driestOnRecord": 15
    },
    "reservoirs": {
     "count": 7,
@@ -793,7 +793,7 @@
    },
    "soil": {
     "mandals": 30,
-    "medianPct": 52.4,
+    "medianPct": 51.3,
     "withBaseline": 30,
     "belowOwnMedian": 0,
     "driestOnRecord": 0
@@ -817,10 +817,10 @@
    },
    "soil": {
     "mandals": 36,
-    "medianPct": 57.4,
+    "medianPct": 56.0,
     "withBaseline": 36,
     "belowOwnMedian": 36,
-    "driestOnRecord": 15
+    "driestOnRecord": 18
    },
    "reservoirs": {
     "count": 7,
@@ -852,7 +852,7 @@
    },
    "soil": {
     "mandals": 11,
-    "medianPct": 67.6,
+    "medianPct": 66.9,
     "withBaseline": 7,
     "belowOwnMedian": 7,
     "driestOnRecord": 0
@@ -876,7 +876,7 @@
    },
    "soil": {
     "mandals": 28,
-    "medianPct": 33.4,
+    "medianPct": 32.5,
     "withBaseline": 27,
     "belowOwnMedian": 4,
     "driestOnRecord": 0
@@ -900,7 +900,7 @@
    },
    "soil": {
     "mandals": 20,
-    "medianPct": 43.0,
+    "medianPct": 41.8,
     "withBaseline": 20,
     "belowOwnMedian": 17,
     "driestOnRecord": 0
@@ -917,10 +917,10 @@
    },
    "soil": {
     "mandals": 40,
-    "medianPct": 9.9,
+    "medianPct": 9.6,
     "withBaseline": 40,
     "belowOwnMedian": 40,
-    "driestOnRecord": 8
+    "driestOnRecord": 9
    },
    "reservoirs": {
     "count": 16,
