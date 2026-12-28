@@ -3,7 +3,7 @@
   "releases": [
     {
       "valid_period": "2026-12-22",
-      "checked_at": "2026-12-28T00:08:49+00:00",
+      "checked_at": "2026-12-28T09:24:52+00:00",
       "time_source_url": "https://nasagrace.unl.edu/globaldata/20261221/GRACEDADM_CLSM025_GL_7D.A20261221.020.nc4",
       "time_source_sha256": "0726ddd386db79f00d250b2e9b0b2f264cfdf7d3901d04e05bb3f414a87e412e",
       "raster_sha256": {

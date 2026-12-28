@@ -1,10 +1,10 @@
 {
  "contractVersion": "1.0.0",
- "generatedAt": "2026-12-21T10:10:05+00:00",
+ "generatedAt": "2026-12-28T10:40:49+00:00",
  "comparedWith": {
   "label": "the previous weekly refresh",
-  "commit": "8cf75b4",
-  "committedAt": "2026-12-08T22:08:55Z"
+  "commit": "de745f9",
+  "committedAt": "2026-12-21T10:13:27Z"
  },
  "items": [
   {
@@ -13,11 +13,11 @@
    "unit": "%",
    "better": "higher",
    "href": "/climate/",
-   "before": -29.8,
-   "after": -31.1,
-   "beforeAsOf": "2026-12-07",
-   "afterAsOf": "2026-12-19",
-   "change": -1.3,
+   "before": -31.1,
+   "after": -31.3,
+   "beforeAsOf": "2026-12-19",
+   "afterAsOf": "2026-12-26",
+   "change": -0.2,
    "direction": "worse",
    "refreshed": true
   },
@@ -27,11 +27,11 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/agriculture/",
-   "before": 389,
-   "after": 524,
-   "beforeAsOf": "2026-12-06",
-   "afterAsOf": "2026-12-19",
-   "change": 135,
+   "before": 524,
+   "after": 538,
+   "beforeAsOf": "2026-12-19",
+   "afterAsOf": "2026-12-26",
+   "change": 14,
    "direction": "worse",
    "refreshed": true
   },
@@ -41,11 +41,11 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/agriculture/",
-   "before": 33,
-   "after": 93,
-   "beforeAsOf": "2026-12-06",
-   "afterAsOf": "2026-12-19",
-   "change": 60,
+   "before": 93,
+   "after": 95,
+   "beforeAsOf": "2026-12-19",
+   "afterAsOf": "2026-12-26",
+   "change": 2,
    "direction": "worse",
    "refreshed": true
   },
@@ -55,11 +55,11 @@
    "unit": "%",
    "better": "higher",
    "href": "/agriculture/",
-   "before": 44.2,
-   "after": 42.8,
-   "beforeAsOf": "2026-12-08T14:11+05:30",
-   "afterAsOf": "2026-12-21T13:20+05:30",
-   "change": -1.4,
+   "before": 42.8,
+   "after": 42.1,
+   "beforeAsOf": "2026-12-21T13:20+05:30",
+   "afterAsOf": "2026-12-28T10:51+05:30",
+   "change": -0.7,
    "direction": "worse",
    "refreshed": true
   },
@@ -69,11 +69,11 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/drought/",
-   "before": 570,
-   "after": 572,
-   "beforeAsOf": "2026-12-07",
-   "afterAsOf": "2026-12-19",
-   "change": 2,
+   "before": 572,
+   "after": 576,
+   "beforeAsOf": "2026-12-19",
+   "afterAsOf": "2026-12-26",
+   "change": 4,
    "direction": "worse",
    "refreshed": true
   },
@@ -83,12 +83,12 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/drought/",
-   "before": 31,
-   "after": 26,
-   "beforeAsOf": "2026-12-07",
-   "afterAsOf": "2026-12-19",
-   "change": -5,
-   "direction": "better",
+   "before": 26,
+   "after": 27,
+   "beforeAsOf": "2026-12-19",
+   "afterAsOf": "2026-12-26",
+   "change": 1,
+   "direction": "worse",
    "refreshed": true
   },
   {
@@ -97,11 +97,11 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/drought/",
-   "before": 220,
-   "after": 272,
-   "beforeAsOf": "2026-12-07",
-   "afterAsOf": "2026-12-19",
-   "change": 52,
+   "before": 272,
+   "after": 297,
+   "beforeAsOf": "2026-12-19",
+   "afterAsOf": "2026-12-26",
+   "change": 25,
    "direction": "worse",
    "refreshed": true
   },
@@ -111,11 +111,11 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/map/",
-   "before": 348,
-   "after": 349,
+   "before": 349,
+   "after": 347,
    "beforeAsOf": "2026-11",
    "afterAsOf": "2026-11",
-   "change": 1,
+   "change": -2,
    "direction": "revised",
    "refreshed": false
   },
@@ -125,11 +125,11 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/agriculture/",
-   "before": 195,
-   "after": 210,
-   "beforeAsOf": "2026-12-02",
-   "afterAsOf": "2026-12-16",
-   "change": 15,
+   "before": 210,
+   "after": 240,
+   "beforeAsOf": "2026-12-16",
+   "afterAsOf": "2026-12-23",
+   "change": 30,
    "direction": "worse",
    "refreshed": true
   },
@@ -139,12 +139,12 @@
    "unit": "mandals",
    "better": "lower",
    "href": "/agriculture/#field-week",
-   "before": 118,
-   "after": 112,
-   "beforeAsOf": "2026-12-09",
-   "afterAsOf": "2026-12-21",
-   "change": -6,
-   "direction": "better",
+   "before": 112,
+   "after": 134,
+   "beforeAsOf": "2026-12-21",
+   "afterAsOf": "2026-12-28",
+   "change": 22,
+   "direction": "worse",
    "refreshed": true
   },
   {
@@ -153,13 +153,13 @@
    "unit": "°C",
    "better": "context",
    "href": "/monsoon/",
-   "before": 2.53,
+   "before": 2.31,
    "after": 2.31,
-   "beforeAsOf": "2026-11-12",
+   "beforeAsOf": "2026-12-10",
    "afterAsOf": "2026-12-10",
-   "change": -0.22,
-   "direction": "moved",
-   "refreshed": true,
+   "change": 0.0,
+   "direction": "same",
+   "refreshed": false,
    "note": "El Niño Advisory"
   }
  ],
@@ -176,142 +176,107 @@
  "drought": {
   "worse": [
    {
-    "i": 3,
+    "i": 8,
     "d": "SRIKAKULAM",
-    "m": "KOTHURU",
-    "from": "normal|moderate",
-    "to": "moderate"
-   },
-   {
-    "i": 20,
-    "d": "SRIKAKULAM",
-    "m": "TEKKALI",
-    "from": "normal",
-    "to": "normal|moderate"
-   },
-   {
-    "i": 23,
-    "d": "SRIKAKULAM",
-    "m": "JALUMURU",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 24,
-    "d": "SRIKAKULAM",
-    "m": "SARUBUJJILI",
-    "from": "normal|moderate",
-    "to": "moderate"
-   },
-   {
-    "i": 30,
-    "d": "SRIKAKULAM",
-    "m": "NARASANNAPETA",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 33,
-    "d": "SRIKAKULAM",
-    "m": "SRIKAKULAM",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 49,
-    "d": "PARVATHIPURAM MANYAM",
-    "m": "PACHIPENTA",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 52,
-    "d": "VIZIANAGARAM",
-    "m": "THERLAM",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 59,
-    "d": "VIZIANAGARAM",
-    "m": "GURLA",
-    "from": "normal",
-    "to": "normal|moderate"
-   },
-   {
-    "i": 103,
-    "d": "ANAKAPALLI",
-    "m": "CHODAVARAM",
-    "from": "normal",
-    "to": "normal|moderate"
-   },
-   {
-    "i": 109,
-    "d": "ANAKAPALLI",
-    "m": "ATCHUTAPURAM",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 114,
-    "d": "ANAKAPALLI",
-    "m": "RAMBILLI",
-    "from": "normal",
-    "to": "normal|moderate"
-   },
-   {
-    "i": 115,
-    "d": "ELURU",
-    "m": "NELLIPAKA",
-    "from": "normal|moderate",
-    "to": "moderate|severe"
-   },
-   {
-    "i": 120,
-    "d": "POLAVARAM",
-    "m": "DEVIPATNAM",
+    "m": "KANCHILI",
     "from": "noTrigger",
     "to": "normal"
    },
    {
-    "i": 125,
-    "d": "KAKINADA",
-    "m": "TUNI",
+    "i": 10,
+    "d": "SRIKAKULAM",
+    "m": "KAVITI",
     "from": "normal",
-    "to": "moderate"
+    "to": "normal|moderate"
    },
    {
-    "i": 130,
-    "d": "POLAVARAM",
-    "m": "RAMPACHODAVARAM",
+    "i": 11,
+    "d": "SRIKAKULAM",
+    "m": "SOMPETA",
     "from": "noTrigger",
-    "to": "moderate"
+    "to": "normal"
    },
    {
-    "i": 138,
-    "d": "KAKINADA",
-    "m": "PEDDAPURAM",
+    "i": 13,
+    "d": "SRIKAKULAM",
+    "m": "NANDIGAM",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 139,
+    "i": 18,
+    "d": "SRIKAKULAM",
+    "m": "LAKSHMINARSUPETA",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 50,
+    "d": "VIZIANAGARAM",
+    "m": "RAMABHADRAPURAM",
+    "from": "noTrigger",
+    "to": "normal"
+   },
+   {
+    "i": 58,
+    "d": "VIZIANAGARAM",
+    "m": "CHEEPURUPALLE",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 88,
+    "d": "ANAKAPALLI",
+    "m": "MADUGULA",
+    "from": "noTrigger",
+    "to": "normal"
+   },
+   {
+    "i": 100,
+    "d": "VISAKHAPATNAM",
+    "m": "GAJUWAKA",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 126,
     "d": "KAKINADA",
-    "m": "GANDEPALLE",
-    "from": "normal|moderate",
-    "to": "moderate"
+    "m": "ROWTHULAPUDI",
+    "from": "moderate",
+    "to": "moderate|severe"
    },
    {
-    "i": 156,
+    "i": 127,
+    "d": "KAKINADA",
+    "m": "SANKHAVARAM",
+    "from": "moderate",
+    "to": "moderate|severe"
+   },
+   {
+    "i": 142,
     "d": "EAST GODAVARI",
-    "m": "RAYAVARAM",
+    "m": "RAJAHMUNDRY RURAL",
     "from": "normal|moderate",
+    "to": "moderate|severe"
+   },
+   {
+    "i": 143,
+    "d": "EAST GODAVARI",
+    "m": "RAJANAGARAM",
+    "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 159,
-    "d": "KONASEEMA",
-    "m": "RAMACHANDRAPURAM",
+    "i": 145,
+    "d": "KAKINADA",
+    "m": "SAMALKOTA",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 157,
+    "d": "KAKINADA",
+    "m": "KARAPA",
     "from": "normal",
     "to": "moderate"
    },
@@ -319,193 +284,165 @@
     "i": 162,
     "d": "KONASEEMA",
     "m": "KOTHAPETA",
-    "from": "normal|moderate",
-    "to": "moderate"
+    "from": "moderate",
+    "to": "moderate|severe"
    },
    {
-    "i": 190,
-    "d": "ELURU",
-    "m": "JANGAREDDIGUDEM",
+    "i": 164,
+    "d": "KONASEEMA",
+    "m": "PAMARRU",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 195,
-    "d": "EAST GODAVARI",
-    "m": "KOVVUR",
+    "i": 167,
+    "d": "KONASEEMA",
+    "m": "MUMMIDIVARAM",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 206,
-    "d": "WEST GODAVARI",
-    "m": "PENTAPADU",
+    "i": 168,
+    "d": "KONASEEMA",
+    "m": "AINAVILLI",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 207,
-    "d": "EAST GODAVARI",
-    "m": "UNDRAJAVARAM",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 208,
-    "d": "EAST GODAVARI",
-    "m": "PERAVALI",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 209,
-    "d": "WEST GODAVARI",
-    "m": "TANUKU",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 211,
-    "d": "WEST GODAVARI",
-    "m": "GANAPAVARAM",
-    "from": "normal|moderate",
-    "to": "moderate"
-   },
-   {
-    "i": 215,
-    "d": "WEST GODAVARI",
-    "m": "PENUMANTRA",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 216,
-    "d": "WEST GODAVARI",
-    "m": "IRAGAVARAM",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 217,
-    "d": "WEST GODAVARI",
-    "m": "PENUGONDA",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 219,
-    "d": "WEST GODAVARI",
-    "m": "PODURU",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 220,
-    "d": "WEST GODAVARI",
-    "m": "VEERAVASARAM",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 239,
-    "d": "ELURU",
-    "m": "MUSUNURU",
-    "from": "normal|moderate",
-    "to": "moderate"
-   },
-   {
-    "i": 249,
-    "d": "KRISHNA",
-    "m": "GANNAVARAM",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 261,
-    "d": "KRISHNA",
-    "m": "PENAMALURU",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 264,
-    "d": "KRISHNA",
-    "m": "VUYYURU",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 274,
-    "d": "KRISHNA",
-    "m": "AVANIGADDA",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 293,
-    "d": "GUNTUR",
-    "m": "TADIKONDA",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 317,
-    "d": "GUNTUR",
-    "m": "VATTICHERUKURU",
-    "from": "normal",
-    "to": "moderate"
-   },
-   {
-    "i": 318,
-    "d": "GUNTUR",
-    "m": "PRATHIPADU",
+    "i": 171,
+    "d": "KONASEEMA",
+    "m": "MAMIDIKUDURU",
     "from": "normal|moderate",
     "to": "moderate|severe"
    },
    {
-    "i": 323,
-    "d": "BAPATLA",
-    "m": "AMRUTHALUR",
+    "i": 176,
+    "d": "KONASEEMA",
+    "m": "AMALAPURAM",
+    "from": "normal|moderate",
+    "to": "moderate"
+   },
+   {
+    "i": 189,
+    "d": "ELURU",
+    "m": "KOYYALAGUDEM",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 326,
-    "d": "BAPATLA",
-    "m": "BHATTIPROLU",
+    "i": 200,
+    "d": "ELURU",
+    "m": "BHIMADOLE",
+    "from": "normal|moderate",
+    "to": "moderate|severe"
+   },
+   {
+    "i": 224,
+    "d": "WEST GODAVARI",
+    "m": "NARASAPURAM",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 327,
-    "d": "BAPATLA",
-    "m": "CHERUKUPALLE H/O ARUMBAKA",
+    "i": 256,
+    "d": "KRISHNA",
+    "m": "BANTUMILLI",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 379,
+    "i": 273,
+    "d": "KRISHNA",
+    "m": "MOPIDEVI",
+    "from": "moderate",
+    "to": "severe"
+   },
+   {
+    "i": 301,
     "d": "PRAKASAM",
-    "m": "ZARUGUMILLI",
+    "m": "SAVALYAPURAM H/O KANAMARLAPUDI",
+    "from": "moderate",
+    "to": "severe"
+   },
+   {
+    "i": 319,
+    "d": "GUNTUR",
+    "m": "PEDANANDIPADU",
     "from": "normal",
     "to": "moderate"
    },
    {
-    "i": 384,
+    "i": 333,
+    "d": "BAPATLA",
+    "m": "REPALLE",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 344,
+    "d": "BAPATLA",
+    "m": "YEDDANA PUDI",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 378,
     "d": "PRAKASAM",
-    "m": "VOLETIVARIPALEM",
+    "m": "TANGUTUR",
+    "from": "normal|moderate",
+    "to": "moderate"
+   },
+   {
+    "i": 386,
+    "d": "PRAKASAM",
+    "m": "SINGARAYAKONDA",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 388,
+    "d": "PRAKASAM",
+    "m": "GUDLURU",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 394,
+    "d": "SRI POTTI SRIRAMULU NELLORE",
+    "m": "JALADANKI",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 403,
+    "d": "SRI POTTI SRIRAMULU NELLORE",
+    "m": "DAGADARTHI",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 423,
+    "d": "TIRUPATI",
+    "m": "DAKKILI",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 424,
+    "d": "TIRUPATI",
+    "m": "VENKATAGIRI",
+    "from": "normal",
+    "to": "moderate"
+   },
+   {
+    "i": 619,
+    "d": "TIRUPATI",
+    "m": "K.V.B.PURAM",
     "from": "normal",
     "to": "moderate"
    }
   ],
   "better": [
-   {
-    "i": 43,
-    "d": "PARVATHIPURAM MANYAM",
-    "m": "PARVATHIPURAM",
-    "from": "moderate",
-    "to": "normal"
-   },
    {
     "i": 71,
     "d": "VIZIANAGARAM",
@@ -514,74 +451,25 @@
     "to": "normal"
    },
    {
-    "i": 113,
-    "d": "ANAKAPALLI",
-    "m": "S.RAYAVARAM",
-    "from": "moderate",
-    "to": "normal|moderate"
-   },
-   {
-    "i": 245,
-    "d": "NTR",
-    "m": "CHANDARLAPADU",
+    "i": 81,
+    "d": "ALLURI SITHARAMA RAJU",
+    "m": "GUDEM KOTHA VEEDHI",
     "from": "moderate",
     "to": "normal"
    },
    {
-    "i": 335,
-    "d": "MARKAPURAM",
-    "m": "PULLALACHERUVU",
-    "from": "severe",
-    "to": "moderate"
-   },
-   {
-    "i": 382,
-    "d": "MARKAPURAM",
-    "m": "CHANDRA SEKHARA PURAM",
-    "from": "moderate",
-    "to": "normal"
-   },
-   {
-    "i": 423,
-    "d": "TIRUPATI",
-    "m": "DAKKILI",
-    "from": "moderate",
-    "to": "normal"
-   },
-   {
-    "i": 480,
+    "i": 466,
     "d": "Y.S.R KADAPA",
-    "m": "NANDALUR",
-    "from": "moderate",
-    "to": "normal"
-   },
-   {
-    "i": 492,
-    "d": "KURNOOL",
-    "m": "NANDAVARAM",
-    "from": "moderate|severe",
-    "to": "normal|moderate"
-   },
-   {
-    "i": 500,
-    "d": "NANDYAL",
-    "m": "KOTHAPALLE",
-    "from": "moderate|severe",
-    "to": "normal|moderate"
-   },
-   {
-    "i": 514,
-    "d": "KURNOOL",
-    "m": "KRISHNAGIRI",
+    "m": "SIDHOUT",
     "from": "severe",
     "to": "moderate"
    },
    {
-    "i": 525,
-    "d": "NANDYAL",
-    "m": "BANAGANAPALLE",
-    "from": "moderate",
-    "to": "normal"
+    "i": 513,
+    "d": "KURNOOL",
+    "m": "DEVANAKONDA",
+    "from": "severe",
+    "to": "moderate"
    },
    {
     "i": 549,
@@ -591,16 +479,16 @@
     "to": "normal"
    },
    {
-    "i": 552,
+    "i": 561,
     "d": "ANANTHAPURAMU",
-    "m": "PAMIDI",
+    "m": "GARLADINNE",
     "from": "moderate",
     "to": "normal"
    },
    {
-    "i": 561,
+    "i": 564,
     "d": "ANANTHAPURAMU",
-    "m": "GARLADINNE",
+    "m": "YELLANUR",
     "from": "moderate",
     "to": "normal"
    },
@@ -619,16 +507,9 @@
     "to": "moderate"
    },
    {
-    "i": 579,
-    "d": "SRI SATHYA SAI",
-    "m": "GANDLAPENTA",
-    "from": "moderate",
-    "to": "normal"
-   },
-   {
-    "i": 620,
+    "i": 613,
     "d": "TIRUPATI",
-    "m": "TIRUPATI (URBAN)",
+    "m": "RENIGUNTA",
     "from": "moderate",
     "to": "normal"
    },
@@ -643,10 +524,10 @@
   "basis": "each mandal's manual reading now against the same reading one week of rain earlier"
  },
  "counts": {
-  "better": 2,
-  "worse": 7,
-  "moved": 1,
-  "same": 0,
+  "better": 0,
+  "worse": 9,
+  "moved": 0,
+  "same": 1,
   "revised": 1,
   "unknown": 0
  }

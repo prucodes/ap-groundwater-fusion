@@ -1,11 +1,11 @@
 {
  "contractVersion": "1.2.0",
- "generatedAt": "2026-12-27T23:55:05+00:00",
+ "generatedAt": "2026-12-28T10:07:24+00:00",
  "kind": "prospective_track_record",
  "rule": "The first forecast for a source series and target month, issued before the month began, scored against that series after measurement. Each version is also scored separately using its own first issue, so version counts can overlap. The horizon runs from the last reading. The no-change rule repeats the reading at the forecast's origin. Bias is forecast minus measured, metres below ground: negative means more water was forecast than came.",
- "weeksFrozen": 20,
+ "weeksFrozen": 21,
  "firstIssued": "2026-09-28",
- "lastIssued": "2026-12-21",
+ "lastIssued": "2026-12-28",
  "forecastsTracked": 2593,
  "excluded": {
   "unmatchedSource": 9,
@@ -328,6 +328,12 @@
    "forecasts": 666,
    "source": "weekly refresh",
    "sha256": "c628f1de4304924c671de82b3ecebff44be6fe2baf0ab1ffe3df016c72770e2e"
+  },
+  {
+   "issued": "2026-12-28",
+   "forecasts": 655,
+   "source": "weekly refresh",
+   "sha256": "ea39e29828650dcb915786e14db8f2a89a79fe7cac3922f78928d23752ab1e05"
   }
  ],
  "byVersion": {
@@ -511,7 +517,7 @@
   },
   "phase0-forecast-3m-1.1.0": {
    "firstIssued": "2026-11-30",
-   "lastIssued": "2026-12-21",
+   "lastIssued": "2026-12-28",
    "forecastsTracked": 1304,
    "scored": null,
    "byTarget": {},

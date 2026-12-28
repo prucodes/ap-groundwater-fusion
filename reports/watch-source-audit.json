@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-27T23:20:05+00:00",
-  "onlineCheckedAt": "2026-12-27T23:20:05+00:00",
+  "checkedAt": "2026-12-28T10:42:04+00:00",
+  "onlineCheckedAt": "2026-12-28T10:42:04+00:00",
   "snapshotPeriod": "2026-11",
-  "snapshotHash": "0217875fbc777502a1fa873c4edff09c729330b46bc9dd39527781d59ecb2d01",
+  "snapshotHash": "364b6342021ff38fbdf6a446a8448d498d998b77dfbd00edd88d937a2e3dbf47",
   "historyHash": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
   "localReconciliation": {
     "checkedSeries": 612,
@@ -39,23 +39,15 @@
           "mandal": "Rentachintala",
           "district": "Palnadu",
           "sourceSeriesId": "0766db38-2384-4607-954c-1dfbc6c8637b",
-          "status": "checked",
-          "latestPeriod": "2026-11",
-          "portalDepthM": 11.26,
-          "snapshotDepthM": 11.26,
-          "snapshotMatches": true,
-          "responseSha256": "486db6a7814543c75cd73d8e17f70fb57b8aec958b492af5489411788af87528"
+          "status": "unavailable",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
         },
         {
           "mandal": "Lingapalem",
           "district": "Eluru",
           "sourceSeriesId": "c24552d6-c8a4-4de8-b230-1aba55161667",
-          "status": "checked",
-          "latestPeriod": "2026-11",
-          "portalDepthM": 29.145,
-          "snapshotDepthM": 29.14,
-          "snapshotMatches": true,
-          "responseSha256": "2ff50d96cf97c97c79eb606d097d97476ac6f1ee8349cf75a9c5277d827960e6"
+          "status": "unavailable",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
         },
         {
           "mandal": "Khajipet",

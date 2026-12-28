@@ -1,27 +1,35 @@
 {
-  "checkedAt": "2026-12-21T09:46:11+00:00",
+  "checkedAt": "2026-12-28T10:20:10+00:00",
   "status": "partial",
   "sections": {
     "weather": {
       "status": "refreshed",
-      "seconds": 170.6
+      "seconds": 171.4
     },
     "vegetation": {
       "status": "refreshed",
-      "seconds": 3.1
+      "seconds": 6.2
     },
     "assessment": {
       "status": "retained",
-      "error": "<urlopen error [Errno -5] No address associated with hostname>"
+      "endpoint": "https://ingres.iith.ac.in/api/gec/getBusinessDataForUserOpen",
+      "error": "INGRES DNS lookup failed for ingres.iith.ac.in",
+      "checkedAt": "2026-12-28T10:20:10+00:00",
+      "seconds": 0.3,
+      "year": "2025-2026",
+      "previousYear": "2024-2025",
+      "fetchedAt": null,
+      "fresh": false,
+      "vintageChanged": false
     }
   },
-  "weatherIssued": "2026-12-21",
+  "weatherIssued": "2026-12-28",
   "vegetationWeeks": [
-    "2026-11-19",
     "2026-11-26",
     "2026-12-03",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-17"
   ],
   "assessmentYear": "2025-2026",
-  "outputSha256": "7eefc491afe7247576fc3a8c8b64def2535ddbd3ccd67d2f3d81d28c24216182"
+  "outputSha256": "ffd21333f89bc0202e083b94f9c4336cdd9e96d2ee1813f80986c5b88bdd98f2"
 }
