@@ -91,3 +91,17 @@ test("the share preview and both actions have their own space at narrow widths",
     await page.getByRole("button", { name: "Reduce picture" }).click();
   }
 });
+
+test("long mandal names stay inside the reading card on a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const slug of ["polavaram-vararamachandrapuram-119", "prakasam-janakavarampanguluru-349"]) {
+    await page.goto(`/mandals/ap-temp-mandal-${slug}/`);
+    const title = page.locator(".detailTitle h2");
+    await expect(title).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const box = (await title.boundingBox())!;
+    const card = (await page.getByTestId("mandal-levels").boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(card.x + card.width + 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});

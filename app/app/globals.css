@@ -3083,7 +3083,11 @@ table.dataTable tbody tr.selected {
 
 .detailPin svg { width: 22px; height: 22px; }
 
-.detailTitle h2 { font-size: 22px; font-weight: 600; }
+.detailTitle h2 { font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .detailPin { display: none; }
+  .detailTitle h2 { font-size: 20px; }
+}
 .detailTitle .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 .metricRow {
