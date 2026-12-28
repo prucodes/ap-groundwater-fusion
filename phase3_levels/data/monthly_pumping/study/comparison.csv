@@ -1,0 +1,11 @@
+sample,signal,rows,months,mandals,same_month_rank_agreement,omit_one_month_low,omit_one_month_high
+all,ag_kwh_per_service,59,12,6,0.202182,0.137415,0.295198
+all,gap_mm,59,12,6,0.125448,0.020540,0.280709
+all,dry,59,12,6,0.029077,-0.039924,0.108057
+all,contrast_mm,59,12,6,-0.037275,-0.110992,0.016930
+all,equal,59,12,6,0.140325,0.052430,0.282339
+four,ag_kwh_per_service,48,12,4,0.283333,0.218182,0.381818
+four,gap_mm,48,12,4,0.141421,0.026968,0.296648
+four,dry,48,12,4,0.166667,0.090909,0.236364
+four,contrast_mm,48,12,4,-0.066667,-0.163636,0.000000
+four,equal,48,12,4,0.172585,0.071762,0.317802

@@ -1,0 +1,24 @@
+[
+  {
+    "input_month": "2026-11",
+    "target_month": "2027-01",
+    "kind": "well",
+    "planned": 10,
+    "scored": 0,
+    "pending": 10,
+    "signal_rho": null,
+    "rain_only_rho": null,
+    "contrast_rho": null
+  },
+  {
+    "input_month": "2026-11",
+    "target_month": "2026-11",
+    "kind": "energy",
+    "planned": 6,
+    "scored": 0,
+    "pending": 6,
+    "signal_rho": null,
+    "rain_only_rho": null,
+    "contrast_rho": null
+  }
+]
