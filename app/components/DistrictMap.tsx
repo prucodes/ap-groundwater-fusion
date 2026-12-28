@@ -6,7 +6,7 @@ import type { GeoJsonObject } from "geojson";
 import type { GeoJSON, Map as LeafletMap, PathOptions } from "leaflet";
 import { districtGeometry, districtLayerColor, formatNumber, formatPeriod, titleCase } from "../lib/data";
 import type { DistrictFeature, DistrictLayerKey } from "../lib/types";
-import { addVectorBasemap } from "./vectorBasemap";
+import { addVectorBasemap, scheduleMapSizing } from "./vectorBasemap";
 import { applyMapTooltipStyle } from "../lib/mapTooltip";
 
 // The basemap is vector, in the platform's palette, with names above the data (vectorBasemap.ts).
@@ -68,6 +68,7 @@ export function DistrictMap({
   useEffect(() => {
     let cancelled = false;
     let map: LeafletMap | null = null;
+    let stopSizing: (() => void) | undefined;
     let stopBasemap: (() => void) | null = null;
 
     (async () => {
@@ -108,7 +109,7 @@ export function DistrictMap({
       const fit = () => {
         try {
           const bounds = geo.getBounds();
-          map!.fitBounds(bounds, { padding: [14, 14] });
+          map!.fitBounds(bounds, { animate: false, padding: [14, 14] });
           // Keep the view on Andhra Pradesh. pad() is a fraction of the span,
           // so this is a little slack for centring edge districts — 0.6 was
           // enough to pan almost entirely off the state.
@@ -119,14 +120,14 @@ export function DistrictMap({
         }
       };
       fit();
-      setTimeout(() => { map?.invalidateSize(); fit(); }, 60);
-      setTimeout(() => map?.invalidateSize(), 300);
+      stopSizing = scheduleMapSizing(map, fit);
 
       // The basemap follows the theme itself (vectorBasemap.ts).
     })();
 
     return () => {
       cancelled = true;
+      stopSizing?.();
       stopBasemap?.();
       geoRef.current = null;
       if (map) map.remove();

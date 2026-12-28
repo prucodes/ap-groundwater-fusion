@@ -18,7 +18,7 @@ import {
 import { isWaterLayer, WATER_LAYER_META, waterLayerColor, waterLayerText, type WaterMandalLayer } from "../lib/waterMandals";
 import type { MandalHeatLayerKey } from "../lib/types";
 import { useIsDark } from "./useIsDark";
-import { addVectorBasemap } from "./vectorBasemap";
+import { addVectorBasemap, scheduleMapSizing } from "./vectorBasemap";
 import { applyMapTooltipStyle } from "../lib/mapTooltip";
 import { MapExpand } from "./MapExpand";
 
@@ -150,9 +150,9 @@ export function LiveMap({
   useEffect(() => {
     let cancelled = false;
     let map: LeafletMap | null = null;
+    let stopSizing: (() => void) | undefined;
     let stopBasemap: (() => void) | null = null;
     let observer: MutationObserver | null = null;
-    let resizeObs: ResizeObserver | null = null;
     let mask: Layer | null = null;
 
     (async () => {
@@ -331,8 +331,8 @@ export function LiveMap({
         try {
           const bounds = geo.getBounds();
           if (bounds.isValid()) {
-            map!.fitBounds(bounds, { padding: mode === "single" ? [24, 24] : [12, 12] });
-            if (mode === "single") map!.setZoom(map!.getZoom() - 0.25);
+            map!.fitBounds(bounds, { animate: false, padding: mode === "single" ? [24, 24] : [12, 12] });
+            if (mode === "single") map!.setZoom(map!.getZoom() - 0.25, { animate: false });
             // Keep the view on the mapped area rather than letting the user pan
             // off to another state entirely. A single mandal is tiny, so it gets
             // more surrounding context than the statewide view does.
@@ -344,12 +344,7 @@ export function LiveMap({
         }
       };
       fit();
-      // Leaflet renders blank if the container wasn't sized at init (small/grid maps):
-      // recompute size once mounted, and on any container resize.
-      setTimeout(() => { map?.invalidateSize(); fit(); }, 60);
-      setTimeout(() => map?.invalidateSize(), 300);
-      resizeObs = new ResizeObserver(() => map?.invalidateSize());
-      resizeObs.observe(containerRef.current);
+      stopSizing = scheduleMapSizing(map, fit, true);
 
       // React to theme toggle by reskinning the mask; the basemap restyles itself.
       observer = new MutationObserver(() => {
@@ -366,7 +361,7 @@ export function LiveMap({
     return () => {
       cancelled = true;
       observer?.disconnect();
-      resizeObs?.disconnect();
+      stopSizing?.();
       stopBasemap?.();
       layersById.current = {};
       tipsRef.current = [];
