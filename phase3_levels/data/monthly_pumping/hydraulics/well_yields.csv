@@ -1,0 +1,31 @@
+annexure_row,boundary,mandal_in_report,location,well_class,well_depth_m,weathering_depth_m,geology,deepest_fracture_m,historical_yield_lps,year_in_report,reviewed_utc
+8,353,Ardhaveedu,Bogulu,EW,200,5.5,Schist,42.5,1.80,2018-21,2026-12-28T13:52:48Z
+9,353,Ardhaveedu,Bollupalli,EW,200,17.4,Schist,179.5,2.40,2018-21,2026-12-28T13:52:48Z
+10,353,Ardhaveedu,Bollupalli,OW,200,23.4,Schist,175.5,2.10,2018-21,2026-12-28T13:52:48Z
+11,351,Darsi,Botla Palem,PZ,100,9.3,Charnockite,16.5,0.95,2020-21,2026-12-28T13:52:48Z
+13,353,Ardhaveedu,C.Donakonda,EW,200,18.7,Schist,197.5,6.73,2018-21,2026-12-28T13:52:48Z
+14,353,Ardhaveedu,C.Donakonda,OW,200,18.7,Schist,91.5,2.55,2018-21,2026-12-28T13:52:48Z
+21,356,Konakanamitla,Chinnarikatla,PZ,100,6,Schist,,,2020-21,2026-12-28T13:52:48Z
+23,337,Dornala,Chintala Agraharam,EW,116.5,,Shale,,0.97,2005,2026-12-28T13:52:48Z
+26,356,Konakanamitla,Choutapalli,PZ,100,6,Shale,,,2020-21,2026-12-28T13:52:48Z
+27,351,Darsi,Darsi,PZ,20,6.1,Granite gneiss,19,1.20,2009,2026-12-28T13:52:48Z
+34,337,Dornala,Gottipadia,EW,100,6,Shale,,0.73,2005,2026-12-28T13:52:48Z
+35,372,Veligandla,Gottipatipalli,EW,150,18.6,Schist,28,0.00,2005,2026-12-28T13:52:48Z
+42,337,Pedda Dornala,Hasnabad (Dornala),EW,200,8.2,Schist,,,2018-21,2026-12-28T13:52:48Z
+44,337,Dornala,Inamukkala,EW,150,13.75,Shale,,0.97,2005,2026-12-28T13:52:48Z
+47,353,Ardhaveedu,Kakarla,EW,200,24.4,Schist,116.5,0.65,2018-21,2026-12-28T13:52:48Z
+51,357,Podili,Katurivaripalem,PZ,100,5.5,Schist,,,2020-21,2026-12-28T13:52:48Z
+66,353,Ardhaveedu,Maguturu,EW,150,9.15,Quartizite,110,1.21,2005,2026-12-28T13:52:48Z
+67,353,Ardhaveedu,Maguturu,EW,200,2.85,Schist,,,2018-21,2026-12-28T13:52:48Z
+69,380,Ponnaluru,Malepadu,PZ,100,5.5,Biotite schist and gneiss,95,0.00,2019-20,2026-12-28T13:52:48Z
+73,353,Ardhaveedu,Mohiddmpuram,EW,150,16.1,Shale,106,0.98,2005,2026-12-28T13:52:48Z
+88,372,Veligandla,P Rallapalle,PZ,100,6.5,Quartz mica schist and quartzite,34.8,0.00,2018-19,2026-12-28T13:52:48Z
+98,353,Ardhaveedu,Pedakandukur,EW,150,9.9,Shale,,0.37,2005,2026-12-28T13:52:48Z
+99,337,Dornala,Peddabommalapurma,EW,122,17.5,Schist,75.5,10.00,2018-21,2026-12-28T13:52:48Z
+100,337,Dornala,Peddabommalapurma,OW,200,16.6,Schist,97.5,4.42,2018-21,2026-12-28T13:52:48Z
+126,357,Podili,Uppalapadu,PZ,100,16,Granite Gneiss,53.1,0.08,2020-21,2026-12-28T13:52:48Z
+129,337,Dornala,Valaparla,EW,150,22.2,Granite,51,1.20,2005,2026-12-28T13:52:48Z
+131,353,Ardhaveedu,Velagalapaya,EW,200,12.85,Schist,133.5,0.43,2018-21,2026-12-28T13:52:48Z
+133,356,Konakanamitla,Virasalagudem,EW,136.6,17.4,Schist,27,2.50,2005,2026-12-28T13:52:48Z
+134,337,Dornala,Y.Cherlopalle,EW,200,28.4,Schist,85.5,4.50,2018-21,2026-12-28T13:52:48Z
+135,337,Dornala,Y.Cherlopalle,OW,200,23,Schist,87.5,2.25,2018-21,2026-12-28T13:52:48Z

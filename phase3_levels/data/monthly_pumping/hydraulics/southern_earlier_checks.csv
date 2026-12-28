@@ -1,0 +1,10 @@
+month,group,section,substation,feeder,pdf_page,serial,services,feeder_mu,assessed_ag_mu,decision
+2025-06,Yemmiganur,Yemmiganur_Rural,Banavasi,Hanumapuram,159,33,854,0.120,0.112,one_row_only
+2025-06,Yemmiganur,Yemmiganur_Rural,Banavasi,Kotekal,159,34,212,0.026,0.116,above_input_and_changed_services
+2025-06,Yemmiganur,Yemmiganur_Rural,Banavasi,Venkatagiri,159,35,794,0.151,0.115,changed_services
+2025-06,Gudur_KNL,Gudur,Gudur,Chanugondla,162,122,216,0.120,0.220,above_input_and_changed_services
+2025-06,Gudur_KNL,Gudur,Nagalapuram,Julekal,162,123,161,0.236,0.083,changed_station
+2025-06,Gudur_KNL,Gudur,Pulakurthy,Gudipadu,162,124,216,0.000,0.135,above_input_and_changed_station
+2025-06,Dhone,Dhone_Rural,Dhone_IE,Kocheruvu,166,49,801,0.127,0.000,one_row_only
+2025-06,Dhone,Dhone_Rural,Dhone,L_Banda,166,50,354,0.245,0.000,changed_services
+2025-06,Dhone,Dhone_Rural,Dhone,Venkatapuram,166,51,202,0.124,0.000,changed_services

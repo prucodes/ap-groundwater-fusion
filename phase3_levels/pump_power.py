@@ -120,7 +120,7 @@ def verify_period(text, month):
     )
 
 
-def report(body, month):
+def report(body, month, *, extractor=extract):
     watch.pdf_report(body, None)
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "report.pdf"
@@ -133,7 +133,7 @@ def report(body, month):
         ).stdout.decode()
     if not verify_period(text, month):
         return "review_period_or_scan", []
-    rows = extract(text, month)
+    rows = extractor(text, month)
     return ("section_leads" if rows else "review_schema"), rows
 
 
