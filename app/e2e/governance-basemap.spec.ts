@@ -32,3 +32,20 @@ test("in software WebGL the map keeps its data and skips the basemap", async ({ 
   await page.waitForTimeout(1500);
   await expect(map.locator(".leaflet-gl-layer")).toHaveCount(0);
 });
+
+test("leaving a mandal for its accuracy check cancels pending map sizing", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  // Make the late size check reproducible even on a slow CI runner.
+  await page.addInitScript(() => {
+    const schedule = window.setTimeout.bind(window);
+    (window as Window).setTimeout = (handler: TimerHandler, ms?: number, ...args: unknown[]) =>
+      schedule(handler, ms === 300 ? 1600 : ms, ...args);
+  });
+  await page.goto("/mandals/ap-temp-mandal-markapuram-giddalur-371/", { waitUntil: "domcontentloaded" });
+  await page.locator(".leaflet-container").first().waitFor({ state: "attached" });
+  await page.getByRole("link", { name: /How accurate are the estimates/ }).click();
+  await expect(page).toHaveURL(/methodology\/#track-record$/);
+  await page.waitForTimeout(1700);
+  expect(errors).toEqual([]);
+});

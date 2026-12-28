@@ -127,6 +127,26 @@ export function softwareWebGL(): boolean {
   return software;
 }
 
+/** Leaflet can mount before a grid has finished sizing. Stop all size checks
+ *  before removing the map, including when the user switches mandals. */
+export function scheduleMapSizing(map: Leaflet.Map, fit: () => void, observe = false) {
+  const container = map.getContainer();
+  const resize = () => {
+    if (!container.isConnected || !container.clientWidth || !container.clientHeight) return false;
+    map.invalidateSize();
+    return true;
+  };
+  const initial = window.setTimeout(() => { if (resize()) fit(); }, 60);
+  const settled = window.setTimeout(resize, 300);
+  const observer = observe ? new ResizeObserver(resize) : null;
+  observer?.observe(container);
+  return () => {
+    window.clearTimeout(initial);
+    window.clearTimeout(settled);
+    observer?.disconnect();
+  };
+}
+
 type GLLayer = Leaflet.Layer & { getMaplibreMap: () => { setStyle: (style: StyleSpecification) => void } };
 
 /** Put the ground beneath and the names above `map`; returns the cleanup. If the tiles cannot
