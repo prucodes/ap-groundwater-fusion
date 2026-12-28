@@ -1,7 +1,7 @@
 {
   "research_only": true,
   "logger": {
-    "seen_utc": "2026-12-28T15:00:14.299111+00:00",
+    "seen_utc": "2026-12-28T18:52:36.869918+00:00",
     "sha256": "b3faf2e687b207dd4eb5d87c9c11eb56b2a46ec282f5f6fb56aa389f351a0f04",
     "key": "cg-telemetry/1c162dd4-5376-412a-bcaa-135eecdece94",
     "status": "review",
@@ -13,193 +13,26 @@
     "observed": 53,
     "expected": 53,
     "near_limit_count": 4,
+    "band_detail": {
+      "longest_run_slots": 1,
+      "current_run_slots": 0,
+      "isolated_peaks": 4,
+      "latest_band_slot_local": "2026-12-26 18:00:00",
+      "following_slots": "pending",
+      "band_min_m": 49.09,
+      "band_max_m": 49.12
+    },
     "manual_confirmation": false
   },
   "manual": {
-    "seen_utc": "2026-12-28T15:00:07.481230+00:00",
+    "seen_utc": "2026-12-28T18:52:28.540650+00:00",
     "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6",
     "key": "cg-manual/1bd14e55-0fc9-4e01-9a44-2e268ae0ae99",
     "status": "header_only"
   },
   "electricity": [
     {
-      "seen_utc": "2026-12-28T15:00:48.327181+00:00",
-      "sha256": "b95f3c8d98edd51b42ba44678ee07598070be5fe434b5bfde38f070d94419c93",
-      "key": "energy/95c07fa5fb68983b7eed",
-      "quarter": "2025-06",
-      "groups": {
-        "DHONE": {
-          "held": [],
-          "input_mu": 1.796003,
-          "count": 3
-        },
-        "GOOTY": {
-          "held": [],
-          "input_mu": 4.831,
-          "count": 4
-        },
-        "GUDUR": {
-          "held": [],
-          "input_mu": 2.519523,
-          "count": 3
-        },
-        "HINDUPUR": {
-          "held": [],
-          "input_mu": 2.2654,
-          "count": 5
-        },
-        "MADAKASIRA": {
-          "held": [],
-          "input_mu": 2.498304,
-          "count": 4
-        },
-        "PENUKONDA": {
-          "held": [],
-          "input_mu": 3.83996,
-          "count": 4
-        },
-        "YEMMIGANUR": {
-          "held": [],
-          "input_mu": 3.347715,
-          "count": 3
-        }
-      },
-      "status": "reported"
-    },
-    {
-      "seen_utc": "2026-12-28T15:00:52.972541+00:00",
-      "sha256": "e59466f970cf93ac04532b35a65930e5345537253f43cf4cbe09d4b449044f71",
-      "key": "energy/8a76c45cbac78a99282d",
-      "quarter": "2025-09",
-      "groups": {
-        "DHONE": {
-          "held": [],
-          "input_mu": 1.643183,
-          "count": 3
-        },
-        "GOOTY": {
-          "held": [],
-          "input_mu": 4.7606,
-          "count": 4
-        },
-        "GUDUR": {
-          "held": [],
-          "input_mu": 2.147593,
-          "count": 3
-        },
-        "HINDUPUR": {
-          "held": [],
-          "input_mu": 1.92318,
-          "count": 5
-        },
-        "MADAKASIRA": {
-          "held": [],
-          "input_mu": 2.71736,
-          "count": 4
-        },
-        "PENUKONDA": {
-          "held": [],
-          "input_mu": 2.3162,
-          "count": 4
-        },
-        "YEMMIGANUR": {
-          "held": [],
-          "input_mu": 2.894188,
-          "count": 3
-        }
-      },
-      "status": "reported"
-    },
-    {
-      "seen_utc": "2026-12-28T15:00:57.579929+00:00",
-      "sha256": "44ecc9ca46f9ecae025afae57ceb180398b05729a1c4cda259b86cebd595a579",
-      "key": "energy/7aa01e640c0b31b4c645",
-      "quarter": "2025-12",
-      "groups": {
-        "DHONE": {
-          "held": [],
-          "input_mu": 1.7914,
-          "count": 3
-        },
-        "GOOTY": {
-          "held": [],
-          "input_mu": 4.0847,
-          "count": 4
-        },
-        "GUDUR": {
-          "held": [],
-          "input_mu": 2.298074,
-          "count": 3
-        },
-        "HINDUPUR": {
-          "held": [],
-          "input_mu": 3.816486,
-          "count": 5
-        },
-        "MADAKASIRA": {
-          "held": [],
-          "input_mu": 12.42248,
-          "count": 4
-        },
-        "PENUKONDA": {
-          "held": [],
-          "input_mu": 1.869307,
-          "count": 4
-        },
-        "YEMMIGANUR": {
-          "held": [],
-          "input_mu": 2.909961,
-          "count": 3
-        }
-      },
-      "status": "reported"
-    },
-    {
-      "seen_utc": "2026-12-28T15:01:01.502405+00:00",
-      "sha256": "10c61b9eba8ea000b7299915a0abf71bf8740784937d4da2514ebe071beef3a7",
-      "key": "energy/4bbec51f6c3f2697e901",
-      "quarter": "2026-03",
-      "groups": {
-        "DHONE": {
-          "held": [],
-          "input_mu": 2.150594,
-          "count": 3
-        },
-        "GOOTY": {
-          "held": [],
-          "input_mu": 6.34109,
-          "count": 4
-        },
-        "GUDUR": {
-          "held": [],
-          "input_mu": 2.866172,
-          "count": 3
-        },
-        "HINDUPUR": {
-          "held": [],
-          "input_mu": 2.28534,
-          "count": 5
-        },
-        "MADAKASIRA": {
-          "held": [],
-          "input_mu": 18.746226,
-          "count": 4
-        },
-        "PENUKONDA": {
-          "held": [],
-          "input_mu": 3.597266,
-          "count": 4
-        },
-        "YEMMIGANUR": {
-          "held": [],
-          "input_mu": 3.90376,
-          "count": 3
-        }
-      },
-      "status": "reported"
-    },
-    {
-      "seen_utc": "2026-12-28T15:01:06.834687+00:00",
+      "seen_utc": "2026-12-28T18:52:49.615093+00:00",
       "sha256": "45019739e096673cf3a124bb82f253789463c01723424d246aac064f2575de48",
       "key": "energy/3302e63334f9a8d0abeb",
       "quarter": "2026-06",
@@ -243,7 +76,7 @@
       "status": "reported"
     },
     {
-      "seen_utc": "2026-12-28T15:01:10.053464+00:00",
+      "seen_utc": "2026-12-28T18:52:53.333462+00:00",
       "sha256": "5ef36a2687e04332dabcf874f072f3309fc185fd1d3f7e2485fbefa1eb0d65ef",
       "key": "energy/2f9b39e5145cc3d27ecd",
       "quarter": "2026-09",
@@ -287,5 +120,38 @@
       "status": "reported"
     }
   ],
-  "poll": "20261228T145936018120Z.json"
+  "yerrabalem": {
+    "logger": {
+      "seen_utc": "2026-12-28T18:52:36.869918+00:00",
+      "sha256": "b3faf2e687b207dd4eb5d87c9c11eb56b2a46ec282f5f6fb56aa389f351a0f04",
+      "key": "cg-telemetry/1c162dd4-5376-412a-bcaa-135eecdece94",
+      "status": "review",
+      "flags": [
+        "step_over_3m",
+        "sustained_near_49m",
+        "possible_limit_near_49m"
+      ],
+      "latest_observation_local": "2026-12-27 00:00:00",
+      "observed": 53,
+      "expected": 53,
+      "near_limit_count": 27,
+      "band_detail": {
+        "longest_run_slots": 27,
+        "current_run_slots": 27,
+        "isolated_peaks": 0,
+        "latest_band_slot_local": "2026-12-27 00:00:00",
+        "following_slots": "pending",
+        "band_min_m": 48.93,
+        "band_max_m": 49.07
+      },
+      "manual_confirmation": false
+    },
+    "manual": {
+      "seen_utc": "2026-12-28T18:52:28.540650+00:00",
+      "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6",
+      "key": "cg-manual/1bd14e55-0fc9-4e01-9a44-2e268ae0ae99",
+      "status": "header_only"
+    }
+  },
+  "poll": "20261228T185215781717Z.json"
 }
