@@ -312,7 +312,7 @@ def records(body, kind):
     )
     return {
         "rows": len(d),
-        "bollupalli": monitor.points(d, ts, kind),
+        **{site: monitor.points(d, ts, kind, site) for site in monitor.SITES},
         "last_observation_local": str(ts.max()),
         "day_counts": by.to_dict("index"),
     }
