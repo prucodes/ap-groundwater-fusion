@@ -299,6 +299,9 @@ def feeder_book(payload):
                     "division": str(r[3]).strip(),
                     "subdivision": str(r[4]).strip(),
                     "feeder_code": key,
+                    "station_name": str(r[5] or "").strip(),
+                    "feeder_name": str(r[7] or "").strip(),
+                    "serial": int(r[0]),
                     "kind": str(r[8]).strip(),
                     "received_mu": value,
                 }

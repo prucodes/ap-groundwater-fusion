@@ -1,0 +1,5 @@
+label,km,nov_n,nov_m,nov_range,dec_n,dec_m,dec_range,status,change_m,zero_review
+Arthaveedu-GW,4.1686,6,8.4500,0.3600,7,10.0300,0.2000,usable,1.5800,
+Arthaveedu(S)(GW),4.1699,6,8.5350,0.2000,7,2.6900,4.8800,review,,True
+China Kandukuru_gw,14.9547,6,21.8100,2.0000,6,29.9400,2.0900,usable,8.1300,
+Maguturu,16.0139,0,,,0,,,sparse,,
