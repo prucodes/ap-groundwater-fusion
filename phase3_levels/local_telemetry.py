@@ -41,9 +41,9 @@ def fetch(url, path, limit=200_000_000):
             raise ValueError("Short read")
 
 
-def read(folder):
+def read(folder, *, through_day=None, names=None):
     frames = []
-    for name in URLS:
+    for name in URLS if names is None else names:
         for z in pd.read_csv(
             folder / name,
             low_memory=False,
@@ -87,10 +87,12 @@ def read(folder):
     ref = pd.read_csv(DATA / "reference_xy.csv")[XY].to_numpy()
     dist, _ = cKDTree(xyz(ref)).query(xyz(p[XY].to_numpy()))
     p["distance_m"] = 2 * 6371008.8 * np.arcsin(dist / 2)
-    return describe(a[a.site.isin(p.site)][["site", "time", "raw"]], p)
+    return describe(
+        a[a.site.isin(p.site)][["site", "time", "raw"]], p, through_day=through_day
+    )
 
 
-def describe(a, p):
+def describe(a, p, *, through_day=None):
     unique = a.drop_duplicates(["site", "time", "raw"])
     conflict = unique.duplicated(["site", "time"], keep=False)
     x = unique.loc[~conflict].sort_values(["site", "time"]).copy()
@@ -99,7 +101,8 @@ def describe(a, p):
     x["v"] = (-x.raw).where((-x.raw).between(0, 60, inclusive="neither"))
     x["one"] = x.raw.eq(1)
     x["flat"] = x.raw.eq(x.raw.shift()) & x.site.eq(x.site.shift())
-    agg = x.groupby(MN, as_index=False).agg(
+    raw_window = x if through_day is None else x[x.date.dt.day <= through_day]
+    agg = raw_window.groupby(MN, as_index=False).agg(
         n=("raw", "size"),
         valid=("v", "count"),
         distinct=("v", "nunique"),
@@ -123,6 +126,11 @@ def describe(a, p):
     g = u.groupby("site")
     u["gap"] = g.date.diff().dt.days
     u["jump"] = g.dep.diff().abs().where(u.gap == 1)
+    # Prior month-end readings precede the cutoff. Use them for gap detection
+    # so that censoring day 25 onward never creates an artificial next-month gap.
+    if through_day is not None:
+        u = u[u.date.dt.day <= through_day]
+        q = q[q.date.dt.day <= through_day]
     measures = u.groupby(MN, as_index=False).agg(
         days=("date", "size"),
         median_m=("dep", "median"),
@@ -134,7 +142,7 @@ def describe(a, p):
     # A gap across a month boundary belongs to the month in which observations resumed.
     problems = {
         "few_days": m.days.fillna(0) < 20,
-        "sparse": m.valid < 3 * m["first"].dt.days_in_month,
+        "sparse": m.valid < 3 * (through_day or m["first"].dt.days_in_month),
         "sign_or_range": m.valid < 0.95 * m.n,
         "flat": m.distinct < 5,
         "gap": m.max_gap > 7,
@@ -146,13 +154,13 @@ def describe(a, p):
         for row in np.column_stack(list(problems.values()))
     ]
     m["ok"] = m.hold.eq("")
-    return m.merge(recent(q), on=MN, how="left", validate="1:1")
+    return m.merge(recent(q, through_day), on=MN, how="left", validate="1:1")
 
 
-def recent(days):
+def recent(days, through_day=None):
     """Attach within-month statistics only. No next-month interpolation."""
     q = days[days.daily_valid >= 3].copy()
-    remaining = q.date.dt.days_in_month - q.date.dt.day
+    remaining = (through_day or q.date.dt.days_in_month) - q.date.dt.day
     for col, mask in [
         ("end7", remaining.lt(7)),
         ("prior7", remaining.between(7, 13)),

@@ -1,0 +1,44 @@
+{
+  "source": "https://raw.githubusercontent.com/craigdsouza/cgwb/caebf7e8dd2a099af52cd91a2828fd860914b2e3/data/CGWB_data_wide.csv",
+  "wells_sha256": "9c229185fb0153cbf0074ca65842622724866089097f33f3e8e64ac4fd65c14d",
+  "rain": [
+    {
+      "file": "https://opendata.dwd.de/climate_environment/GPCC/full_data_monthly_v2022/10/full_data_monthly_v2022_1991_2000_10.nc.gz",
+      "sha256": "804189973c593bd814097108ef7d3c10ffb727692440ce825a9d8d9f897d5161"
+    },
+    {
+      "file": "https://opendata.dwd.de/climate_environment/GPCC/full_data_monthly_v2022/10/full_data_monthly_v2022_2001_2010_10.nc.gz",
+      "sha256": "86347ffac6d4ff4dc1a49cb128c68ab69cf9e881c3789c569c6bf841b314c8bb"
+    },
+    {
+      "file": "https://opendata.dwd.de/climate_environment/GPCC/full_data_monthly_v2022/10/full_data_monthly_v2022_2011_2020_10.nc.gz",
+      "sha256": "76a1e9b4ee77d016179cc6566a749ff09501cf62ceb6e2130e5cac8a78c8f951"
+    }
+  ],
+  "raw_ap_wells": 1736,
+  "paired_ids": 10068,
+  "site_year_classes": 10049,
+  "paired_group_years": 7927,
+  "covered_mandals": 579,
+  "paired_years": [
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2014,
+    2015,
+    2016
+  ]
+}
