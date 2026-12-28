@@ -129,6 +129,7 @@ function draw(canvas: HTMLCanvasElement, f: MandalCardFacts, lang: Lang) {
 
 export function MandalShareCard({ facts }: { facts: MandalCardFacts }) {
   const [lang, setLang] = useState<Lang>("te");
+  const [expanded, setExpanded] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
 
@@ -174,9 +175,7 @@ export function MandalShareCard({ facts }: { facts: MandalCardFacts }) {
   return (
     <section className={`card ${styles.wrap}`} aria-labelledby="share-card-title" data-testid="mandal-share-card">
       <div className={styles.text}>
-        <span className={styles.kicker}>Share this mandal</span>
-        <h3 id="share-card-title">One picture for WhatsApp, in Telugu or English</h3>
-        <p>The latest reading, its deepest May, when the groundwater clock says it passes it, and the cyclones&rsquo; rain: ready for a sarpanch, an MPDO or a district meeting.</p>
+        <h3 id="share-card-title">One picture for WhatsApp</h3>
         <div className={styles.lang} role="group" aria-label="Card language">
           <button type="button" aria-pressed={lang === "te"} onClick={() => setLang("te")} lang="te">తెలుగు</button>
           <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
@@ -186,9 +185,10 @@ export function MandalShareCard({ facts }: { facts: MandalCardFacts }) {
           <button type="button" className={styles.save} onClick={save} data-testid="share-card-save"><IconDownload /> Save picture</button>
         </div>
       </div>
-      <div className={styles.preview}>
+      <button type="button" className={styles.preview} aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)} aria-label={expanded ? "Reduce picture" : "Enlarge picture"}>
         {preview ? <img src={preview} alt={`${facts.mandal} groundwater card in ${lang === "te" ? "Telugu" : "English"}`} data-testid="share-card-preview" /> : <span className={styles.placeholder} />}
-      </div>
+      </button>
     </section>
   );
 }

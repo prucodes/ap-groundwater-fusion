@@ -32,7 +32,7 @@ export default async function MandalDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="pageWrap">
-      <HeaderHero title="Mandal Insights" showChips={false} variant="compact" />
+      <HeaderHero title="Mandal Insights" subtitle="Compare the monthly mandal reading with individual wells and the outlook." showChips={false} variant="compact" />
       <MandalDetail mandal={mandal} />
     </div>
   );

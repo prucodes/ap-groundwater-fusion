@@ -166,6 +166,7 @@ export type MandalGroundwaterView = {
   median_groundwater_mbgl: number | null;
   avg_groundwater_mbgl: number | null;
   estimate_mbgl?: number | null;
+  estimate_period?: string | null;
   estimate_band_p10?: number | null;
   estimate_band_p90?: number | null;
   obs_model_gap_m?: number | null;

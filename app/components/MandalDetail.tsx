@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MandalLevels } from "./MandalLevels";
+import styles from "./MandalLevels.module.css";
 import type { MandalGroundwaterView } from "../lib/types";
 import {
   agreementMeta,
@@ -96,6 +98,7 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
   return (
     <div className="contentGrid" style={{ gap: 16 }}>
       {/* breadcrumb + selector */}
+      <div className={styles.navigation}>
       <div className="crumb">
         <Link href="/">Overview</Link>
         <IconChevronLeft style={{ transform: "rotate(180deg)" }} />
@@ -104,7 +107,8 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
         <span style={{ color: "var(--ink)" }}>{titleCase(mandal.mandal_name)}</span>
       </div>
 
-      <MandalSelectorStrip activeId={mandal.id} />
+      <MandalSelectorStrip key={mandal.id} activeId={mandal.id} />
+      </div>
 
       {/* header */}
       <section className="card">
@@ -123,19 +127,21 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <StatusBadge bucket={mandal.status_bucket} />
-            <ConfidenceBadge label={mandal.confidence_label} />
+            {!mandal.depth_review_period && <ConfidenceBadge label={mandal.confidence_label} />}
             <ExtractionBadge category={mandal.extraction_category} />
             <Link className="linkAction" href="/map">
               <IconMap /> Back to map
             </Link>
           </div>
         </div>
+        <MandalLevels mandal={mandal} />
       </section>
 
-      {cardFacts ? <MandalShareCard facts={cardFacts} /> : null}
       <MandalSensors mandalId={mandal.id} />
+      {cardFacts ? <MandalShareCard facts={cardFacts} /> : null}
 
-      {/* metric row */}
+      <details className={styles.context}>
+      <summary>Historical depth, rainfall and satellite indicators</summary>
       <div className="metricRow stagger">
         <div className="metricCard">
           <div className="metricCardLabel">Historical Median Depth</div>
@@ -149,14 +155,6 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
             </span>
           </div>
           <div className="metricSub">Available history / latest {mandal.latest_observation_period || "not supplied"}</div>
-        </div>
-
-        <div className="metricCard">
-          <div className="metricCardLabel">Observation Months</div>
-          <PercentileRing value={100} color="var(--teal)">
-            <span className="v">{mandal.observation_month_count}</span>
-          </PercentileRing>
-          <div className="metricSub">APWRIMS (AP-GWD)</div>
         </div>
 
         <div className="metricCard">
@@ -211,16 +209,6 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
           </div>
         </div>
 
-        <div className="metricCard">
-          <div className="metricCardLabel">Data Completeness</div>
-          <PercentileRing value={mandal.coverage_status === "modelled" ? 100 : mandal.coverage_status === "measured_only" ? 60 : 0} color="var(--amber)">
-            <span className="v" style={{ fontSize: 15 }}>
-              {mandal.coverage_status === "modelled" ? "V2" : "–"}
-            </span>
-          </PercentileRing>
-          <div className="metricSub">{mandal.confidence_label}</div>
-        </div>
-
         {mandal.rainfall_mm !== null && mandal.rainfall_mm !== undefined && (
           <div className="metricCard">
             <div className="metricCardLabel">Rainfall Context</div>
@@ -240,6 +228,8 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
           </div>
         )}
       </div>
+
+      </details>
 
       {/* main + rail */}
       <div className="watchlistLayout">
@@ -318,12 +308,12 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
                 <Hydrograph
                   series={fullSeries}
                   nowcast={
-                    mandal.estimate_mbgl !== null && mandal.estimate_mbgl !== undefined
+                    mandal.estimate_mbgl != null && mandal.estimate_period
                       ? {
                           value: mandal.estimate_mbgl,
                           lower: mandal.estimate_band_p10 ?? null,
                           upper: mandal.estimate_band_p90 ?? null,
-                          period: mandal.latest_observation_period,
+                          period: mandal.estimate_period,
                         }
                       : null
                   }
@@ -337,7 +327,8 @@ export function MandalDetail({ mandal }: { mandal: MandalGroundwaterView }) {
               )}
               <div className="sideCaveat" style={{ marginTop: 8 }}>
                 {hasRealDepth
-                  ? `APWRIMS-format monthly observations (m below ground). The dashed extension is the modelled nowcast: ${formatNumber(mandal.estimate_mbgl)} m, P10–P90 ${formatNumber(mandal.estimate_band_p10)}–${formatNumber(mandal.estimate_band_p90)} m, not a measurement.`
+                  ? <>APWRIMS monthly readings in metres below ground.{mandal.estimate_period && mandal.estimate_mbgl != null &&
+                      <> The {formatPeriod(mandal.estimate_period)} estimate was {formatNumber(mandal.estimate_mbgl)} m, with a model range of {formatNumber(mandal.estimate_band_p10)}–{formatNumber(mandal.estimate_band_p90)} m.</>}</>
                   : "No measured history is available. No history has been substituted or synthesized."}
               </div>
             </section>

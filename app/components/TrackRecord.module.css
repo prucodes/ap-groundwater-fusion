@@ -36,3 +36,5 @@
   .list details::details-content { display: contents; content-visibility: visible; }
   .head::after, .body a { display: none; }
 }
+.paired { padding: 12px 14px; background: var(--field); border-left: 3px solid var(--teal); border-radius: 4px; margin: 0 0 12px; }
+.paired small { margin-bottom: 0; }

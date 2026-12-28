@@ -135,8 +135,8 @@ export default function MethodologyPage() {
         <a href="#limits-guide">Limits and reuse</a>
       </nav>
       <section className="readingGuide" aria-label="How to read the evidence">
-        <div><strong>Measured</strong><p>Wells record depth below ground. A larger depth means the water table is lower.</p></div>
-        <div><strong>Estimated</strong><p>Models fill gaps and project future levels. Check the error range before using a figure.</p></div>
+        <div><strong>Measured</strong><p>Daily readings describe individual wells. Monthly readings represent a mandal. Larger depths mean lower water levels.</p></div>
+        <div><strong>Estimated</strong><p>The estimate covers the reading month. The outlook projects three months from that month.</p></div>
         <div><strong>For field checks</strong><p>Seasonal flags are provisional. Crop scenarios use reference crops and have a weak validation record.</p></div>
       </section>
       <TrackRecord />

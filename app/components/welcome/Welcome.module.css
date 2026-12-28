@@ -190,9 +190,9 @@
 .quote[data-visible="false"] .quoteSpace { grid-template-rows: 0fr; transition-delay: 2.2s; }
 .quote[data-visible="false"] .quoteSpace > div { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(7px); }
 .quote[data-visible="true"] .quoteSpace > div { transition-delay: .6s; }
-/* A whisper beneath the verse, there for whoever looks for it. */
-.quoteToggle { display: block; margin: 4px auto; padding: 6px 10px; border: 0; background: transparent; color: #c4d6cc; opacity: .32; font: inherit; font-size: 11px; letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: opacity .4s ease; }
-.quote:hover .quoteToggle { opacity: .5; }
+/* Keep the control legible after the verse dissolves. */
+.quoteToggle { display: block; margin: 4px auto; padding: 6px 10px; border: 0; background: transparent; color: #d8e9df; opacity: .82; font: 500 12px/1.4 var(--font-sans); min-height: 40px; letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: opacity .4s ease; }
+.quote:hover .quoteToggle { opacity: 1; }
 .quote .quoteToggle:hover, .quote .quoteToggle:focus-visible { opacity: .85; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(196, 214, 204, .4); }
 .quoteToggle:focus-visible { outline: 1px solid rgba(196, 214, 204, .5); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {

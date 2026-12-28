@@ -23,8 +23,8 @@ export function FusionExplanationCard({ mandal }: { mandal: MandalGroundwaterVie
     <div>
       <div className="fusionFlow">
         <div className="fusionNode">
-          <div className="nodeLabel">Measured · APWRIMS</div>
-          <div className="nodeVal">{formatNumber(mandal.median_groundwater_mbgl)} mbgl</div>
+          <div className="nodeLabel">APWRIMS historical median</div>
+          <div className="nodeVal">{formatNumber(mandal.median_groundwater_mbgl, " mbgl")}</div>
           <div className="metricSub">{mandal.observation_month_count} observation months</div>
         </div>
         <span className="fusionArrow">
@@ -41,11 +41,11 @@ export function FusionExplanationCard({ mandal }: { mandal: MandalGroundwaterVie
           <IconArrowRight />
         </span>
         <div className="fusionNode verdict">
-          <div className="nodeLabel">Modelled nowcast</div>
+          <div className="nodeLabel">Model estimate {mandal.estimate_period}</div>
           <div className="nodeVal toneText" style={{ "--tone": meta.color } as CSSProperties}>
-            {est} m
+            {est}{mandal.estimate_mbgl != null && " m"}
           </div>
-          <div className="metricSub">model P10–P90 {interval} m · {meta.label}</div>
+          <div className="metricSub">{mandal.estimate_mbgl == null ? "Unavailable" : <>P10–P90 {interval} m · {meta.label}</>}</div>
         </div>
       </div>
       <div className="fusionNote">

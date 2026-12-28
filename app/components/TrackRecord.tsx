@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { formatPeriod, latestObservationPeriod, mandals, observationSeries } from "../lib/data";
+import { monthlyCheck } from "../lib/monthlyCheck";
 import { trackRecord, type TrackVerdict } from "../lib/trackRecord";
 import styles from "./TrackRecord.module.css";
 
 /* Every part of the site, by the calls it makes and how often they came true
-   (lib/trackRecord.ts). Server rendered; each figure is read from its own test's file. */
+   (lib/trackRecord.ts). Pair the latest monthly values on the server. */
 
 export const VERDICT_WORDS: Record<TrackVerdict, string> = {
   holds: "Holds up",
@@ -14,6 +16,7 @@ export const VERDICT_WORDS: Record<TrackVerdict, string> = {
 
 export function TrackRecord() {
   const rows = trackRecord();
+  const check = monthlyCheck(latestObservationPeriod, mandals, observationSeries);
   return (
     <section className="card" id="track-record" aria-labelledby="track-record-title" data-testid="track-record">
       <div className="cardHead">
@@ -21,7 +24,9 @@ export function TrackRecord() {
         <span className="cardSub">Open a result for the evidence</span>
       </div>
       <p className="cardLede">
-        Historical tests use earlier observations. Published forecasts are checked against readings that came in later.
+        {check ? <span data-testid="latest-month-check">
+          In <b>{formatPeriod(check.period)}</b>, estimates were within 1 m of the monthly reading in <b>{check.close} of {check.count} mandals</b>. This checks the same month. Forecasts are scored separately.
+        </span> : "The monthly estimate and the forecast are tested separately. Forecasts are checked when later readings arrive."}
       </p>
       <ol className={styles.list}>
         {rows.map(e => (
@@ -32,11 +37,16 @@ export function TrackRecord() {
                 <span className={styles.badge}>{VERDICT_WORDS[e.verdict]}</span>
               </summary>
               <div className={styles.body}>
+                {e.id === "nowcast" && check && <div className={styles.paired} data-testid="monthly-comparison">
+                  <p><b>{formatPeriod(check.period)}</b> · Average absolute error was <b>{check.mae.toFixed(2)} m</b>. Keeping the {formatPeriod(check.prior)} reading for the same mandals gave <b>{check.carryMae.toFixed(2)} m</b>.
+                    {check.deepMae !== null && <> For the {check.deep} mandals starting at 20 m or deeper, model error averaged <b>{check.deepMae.toFixed(2)} m</b>.</>}</p>
+                  <small>Only mandals with both monthly readings and a matching estimate qualify. Readings under review are excluded. A mandal average can differ from a single well.</small>
+                </div>}
                 <p>{e.headline}</p>
                 <small>{e.detail}</small>
                 {e.href.startsWith("/methodology/#")
                   ? <a href={e.href.slice("/methodology/".length)}>View forecast record →</a>
-                  : <Link href={e.href} prefetch={false}>Explore {e.product.toLowerCase()} →</Link>}
+                  : <Link href={e.href} prefetch={false}>{e.id === "sensors" ? "See daily sensors" : `Explore ${e.product.toLowerCase()}`} →</Link>}
               </div>
             </details>
           </li>
