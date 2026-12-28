@@ -1,7 +1,7 @@
 {
   "research_only": true,
   "logger": {
-    "seen_utc": "2026-12-28T18:54:59.899793+00:00",
+    "seen_utc": "2026-12-28T18:57:44.854154+00:00",
     "sha256": "b3faf2e687b207dd4eb5d87c9c11eb56b2a46ec282f5f6fb56aa389f351a0f04",
     "key": "cg-telemetry/1c162dd4-5376-412a-bcaa-135eecdece94",
     "status": "review",
@@ -25,14 +25,14 @@
     "manual_confirmation": false
   },
   "manual": {
-    "seen_utc": "2026-12-28T18:54:53.247286+00:00",
+    "seen_utc": "2026-12-28T18:57:37.571113+00:00",
     "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6",
     "key": "cg-manual/1bd14e55-0fc9-4e01-9a44-2e268ae0ae99",
     "status": "header_only"
   },
   "electricity": [
     {
-      "seen_utc": "2026-12-28T18:55:12.173503+00:00",
+      "seen_utc": "2026-12-28T18:57:57.242319+00:00",
       "sha256": "45019739e096673cf3a124bb82f253789463c01723424d246aac064f2575de48",
       "key": "energy/3302e63334f9a8d0abeb",
       "quarter": "2026-06",
@@ -76,7 +76,7 @@
       "status": "reported"
     },
     {
-      "seen_utc": "2026-12-28T18:55:15.330652+00:00",
+      "seen_utc": "2026-12-28T18:58:01.125407+00:00",
       "sha256": "5ef36a2687e04332dabcf874f072f3309fc185fd1d3f7e2485fbefa1eb0d65ef",
       "key": "energy/2f9b39e5145cc3d27ecd",
       "quarter": "2026-09",
@@ -122,7 +122,7 @@
   ],
   "yerrabalem": {
     "logger": {
-      "seen_utc": "2026-12-28T18:54:59.899793+00:00",
+      "seen_utc": "2026-12-28T18:57:44.854154+00:00",
       "sha256": "b3faf2e687b207dd4eb5d87c9c11eb56b2a46ec282f5f6fb56aa389f351a0f04",
       "key": "cg-telemetry/1c162dd4-5376-412a-bcaa-135eecdece94",
       "status": "review",
@@ -147,11 +147,11 @@
       "manual_confirmation": false
     },
     "manual": {
-      "seen_utc": "2026-12-28T18:54:53.247286+00:00",
+      "seen_utc": "2026-12-28T18:57:37.571113+00:00",
       "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6",
       "key": "cg-manual/1bd14e55-0fc9-4e01-9a44-2e268ae0ae99",
       "status": "header_only"
     }
   },
-  "poll": "20261228T185434342827Z.json"
+  "poll": "20261228T185727074060Z.json"
 }
