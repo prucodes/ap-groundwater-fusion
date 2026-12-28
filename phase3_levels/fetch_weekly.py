@@ -137,6 +137,10 @@ STEPS = [
     # An independent comparison only. Archived research values never feed the public forecasts.
     ("check mandal forecasts", [PY, os.path.join(HERE, "build_mandal_monitor.py")], False, 900),
     ("score separate hard-rock trial", [PY, os.path.join(HERE, "build_rock_monitor.py")], False, 900),
+    # Only the separate research archive consumes these feeds. Rebuilds use cached observations.
+    ("refresh CGWB research telemetry", [PY, os.path.join(HERE, "local_telemetry.py"), "--online"], False, 600),
+    ("collect monthly electricity reports", [PY, os.path.join(HERE, "local_power.py"), "--online"], False, 360),
+    ("freeze and score local research forecasts", [PY, os.path.join(HERE, "monitor_local.py")], False, 600),
     ("import authorised agricultural observations", [PY, os.path.join(HERE, "import_agriculture_inputs.py")], False),
     ("preserve private observations by availability date", [PY, os.path.join(HERE, "agriculture_trial_inputs.py")], False),
     # Whether the State's daily sensors could stand in for the monthly wells: scored each
@@ -231,6 +235,7 @@ STEPS = [
 # builders that fetch their own sources, and the two that only re-process the rasters
 # the lanes download (with no downloads they would fail and read as a broken refresh).
 NETWORK_STEPS = {
+    "refresh CGWB research telemetry", "collect monthly electricity reports",
     "build drought watch", "fetch field signals", "score field calls",
     "build drinking water beside the outlook", "build tank fill",
     "read today's water table from the sensors",

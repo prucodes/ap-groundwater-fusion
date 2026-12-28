@@ -1,0 +1,309 @@
+boundary,year,cgwb_change_m,sites,district,mandal,aquifer_type,parallel_change_m,specialist_change_m,blend_change_m,state_change_m
+43,2024,-2.990000,1,Parvathipuram Manyam,Parvathipuram,coastal,-2.502333,,,-3.830000
+45,2024,-0.625000,1,Parvathipuram Manyam,SEETHANAGARAM (VIZIANAGARAM),coastal,-1.378452,,,-3.040000
+45,2026,2.425000,1,Parvathipuram Manyam,SEETHANAGARAM (VIZIANAGARAM),coastal,-0.838009,,,-0.110000
+50,2024,0.005000,1,Vizianagaram,Ramabhadrapuram,coastal,-1.982015,,,-2.365000
+52,2024,0.655000,1,Vizianagaram,Therlam,coastal,-3.425676,,,-3.390000
+59,2026,0.440000,1,Vizianagaram,Gurla,coastal,-1.780177,,,-1.140000
+60,2024,0.000000,1,Vizianagaram,Bondapalle,coastal,0.044890,,,-0.605000
+65,2024,-0.200000,1,Vizianagaram,Kothavalasa,coastal,-1.064912,,,-2.334000
+65,2025,2.900000,1,Vizianagaram,Kothavalasa,coastal,-2.222103,,,-3.187000
+65,2026,0.010000,1,Vizianagaram,Kothavalasa,coastal,-2.022957,,,0.393000
+66,2024,-0.160000,1,Vizianagaram,Jami,coastal,-1.451877,,,-2.000000
+66,2026,-0.690000,1,Vizianagaram,Jami,coastal,-2.423552,,,-1.000000
+67,2024,0.000000,1,Vizianagaram,Vizianagaram Urban,coastal,-2.257879,,,-1.170000
+67,2026,-0.020000,1,Vizianagaram,Vizianagaram Urban,coastal,-1.769282,,,-1.390000
+69,2024,0.510000,1,Vizianagaram,Pusapatirega,coastal,-2.357190,,,-3.044000
+69,2025,1.697500,1,Vizianagaram,Pusapatirega,coastal,-2.339563,,,-2.283000
+69,2026,2.115000,1,Vizianagaram,Pusapatirega,coastal,-2.483396,,,-1.083000
+71,2025,0.527500,1,Vizianagaram,BHOGHAPURAM,coastal,-0.984807,,,-1.660000
+71,2026,0.090000,1,Vizianagaram,BHOGHAPURAM,coastal,-2.146018,,,-0.300000
+73,2024,-0.415000,1,Alluri Sitharama Raju,PEDABAYALU,coastal,-2.536617,,,-1.840000
+73,2025,-0.345000,1,Alluri Sitharama Raju,PEDABAYALU,coastal,-2.781585,,,-3.570000
+73,2026,1.915000,1,Alluri Sitharama Raju,PEDABAYALU,coastal,-2.218785,,,-0.910000
+75,2025,2.530000,1,Alluri Sitharama Raju,Araku Valley,coastal,-2.216934,,,-1.280000
+75,2026,-1.077500,1,Alluri Sitharama Raju,Araku Valley,coastal,-2.778800,,,-1.296000
+78,2024,-2.205000,1,Alluri Sitharama Raju,Paderu,coastal,-1.594557,,,-3.320000
+79,2025,0.067500,1,Alluri Sitharama Raju,G.Madugula,coastal,-1.539960,,,-2.400000
+82,2024,-0.850000,1,Alluri Sitharama Raju,Koyyuru,coastal,-1.251369,,,-3.324000
+82,2026,-0.690000,1,Alluri Sitharama Raju,Koyyuru,coastal,-2.229961,,,0.042000
+94,2024,-2.730000,1,Visakhapatnam,Anandapuram,coastal,-2.471113,,,-5.536000
+97,2024,-2.925000,1,Visakhapatnam,Visakhapatnam (Rural),coastal,-3.490182,,,-2.254000
+97,2025,-0.440000,1,Visakhapatnam,Visakhapatnam (Rural),coastal,-1.316990,,,-0.114000
+97,2026,0.315000,1,Visakhapatnam,Visakhapatnam (Rural),coastal,-2.564282,,,2.906000
+106,2024,0.905000,1,Anakapalli,Makavarapalem,coastal,-1.632074,,,-2.417000
+106,2025,0.232500,1,Anakapalli,Makavarapalem,coastal,-2.178172,,,-2.656000
+106,2026,1.525000,1,Anakapalli,Makavarapalem,coastal,-2.515708,,,0.427000
+112,2024,0.000000,1,Anakapalli,Payakaraopeta,coastal,-2.689021,,,-5.239000
+112,2026,1.060000,1,Anakapalli,Payakaraopeta,coastal,-2.363680,,,-0.082000
+126,2025,1.909750,1,Kakinada,ROUTHULAPUDI,coastal,-1.176040,,,-1.210000
+134,2024,-4.540000,1,Kakinada,Kirlampudi,coastal,-2.738424,,,-3.810000
+134,2026,-1.141500,1,Kakinada,Kirlampudi,coastal,-2.316714,,,-0.060000
+155,2024,-1.030000,1,East Godavari,Mandapeta,alluvial,0.026346,,,0.120000
+155,2025,-0.357500,1,East Godavari,Mandapeta,alluvial,0.074461,,,-0.040000
+155,2026,0.015000,1,East Godavari,Mandapeta,alluvial,-0.144530,,,-0.090000
+162,2024,-1.160000,1,Konaseema,Kothapeta,alluvial,-0.499471,,,-0.600000
+162,2025,0.570000,1,Konaseema,Kothapeta,alluvial,-0.792421,,,-0.560000
+167,2025,-1.575000,1,Konaseema,Mummidivaram,alluvial,-0.519068,,,-0.820000
+167,2026,2.710000,1,Konaseema,Mummidivaram,alluvial,-1.351651,,,-0.850000
+169,2024,-0.405000,1,Konaseema,P.Gannavaram,alluvial,-0.827029,,,-2.040000
+169,2026,-0.715000,1,Konaseema,P.Gannavaram,alluvial,-1.495983,,,-0.630000
+174,2024,-1.895000,1,Konaseema,Sakhinetipalle,alluvial,-0.343702,,,-0.110000
+174,2025,-0.430000,1,Konaseema,Sakhinetipalle,alluvial,-0.139159,,,-0.060000
+174,2026,0.500000,1,Konaseema,Sakhinetipalle,alluvial,-0.536778,,,-0.240000
+195,2024,-0.770000,1,East Godavari,Kovvur,alluvial,-0.304940,,,-1.535000
+195,2025,-1.838750,1,East Godavari,Kovvur,alluvial,-1.113311,,,-0.790000
+195,2026,2.165750,1,East Godavari,Kovvur,alluvial,-0.606893,,,0.285000
+198,2024,-0.115000,1,West Godavari,Tadepalligudem,alluvial,-1.320757,,,-4.788000
+198,2026,0.220500,1,West Godavari,Tadepalligudem,alluvial,-1.295913,,,1.018000
+199,2026,-0.375000,1,Eluru,Ungutur,alluvial,-1.181777,,,0.640000
+202,2024,0.560000,2,Eluru,Pedapadu,alluvial,-0.327355,,,0.273000
+202,2025,1.107500,1,Eluru,Pedapadu,alluvial,0.034388,,,-0.800000
+202,2026,1.165000,1,Eluru,Pedapadu,alluvial,0.722742,,,5.154000
+212,2024,-2.465000,1,West Godavari,AKIVEEDU,alluvial,-0.251746,,,-0.030000
+212,2025,-0.102500,1,West Godavari,AKIVEEDU,alluvial,-0.151940,,,-0.444000
+212,2026,-1.597250,1,West Godavari,AKIVEEDU,alluvial,-0.616883,,,-0.507000
+234,2024,-0.750000,1,NTR,Tiruvuru,alluvial,-3.833393,,,-6.380000
+234,2025,0.240000,1,NTR,Tiruvuru,alluvial,-2.989720,,,-3.010000
+234,2026,-0.010000,1,NTR,Tiruvuru,alluvial,-2.245325,,,-0.894000
+241,2024,1.815000,1,Krishna,BAPULAPAD,alluvial,-3.992286,,,-3.075000
+241,2025,0.010000,1,Krishna,BAPULAPAD,alluvial,-3.348700,,,-3.263000
+241,2026,0.010000,1,Krishna,BAPULAPAD,alluvial,-1.284470,,,0.247000
+244,2024,-0.845000,1,NTR,KANCHIKA CHERLA,alluvial,-2.693253,,,-3.440000
+250,2026,-0.320000,1,Krishna,Unguturu,alluvial,-0.947209,,,0.400000
+253,2024,0.555000,1,Eluru,Kaikalur,alluvial,-0.459658,,,-0.220000
+253,2026,2.295000,1,Eluru,Kaikalur,alluvial,-1.088659,,,-1.430000
+258,2024,0.295000,1,Krishna,Gudivada,alluvial,-1.203821,,,0.120000
+258,2025,2.585000,1,Krishna,Gudivada,alluvial,-0.596670,,,-0.120000
+263,2024,0.230000,2,Krishna,Pamidimukkala,alluvial,-1.878629,,,-0.997000
+263,2025,-0.132500,1,Krishna,Pamidimukkala,alluvial,-1.069485,,,-2.263000
+263,2026,1.582500,2,Krishna,Pamidimukkala,alluvial,-1.986862,,,0.330000
+271,2024,0.585000,1,Krishna,Machilipatnam_South,alluvial,-0.091710,,,-0.440000
+271,2025,-0.350000,1,Krishna,Machilipatnam_South,alluvial,-0.841904,,,-0.870000
+271,2026,2.597500,1,Krishna,Machilipatnam_South,alluvial,-0.609724,,,0.010000
+277,2024,-0.210000,1,Palnadu,Macherla,alluvial,0.281377,,,-6.436000
+277,2025,-0.097500,1,Palnadu,Macherla,alluvial,-1.634997,,,-1.020000
+277,2026,0.740000,1,Palnadu,Macherla,alluvial,-0.238846,,,5.112000
+279,2024,-0.350000,1,Palnadu,Durgi,alluvial,-2.802013,,,-3.095000
+279,2025,0.285000,1,Palnadu,Durgi,alluvial,-2.258963,,,-0.845000
+279,2026,1.200000,1,Palnadu,Durgi,alluvial,-1.898291,,,1.440000
+281,2024,-0.295000,1,Palnadu,Gurazala,alluvial,-2.721081,,,-7.395000
+281,2025,-1.410000,1,Palnadu,Gurazala,alluvial,-1.107089,,,-1.450000
+281,2026,-0.495000,1,Palnadu,Gurazala,alluvial,-1.527535,,,10.229000
+304,2024,0.651000,1,Palnadu,Narasaraopet,alluvial,-0.995103,,,-1.215000
+304,2025,0.860000,1,Palnadu,Narasaraopet,alluvial,-0.642829,,,-0.765000
+315,2024,-1.375000,1,Guntur,Tenali,alluvial,-2.073315,,,-1.780000
+315,2025,1.907500,1,Guntur,Tenali,alluvial,-1.320258,,,-1.705000
+338,2024,0.020000,1,Markapuram,PEDAARAVEEDU,coastal,0.005034,,,9.200000
+338,2025,0.005000,1,Markapuram,PEDAARAVEEDU,coastal,-5.149556,,,-4.610000
+338,2026,0.010000,1,Markapuram,PEDAARAVEEDU,coastal,1.830693,,,2.197000
+339,2024,0.010000,1,Prakasam,Donakonda,coastal,-2.513463,,,0.007000
+339,2025,0.007500,1,Prakasam,Donakonda,coastal,-3.646900,,,0.597000
+339,2026,0.005000,1,Prakasam,Donakonda,coastal,-1.194321,,,-4.294000
+348,2025,0.992500,1,Prakasam,Janakavarampanguluru,coastal,-0.341847,,,0.670000
+351,2024,1.680000,1,Prakasam,Darsi,coastal,-0.185772,,,-0.080000
+351,2026,3.360000,1,Prakasam,Darsi,coastal,0.749974,,,1.400000
+352,2024,-0.370000,2,Markapuram,Markapur,coastal,-2.207405,,,9.880000
+353,2024,-6.345000,1,Markapuram,Ardhaveedu,coastal,-3.446140,,,-0.699000
+353,2025,0.007500,1,Markapuram,Ardhaveedu,coastal,-0.424965,,,-0.314000
+353,2026,9.972500,1,Markapuram,Ardhaveedu,coastal,-0.775455,,,0.900000
+354,2024,0.166250,2,Markapuram,Cumbum,coastal,-0.142846,,,-2.010000
+354,2025,-1.550000,1,Markapuram,Cumbum,coastal,-1.245399,,,-2.650000
+354,2026,5.916250,2,Markapuram,Cumbum,coastal,0.188506,,,1.200000
+356,2024,-0.072500,2,Markapuram,Konakanamitla,coastal,-1.309629,,,-5.040000
+356,2026,0.015000,3,Markapuram,Konakanamitla,coastal,-1.844706,,,-2.350000
+357,2024,-1.245000,2,Markapuram,Podili,coastal,-1.124840,,,-0.990000
+357,2026,2.230000,1,Markapuram,Podili,coastal,0.420597,,,2.474000
+359,2026,5.198500,1,Prakasam,Korisapadu,coastal,0.382433,,,1.680000
+367,2024,-1.220000,1,Markapuram,Hanumanthunipadu,coastal,-0.168351,,,-0.185000
+367,2025,0.340000,1,Markapuram,Hanumanthunipadu,coastal,0.534695,,,0.830000
+367,2026,1.665000,1,Markapuram,Hanumanthunipadu,coastal,0.578639,,,-0.390000
+368,2024,0.167500,2,Markapuram,BESTAVARIPETA,coastal,-0.043741,,,1.593000
+368,2025,-0.010000,1,Markapuram,BESTAVARIPETA,coastal,0.382802,,,-0.447000
+368,2026,-0.025000,1,Markapuram,BESTAVARIPETA,coastal,1.626040,,,4.457000
+369,2024,0.265000,1,Markapuram,Racherla,coastal,-1.340273,,,2.255000
+370,2024,0.020000,1,Markapuram,GIDDALURU,coastal,-3.654359,,,4.490000
+371,2026,1.968000,1,Markapuram,Komarolu,coastal,1.078852,,,4.107000
+372,2024,-1.585000,1,Markapuram,Veligandla,coastal,0.223333,,,-0.040000
+372,2026,3.043000,2,Markapuram,Veligandla,coastal,0.537548,,,1.425000
+375,2024,1.495000,1,Prakasam,Santhanuthala Padu,coastal,0.258224,,,0.850000
+375,2026,1.905000,1,Prakasam,Santhanuthala Padu,coastal,0.676208,,,3.550000
+380,2024,0.560000,1,Prakasam,Ponnaluru,coastal,1.266900,,,0.880000
+381,2024,0.130000,1,Markapuram,PEDACHERLOPALLE,coastal,0.424283,,,1.087000
+381,2025,1.060000,1,Markapuram,PEDACHERLOPALLE,coastal,0.787828,,,-0.427000
+391,2024,1.685000,1,Sri Potti Sriramulu Nellore,Udayagiri,coastal,2.221452,,,2.460000
+392,2025,1.555500,1,Sri Potti Sriramulu Nellore,Varikuntapadu,coastal,-0.789749,,,-0.150000
+397,2024,1.000000,2,Sri Potti Sriramulu Nellore,Kaligiri,coastal,0.761880,,,-0.648000
+397,2026,2.940000,1,Sri Potti Sriramulu Nellore,Kaligiri,coastal,0.204798,,,2.375000
+398,2024,0.010000,2,Sri Potti Sriramulu Nellore,Vinjamur,coastal,1.359927,,,-0.233000
+398,2025,5.965000,1,Sri Potti Sriramulu Nellore,Vinjamur,coastal,0.763827,,,0.883000
+398,2026,3.292500,2,Sri Potti Sriramulu Nellore,Vinjamur,coastal,0.565960,,,3.366000
+399,2024,0.790000,1,Sri Potti Sriramulu Nellore,Duttalur,coastal,2.225228,,,7.200000
+399,2026,-12.065000,1,Sri Potti Sriramulu Nellore,Duttalur,coastal,0.208202,,,0.300000
+400,2024,-1.625000,1,Sri Potti Sriramulu Nellore,Marripadu,coastal,1.279845,,,2.890000
+401,2024,0.090000,1,Sri Potti Sriramulu Nellore,ATMAKUR (NELLORE),coastal,-2.931067,,,-2.716000
+404,2024,1.190000,1,Sri Potti Sriramulu Nellore,Allur,coastal,-0.370690,,,-1.225000
+412,2026,1.690000,1,Sri Potti Sriramulu Nellore,Rapur,coastal,1.034230,,,3.662000
+413,2024,0.620000,1,Sri Potti Sriramulu Nellore,PODLAKUR,coastal,1.028753,,,1.250000
+413,2026,1.060000,1,Sri Potti Sriramulu Nellore,PODLAKUR,coastal,0.269101,,,-1.667000
+418,2025,1.967500,1,Sri Potti Sriramulu Nellore,Muthukur,coastal,0.084612,,,0.407000
+418,2026,2.410000,1,Sri Potti Sriramulu Nellore,Muthukur,coastal,-0.428286,,,-0.067000
+421,2024,0.110000,1,Sri Potti Sriramulu Nellore,Gudur,coastal,1.010679,,,1.050000
+421,2026,2.602500,1,Sri Potti Sriramulu Nellore,Gudur,coastal,0.056847,,,-3.017000
+425,2024,1.490000,1,Tirupati,Balayapalle,hard_rock,0.350288,0.215374,0.282831,1.013000
+425,2025,2.610000,1,Tirupati,Balayapalle,hard_rock,0.635534,0.372156,0.503845,0.300000
+425,2026,1.200000,1,Tirupati,Balayapalle,hard_rock,0.228200,0.042621,0.135411,0.465000
+426,2024,1.210000,1,Tirupati,Ojili,hard_rock,0.217017,0.967458,0.592237,1.335000
+426,2026,0.010000,1,Tirupati,Ojili,hard_rock,0.596758,0.487081,0.541920,0.545000
+436,2026,0.419000,1,Y.S.R Kadapa,Kondapuram,hard_rock,-0.400746,-0.200061,-0.300404,0.790000
+441,2026,5.852500,1,Y.S.R Kadapa,S MYDUKUR,hard_rock,-0.086529,-0.017656,-0.052092,3.840000
+450,2025,-3.721000,1,Y.S.R Kadapa,Chapad,hard_rock,-0.255341,-0.305547,-0.280444,-1.400000
+450,2026,1.312500,1,Y.S.R Kadapa,Chapad,hard_rock,-1.524027,-0.753016,-1.138522,0.480000
+453,2024,-4.235000,1,Y.S.R Kadapa,Muddanur,hard_rock,0.960280,0.552327,0.756303,1.570000
+453,2025,-0.150000,1,Y.S.R Kadapa,Muddanur,hard_rock,0.304609,0.843477,0.574043,-1.443000
+453,2026,0.030000,1,Y.S.R Kadapa,Muddanur,hard_rock,-0.531329,0.229076,-0.151126,1.783000
+456,2024,8.455000,1,Y.S.R Kadapa,Pulivendla,hard_rock,-6.766098,-6.629804,-6.697951,4.445000
+459,2024,-0.690000,1,Y.S.R Kadapa,Veerapunayunipalle,hard_rock,0.694056,0.458905,0.576480,-1.248000
+459,2025,-0.210000,1,Y.S.R Kadapa,Veerapunayunipalle,hard_rock,-0.598731,-0.233088,-0.415909,-2.388000
+460,2024,-4.040000,1,Y.S.R Kadapa,Yerraguntla,hard_rock,0.647543,0.650039,0.648791,0.710000
+460,2026,-2.255500,1,Y.S.R Kadapa,Yerraguntla,hard_rock,0.006013,0.382812,0.194412,-0.196000
+465,2026,3.702500,1,Y.S.R Kadapa,Vontimitta,hard_rock,0.802982,0.847293,0.825138,1.515000
+469,2024,1.670000,3,Y.S.R Kadapa,Pendlimarry,hard_rock,-0.364349,-1.599738,-0.982044,0.007000
+469,2025,-5.622500,1,Y.S.R Kadapa,Pendlimarry,hard_rock,-0.045082,0.202738,0.078828,4.454000
+469,2026,-1.912500,2,Y.S.R Kadapa,Pendlimarry,hard_rock,-0.548219,0.542862,-0.002679,1.780000
+470,2024,-0.685000,1,Y.S.R Kadapa,Vempalle,hard_rock,1.839648,2.407100,2.123374,-1.554000
+470,2026,0.377500,1,Y.S.R Kadapa,Vempalle,hard_rock,-4.193437,-4.083472,-4.138455,2.333000
+473,2024,-2.360000,1,Annamayya,Chinnamandem,hard_rock,1.473231,2.402013,1.937622,-5.550000
+473,2025,-2.665000,1,Annamayya,Chinnamandem,hard_rock,0.848138,1.290099,1.069119,-7.280000
+473,2026,2.440000,1,Annamayya,Chinnamandem,hard_rock,0.474667,0.574133,0.524400,5.590000
+475,2024,0.915000,1,Y.S.R Kadapa,T Sundupalle,hard_rock,0.585076,0.841206,0.713141,-1.370000
+484,2024,7.040000,1,Tirupati,Pullampeta,hard_rock,1.669108,1.381100,1.525104,-1.910000
+484,2026,3.851750,1,Tirupati,Pullampeta,hard_rock,0.736464,1.396403,1.066433,2.060000
+491,2025,0.990500,1,Kurnool,Yemmiganur,hard_rock,0.001518,-0.388794,-0.193638,-3.365000
+494,2024,0.010000,1,Kurnool,GUDUR (KURNOOL),hard_rock,0.365399,0.771133,0.568266,-1.260000
+494,2026,0.975000,1,Kurnool,GUDUR (KURNOOL),hard_rock,-0.527337,-0.000388,-0.263863,0.930000
+496,2024,1.585000,1,Kurnool,Kurnool Rural,hard_rock,-4.621976,-2.549800,-3.585888,-6.680000
+496,2026,-0.285000,1,Kurnool,Kurnool Rural,hard_rock,-2.546025,-1.872554,-2.209289,0.437000
+507,2024,-0.690000,2,Kurnool,Gonegandla,hard_rock,-1.045480,-0.316231,-0.680856,-0.707000
+507,2026,-0.122500,2,Kurnool,Gonegandla,hard_rock,-0.734852,-0.532307,-0.633580,-1.476000
+510,2024,-0.565000,1,Kurnool,Halaharvi,hard_rock,0.742044,0.784856,0.763450,0.505000
+510,2025,-1.577500,1,Kurnool,Halaharvi,hard_rock,-0.577416,-0.465694,-0.521555,-0.955000
+510,2026,0.044000,1,Kurnool,Halaharvi,hard_rock,-0.603067,-0.359456,-0.481262,-0.375000
+511,2024,-2.715000,1,Kurnool,Alur,hard_rock,-0.541481,-0.325673,-0.433577,-0.703000
+511,2026,-1.701500,1,Kurnool,Alur,hard_rock,-1.395611,-0.669875,-1.032743,-0.600000
+515,2024,-0.755000,1,Kurnool,VELDURTHI (KURNOOL),hard_rock,-0.933270,-0.553252,-0.743261,-2.480000
+515,2025,-1.295000,1,Kurnool,VELDURTHI (KURNOOL),hard_rock,-0.787565,-0.646368,-0.716967,-2.935000
+515,2026,0.760000,1,Kurnool,VELDURTHI (KURNOOL),hard_rock,-1.436130,-0.316958,-0.876544,0.420000
+525,2024,-2.250000,1,Nandyal,Banaganapalle,hard_rock,-1.554606,-1.414348,-1.484477,-1.891000
+525,2026,0.722500,1,Nandyal,Banaganapalle,hard_rock,-0.582076,-0.367789,-0.474933,3.580000
+532,2024,0.530000,1,Nandyal,Owk,hard_rock,-0.882065,0.519888,-0.181089,-1.624000
+542,2024,-0.647500,2,Ananthapuramu,Rayadurg,hard_rock,-0.335807,-0.428733,-0.382270,-7.627000
+542,2025,0.005000,1,Ananthapuramu,Rayadurg,hard_rock,0.998055,1.216107,1.107081,2.533000
+542,2026,-0.005000,1,Ananthapuramu,Rayadurg,hard_rock,-0.621492,-0.643582,-0.632537,4.592000
+546,2024,-1.680000,1,Ananthapuramu,Guntakal,hard_rock,-0.296520,0.633698,0.168589,0.304000
+547,2024,-0.102500,2,Ananthapuramu,Gooty,hard_rock,-0.103997,-0.302260,-0.203128,-0.203000
+547,2025,0.162750,1,Ananthapuramu,Gooty,hard_rock,-0.309805,-0.007645,-0.158725,-1.652000
+547,2026,0.629375,2,Ananthapuramu,Gooty,hard_rock,-0.577972,-0.356113,-0.467042,0.565000
+549,2024,-0.560000,1,Ananthapuramu,Yadiki,hard_rock,0.488531,0.451402,0.469967,-2.212000
+549,2026,0.917500,1,Ananthapuramu,Yadiki,hard_rock,-1.273020,-0.184985,-0.729002,-1.698000
+550,2024,-0.290000,1,Ananthapuramu,Tadpatri,hard_rock,0.591286,1.398577,0.994932,-1.873000
+552,2024,-2.400000,1,Ananthapuramu,Pamidi,hard_rock,0.312554,1.355039,0.833796,-0.080000
+552,2026,1.105000,1,Ananthapuramu,Pamidi,hard_rock,-0.916652,-0.806619,-0.861636,-1.250000
+553,2024,0.020000,1,Ananthapuramu,Vajrakarur,hard_rock,-0.157126,0.034909,-0.061108,-1.073000
+556,2024,-2.010000,1,Ananthapuramu,Gummagatta,hard_rock,0.027011,-0.218587,-0.095788,-13.675000
+556,2025,-0.632500,1,Ananthapuramu,Gummagatta,hard_rock,0.643054,0.982861,0.812957,-3.405000
+556,2026,-1.570000,1,Ananthapuramu,Gummagatta,hard_rock,-0.599885,-0.223957,-0.411921,0.375000
+557,2024,-2.170000,1,Ananthapuramu,Brahmasamudram,hard_rock,1.089698,1.282780,1.186239,-0.883000
+557,2026,-0.130500,1,Ananthapuramu,Brahmasamudram,hard_rock,-0.459459,0.154615,-0.152422,0.743000
+559,2024,27.575000,1,Ananthapuramu,Atmakur,hard_rock,-0.277277,-0.172905,-0.225091,-0.775000
+559,2026,0.677500,1,Ananthapuramu,Atmakur,hard_rock,-1.128149,-0.412965,-0.770557,-0.750000
+560,2024,-1.045000,1,Ananthapuramu,Kudair,hard_rock,0.193604,0.359291,0.276448,-1.335000
+560,2025,1.172500,1,Ananthapuramu,Kudair,hard_rock,-0.610561,-0.177301,-0.393931,-0.205000
+562,2024,1.592500,2,Ananthapuramu,Singanamala,hard_rock,0.453071,0.929964,0.691517,-0.022000
+566,2024,0.000000,3,Ananthapuramu,Bukkaraya Samudram,hard_rock,0.752543,0.970285,0.861414,2.380000
+566,2026,-0.650000,1,Ananthapuramu,Bukkaraya Samudram,hard_rock,-0.926431,-0.633908,-0.780169,-0.630000
+567,2024,-0.515000,2,Ananthapuramu,Anantapur_Rural,hard_rock,0.264138,0.044040,0.154089,0.570000
+567,2025,-0.172000,1,Ananthapuramu,Anantapur_Rural,hard_rock,0.077843,-0.019467,0.029188,-0.385000
+567,2026,0.015000,1,Ananthapuramu,Anantapur_Rural,hard_rock,-1.079501,-0.865596,-0.972549,-0.650000
+569,2024,-2.620000,1,Ananthapuramu,Settur,hard_rock,-2.874809,-3.675410,-3.275110,-7.177000
+569,2026,0.325000,1,Ananthapuramu,Settur,hard_rock,-2.109481,-4.756696,-3.433088,-0.554000
+570,2024,-3.780000,1,Ananthapuramu,Kundurpi,hard_rock,-0.781952,0.495400,-0.143276,-1.306000
+570,2026,0.855000,1,Ananthapuramu,Kundurpi,hard_rock,-2.609811,-4.008675,-3.309243,1.353000
+572,2024,0.635000,1,Sri Sathya Sai,Kanaganapalle,hard_rock,0.161664,0.651135,0.406400,-3.373000
+572,2026,0.035000,1,Sri Sathya Sai,Kanaganapalle,hard_rock,-0.293161,-0.133649,-0.213405,1.280000
+573,2024,0.095000,1,Sri Sathya Sai,Dharmavaram,hard_rock,-1.702002,-2.836969,-2.269486,-3.897000
+573,2026,-0.615000,1,Sri Sathya Sai,Dharmavaram,hard_rock,-1.953336,-1.727213,-1.840274,-4.376000
+574,2024,-1.160000,1,Sri Sathya Sai,Bathalapalle,hard_rock,0.647955,0.254929,0.451442,-0.450000
+576,2024,-1.275000,2,Sri Sathya Sai,Mudigubba,hard_rock,0.532353,0.483359,0.507856,-0.232000
+576,2025,-3.584500,1,Sri Sathya Sai,Mudigubba,hard_rock,0.303476,0.159112,0.231294,-0.722000
+577,2024,1.120000,1,Sri Sathya Sai,Talupula,hard_rock,0.475308,1.400404,0.937856,0.200000
+578,2024,-11.530000,1,Sri Sathya Sai,Nambulipulikunta,hard_rock,-3.964932,-3.341424,-3.653178,-10.653000
+578,2025,-1.265000,1,Sri Sathya Sai,Nambulipulikunta,hard_rock,-1.001588,-0.543663,-0.772626,-4.386000
+578,2026,2.850000,1,Sri Sathya Sai,Nambulipulikunta,hard_rock,-0.546121,0.537428,-0.004347,4.850000
+580,2024,-0.260000,1,Sri Sathya Sai,Kadiri,hard_rock,1.238800,1.531497,1.385148,-1.330000
+580,2025,0.285000,1,Sri Sathya Sai,Kadiri,hard_rock,0.135432,0.513492,0.324462,0.305000
+581,2024,-0.525000,1,Sri Sathya Sai,Nallamada,hard_rock,-0.869348,-2.435065,-1.652207,-0.230000
+581,2025,1.015000,1,Sri Sathya Sai,Nallamada,hard_rock,-0.153634,0.259096,0.052731,-2.290000
+581,2026,0.305000,1,Sri Sathya Sai,Nallamada,hard_rock,-13.614431,-12.886651,-13.250541,-1.134000
+584,2024,-0.120000,1,Sri Sathya Sai,CHENNE KOTHAPALLE,hard_rock,0.360060,0.406684,0.383372,-0.733000
+584,2026,5.915000,1,Sri Sathya Sai,CHENNE KOTHAPALLE,hard_rock,-0.361199,-0.169060,-0.265129,2.285000
+586,2024,-1.015000,1,Sri Sathya Sai,Roddam,hard_rock,-11.053022,-6.033555,-8.543289,-5.810000
+586,2026,1.126500,1,Sri Sathya Sai,Roddam,hard_rock,-2.653443,-2.217795,-2.435619,-4.610000
+587,2024,-3.670000,3,Sri Sathya Sai,Madakasira,hard_rock,0.378296,0.389378,0.383837,-6.575000
+587,2025,-0.299750,1,Sri Sathya Sai,Madakasira,hard_rock,0.071120,1.148355,0.609738,0.573000
+587,2026,0.517500,1,Sri Sathya Sai,Madakasira,hard_rock,0.044826,0.394102,0.219464,-2.157000
+588,2024,-28.265000,1,Sri Sathya Sai,Amarapuram,hard_rock,-0.488207,-2.153486,-1.320846,-24.928000
+588,2026,0.178500,1,Sri Sathya Sai,Amarapuram,hard_rock,-4.709183,-5.045213,-4.877198,-5.208000
+590,2026,1.230500,1,Sri Sathya Sai,Rolla,hard_rock,-0.882323,-0.138481,-0.510402,2.355000
+592,2024,-0.437500,2,Sri Sathya Sai,Parigi,hard_rock,-0.591082,-0.054478,-0.322780,0.140000
+592,2025,0.010000,1,Sri Sathya Sai,Parigi,hard_rock,0.963666,1.097908,1.030787,-1.580000
+592,2026,0.042500,1,Sri Sathya Sai,Parigi,hard_rock,-1.763529,-0.800931,-1.282230,-3.560000
+593,2024,0.695000,1,Sri Sathya Sai,PENU KONDA,hard_rock,0.585461,0.741119,0.663290,-1.840000
+594,2024,0.315000,1,Sri Sathya Sai,Puttaparthi,hard_rock,1.246248,1.424869,1.335559,0.747000
+594,2026,0.722000,1,Sri Sathya Sai,Puttaparthi,hard_rock,-0.135130,-0.303136,-0.219133,2.162000
+595,2024,-1.645000,1,Sri Sathya Sai,Obuladevaracheruvu,hard_rock,-1.789993,-2.112069,-1.951031,-7.205000
+595,2026,0.707000,1,Sri Sathya Sai,Obuladevaracheruvu,hard_rock,-2.104015,-2.072330,-2.088172,-0.695000
+596,2026,0.865000,1,Sri Sathya Sai,Nallacheruvu,hard_rock,-4.797509,-4.398426,-4.597967,-1.885000
+597,2024,-1.167500,2,Sri Sathya Sai,Tanakal,hard_rock,-10.861492,-10.969094,-10.915293,-22.610000
+597,2026,1.070000,1,Sri Sathya Sai,Tanakal,hard_rock,-1.916750,-1.792404,-1.854577,12.114000
+599,2024,-0.232500,2,Sri Sathya Sai,Gorantla,hard_rock,0.883638,0.797780,0.840709,-7.455000
+599,2026,1.205000,2,Sri Sathya Sai,Gorantla,hard_rock,-1.323896,-0.451772,-0.887834,-1.325000
+600,2026,4.810750,1,Sri Sathya Sai,Somandepalle,hard_rock,-1.068032,-0.349370,-0.708701,1.310000
+601,2024,-4.372500,2,Sri Sathya Sai,Hindupur,hard_rock,0.776427,0.822882,0.799654,1.208000
+601,2025,-0.010500,1,Sri Sathya Sai,Hindupur,hard_rock,1.214451,1.242930,1.228690,0.680000
+601,2026,0.137625,2,Sri Sathya Sai,Hindupur,hard_rock,-0.375179,-0.261514,-0.318347,0.878000
+623,2024,-3.430000,1,Annamayya,Pileru,hard_rock,3.294181,3.133097,3.213639,6.267000
+623,2026,1.873000,1,Annamayya,Pileru,hard_rock,-0.108503,-0.351769,-0.230136,-2.104000
+624,2024,0.370000,1,Annamayya,Kalikiri,hard_rock,0.614970,2.279880,1.447425,-11.918000
+624,2025,0.392500,1,Annamayya,Kalikiri,hard_rock,1.687996,1.724956,1.706476,1.372000
+624,2026,0.330000,1,Annamayya,Kalikiri,hard_rock,-0.673657,0.040788,-0.316435,8.002000
+626,2024,0.670000,1,Annamayya,Kurabalakota,hard_rock,0.788357,0.188919,0.488638,16.180000
+632,2024,0.010000,1,Chittoor,Pulicherla,hard_rock,0.832123,0.563785,0.697954,-1.694000
+632,2025,0.000000,1,Chittoor,Pulicherla,hard_rock,0.544598,0.627160,0.585879,-1.630000
+635,2024,0.595000,1,Tirupati,RAMACHANDRAPURAM-17,hard_rock,0.489009,0.188633,0.338821,-0.600000
+635,2025,1.497500,1,Tirupati,RAMACHANDRAPURAM-17,hard_rock,0.192161,-0.006521,0.092820,-0.350000
+644,2024,-0.130000,1,Tirupati,Puttur,hard_rock,0.062545,0.438146,0.250346,0.460000
+644,2026,0.090750,1,Tirupati,Puttur,hard_rock,-0.006220,0.169913,0.081846,2.440000
+646,2024,-0.417500,2,Chittoor,Penumuru,hard_rock,0.390330,0.628420,0.509375,-1.320000
+646,2025,-0.238750,2,Chittoor,Penumuru,hard_rock,-0.855369,-0.970868,-0.913119,-3.780000
+649,2024,1.095000,1,Annamayya,Somala,hard_rock,1.053968,0.884743,0.969355,-1.708000
+650,2024,0.135000,1,Annamayya,Chowdepalle,hard_rock,0.108825,0.455604,0.282215,0.335000
+650,2025,-0.577500,1,Annamayya,Chowdepalle,hard_rock,-0.268542,-0.372229,-0.320386,-1.210000
+655,2024,-0.385000,1,Chittoor,Thavanampalle,hard_rock,-0.576845,-0.255129,-0.415987,-2.100000
+655,2025,0.390000,1,Chittoor,Thavanampalle,hard_rock,0.097923,0.321531,0.209727,0.085000
+655,2026,0.990000,1,Chittoor,Thavanampalle,hard_rock,-1.278345,-0.728936,-1.003641,1.730000
+656,2024,0.185000,1,Chittoor,Srirangarajapuram,hard_rock,-0.759824,0.369611,-0.195106,1.180000
+658,2025,-1.460000,1,Chittoor,Chittoor_ Rural,hard_rock,0.378488,0.207780,0.293134,-0.940000
+658,2026,3.270000,1,Chittoor,Chittoor_ Rural,hard_rock,-0.489282,-0.083847,-0.286565,1.740000
+659,2024,-5.805000,1,Chittoor,Palamaner,hard_rock,-0.805798,-0.488577,-0.647188,-0.727000
+659,2025,-8.162500,1,Chittoor,Palamaner,hard_rock,0.229744,0.726998,0.478371,-2.856000
+660,2024,-1.245000,1,Chittoor,BAIREDDI PALLE,hard_rock,-1.794284,-2.823120,-2.308702,-1.670000
+660,2025,-3.197500,1,Chittoor,BAIREDDI PALLE,hard_rock,-0.809183,-0.760620,-0.784901,-0.170000
+660,2026,0.545000,1,Chittoor,BAIREDDI PALLE,hard_rock,-0.324675,-0.264876,-0.294775,0.900000
+662,2024,1.275000,1,Chittoor,Santhipuram,hard_rock,-0.575189,-0.807726,-0.691457,-0.920000
+665,2024,-0.195000,1,Chittoor,RAMA KUPPAM,hard_rock,-0.404895,-1.306907,-0.855901,0.653000
+666,2024,-2.900000,1,Chittoor,Bangarupalem,hard_rock,1.371979,1.211248,1.291613,-1.954000
+666,2025,-0.790000,1,Chittoor,Bangarupalem,hard_rock,0.560192,0.869536,0.714864,-0.257000
+666,2026,1.760000,1,Chittoor,Bangarupalem,hard_rock,0.004600,0.364208,0.184404,2.823000
+667,2026,5.595000,1,Chittoor,YADAMARI,hard_rock,-0.013122,0.177319,0.082099,0.990000
+669,2024,0.000000,1,Chittoor,Palasamudram,hard_rock,0.641244,0.128251,0.384747,-0.720000
