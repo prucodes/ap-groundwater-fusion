@@ -1,0 +1,1646 @@
+{
+  "version": "change-by-depth-1",
+  "status": "research_only",
+  "estimator": "Change in depth, absolute loss, 50% pooled and 50% specialist by initial depth",
+  "sklearn": "1.6.1",
+  "pandas": "2.2.3",
+  "numpy": "1.26.4",
+  "sha256": {
+    "apwrims/apwrims_gw_history.csv": "d0d6d85bdbaa194395eadf79ae6a834df8b70fbb9b9bbdb09851056e0b06c969",
+    "data/mandal_rain_history_chirps.csv": "2300617deb2a1102345b499a4f24ef28cdf9322d1990c968ff36469597257b9d",
+    "data/mandal_rain_history.csv": "e766bc8c4e1e76d2f33f7986cd43daea51090dc83ba45eab1f50b12b9bcc3304",
+    "data/mandal_specific_yield.csv": "08c52f2fb5c73a0bda6dd095829098e80d5cfc07059e19f6f89b6737c60d146a",
+    "data/soil_moisture_monthly.json": "50d4462de17c8d5cbf3376bc99cd9e6982022865117ff0d8eecb137409862920",
+    "data/mandal_terrain.csv": "672ed659c832b4e8cb402316997bcba181f9641d784d3cad64562d8a784a965e",
+    "data/mandal_extraction_cgwb2024.csv": "72c07dd37afe92af99dd414fab9866c55043b49ae147678f8a82cf7eac5b358e",
+    "data/mandal_series_discontinuities.csv": "529ee5002fcacfd20134c437f99abea053bc4168ae5922b006f0433b3a341ccd",
+    "mandal_trial.py": "fb0e37060497936bc094cd4c78d76d01fe28bde97cac83a885e48b260ddc3da2",
+    "score_mandal_trial.py": "9afecab8283ebadbd5739f13de183c8bf0f096fcaa53ab9d4a9b3073ea427d63",
+    "build_levels_engine.py": "c7cc1ba47936c0a70ddcab44234db5566d17bb00c81fa2679d40b8d31416b6c5",
+    "train_multihorizon.py": "01fae33d7a4b537708c996044c3debc5807666e4d364b978b42b62df5d463407"
+  },
+  "start": "2024-01",
+  "end": "2026-11",
+  "months": 35,
+  "series": 688,
+  "depthScreen": {
+    "atLeast60": 456,
+    "atLeast200": 3,
+    "inTestPeriod": 29,
+    "seriesInTestPeriod": 5,
+    "latestMonth": "2026-11",
+    "inLatestMonth": 2
+  },
+  "rolling": {
+    "cur": {
+      "n": 23713,
+      "mae": 2.2441,
+      "bias": -0.1531,
+      "rmse": 3.8014,
+      "within1Pct": 40.1931,
+      "within2Pct": 64.7577,
+      "over5Pct": 9.7584
+    },
+    "seasonal_base": {
+      "n": 23713,
+      "mae": 2.4727,
+      "bias": -0.3421,
+      "rmse": 4.6123,
+      "within1Pct": 45.8145,
+      "within2Pct": 66.3476,
+      "over5Pct": 12.5459
+    },
+    "direct": {
+      "n": 23713,
+      "mae": 1.8406,
+      "bias": 0.1217,
+      "rmse": 3.1999,
+      "within1Pct": 48.9521,
+      "within2Pct": 72.6395,
+      "over5Pct": 7.7089
+    },
+    "pooled": {
+      "n": 23713,
+      "mae": 1.7529,
+      "bias": 0.0342,
+      "rmse": 3.251,
+      "within1Pct": 52.8402,
+      "within2Pct": 75.3722,
+      "over5Pct": 7.1142
+    },
+    "local": {
+      "n": 23713,
+      "mae": 1.7153,
+      "bias": -0.0207,
+      "rmse": 3.1812,
+      "within1Pct": 53.7553,
+      "within2Pct": 75.9836,
+      "over5Pct": 6.9118
+    },
+    "candidate": {
+      "n": 23713,
+      "mae": 1.7066,
+      "bias": -0.0261,
+      "rmse": 3.1578,
+      "within1Pct": 54.021,
+      "within2Pct": 76.0385,
+      "over5Pct": 6.8739,
+      "intervalCases": 23713,
+      "coveragePct": 82.8744,
+      "meanWidth": 5.4105,
+      "intervalScore": 9.2359
+    }
+  },
+  "fixedSpatial": {
+    "cur": {
+      "n": 23713,
+      "mae": 2.2441,
+      "bias": -0.1531,
+      "rmse": 3.8014,
+      "within1Pct": 40.1931,
+      "within2Pct": 64.7577,
+      "over5Pct": 9.7584
+    },
+    "seasonal_base": {
+      "n": 23713,
+      "mae": 2.4727,
+      "bias": -0.3421,
+      "rmse": 4.6123,
+      "within1Pct": 45.8145,
+      "within2Pct": 66.3476,
+      "over5Pct": 12.5459
+    },
+    "direct": {
+      "n": 23713,
+      "mae": 3.3132,
+      "bias": 0.0427,
+      "rmse": 5.3985,
+      "within1Pct": 20.533,
+      "within2Pct": 41.8209,
+      "over5Pct": 11.8458
+    },
+    "pooled": {
+      "n": 23713,
+      "mae": 2.0675,
+      "bias": 0.0034,
+      "rmse": 3.5225,
+      "within1Pct": 41.8294,
+      "within2Pct": 69.8857,
+      "over5Pct": 8.7716
+    },
+    "local": {
+      "n": 23713,
+      "mae": 1.9574,
+      "bias": -0.0079,
+      "rmse": 3.379,
+      "within1Pct": 45.144,
+      "within2Pct": 71.4334,
+      "over5Pct": 7.9998
+    },
+    "candidate": {
+      "n": 23713,
+      "mae": 2.1167,
+      "bias": -0.1942,
+      "rmse": 3.6895,
+      "within1Pct": 43.2927,
+      "within2Pct": 70.105,
+      "over5Pct": 9.3577
+    }
+  },
+  "folds": {
+    "0": {
+      "n": 5232,
+      "series": 151,
+      "mae": {
+        "cur": 1.6157,
+        "seasonal_base": 1.7372,
+        "direct": 2.6757,
+        "pooled": 1.5194,
+        "local": 1.4189,
+        "candidate": 1.493
+      },
+      "candidate": {
+        "n": 5232,
+        "mae": 1.493,
+        "bias": 0.4875,
+        "rmse": 2.534,
+        "within1Pct": 49.2546,
+        "within2Pct": 81.3647,
+        "over5Pct": 3.7844
+      }
+    },
+    "1": {
+      "n": 5819,
+      "series": 169,
+      "mae": {
+        "cur": 2.7939,
+        "seasonal_base": 3.0744,
+        "direct": 3.4695,
+        "pooled": 2.4112,
+        "local": 2.3594,
+        "candidate": 2.5278
+      },
+      "candidate": {
+        "n": 5819,
+        "mae": 2.5278,
+        "bias": -0.4404,
+        "rmse": 4.4891,
+        "within1Pct": 38.7524,
+        "within2Pct": 64.4269,
+        "over5Pct": 11.7202
+      }
+    },
+    "2": {
+      "n": 5385,
+      "series": 155,
+      "mae": {
+        "cur": 1.7094,
+        "seasonal_base": 1.716,
+        "direct": 3.3331,
+        "pooled": 1.768,
+        "local": 1.5941,
+        "candidate": 1.8068
+      },
+      "candidate": {
+        "n": 5385,
+        "mae": 1.8068,
+        "bias": -0.0122,
+        "rmse": 3.083,
+        "within1Pct": 46.6481,
+        "within2Pct": 75.506,
+        "over5Pct": 7.0195
+      }
+    },
+    "3": {
+      "n": 7277,
+      "series": 213,
+      "mae": {
+        "cur": 2.6519,
+        "seasonal_base": 3.0803,
+        "direct": 3.6317,
+        "pooled": 2.4085,
+        "local": 2.2919,
+        "candidate": 2.4657
+      },
+      "candidate": {
+        "n": 7277,
+        "mae": 2.4657,
+        "bias": -0.6221,
+        "rmse": 4.0733,
+        "within1Pct": 40.1539,
+        "within2Pct": 62.5532,
+        "over5Pct": 13.206
+      }
+    }
+  },
+  "depth": {
+    "10to20": {
+      "n": 4682,
+      "series": 313,
+      "mae": {
+        "cur": 3.1586,
+        "seasonal_base": 3.8834,
+        "direct": 2.8172,
+        "pooled": 2.6893,
+        "local": 2.6288,
+        "candidate": 2.6314
+      },
+      "candidate": {
+        "n": 4682,
+        "mae": 2.6314,
+        "bias": 0.042,
+        "rmse": 3.9444,
+        "within1Pct": 32.6783,
+        "within2Pct": 54.4425,
+        "over5Pct": 14.4169,
+        "intervalCases": 4682,
+        "coveragePct": 79.4532,
+        "meanWidth": 8.0456,
+        "intervalScore": 14.0741
+      }
+    },
+    "20plus": {
+      "n": 1784,
+      "series": 135,
+      "mae": {
+        "cur": 6.0991,
+        "seasonal_base": 7.498,
+        "direct": 5.4082,
+        "pooled": 5.437,
+        "local": 5.2535,
+        "candidate": 5.2359
+      },
+      "candidate": {
+        "n": 1784,
+        "mae": 5.2359,
+        "bias": 0.4611,
+        "rmse": 7.6069,
+        "within1Pct": 18.1054,
+        "within2Pct": 34.8655,
+        "over5Pct": 35.9865,
+        "intervalCases": 1784,
+        "coveragePct": 75.8969,
+        "meanWidth": 15.1042,
+        "intervalScore": 28.7833
+      }
+    },
+    "5to10": {
+      "n": 7741,
+      "series": 513,
+      "mae": {
+        "cur": 1.9962,
+        "seasonal_base": 2.1436,
+        "direct": 1.5796,
+        "pooled": 1.49,
+        "local": 1.4745,
+        "candidate": 1.463
+      },
+      "candidate": {
+        "n": 7741,
+        "mae": 1.463,
+        "bias": -0.0773,
+        "rmse": 2.282,
+        "within1Pct": 49.8644,
+        "within2Pct": 76.9151,
+        "over5Pct": 3.0487,
+        "intervalCases": 7741,
+        "coveragePct": 82.3149,
+        "meanWidth": 4.7033,
+        "intervalScore": 7.7293
+      }
+    },
+    "under5": {
+      "n": 9506,
+      "series": 508,
+      "mae": {
+        "cur": 1.272,
+        "seasonal_base": 1.1028,
+        "direct": 0.9025,
+        "pooled": 0.8143,
+        "local": 0.7974,
+        "candidate": 0.7872
+      },
+      "candidate": {
+        "n": 9506,
+        "mae": 0.7872,
+        "bias": -0.1094,
+        "rmse": 1.4529,
+        "within1Pct": 74.6581,
+        "within2Pct": 93.6882,
+        "over5Pct": 0.81,
+        "intervalCases": 9506,
+        "coveragePct": 86.3244,
+        "meanWidth": 2.8693,
+        "intervalScore": 4.4113
+      }
+    }
+  },
+  "terrain": {
+    "alluvial": {
+      "n": 6943,
+      "series": 201,
+      "mae": {
+        "cur": 1.704,
+        "seasonal_base": 1.6665,
+        "direct": 1.4318,
+        "pooled": 1.3313,
+        "local": 1.2835,
+        "candidate": 1.2747
+      },
+      "candidate": {
+        "n": 6943,
+        "mae": 1.2747,
+        "bias": -0.0373,
+        "rmse": 2.6092,
+        "within1Pct": 64.8423,
+        "within2Pct": 83.2349,
+        "over5Pct": 4.1625,
+        "intervalCases": 6943,
+        "coveragePct": 89.5578,
+        "meanWidth": 5.3779,
+        "intervalScore": 7.5796
+      }
+    },
+    "coastal": {
+      "n": 8123,
+      "series": 237,
+      "mae": {
+        "cur": 1.9665,
+        "seasonal_base": 1.8174,
+        "direct": 1.4278,
+        "pooled": 1.3845,
+        "local": 1.3432,
+        "candidate": 1.3327
+      },
+      "candidate": {
+        "n": 8123,
+        "mae": 1.3327,
+        "bias": 0.1019,
+        "rmse": 2.4931,
+        "within1Pct": 59.547,
+        "within2Pct": 83.5036,
+        "over5Pct": 3.4593,
+        "intervalCases": 8123,
+        "coveragePct": 86.8152,
+        "meanWidth": 4.7612,
+        "intervalScore": 6.8761
+      }
+    },
+    "hard_rock": {
+      "n": 8647,
+      "series": 250,
+      "mae": {
+        "cur": 2.9384,
+        "seasonal_base": 3.7356,
+        "direct": 2.5565,
+        "pooled": 2.4375,
+        "local": 2.4115,
+        "candidate": 2.4048
+      },
+      "candidate": {
+        "n": 8647,
+        "mae": 2.4048,
+        "bias": -0.1374,
+        "rmse": 4.005,
+        "within1Pct": 40.1411,
+        "within2Pct": 63.2474,
+        "over5Pct": 12.2586,
+        "intervalCases": 8647,
+        "coveragePct": 73.8059,
+        "meanWidth": 6.0467,
+        "intervalScore": 12.7825
+      }
+    }
+  },
+  "district": {
+    "Alluri Sitharama Raju": {
+      "n": 385,
+      "series": 11,
+      "mae": {
+        "cur": 1.6165,
+        "seasonal_base": 0.9626,
+        "direct": 0.9657,
+        "pooled": 0.9392,
+        "local": 0.8884,
+        "candidate": 0.8798
+      },
+      "candidate": {
+        "n": 385,
+        "mae": 0.8798,
+        "bias": 0.0392,
+        "rmse": 1.2073,
+        "within1Pct": 66.7532,
+        "within2Pct": 90.1299,
+        "over5Pct": 0.2597,
+        "intervalCases": 385,
+        "coveragePct": 95.3247,
+        "meanWidth": 5.3766,
+        "intervalScore": 5.7404
+      }
+    },
+    "Anakapalli": {
+      "n": 840,
+      "series": 24,
+      "mae": {
+        "cur": 1.8213,
+        "seasonal_base": 1.3459,
+        "direct": 1.1455,
+        "pooled": 1.1081,
+        "local": 1.0939,
+        "candidate": 1.0898
+      },
+      "candidate": {
+        "n": 840,
+        "mae": 1.0898,
+        "bias": 0.0741,
+        "rmse": 1.6208,
+        "within1Pct": 62.0238,
+        "within2Pct": 85.119,
+        "over5Pct": 1.6667,
+        "intervalCases": 840,
+        "coveragePct": 86.3095,
+        "meanWidth": 4.3158,
+        "intervalScore": 5.4171
+      }
+    },
+    "Ananthapuramu": {
+      "n": 1117,
+      "series": 32,
+      "mae": {
+        "cur": 2.1387,
+        "seasonal_base": 3.6135,
+        "direct": 2.1378,
+        "pooled": 1.8968,
+        "local": 1.8847,
+        "candidate": 1.8872
+      },
+      "candidate": {
+        "n": 1117,
+        "mae": 1.8872,
+        "bias": 0.0058,
+        "rmse": 2.728,
+        "within1Pct": 41.3608,
+        "within2Pct": 66.6965,
+        "over5Pct": 7.3411,
+        "intervalCases": 1117,
+        "coveragePct": 82.9006,
+        "meanWidth": 6.7829,
+        "intervalScore": 8.8866
+      }
+    },
+    "Annamayya": {
+      "n": 869,
+      "series": 25,
+      "mae": {
+        "cur": 4.0563,
+        "seasonal_base": 5.8203,
+        "direct": 3.9198,
+        "pooled": 3.5405,
+        "local": 3.5111,
+        "candidate": 3.5036
+      },
+      "candidate": {
+        "n": 869,
+        "mae": 3.5036,
+        "bias": -0.1946,
+        "rmse": 5.2449,
+        "within1Pct": 24.8562,
+        "within2Pct": 45.3395,
+        "over5Pct": 23.2451,
+        "intervalCases": 869,
+        "coveragePct": 61.3349,
+        "meanWidth": 6.9097,
+        "intervalScore": 19.2011
+      }
+    },
+    "Bapatla": {
+      "n": 690,
+      "series": 20,
+      "mae": {
+        "cur": 1.0881,
+        "seasonal_base": 0.6818,
+        "direct": 0.7704,
+        "pooled": 0.717,
+        "local": 0.6875,
+        "candidate": 0.6647
+      },
+      "candidate": {
+        "n": 690,
+        "mae": 0.6647,
+        "bias": -0.1287,
+        "rmse": 2.4353,
+        "within1Pct": 84.4928,
+        "within2Pct": 97.1014,
+        "over5Pct": 0.4348,
+        "intervalCases": 690,
+        "coveragePct": 94.2029,
+        "meanWidth": 3.1961,
+        "intervalScore": 4.6724
+      }
+    },
+    "Chittoor": {
+      "n": 969,
+      "series": 28,
+      "mae": {
+        "cur": 2.8895,
+        "seasonal_base": 3.0419,
+        "direct": 2.3132,
+        "pooled": 2.238,
+        "local": 2.2794,
+        "candidate": 2.2863
+      },
+      "candidate": {
+        "n": 969,
+        "mae": 2.2863,
+        "bias": -0.2471,
+        "rmse": 3.9814,
+        "within1Pct": 36.8421,
+        "within2Pct": 64.2931,
+        "over5Pct": 8.2559,
+        "intervalCases": 969,
+        "coveragePct": 74.5098,
+        "meanWidth": 6.0825,
+        "intervalScore": 11.7912
+      }
+    },
+    "East Godavari": {
+      "n": 769,
+      "series": 22,
+      "mae": {
+        "cur": 2.3881,
+        "seasonal_base": 2.2372,
+        "direct": 2.0603,
+        "pooled": 1.9199,
+        "local": 1.7842,
+        "candidate": 1.8099
+      },
+      "candidate": {
+        "n": 769,
+        "mae": 1.8099,
+        "bias": -0.2122,
+        "rmse": 3.3533,
+        "within1Pct": 47.3342,
+        "within2Pct": 73.8622,
+        "over5Pct": 6.1118,
+        "intervalCases": 769,
+        "coveragePct": 90.3771,
+        "meanWidth": 8.0446,
+        "intervalScore": 11.0053
+      }
+    },
+    "Eluru": {
+      "n": 971,
+      "series": 28,
+      "mae": {
+        "cur": 2.5945,
+        "seasonal_base": 3.3208,
+        "direct": 2.6384,
+        "pooled": 2.4033,
+        "local": 2.3276,
+        "candidate": 2.3547
+      },
+      "candidate": {
+        "n": 971,
+        "mae": 2.3547,
+        "bias": 0.1911,
+        "rmse": 3.6047,
+        "within1Pct": 33.0587,
+        "within2Pct": 57.7755,
+        "over5Pct": 10.7106,
+        "intervalCases": 971,
+        "coveragePct": 79.8146,
+        "meanWidth": 8.9224,
+        "intervalScore": 12.6128
+      }
+    },
+    "Guntur": {
+      "n": 630,
+      "series": 18,
+      "mae": {
+        "cur": 1.3014,
+        "seasonal_base": 1.0141,
+        "direct": 0.8504,
+        "pooled": 0.8086,
+        "local": 0.8385,
+        "candidate": 0.8164
+      },
+      "candidate": {
+        "n": 630,
+        "mae": 0.8164,
+        "bias": -0.09,
+        "rmse": 1.2027,
+        "within1Pct": 71.5873,
+        "within2Pct": 90.1587,
+        "over5Pct": 0.3175,
+        "intervalCases": 630,
+        "coveragePct": 87.1429,
+        "meanWidth": 3.4374,
+        "intervalScore": 4.4075
+      }
+    },
+    "Kakinada": {
+      "n": 701,
+      "series": 21,
+      "mae": {
+        "cur": 1.7484,
+        "seasonal_base": 1.5901,
+        "direct": 1.3984,
+        "pooled": 1.2951,
+        "local": 1.2794,
+        "candidate": 1.2744
+      },
+      "candidate": {
+        "n": 701,
+        "mae": 1.2744,
+        "bias": 0.0205,
+        "rmse": 2.3005,
+        "within1Pct": 59.6291,
+        "within2Pct": 83.3096,
+        "over5Pct": 2.9957,
+        "intervalCases": 701,
+        "coveragePct": 86.7332,
+        "meanWidth": 4.9077,
+        "intervalScore": 6.6789
+      }
+    },
+    "Konaseema": {
+      "n": 660,
+      "series": 19,
+      "mae": {
+        "cur": 0.7816,
+        "seasonal_base": 0.3766,
+        "direct": 0.442,
+        "pooled": 0.4217,
+        "local": 0.3982,
+        "candidate": 0.3858
+      },
+      "candidate": {
+        "n": 660,
+        "mae": 0.3858,
+        "bias": 0.0037,
+        "rmse": 0.6603,
+        "within1Pct": 93.7879,
+        "within2Pct": 99.0909,
+        "over5Pct": 0.4545,
+        "intervalCases": 660,
+        "coveragePct": 99.0909,
+        "meanWidth": 3.1934,
+        "intervalScore": 3.4873
+      }
+    },
+    "Krishna": {
+      "n": 866,
+      "series": 26,
+      "mae": {
+        "cur": 1.1908,
+        "seasonal_base": 0.9078,
+        "direct": 1.1072,
+        "pooled": 0.9514,
+        "local": 0.8778,
+        "candidate": 0.8571
+      },
+      "candidate": {
+        "n": 866,
+        "mae": 0.8571,
+        "bias": -0.0919,
+        "rmse": 1.2885,
+        "within1Pct": 70.6697,
+        "within2Pct": 89.8383,
+        "over5Pct": 0.9238,
+        "intervalCases": 866,
+        "coveragePct": 94.9192,
+        "meanWidth": 5.3341,
+        "intervalScore": 5.8201
+      }
+    },
+    "Kurnool": {
+      "n": 933,
+      "series": 27,
+      "mae": {
+        "cur": 1.717,
+        "seasonal_base": 2.4169,
+        "direct": 1.4524,
+        "pooled": 1.3956,
+        "local": 1.4079,
+        "candidate": 1.3867
+      },
+      "candidate": {
+        "n": 933,
+        "mae": 1.3867,
+        "bias": -0.0659,
+        "rmse": 2.2889,
+        "within1Pct": 56.5916,
+        "within2Pct": 79.9571,
+        "over5Pct": 3.4298,
+        "intervalCases": 933,
+        "coveragePct": 85.6377,
+        "meanWidth": 5.027,
+        "intervalScore": 7.2336
+      }
+    },
+    "Markapuram": {
+      "n": 695,
+      "series": 21,
+      "mae": {
+        "cur": 5.2546,
+        "seasonal_base": 7.0913,
+        "direct": 4.1899,
+        "pooled": 4.3149,
+        "local": 4.3359,
+        "candidate": 4.2469
+      },
+      "candidate": {
+        "n": 695,
+        "mae": 4.2469,
+        "bias": 0.4799,
+        "rmse": 6.5761,
+        "within1Pct": 28.9209,
+        "within2Pct": 46.9065,
+        "over5Pct": 27.482,
+        "intervalCases": 695,
+        "coveragePct": 66.3309,
+        "meanWidth": 8.8537,
+        "intervalScore": 21.7033
+      }
+    },
+    "NTR": {
+      "n": 690,
+      "series": 20,
+      "mae": {
+        "cur": 1.658,
+        "seasonal_base": 1.2659,
+        "direct": 1.0252,
+        "pooled": 0.9768,
+        "local": 0.9687,
+        "candidate": 0.9528
+      },
+      "candidate": {
+        "n": 690,
+        "mae": 0.9528,
+        "bias": -0.002,
+        "rmse": 1.3607,
+        "within1Pct": 66.3768,
+        "within2Pct": 88.2609,
+        "over5Pct": 0.5797,
+        "intervalCases": 690,
+        "coveragePct": 89.4203,
+        "meanWidth": 4.3104,
+        "intervalScore": 5.1131
+      }
+    },
+    "Nandyal": {
+      "n": 1031,
+      "series": 30,
+      "mae": {
+        "cur": 2.8078,
+        "seasonal_base": 3.0843,
+        "direct": 2.1315,
+        "pooled": 2.1469,
+        "local": 2.118,
+        "candidate": 2.0911
+      },
+      "candidate": {
+        "n": 1031,
+        "mae": 2.0911,
+        "bias": -0.1958,
+        "rmse": 3.4384,
+        "within1Pct": 45.5868,
+        "within2Pct": 68.5742,
+        "over5Pct": 11.3482,
+        "intervalCases": 1031,
+        "coveragePct": 71.387,
+        "meanWidth": 5.0141,
+        "intervalScore": 11.7983
+      }
+    },
+    "Palnadu": {
+      "n": 980,
+      "series": 28,
+      "mae": {
+        "cur": 2.4636,
+        "seasonal_base": 2.9844,
+        "direct": 1.9088,
+        "pooled": 1.9564,
+        "local": 1.9291,
+        "candidate": 1.9017
+      },
+      "candidate": {
+        "n": 980,
+        "mae": 1.9017,
+        "bias": -0.0823,
+        "rmse": 3.7084,
+        "within1Pct": 58.2653,
+        "within2Pct": 76.4286,
+        "over5Pct": 10.4082,
+        "intervalCases": 980,
+        "coveragePct": 82.3469,
+        "meanWidth": 4.9981,
+        "intervalScore": 10.1878
+      }
+    },
+    "Parvathipuram Manyam": {
+      "n": 525,
+      "series": 15,
+      "mae": {
+        "cur": 1.8623,
+        "seasonal_base": 1.0872,
+        "direct": 0.9743,
+        "pooled": 0.9275,
+        "local": 0.863,
+        "candidate": 0.8656
+      },
+      "candidate": {
+        "n": 525,
+        "mae": 0.8656,
+        "bias": -0.0651,
+        "rmse": 1.2149,
+        "within1Pct": 69.5238,
+        "within2Pct": 90.8571,
+        "over5Pct": 0.381,
+        "intervalCases": 525,
+        "coveragePct": 91.8095,
+        "meanWidth": 4.2419,
+        "intervalScore": 5.068
+      }
+    },
+    "Polavaram": {
+      "n": 415,
+      "series": 12,
+      "mae": {
+        "cur": 1.539,
+        "seasonal_base": 1.0552,
+        "direct": 0.8267,
+        "pooled": 0.837,
+        "local": 0.8579,
+        "candidate": 0.8428
+      },
+      "candidate": {
+        "n": 415,
+        "mae": 0.8428,
+        "bias": 0.012,
+        "rmse": 1.1399,
+        "within1Pct": 69.3976,
+        "within2Pct": 90.6024,
+        "over5Pct": 0.0,
+        "intervalCases": 415,
+        "coveragePct": 92.2892,
+        "meanWidth": 4.5968,
+        "intervalScore": 5.1427
+      }
+    },
+    "Prakasam": {
+      "n": 932,
+      "series": 28,
+      "mae": {
+        "cur": 1.5926,
+        "seasonal_base": 1.8107,
+        "direct": 1.3788,
+        "pooled": 1.2892,
+        "local": 1.2835,
+        "candidate": 1.2907
+      },
+      "candidate": {
+        "n": 932,
+        "mae": 1.2907,
+        "bias": 0.3001,
+        "rmse": 2.3455,
+        "within1Pct": 57.618,
+        "within2Pct": 83.1545,
+        "over5Pct": 2.3605,
+        "intervalCases": 932,
+        "coveragePct": 86.6953,
+        "meanWidth": 4.373,
+        "intervalScore": 6.5127
+      }
+    },
+    "Sri Potti Sriramulu Nellore": {
+      "n": 1239,
+      "series": 36,
+      "mae": {
+        "cur": 1.1475,
+        "seasonal_base": 1.4937,
+        "direct": 1.1307,
+        "pooled": 1.0303,
+        "local": 1.0263,
+        "candidate": 1.0097
+      },
+      "candidate": {
+        "n": 1239,
+        "mae": 1.0097,
+        "bias": 0.1791,
+        "rmse": 1.4979,
+        "within1Pct": 63.9225,
+        "within2Pct": 87.3285,
+        "over5Pct": 1.1299,
+        "intervalCases": 1239,
+        "coveragePct": 90.2341,
+        "meanWidth": 4.2867,
+        "intervalScore": 5.0876
+      }
+    },
+    "Sri Sathya Sai": {
+      "n": 1120,
+      "series": 32,
+      "mae": {
+        "cur": 3.8883,
+        "seasonal_base": 5.666,
+        "direct": 3.8132,
+        "pooled": 3.5342,
+        "local": 3.4714,
+        "candidate": 3.4934
+      },
+      "candidate": {
+        "n": 1120,
+        "mae": 3.4934,
+        "bias": -0.3845,
+        "rmse": 5.3356,
+        "within1Pct": 27.5,
+        "within2Pct": 47.8571,
+        "over5Pct": 21.9643,
+        "intervalCases": 1120,
+        "coveragePct": 66.4286,
+        "meanWidth": 7.5672,
+        "intervalScore": 18.5075
+      }
+    },
+    "Srikakulam": {
+      "n": 1047,
+      "series": 30,
+      "mae": {
+        "cur": 1.7974,
+        "seasonal_base": 1.1853,
+        "direct": 1.1955,
+        "pooled": 1.128,
+        "local": 1.0009,
+        "candidate": 1.0175
+      },
+      "candidate": {
+        "n": 1047,
+        "mae": 1.0175,
+        "bias": -0.11,
+        "rmse": 1.3918,
+        "within1Pct": 62.4642,
+        "within2Pct": 87.2015,
+        "over5Pct": 0.6686,
+        "intervalCases": 1047,
+        "coveragePct": 88.3477,
+        "meanWidth": 4.3899,
+        "intervalScore": 5.3138
+      }
+    },
+    "Tirupati": {
+      "n": 1238,
+      "series": 36,
+      "mae": {
+        "cur": 2.5906,
+        "seasonal_base": 2.0755,
+        "direct": 1.8639,
+        "pooled": 1.9065,
+        "local": 1.8436,
+        "candidate": 1.8261
+      },
+      "candidate": {
+        "n": 1238,
+        "mae": 1.8261,
+        "bias": 0.1526,
+        "rmse": 3.0697,
+        "within1Pct": 47.5767,
+        "within2Pct": 72.2132,
+        "over5Pct": 6.7851,
+        "intervalCases": 1238,
+        "coveragePct": 75.9289,
+        "meanWidth": 4.9183,
+        "intervalScore": 9.3434
+      }
+    },
+    "Visakhapatnam": {
+      "n": 375,
+      "series": 11,
+      "mae": {
+        "cur": 2.1932,
+        "seasonal_base": 1.5431,
+        "direct": 1.3244,
+        "pooled": 1.3453,
+        "local": 1.288,
+        "candidate": 1.2679
+      },
+      "candidate": {
+        "n": 375,
+        "mae": 1.2679,
+        "bias": 0.1531,
+        "rmse": 1.7361,
+        "within1Pct": 51.7333,
+        "within2Pct": 81.0667,
+        "over5Pct": 1.6,
+        "intervalCases": 375,
+        "coveragePct": 84.8,
+        "meanWidth": 4.6473,
+        "intervalScore": 6.1393
+      }
+    },
+    "Vizianagaram": {
+      "n": 969,
+      "series": 28,
+      "mae": {
+        "cur": 1.7727,
+        "seasonal_base": 0.8793,
+        "direct": 1.1172,
+        "pooled": 1.0829,
+        "local": 0.9618,
+        "candidate": 0.9568
+      },
+      "candidate": {
+        "n": 969,
+        "mae": 0.9568,
+        "bias": -0.0126,
+        "rmse": 1.2752,
+        "within1Pct": 62.9515,
+        "within2Pct": 91.2281,
+        "over5Pct": 0.3096,
+        "intervalCases": 969,
+        "coveragePct": 88.4417,
+        "meanWidth": 3.6385,
+        "intervalScore": 4.4321
+      }
+    },
+    "West Godavari": {
+      "n": 687,
+      "series": 20,
+      "mae": {
+        "cur": 1.1633,
+        "seasonal_base": 0.9946,
+        "direct": 1.3083,
+        "pooled": 1.0702,
+        "local": 1.0109,
+        "candidate": 0.9911
+      },
+      "candidate": {
+        "n": 687,
+        "mae": 0.9911,
+        "bias": 0.0341,
+        "rmse": 2.5649,
+        "within1Pct": 76.1281,
+        "within2Pct": 90.5386,
+        "over5Pct": 2.329,
+        "intervalCases": 687,
+        "coveragePct": 94.4687,
+        "meanWidth": 5.1222,
+        "intervalScore": 7.3664
+      }
+    },
+    "Y.S.R Kadapa": {
+      "n": 1370,
+      "series": 40,
+      "mae": {
+        "cur": 3.384,
+        "seasonal_base": 4.314,
+        "direct": 2.8756,
+        "pooled": 2.8312,
+        "local": 2.7879,
+        "candidate": 2.7758
+      },
+      "candidate": {
+        "n": 1370,
+        "mae": 2.7758,
+        "bias": -0.2048,
+        "rmse": 4.7177,
+        "within1Pct": 39.4891,
+        "within2Pct": 60.146,
+        "over5Pct": 15.8394,
+        "intervalCases": 1370,
+        "coveragePct": 71.6788,
+        "meanWidth": 6.1216,
+        "intervalScore": 15.5359
+      }
+    }
+  },
+  "season": {
+    "Jan-May": {
+      "n": 10222,
+      "series": 688,
+      "mae": {
+        "cur": 2.2366,
+        "seasonal_base": 2.5597,
+        "direct": 1.6758,
+        "pooled": 1.5441,
+        "local": 1.5034,
+        "candidate": 1.4989
+      },
+      "candidate": {
+        "n": 10222,
+        "mae": 1.4989,
+        "bias": -0.4388,
+        "rmse": 3.0021,
+        "within1Pct": 60.6241,
+        "within2Pct": 80.855,
+        "over5Pct": 5.3903,
+        "intervalCases": 10222,
+        "coveragePct": 85.4627,
+        "meanWidth": 4.9964,
+        "intervalScore": 8.7317
+      }
+    },
+    "Jun-Sep": {
+      "n": 8087,
+      "series": 687,
+      "mae": {
+        "cur": 2.0202,
+        "seasonal_base": 2.34,
+        "direct": 1.8453,
+        "pooled": 1.7763,
+        "local": 1.7269,
+        "candidate": 1.7113
+      },
+      "candidate": {
+        "n": 8087,
+        "mae": 1.7113,
+        "bias": -0.0953,
+        "rmse": 2.9915,
+        "within1Pct": 50.5255,
+        "within2Pct": 73.9211,
+        "over5Pct": 6.3064,
+        "intervalCases": 8087,
+        "coveragePct": 80.5119,
+        "meanWidth": 5.1572,
+        "intervalScore": 8.9873
+      }
+    },
+    "Oct-Dec": {
+      "n": 5404,
+      "series": 688,
+      "mae": {
+        "cur": 2.5933,
+        "seasonal_base": 2.5067,
+        "direct": 2.1452,
+        "pooled": 2.1127,
+        "local": 2.0987,
+        "candidate": 2.0926
+      },
+      "candidate": {
+        "n": 5404,
+        "mae": 2.0926,
+        "bias": 0.8581,
+        "rmse": 3.6491,
+        "within1Pct": 46.7617,
+        "within2Pct": 70.0962,
+        "over5Pct": 10.5292,
+        "intervalCases": 5404,
+        "coveragePct": 81.5137,
+        "meanWidth": 6.573,
+        "intervalScore": 10.5616
+      }
+    }
+  },
+  "quarter": {
+    "2024Q1": {
+      "n": 2042,
+      "series": 684,
+      "mae": {
+        "cur": 2.2651,
+        "seasonal_base": 2.8676,
+        "direct": 2.0644,
+        "pooled": 1.867,
+        "local": 1.756,
+        "candidate": 1.7583
+      },
+      "candidate": {
+        "n": 2042,
+        "mae": 1.7583,
+        "bias": -0.2989,
+        "rmse": 3.396,
+        "within1Pct": 53.8198,
+        "within2Pct": 77.1792,
+        "over5Pct": 7.2478,
+        "intervalCases": 2042,
+        "coveragePct": 83.6435,
+        "meanWidth": 5.3709,
+        "intervalScore": 10.1567
+      }
+    },
+    "2024Q2": {
+      "n": 2038,
+      "series": 683,
+      "mae": {
+        "cur": 2.4903,
+        "seasonal_base": 3.5348,
+        "direct": 2.0782,
+        "pooled": 1.929,
+        "local": 1.9446,
+        "candidate": 1.9481
+      },
+      "candidate": {
+        "n": 2038,
+        "mae": 1.9481,
+        "bias": -0.7321,
+        "rmse": 3.7496,
+        "within1Pct": 51.9136,
+        "within2Pct": 74.7301,
+        "over5Pct": 8.2434,
+        "intervalCases": 2038,
+        "coveragePct": 81.5996,
+        "meanWidth": 5.5587,
+        "intervalScore": 11.2992
+      }
+    },
+    "2024Q3": {
+      "n": 2026,
+      "series": 682,
+      "mae": {
+        "cur": 2.745,
+        "seasonal_base": 2.4518,
+        "direct": 2.1964,
+        "pooled": 2.1388,
+        "local": 2.065,
+        "candidate": 2.0305
+      },
+      "candidate": {
+        "n": 2026,
+        "mae": 2.0305,
+        "bias": 0.8448,
+        "rmse": 3.4773,
+        "within1Pct": 45.3603,
+        "within2Pct": 68.7562,
+        "over5Pct": 8.8845,
+        "intervalCases": 2026,
+        "coveragePct": 78.5785,
+        "meanWidth": 5.5826,
+        "intervalScore": 10.5792
+      }
+    },
+    "2024Q4": {
+      "n": 2034,
+      "series": 683,
+      "mae": {
+        "cur": 2.7654,
+        "seasonal_base": 2.3185,
+        "direct": 2.3391,
+        "pooled": 2.1879,
+        "local": 2.2263,
+        "candidate": 2.2352
+      },
+      "candidate": {
+        "n": 2034,
+        "mae": 2.2352,
+        "bias": 1.5845,
+        "rmse": 3.7673,
+        "within1Pct": 44.7394,
+        "within2Pct": 67.06,
+        "over5Pct": 12.0452,
+        "intervalCases": 2034,
+        "coveragePct": 78.3186,
+        "meanWidth": 6.4686,
+        "intervalScore": 10.7702
+      }
+    },
+    "2025Q1": {
+      "n": 2041,
+      "series": 683,
+      "mae": {
+        "cur": 1.9654,
+        "seasonal_base": 2.2141,
+        "direct": 1.5742,
+        "pooled": 1.3447,
+        "local": 1.299,
+        "candidate": 1.3148
+      },
+      "candidate": {
+        "n": 2041,
+        "mae": 1.3148,
+        "bias": -0.0995,
+        "rmse": 2.4253,
+        "within1Pct": 61.8814,
+        "within2Pct": 82.0186,
+        "over5Pct": 3.5767,
+        "intervalCases": 2041,
+        "coveragePct": 86.6732,
+        "meanWidth": 4.9369,
+        "intervalScore": 7.2795
+      }
+    },
+    "2025Q2": {
+      "n": 2036,
+      "series": 682,
+      "mae": {
+        "cur": 1.8157,
+        "seasonal_base": 2.5213,
+        "direct": 1.3923,
+        "pooled": 1.3285,
+        "local": 1.2659,
+        "candidate": 1.2511
+      },
+      "candidate": {
+        "n": 2036,
+        "mae": 1.2511,
+        "bias": -0.0117,
+        "rmse": 2.2658,
+        "within1Pct": 63.5069,
+        "within2Pct": 83.4971,
+        "over5Pct": 3.8802,
+        "intervalCases": 2036,
+        "coveragePct": 88.5069,
+        "meanWidth": 5.0458,
+        "intervalScore": 7.1847
+      }
+    },
+    "2025Q3": {
+      "n": 2032,
+      "series": 682,
+      "mae": {
+        "cur": 1.9078,
+        "seasonal_base": 2.0712,
+        "direct": 1.5307,
+        "pooled": 1.4989,
+        "local": 1.418,
+        "candidate": 1.4117
+      },
+      "candidate": {
+        "n": 2032,
+        "mae": 1.4117,
+        "bias": 0.547,
+        "rmse": 2.5584,
+        "within1Pct": 57.7264,
+        "within2Pct": 79.8228,
+        "over5Pct": 4.5276,
+        "intervalCases": 2032,
+        "coveragePct": 86.0728,
+        "meanWidth": 5.1555,
+        "intervalScore": 7.5668
+      }
+    },
+    "2025Q4": {
+      "n": 2044,
+      "series": 685,
+      "mae": {
+        "cur": 2.6321,
+        "seasonal_base": 1.8335,
+        "direct": 1.9753,
+        "pooled": 2.1053,
+        "local": 2.0089,
+        "candidate": 1.9929
+      },
+      "candidate": {
+        "n": 2044,
+        "mae": 1.9929,
+        "bias": 1.4781,
+        "rmse": 3.6334,
+        "within1Pct": 49.8043,
+        "within2Pct": 72.7006,
+        "over5Pct": 9.8337,
+        "intervalCases": 2044,
+        "coveragePct": 81.8493,
+        "meanWidth": 6.2165,
+        "intervalScore": 10.2793
+      }
+    },
+    "2026Q1": {
+      "n": 2050,
+      "series": 687,
+      "mae": {
+        "cur": 2.2077,
+        "seasonal_base": 1.8743,
+        "direct": 1.4624,
+        "pooled": 1.4028,
+        "local": 1.3631,
+        "candidate": 1.3383
+      },
+      "candidate": {
+        "n": 2050,
+        "mae": 1.3383,
+        "bias": -0.4455,
+        "rmse": 2.7553,
+        "within1Pct": 65.561,
+        "within2Pct": 83.2683,
+        "over5Pct": 5.0244,
+        "intervalCases": 2050,
+        "coveragePct": 85.0732,
+        "meanWidth": 4.3794,
+        "intervalScore": 7.7739
+      }
+    },
+    "2026Q2": {
+      "n": 2054,
+      "series": 686,
+      "mae": {
+        "cur": 2.0718,
+        "seasonal_base": 1.9236,
+        "direct": 1.3902,
+        "pooled": 1.3053,
+        "local": 1.2924,
+        "candidate": 1.2713
+      },
+      "candidate": {
+        "n": 2054,
+        "mae": 1.2713,
+        "bias": -0.6569,
+        "rmse": 2.647,
+        "within1Pct": 66.6991,
+        "within2Pct": 84.518,
+        "over5Pct": 3.554,
+        "intervalCases": 2054,
+        "coveragePct": 87.5365,
+        "meanWidth": 4.6488,
+        "intervalScore": 7.6151
+      }
+    },
+    "2026Q3": {
+      "n": 1990,
+      "series": 665,
+      "mae": {
+        "cur": 1.7949,
+        "seasonal_base": 2.7176,
+        "direct": 2.0805,
+        "pooled": 2.0201,
+        "local": 2.0306,
+        "candidate": 2.0263
+      },
+      "candidate": {
+        "n": 1990,
+        "mae": 2.0263,
+        "bias": -1.7525,
+        "rmse": 3.3313,
+        "within1Pct": 38.392,
+        "within2Pct": 65.9296,
+        "over5Pct": 7.2864,
+        "intervalCases": 1990,
+        "coveragePct": 71.4573,
+        "meanWidth": 4.9351,
+        "intervalScore": 10.1988
+      }
+    },
+    "2026Q4": {
+      "n": 1326,
+      "series": 666,
+      "mae": {
+        "cur": 2.2694,
+        "seasonal_base": 3.8331,
+        "direct": 2.1096,
+        "pooled": 2.0089,
+        "local": 2.0415,
+        "candidate": 2.0276
+      },
+      "candidate": {
+        "n": 1326,
+        "mae": 2.0276,
+        "bias": -1.2117,
+        "rmse": 3.4855,
+        "within1Pct": 45.1735,
+        "within2Pct": 70.7391,
+        "over5Pct": 9.276,
+        "intervalCases": 1326,
+        "coveragePct": 85.8974,
+        "meanWidth": 7.2829,
+        "intervalScore": 10.6767
+      }
+    }
+  },
+  "paired": {
+    "cur": [
+      {
+        "blockMonths": 3,
+        "deltaMaeM": -0.5375,
+        "percentile95M": [
+          -0.7013,
+          -0.3488
+        ]
+      },
+      {
+        "blockMonths": 6,
+        "deltaMaeM": -0.5375,
+        "percentile95M": [
+          -0.6807,
+          -0.3376
+        ]
+      },
+      {
+        "blockMonths": 12,
+        "deltaMaeM": -0.5375,
+        "percentile95M": [
+          -0.6475,
+          -0.3886
+        ]
+      }
+    ],
+    "seasonal_base": [
+      {
+        "blockMonths": 3,
+        "deltaMaeM": -0.7661,
+        "percentile95M": [
+          -1.0458,
+          -0.4857
+        ]
+      },
+      {
+        "blockMonths": 6,
+        "deltaMaeM": -0.7661,
+        "percentile95M": [
+          -1.0843,
+          -0.4508
+        ]
+      },
+      {
+        "blockMonths": 12,
+        "deltaMaeM": -0.7661,
+        "percentile95M": [
+          -1.0516,
+          -0.512
+        ]
+      }
+    ],
+    "direct": [
+      {
+        "blockMonths": 3,
+        "deltaMaeM": -0.1339,
+        "percentile95M": [
+          -0.1851,
+          -0.0873
+        ]
+      },
+      {
+        "blockMonths": 6,
+        "deltaMaeM": -0.1339,
+        "percentile95M": [
+          -0.1724,
+          -0.0929
+        ]
+      },
+      {
+        "blockMonths": 12,
+        "deltaMaeM": -0.1339,
+        "percentile95M": [
+          -0.1696,
+          -0.0901
+        ]
+      }
+    ],
+    "pooled": [
+      {
+        "blockMonths": 3,
+        "deltaMaeM": -0.0463,
+        "percentile95M": [
+          -0.0765,
+          -0.0142
+        ]
+      },
+      {
+        "blockMonths": 6,
+        "deltaMaeM": -0.0463,
+        "percentile95M": [
+          -0.0732,
+          -0.0194
+        ]
+      },
+      {
+        "blockMonths": 12,
+        "deltaMaeM": -0.0463,
+        "percentile95M": [
+          -0.0737,
+          -0.024
+        ]
+      }
+    ],
+    "local": [
+      {
+        "blockMonths": 3,
+        "deltaMaeM": -0.0086,
+        "percentile95M": [
+          -0.0169,
+          0.0005
+        ]
+      },
+      {
+        "blockMonths": 6,
+        "deltaMaeM": -0.0086,
+        "percentile95M": [
+          -0.0161,
+          -0.0
+        ]
+      },
+      {
+        "blockMonths": 12,
+        "deltaMaeM": -0.0086,
+        "percentile95M": [
+          -0.0154,
+          -0.0021
+        ]
+      }
+    ]
+  },
+  "deepPaired": {
+    "cur": {
+      "blockMonths": 3,
+      "deltaMaeM": -0.8633,
+      "percentile95M": [
+        -1.3965,
+        -0.2759
+      ]
+    },
+    "direct": {
+      "blockMonths": 3,
+      "deltaMaeM": -0.1723,
+      "percentile95M": [
+        -0.3601,
+        0.0657
+      ]
+    }
+  }
+}

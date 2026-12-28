@@ -7,7 +7,7 @@ export function DataProvenanceDates({ compact = false }: { compact?: boolean }) 
     ["Observation period", formatPeriod(periods.latestObservationPeriod) || "not supplied"],
     ["Model target", formatPeriod(periods.modelTargetPeriodRange.end) || "not supplied"],
     ["GRACE-DA fetch", periods.graceFetchDate || "not supplied"],
-    ["GRACE-DA valid month", formatPeriod(periods.graceValidPeriod) || "not supplied"],
+    ["GRACE-DA model date", formatPeriod(periods.graceValidPeriod) || "not supplied"],
     ["CHIRPS v3 rainfall period", formatPeriod(periods.rainfallValidPeriod) || "not supplied"],
     ["ET reference period", formatPeriod(periods.etValidPeriod) || "not supplied"],
     ["Gauge rainfall to", waterSummary.rain?.end ?? "not supplied"],

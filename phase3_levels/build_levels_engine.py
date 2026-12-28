@@ -5,9 +5,8 @@
 - Models the CHANGE from last month, not the level. Boosted trees cannot
   extrapolate past the levels they were trained on, and the level is not
   stationary while the change is.
-- Blends with last month's reading at a weight calibrated per depth band, so a
-  published estimate is never worse than carrying the last reading forward. The
-  model alone loses to that rule below 20 m, where the deepest mandals sit.
+- Blends with the last reading using weights calibrated per depth band.
+  This can still lose to carrying the last reading forward on later months.
 - Calibrates the p10-p90 band per aquifer on a held-out year (split conformal),
   because the raw quantiles under-cover hard rock and over-cover the coast.
 - Saves the bundle to models/levels_engine_v2.joblib.
@@ -44,10 +43,9 @@ MODELD = os.path.join(HERE, "models"); os.makedirs(MODELD, exist_ok=True)
 MODEL_VERSION = "phase0-nowcast-3.0.0"
 OUTPUT_SCHEMA_VERSION = "2.1.0"
 
-# A reading deeper than this is a transcription error, not a water table. The
-# previous 60 m cap silently deleted 630 readings from 33 mandals -- including
-# 111 of Gandepalle's, one of the deepest mandals in the state.
-DEPTH_CAP_M = 200.0
+# The existing ingestion screen is a model boundary, not a physical limit.
+# Review deeper readings independently before extending the validated range.
+DEPTH_CAP_M = 60.0
 # Single-month jumps this many robust deviations beyond a mandal's own typical
 # move are dropped from TRAINING only; they stay in every evaluation.
 JUMP_SIGMA = 4.0
@@ -100,7 +98,7 @@ def build_frame(model_inputs=True):
     comparison needs none of that, and dropping a May reading for want of an April one
     removes real evidence from it, so build_monsoon_watch asks for every reading."""
     lv = pd.read_csv(os.path.join(HERE, "apwrims", "apwrims_gw_history.csv"))
-    lv = lv[(lv.level_mbgl > 0) & (lv.level_mbgl < 60)].copy()
+    lv = lv[(lv.level_mbgl > 0) & (lv.level_mbgl < DEPTH_CAP_M)].copy()
     # Months the State carried forward rather than measured are missing, not readings.
     lv = lv[~lv.date.isin(history_carried_forward())].copy()
     # Names repeat across districts (and Urban/Rural must remain distinct).

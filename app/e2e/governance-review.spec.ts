@@ -115,14 +115,17 @@ test("the desktop sidebar leaves room for sheets, tables and lab controls", asyn
 test("expired targets never appear as outlooks in mandal views or field sheets", async () => {
   const { groundwaterRecords, mandals, datasetManifest } = await import("../lib/data");
   const { fieldCheckRows } = await import("../lib/fieldCheck");
+  const { holdOutlook } = await import("../lib/forecastReliability");
   const month = datasetManifest.periods.uiGenerationTimestamp.slice(0, 7);
   for (const [i, record] of groundwaterRecords.entries()) {
     const f = record.forecast;
-    const active = f && f.releaseStatus === "released" && f.targetDate > month
+    const active = f && !record.assessment.depthReviewPeriod && f.releaseStatus === "released" && f.targetDate > month
       && f.targetDate > f.issueDate.slice(0, 7) && f.targetDate > (record.observation?.observationPeriod ?? "");
     const view = mandals[i];
-    expect(view.forecast_mbgl).toBe(active ? f.value : null);
-    expect(view.forecast_target_period).toBe(active ? f.targetDate : null);
+    const hold = !!active && holdOutlook(view.id, view.display_mbgl, f.originPeriod);
+    expect(view.forecast_withheld).toBe(hold);
+    expect(view.forecast_mbgl).toBe(active && !hold ? f.value : null);
+    expect(view.forecast_target_period).toBe(active && !hold ? f.targetDate : null);
   }
   expect(fieldCheckRows().every(row => !row.forecastMonth || row.forecastMonth > month)).toBeTruthy();
 });
@@ -139,4 +142,34 @@ test("the forecast record separates prior versions and reports large misses", as
   if (ledger.scored?.forecasts >= 100) {
     await expect(record.getByTestId("forecast-accuracy")).toContainText(ledger.scored.overFiveMetres + " missed by more than 5 m");
   }
+});
+
+test("a reader can inspect the comparable errors by mandal, depth and issue lead", async ({ page }) => {
+  const monitor = JSON.parse(readFileSync("data/forecast_monitor.json", "utf8"));
+  await page.setViewportSize({ width: 320, height: 815 });
+  await page.goto("/methodology/#forecast-ledger");
+  const local = page.getByTestId("forecast-results");
+  await expect(local).toBeVisible();
+  const choose = local.getByLabel("Group by");
+  await choose.selectOption("Mandal");
+  await expect(local.getByRole("combobox", { name: "Mandal", exact: true })).toBeVisible();
+  await expect(local).toContainText(/comparison/);
+  await choose.selectOption("Starting depth");
+  await local.getByRole("combobox", { name: "Starting depth", exact: true }).selectOption({ label: "20 m or deeper" });
+  await expect(local).toContainText(monitor.published.depth["20plus"].mae.toFixed(2) + " m");
+  await choose.selectOption("Model version");
+  const versions = JSON.parse(readFileSync("data/forecast_ledger.json", "utf8"));
+  const latest = versions.latestModel;
+  await local.getByRole("combobox", { name: "Model version", exact: true })
+    .selectOption({ label: latest.replace(/^phase0-forecast-3m-/, "v") });
+  const checked = versions.byVersion[latest].scored;
+  await expect(local).toContainText(checked ? checked.maeM.toFixed(2) + " m" : "No comparable measurements");
+  await choose.selectOption("Lead time");
+  await expect(local).toContainText("first day of the target month");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  await page.goto("/methodology/#depth-trial");
+  await expect(page.getByTestId("depth-trial")).toBeVisible();
+  await page.goto("/readiness/#sources");
+  const dates = JSON.parse(readFileSync("data/dataset_manifest.json", "utf8")).periods;
+  if (dates.graceValidPeriod) await expect(page.locator("#sources")).toContainText(dates.graceValidPeriod);
 });

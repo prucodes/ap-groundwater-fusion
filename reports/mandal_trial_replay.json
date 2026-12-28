@@ -1,0 +1,122 @@
+{
+  "scope": "Secondary sensitivity only. The fixed seasonal weight was learned in November 2026.",
+  "shrink": {
+    "weight": 0.65,
+    "learnedAt": "2026-11-25T17:49:42+00:00",
+    "monsoonMonths": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "all": {
+    "blend": {
+      "n": 23713,
+      "mae": 1.8118,
+      "bias": 0.0918,
+      "rmse": 3.185,
+      "within1Pct": 50.2678,
+      "within2Pct": 73.2847,
+      "over5Pct": 7.7004
+    },
+    "fixedShrink": {
+      "n": 23713,
+      "mae": 1.8095,
+      "bias": 0.2514,
+      "rmse": 3.1802,
+      "within1Pct": 50.078,
+      "within2Pct": 73.2552,
+      "over5Pct": 7.5106
+    },
+    "candidate": {
+      "n": 23713,
+      "mae": 1.7066,
+      "bias": -0.0261,
+      "rmse": 3.1578,
+      "within1Pct": 54.021,
+      "within2Pct": 76.0385,
+      "over5Pct": 6.8739,
+      "intervalCases": 23713,
+      "coveragePct": 82.8744,
+      "meanWidth": 5.4105,
+      "intervalScore": 9.2359
+    },
+    "paired": {
+      "blend": {
+        "blockMonths": 3,
+        "deltaMaeM": -0.1051,
+        "percentile95M": [
+          -0.1584,
+          -0.0476
+        ]
+      },
+      "fixedShrink": {
+        "blockMonths": 3,
+        "deltaMaeM": -0.1029,
+        "percentile95M": [
+          -0.1579,
+          -0.0352
+        ]
+      }
+    },
+    "fixedShrinkCoveragePct": 81.904,
+    "fixedShrinkMeanWidth": 5.7312,
+    "fixedShrinkIntervalScore": 8.997
+  },
+  "deep": {
+    "blend": {
+      "n": 1784,
+      "mae": 5.3088,
+      "bias": -0.289,
+      "rmse": 7.4661,
+      "within1Pct": 16.1996,
+      "within2Pct": 30.8857,
+      "over5Pct": 39.0135
+    },
+    "fixedShrink": {
+      "n": 1784,
+      "mae": 5.2791,
+      "bias": 0.3787,
+      "rmse": 7.4693,
+      "within1Pct": 16.5359,
+      "within2Pct": 32.343,
+      "over5Pct": 37.7803
+    },
+    "candidate": {
+      "n": 1784,
+      "mae": 5.2359,
+      "bias": 0.4611,
+      "rmse": 7.6069,
+      "within1Pct": 18.1054,
+      "within2Pct": 34.8655,
+      "over5Pct": 35.9865,
+      "intervalCases": 1784,
+      "coveragePct": 75.8969,
+      "meanWidth": 15.1042,
+      "intervalScore": 28.7833
+    },
+    "paired": {
+      "blend": {
+        "blockMonths": 3,
+        "deltaMaeM": -0.0729,
+        "percentile95M": [
+          -0.3124,
+          0.2117
+        ]
+      },
+      "fixedShrink": {
+        "blockMonths": 3,
+        "deltaMaeM": -0.0432,
+        "percentile95M": [
+          -0.2106,
+          0.1536
+        ]
+      }
+    },
+    "fixedShrinkCoveragePct": 68.834,
+    "fixedShrinkMeanWidth": 12.617,
+    "fixedShrinkIntervalScore": 26.7295
+  }
+}

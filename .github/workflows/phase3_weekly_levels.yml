@@ -122,6 +122,9 @@ jobs:
             app/data/canal_releases.json \
             app/data/cyclone_arnab.json \
             phase3_levels/data/cyclone_murasu_rain.json \
+            app/data/forecast_monitor.json \
+            data/raw/nasa/grace_da/current/download_manifest.csv \
+            data/source_manifest.csv \
             app/data/forecast_ledger.json \
             app/data/sensor_wells_check.json \
             app/data/field_check.json \

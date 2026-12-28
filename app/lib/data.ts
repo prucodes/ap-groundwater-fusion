@@ -1,3 +1,4 @@
+import { holdOutlook } from "./forecastReliability";
 import dashboardSummaryJson from "../data/dashboard_summary.json";
 import groundwaterRecordsJson from "../data/mandal_groundwater_records_v2.json";
 import observationSeriesJson from "../data/mandal_observation_series_v2.json";
@@ -629,12 +630,17 @@ function viewStatus(record: MandalGroundwaterRecordV2): {
 
 /** Only months still ahead of this edition and its last measurement are outlooks.
  * Keep the original, dated records available to the historical ledger. */
-export function currentOutlook(record?: MandalGroundwaterRecordV2) {
+function futureOutlook(record?: MandalGroundwaterRecordV2) {
   const f = record?.forecast;
-  if (!f || f.releaseStatus !== "released" || f.targetDate <= f.issueDate.slice(0, 7)
+  if (!f || record?.assessment.depthReviewPeriod || f.releaseStatus !== "released" || f.targetDate <= f.issueDate.slice(0, 7)
     || f.targetDate <= datasetManifest.periods.uiGenerationTimestamp.slice(0, 7)
     || f.targetDate <= (record?.observation?.observationPeriod ?? "")) return null;
   return f;
+}
+
+export function currentOutlook(record?: MandalGroundwaterRecordV2) {
+  const f = futureOutlook(record);
+  return record && f && holdOutlook(record.identity.mandalId, record.observation?.latestMeasuredValue, f.originPeriod) ? null : f;
 }
 
 export const mandals: MandalGroundwaterView[] = groundwaterRecords.map((record, index) => {
@@ -667,11 +673,13 @@ export const mandals: MandalGroundwaterView[] = groundwaterRecords.map((record, 
     estimate_band_p90: record.nowcast?.upper ?? null,
     obs_model_gap_m:
       measured !== null && nowcast !== null ? Math.round(Math.abs(measured - nowcast) * 100) / 100 : null,
+    forecast_withheld: !outlook && !!futureOutlook(record),
     forecast_mbgl: outlook?.value ?? null,
     forecast_band_p10: outlook?.lower ?? null,
     forecast_band_p90: outlook?.upper ?? null,
     forecast_target_period: outlook?.targetDate ?? null,
     forecast_horizon_months: outlook?.horizonMonths ?? null,
+    depth_review_period: record.assessment.depthReviewPeriod,
     series_regime_start: record.assessment.seriesRegimeStart ?? null,
     obs_outside_band: bandCheck?.outsideModelBand ?? null,
     obs_band_excess_m: bandCheck?.excessBeyondBandM ?? null,

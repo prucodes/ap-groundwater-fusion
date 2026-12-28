@@ -1,5 +1,7 @@
 # Groundwater application review · 27 December 2026
 
+> Historical snapshot. The [28 December assessment](mandal-model-assessment-2026-12-28.md) updates the forecast cutoffs, error estimates, display rules and GRACE-DA date.
+
 The review started from [main at 1791baf](https://github.com/prucodes/ap-groundwater-fusion/commit/1791baf43c21f26d8e7882b3701112d57c494fec). The numbers below describe that edition and the fixes on this branch. Daily readings and weekly comparisons have different cutoffs.
 
 **Use the application for briefings and to choose records for field checks.** The site remains a research prototype. Source-use approval, official geography, hydrological review and validation of crop and supply inputs are still open.

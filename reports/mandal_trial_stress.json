@@ -1,0 +1,189 @@
+{
+  "status": "Exploratory only. Falls are measured from the origin, in metres.",
+  "series": 688,
+  "minMonths": 4,
+  "maxMonths": 35,
+  "meanAcrossSeries": {
+    "no_change_mae_m": 2.2684,
+    "last_year_mae_m": 2.5013,
+    "direct_mae_m": 1.8732,
+    "local_mae_m": 1.7413,
+    "replay_mae_m": 1.8424,
+    "retrospective_fixed_replay_mae_m": 1.8374,
+    "candidate_mae_m": 1.733
+  },
+  "candidateWins": {
+    "no_change_mae_m": 633,
+    "last_year_mae_m": 584,
+    "direct_mae_m": 471,
+    "local_mae_m": 429,
+    "replay_mae_m": 465,
+    "retrospective_fixed_replay_mae_m": 493
+  },
+  "falls": {
+    "1": {
+      "seasonal_base": {
+        "observed": 8058,
+        "alerts": 7386,
+        "hits": 4714,
+        "missed": 3344,
+        "falseAlarms": 2672,
+        "recallPct": 58.5,
+        "precisionPct": 63.82
+      },
+      "direct": {
+        "observed": 8058,
+        "alerts": 8307,
+        "hits": 5206,
+        "missed": 2852,
+        "falseAlarms": 3101,
+        "recallPct": 64.61,
+        "precisionPct": 62.67
+      },
+      "local": {
+        "observed": 8058,
+        "alerts": 6920,
+        "hits": 4895,
+        "missed": 3163,
+        "falseAlarms": 2025,
+        "recallPct": 60.75,
+        "precisionPct": 70.74
+      },
+      "fixedShrink": {
+        "observed": 8058,
+        "alerts": 7694,
+        "hits": 5067,
+        "missed": 2991,
+        "falseAlarms": 2627,
+        "recallPct": 62.88,
+        "precisionPct": 65.86
+      },
+      "candidate": {
+        "observed": 8058,
+        "alerts": 6836,
+        "hits": 4868,
+        "missed": 3190,
+        "falseAlarms": 1968,
+        "recallPct": 60.41,
+        "precisionPct": 71.21
+      }
+    },
+    "2": {
+      "seasonal_base": {
+        "observed": 4476,
+        "alerts": 4550,
+        "hits": 2239,
+        "missed": 2237,
+        "falseAlarms": 2311,
+        "recallPct": 50.02,
+        "precisionPct": 49.21
+      },
+      "direct": {
+        "observed": 4476,
+        "alerts": 3854,
+        "hits": 2086,
+        "missed": 2390,
+        "falseAlarms": 1768,
+        "recallPct": 46.6,
+        "precisionPct": 54.13
+      },
+      "local": {
+        "observed": 4476,
+        "alerts": 2493,
+        "hits": 1692,
+        "missed": 2784,
+        "falseAlarms": 801,
+        "recallPct": 37.8,
+        "precisionPct": 67.87
+      },
+      "fixedShrink": {
+        "observed": 4476,
+        "alerts": 3770,
+        "hits": 2091,
+        "missed": 2385,
+        "falseAlarms": 1679,
+        "recallPct": 46.72,
+        "precisionPct": 55.46
+      },
+      "candidate": {
+        "observed": 4476,
+        "alerts": 2503,
+        "hits": 1696,
+        "missed": 2780,
+        "falseAlarms": 807,
+        "recallPct": 37.89,
+        "precisionPct": 67.76
+      }
+    },
+    "5": {
+      "seasonal_base": {
+        "observed": 1126,
+        "alerts": 1472,
+        "hits": 412,
+        "missed": 714,
+        "falseAlarms": 1060,
+        "recallPct": 36.59,
+        "precisionPct": 27.99
+      },
+      "direct": {
+        "observed": 1126,
+        "alerts": 560,
+        "hits": 250,
+        "missed": 876,
+        "falseAlarms": 310,
+        "recallPct": 22.2,
+        "precisionPct": 44.64
+      },
+      "local": {
+        "observed": 1126,
+        "alerts": 50,
+        "hits": 39,
+        "missed": 1087,
+        "falseAlarms": 11,
+        "recallPct": 3.46,
+        "precisionPct": 78.0
+      },
+      "fixedShrink": {
+        "observed": 1126,
+        "alerts": 623,
+        "hits": 268,
+        "missed": 858,
+        "falseAlarms": 355,
+        "recallPct": 23.8,
+        "precisionPct": 43.02
+      },
+      "candidate": {
+        "observed": 1126,
+        "alerts": 78,
+        "hits": 52,
+        "missed": 1074,
+        "falseAlarms": 26,
+        "recallPct": 4.62,
+        "precisionPct": 66.67
+      }
+    }
+  },
+  "years": {
+    "2024": {
+      "seasonal_base": 2.7939,
+      "direct": 2.1694,
+      "local": 1.9977,
+      "fixedShrink": 2.1463,
+      "candidate": 1.9927
+    },
+    "2025": {
+      "seasonal_base": 2.1598,
+      "direct": 1.6185,
+      "local": 1.4984,
+      "fixedShrink": 1.6181,
+      "candidate": 1.493
+    },
+    "2026": {
+      "seasonal_base": 2.4642,
+      "direct": 1.7239,
+      "local": 1.6438,
+      "fixedShrink": 1.6505,
+      "candidate": 1.6274
+    }
+  }
+}

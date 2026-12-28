@@ -117,7 +117,7 @@ STEPS = [
     # The fetch lanes only land rasters on disk. These two resample them into the
     # per-district / per-mandal context the publisher actually reads -- without them
     # the new rasters are downloaded and then ignored.
-    ("resample GRACE at districts", [PY, os.path.join(HERE, "refresh_nasa_districts.py")], False),
+    ("resample GRACE at districts", [PY, os.path.join(HERE, "refresh_nasa_districts.py"), "--downloaded", "--defer-publish"], False),
     ("rebuild mandal rainfall/balance heat", [PY, os.path.join(SCRIPTS, "build_mandal_heat.py")], False),
     ("build holdout-safe nowcasts", [PY, os.path.join(HERE, "build_levels_engine.py")], True),
     # Rolling-origin forecast validation retrains once per quarterly cut per
@@ -128,13 +128,16 @@ STEPS = [
     ("build released 3-month forecast", [PY, os.path.join(HERE, "build_forecast.py")], True),
     ("publish V2 app data",  [PY, os.path.join(HERE, "build_real_app_data.py")], True),
     # Each released forecast set against how forecasts made in the same month
-    # after similar rain fared in the backtest. Optional: a failure keeps last
-    # week's notes, which name the month they describe.
-    ("build forecast reliability", [PY, os.path.join(HERE, "build_forecast_reliability.py")], False),
+    # after similar rain fared. Display holds require this week's labels.
+    ("build forecast reliability", [PY, os.path.join(HERE, "build_forecast_reliability.py")], True),
     # One reservoir snapshot a week, added to the canal release log, then summed for the season.
     ("add up canal releases", [PY, os.path.join(HERE, "build_canal_releases.py")], False, 600),
     # Freeze this week's published forecasts and score any whose month has been measured.
-    ("keep the forecast ledger", [PY, os.path.join(HERE, "build_forecast_ledger.py")], False),
+    ("keep the forecast ledger", [PY, os.path.join(HERE, "build_forecast_ledger.py")], True),
+    # An independent comparison only. Archived research values never feed the public forecasts.
+    ("check mandal forecasts", [PY, os.path.join(HERE, "build_mandal_monitor.py")], False, 900),
+    ("import authorised agricultural observations", [PY, os.path.join(HERE, "import_agriculture_inputs.py")], False),
+    ("preserve private observations by availability date", [PY, os.path.join(HERE, "agriculture_trial_inputs.py")], False),
     # Whether the State's daily sensors could stand in for the monthly wells: scored each
     # month the wells publish, before any daily figure is shown. Optional: a standalone check.
     ("test the sensors against the wells", [PY, os.path.join(HERE, "build_sensor_wells_check.py")], False),

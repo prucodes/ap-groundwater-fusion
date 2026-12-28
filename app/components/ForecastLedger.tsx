@@ -1,5 +1,7 @@
 import ledger from "../data/forecast_ledger.json";
-import { formatNumber } from "../lib/data";
+import { formatNumber, groundwaterRecords, titleCase } from "../lib/data";
+import monitor from "../data/forecast_monitor.json";
+import { ForecastResults, type Result } from "./ForecastResults";
 import { IconActivity } from "./icons";
 
 /* The forecasts the site actually published, frozen the week they went out and
@@ -15,7 +17,7 @@ type Block = { forecasts: number; maeM: number; biasM: number; bandCoveragePct: 
 type NextTest = { target: string; forecasts: number; issued: string | null; origin: string | null; latestMonth: string | null;
   expectedChangeM: number | null; soFarChangeM: number | null; yearAgoMinusLatestM: number | null } | null;
 type Ledger = { weeksFrozen: number; firstIssued: string | null; lastIssued: string | null; forecastsTracked: number;
-  latestModel: string | null; byVersion: Record<string, { scored: Block; pendingByTarget: Record<string, number> }>; byOriginDepth: Record<string, Block>;
+  latestModel: string | null; byVersion: Record<string, { scored: Block; byTarget: Record<string, Block>; pendingByTarget: Record<string, number> }>; byOriginDepth: Record<string, Block>;
   excluded: { unmatchedSource: number; lateOnly: number };
   scored: Block; byTarget: Record<string, NonNullable<Block>>; pendingByTarget: Record<string, number>; nextTest?: NextTest };
 
@@ -40,6 +42,38 @@ export function ledgerFoldNote() {
   return scored >= MIN_TO_JUDGE
     ? `${scored.toLocaleString("en-IN")} published forecasts checked against readings`
     : "Frozen calls and measured outcomes; still too few to judge";
+}
+
+function localResults() {
+  const scores = monitor.published;
+  if (!scores.overall || scores.overall.n !== ledger.scored?.forecasts || scores.overall.mae !== ledger.scored?.maeM
+      || monitor.lastMeasurement < (Object.keys(ledger.byTarget).sort().at(-1) ?? "")) return null;
+  type Score = { n: number; months: number; mae: number; paired: number; baselineMae: number | null; within2: number; over5: number };
+  const entry = (label: string, s: Score, parent?: string): Result => ({
+    label, parent, n: s.n, months: s.months, error: s.mae, base: s.paired === s.n ? s.baselineMae : null,
+    hits: s.within2, misses: s.over5,
+  });
+  const bySeries: Record<string, Score> = scores.series;
+  const byDepth: Record<string, Score> = scores.depth;
+  const places = groundwaterRecords.flatMap(({ identity: id }) => {
+    const s = bySeries[id.joinedSourceSeriesIds[0]];
+    return id.joinedSourceSeriesIds.length === 1 && s ? [entry(titleCase(id.mandalName), s, titleCase(id.districtName))] : [];
+  }).sort((a, b) => a.label.localeCompare(b.label));
+  const bands = { under5: "Under 5 m", "5to10": "5 to under 10 m", "10to20": "10 to under 20 m", "20plus": "20 m or deeper", unknown: "Depth unknown" };
+  return <ForecastResults views={{
+    District: Object.entries(scores.district).map(([k, s]) => entry(titleCase(k), s)),
+    Mandal: places,
+    "Starting depth": Object.entries(bands).flatMap(([k, label]) => byDepth[k] ? [entry(label, byDepth[k])] : []),
+    "Target season": Object.entries(scores.season).map(([k, s]) => entry(k, s)),
+    "Lead time": Object.entries(scores.lead).map(([k, s]) => entry(k, s)),
+    "Model version": Object.entries((ledger as unknown as Ledger).byVersion).map(([key, v]) => {
+      const s = v.scored;
+      return { label: key.replace(/^phase0-forecast-3m-/, "v"), n: s?.forecasts ?? 0,
+        months: Object.keys(v.byTarget).length, error: s?.maeM ?? null,
+        base: s && s.pairedForecasts === s.forecasts ? s.noChangeMaeM ?? null : null,
+        hits: s?.withinTwoMetres ?? 0, misses: s?.overFiveMetres ?? 0 };
+    }),
+  }} />;
 }
 
 export function ForecastLedger() {
@@ -107,6 +141,7 @@ export function ForecastLedger() {
         We excluded {data.excluded.lateOnly} late entries and {data.excluded.unmatchedSource} unmatched series.
         Each weekly file has a SHA-256 fingerprint. Last archived {day(data.lastIssued)}.
       </p>
+      {localResults()}
     </section>
   );
 }

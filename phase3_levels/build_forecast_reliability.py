@@ -60,7 +60,21 @@ def calibrate():
 
     rows = pd.read_csv(ROWS)
     rows["om"] = rows.origin.str.slice(5, 7).astype(int)
-    rows["cond"] = [condition(a) if a == a else None for a in rows.rain_3m_anom]
+    # The exploratory bias run normalises rain against its training window.
+    # Labels on the map use the longer CHIRPS baseline. Use that exact same
+    # source, calendar window and earlier-years-only rule to score each cell.
+    records = json.load(open(os.path.join(APP, "mandal_groundwater_records_v2.json")))["records"]
+    history = rain_history()
+    weather = {}
+    for record in records:
+        i = record["identity"]
+        sources = i["joinedSourceSeriesIds"]
+        if len(sources) == 1:
+            if sources[0] in weather:
+                raise ValueError("Source assigned to more than one place")
+            weather[sources[0]] = history.get((norm(i["districtName"]), norm(i["mandalName"])))
+    rows["cond"] = [condition(rain_anomaly(weather[sid], origin)) if weather.get(sid) else None
+                    for sid, origin in zip(rows.mkey, rows.origin)]
     rows["err"] = rows.blend - rows.actual
     rows["err0"] = rows.noChange - rows.actual
     cells = {}
@@ -70,13 +84,15 @@ def calibrate():
                 "years": int(part.origin.str.slice(0, 4).nunique()),
                 "forecastMaeM": round(mae, 3), "noChangeMaeM": round(mae0, 3),
                 "biasM": round(float(part.err.mean()), 3), "gain": round(1 - mae / mae0, 3)}
+        annual = part.groupby(part.origin.str[:4])[["err", "err0"]].agg(lambda v: v.abs().mean())
+        cell["yearsWorse"] = int((annual.err > annual.err0).sum())
         cell["verdict"] = verdict(cell)
         cells[f"{int(om):02d}-{cond}"] = cell
     table = {
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "source": "experiment_forecast_bias.py: quarterly retrains 2018-2026, the released blend scored on what followed",
+        "source": "experiment_forecast_bias.py: quarterly fits through the earliest origin, seasonal blend proxy scored against later outcomes",
         "firstTarget": str(rows.target_date.min()), "lastTarget": str(rows.target_date.max()),
-        "rows": int(len(rows)),
+        "rows": int(rows.cond.notna().sum()), "excludedMissingRainOrIdentity": int(rows.cond.isna().sum()),
         "rule": {"deficit": DEFICIT, "surplus": SURPLUS, "beats": BEATS, "worse": WORSE,
                  "minRows": MIN_ROWS, "minYears": MIN_YEARS,
                  "rain": "rain over the three months to the forecast month against the mandal's normal for the same months",

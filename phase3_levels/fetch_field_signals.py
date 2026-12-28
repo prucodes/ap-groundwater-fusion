@@ -25,13 +25,17 @@ Outputs:
 - data/refresh_receipts/field_signals.json.
 
 A section that fails keeps its previous value, which carries its own date.
+--probe-ingres checks the public assessment only, prints its receipt and writes nothing.
 """
 import datetime
 import difflib
 import hashlib
 import json
+import math
 import os
 import re
+import socket
+import ssl
 import statistics
 import sys
 import time
@@ -91,8 +95,11 @@ MIN_CROP_CELLS = 0.5     # cropland worth at least half a 4 km cell, else the al
 
 INGRES = "https://ingres.iith.ac.in/api/gec/getBusinessDataForUserOpen"
 INGRES_DASHBOARD = "https://ingres.iith.ac.in/gecdataonline/gis/INDIA"
+INGRES_TIMEOUT_S = 30
+INGRES_BUDGET_S = 420
 AP_UUID = "609c5df4-6414-4bbd-a22d-ff5fbdad6836"
 MIN_UNITS = 600
+MIN_MATCHED_MANDALS = 650  # coverage required by the field-signals data contract
 CATEGORIES = ("safe", "semi_critical", "critical", "over_exploited", "salinity")
 FUZZY_MIN = 0.86
 DISTRICT_ALIASES = {"TIRUPATHI": "TIRUPATI"}
@@ -338,14 +345,41 @@ def ingres_body(name, loctype, uuid, year):
             "approvalLevel": 1, "verificationStatus": 1, "parentuuid": AP_UUID, "stateuuid": None}
 
 
+class _IngresNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise RuntimeError(f"INGRES refused HTTP {code} redirect")
+
+
 def ingres_post(body):
-    rows = request_json(INGRES, body)
-    return rows if isinstance(rows, list) else []
+    """Read only from the published dashboard host. Never follow a relocation implicitly."""
+    context = _tls_context()
+    if context.verify_mode != ssl.CERT_REQUIRED or not context.check_hostname:
+        raise RuntimeError("INGRES requires verified HTTPS")
+    opener = urllib.request.build_opener(_IngresNoRedirect(), urllib.request.HTTPSHandler(context=context))
+    request = urllib.request.Request(INGRES, data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json", "Accept": "application/json",
+        "User-Agent": "ap-water-intelligence/1.0 (research prototype)"})
+    for attempt in range(2):
+        try:
+            with opener.open(request, timeout=INGRES_TIMEOUT_S) as response:
+                if response.status != 200 or response.headers.get_content_type() != "application/json":
+                    raise RuntimeError(f"INGRES expected JSON, got HTTP {response.status} {response.headers.get_content_type()}")
+                rows = json.load(response)
+                if not isinstance(rows, list):
+                    raise RuntimeError("INGRES expected a list of assessment rows")
+                return rows
+        except OSError as error:
+            reason = getattr(error, "reason", error)
+            if isinstance(reason, socket.gaierror) and reason.errno != socket.EAI_AGAIN:
+                raise RuntimeError(f"INGRES DNS lookup failed for {urllib.parse.urlsplit(INGRES).hostname}") from error
+            if attempt or not is_transient(error) or getattr(error, "code", None) == 429:
+                raise
+            time.sleep(2)
 
 
 def total(node, key="total"):
     value = (node or {}).get(key) if isinstance(node, dict) else None
-    return float(value) if isinstance(value, (int, float)) else None
+    return float(value) if type(value) in (int, float) and math.isfinite(value) else None
 
 
 def stage_of_extraction(row):
@@ -376,6 +410,37 @@ def unit_record(row):
     }
 
 
+def _ingres_rows(rows, year):
+    """Only an empty state list can mean a year is not yet published."""
+    if not isinstance(rows, list):
+        raise RuntimeError(f"INGRES {year}: invalid response")
+    children, totals = [], []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("locationName"), str) or not row["locationName"].strip():
+            raise RuntimeError(f"INGRES {year}: missing location")
+        if any(row[key] != year for key in ("year", "assessmentYear") if key in row):
+            raise RuntimeError(f"INGRES {year}: wrong assessment year")
+        if row["locationName"].strip().lower() == "total":
+            totals.append(row)
+        elif isinstance(row.get("locationUUID"), str) and row["locationUUID"].strip():
+            children.append(row)
+        else:
+            raise RuntimeError(f"INGRES {year}: missing location UUID")
+    if len(totals) > 1 or len({r["locationUUID"] for r in children}) != len(children):
+        raise RuntimeError(f"INGRES {year}: duplicate locations or totals")
+    return children, totals[0] if totals else None
+
+
+def _check_volumes(parent, children, year):
+    # Each record is rounded to 0.1 ham, including the parent. Do not sum percentages.
+    tolerance = 0.05 * (len(children) + 1) + 1e-6
+    for key in ("resource", "extraction", "irrigation"):
+        values = [child[key] for child in children]
+        if (not values or parent[key] is None or parent[key] < 0 or any(v is None or v < 0 for v in values)
+                or abs(sum(values) - parent[key]) > tolerance):
+            raise RuntimeError(f"INGRES {year}: incomplete {key} for {parent['unit']}")
+
+
 def assessment_year(year, post=ingres_post):
     """(state, districts, units) for one assessment year, or None when INGRES has no such year.
 
@@ -383,19 +448,38 @@ def assessment_year(year, post=ingres_post):
     extraction is the assessment's figure, not a sum recomputed from the units.
     """
     rows = post(ingres_body("ANDHRA PRADESH", "STATE", AP_UUID, year))
-    districts = [d for d in rows if d.get("locationUUID")]
-    state = next((d for d in rows if str(d.get("locationName", "")).lower() == "total"), None)
-    if len(districts) < 20:
+    districts, state = _ingres_rows(rows, year)
+    if not rows:
         return None
-    units = []
-    for district in districts:
+    if len(districts) < 20 or not state or len({d["locationName"] for d in districts}) != len(districts):
+        raise RuntimeError(f"INGRES {year}: incomplete state or district list")
+    state = unit_record(state)
+    summary = [{"district": d["locationName"], **unit_record(d)} for d in districts]
+    if state["stage"] is None or not state["resource"]:
+        raise RuntimeError(f"INGRES {year}: invalid state total")
+    _check_volumes(state, summary, year)
+    units, seen = [], set()
+    for district, parent in zip(districts, summary):
+        if parent["cat"] not in CATEGORIES or (parent["stage"] is None) != (parent["cat"] == "salinity"):
+            raise RuntimeError(f"INGRES {year}: invalid district assessment for {parent['unit']}")
         time.sleep(1)
-        for row in post(ingres_body(district["locationName"], "DISTRICT", district["locationUUID"], year)):
-            if row.get("locationUUID"):
-                units.append({"district": district["locationName"], **unit_record(row)})
+        rows = post(ingres_body(district["locationName"], "DISTRICT", district["locationUUID"], year))
+        children, _ = _ingres_rows(rows, year)
+        records = []
+        for row in children:
+            unit = unit_record(row)
+            if row["locationUUID"] in seen:
+                raise RuntimeError(f"INGRES {year}: repeated assessment unit")
+            seen.add(row["locationUUID"])
+            if (unit["cat"] not in CATEGORIES or (unit["stage"] is None) != (unit["cat"] == "salinity")
+                    or any(unit[k] is None or unit[k] < 0 for k in ("industry", "domestic"))):
+                raise RuntimeError(f"INGRES {year}: invalid assessment for {unit['unit']}")
+            records.append({"district": district["locationName"], **unit})
+        _check_volumes(parent, records, year)
+        units.extend(records)
     if len(units) < MIN_UNITS:
         raise RuntimeError(f"INGRES {year}: only {len(units)} assessment units")
-    return (unit_record(state) if state else None), [{"district": d["locationName"], **unit_record(d)} for d in districts], units
+    return state, summary, units
 
 
 def clean_name(text):
@@ -557,20 +641,33 @@ def headline(units):
 
 
 def build_assessment(today, post=ingres_post):
+    deadline = time.monotonic() + INGRES_BUDGET_S
+
+    def fetch(body):
+        if time.monotonic() >= deadline:
+            raise RuntimeError("INGRES assessment exceeded its time budget")
+        return post(body)
+
     candidates = [f"{y}-{y + 1}" for y in range(today.year, today.year - 5, -1)]
     found = []
     for year in candidates:
-        result = assessment_year(year, post)
+        result = assessment_year(year, fetch)
         if result:
             found.append((year, *result))
+        elif found:
+            break  # Never substitute a different comparison period.
         if len(found) == 2:
             break
-    if not found:
-        raise RuntimeError("no INGRES assessment year answered")
-    (year, state, districts, units), previous = found[0], (found[1] if len(found) > 1 else None)
+    if len(found) != 2:
+        raise RuntimeError("INGRES did not return two consecutive assessments")
+    (year, state, districts, units), previous = found
+    if sorted(units, key=str) == sorted(previous[3], key=str):
+        raise RuntimeError("INGRES returned identical assessments for different years")
     features = geometry()
     matched, unmatched = match_units(units, features)
-    prev_by_key = {(norm_district(u["district"]), norm_name(u["unit"]), unit_kind(u["unit"])): u for u in (previous[3] if previous else [])}
+    if len(matched) < MIN_MATCHED_MANDALS:
+        raise RuntimeError(f"INGRES {year}: only {len(matched)} mandals matched")
+    prev_by_key = {(norm_district(u["district"]), norm_name(u["unit"]), unit_kind(u["unit"])): u for u in previous[3]}
     mandals = [None] * len(features)
     for index, group in matched.items():
         lead = headline(group)
@@ -587,23 +684,51 @@ def build_assessment(today, post=ingres_post):
         "url": INGRES_DASHBOARD,
         "kind": "official assessment",
         "year": year,
-        "previousYear": previous[0] if previous else None,
+        "previousYear": previous[0],
         "unitNote": "Volumes in hectare-metres (1 ham = 10,000 m3). Stage of extraction = annual extraction / annual extractable resource. Categories: safe up to 70%, semi-critical 70-90%, critical 90-100%, over-exploited above 100%; saline where the groundwater is too salty to use.",
         "state": {
             "units": len(units),
             "categories": {c: sum(u["cat"] == c for u in units) for c in CATEGORIES},
-            "previousCategories": {c: sum(u["cat"] == c for u in previous[3]) for c in CATEGORIES} if previous else None,
-            "stagePct": state["stage"] if state else None,
-            "previousStagePct": previous[1]["stage"] if previous and previous[1] else None,
-            "extractionMcm": r1(state["extraction"] / 100) if state and state["extraction"] is not None else None,
-            "resourceMcm": r1(state["resource"] / 100) if state and state["resource"] is not None else None,
-            "irrigationMcm": r1(state["irrigation"] / 100) if state and state["irrigation"] is not None else None,
+            "previousCategories": {c: sum(u["cat"] == c for u in previous[3]) for c in CATEGORIES},
+            "stagePct": state["stage"],
+            "previousStagePct": previous[1]["stage"],
+            "extractionMcm": r1(state["extraction"] / 100),
+            "resourceMcm": r1(state["resource"] / 100),
+            "irrigationMcm": r1(state["irrigation"] / 100),
             "matched": len(matched), "unmatchedUnits": [f"{u['unit']} ({u['district']})" for u in unmatched],
             "movedWorse": worse, "movedBetter": better,
         },
         "districts": districts,
         "mandals": mandals,
     }
+
+
+def refresh_assessment(today, stored, *, skip=False):
+    """Return the assessment and its own receipt. A fresh download can have the same vintage."""
+    started = time.monotonic()
+    assessment = stored
+    receipt = {"status": "kept" if stored else "unavailable", "endpoint": INGRES}
+    if not skip:
+        try:
+            candidate = build_assessment(today)
+            if stored and candidate["year"] < stored["year"]:
+                raise RuntimeError(f"INGRES {candidate['year']} is older than stored {stored['year']}")
+            if stored and candidate["year"] == stored["year"]:
+                if (candidate["state"]["units"] < stored["state"]["units"]
+                        or candidate["state"]["matched"] < stored["state"]["matched"]
+                        or len(candidate["districts"]) < len(stored["districts"])):
+                    raise RuntimeError(f"INGRES {stored['year']}: coverage decreased")
+            assessment = {**candidate, "fetchedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
+            receipt["status"] = "refreshed"
+        except Exception as error:  # One failed source must not replace its last good assessment.
+            receipt.update(status="retained" if stored else "unavailable", error=str(error)[:240])
+        receipt["checkedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        receipt["seconds"] = round(time.monotonic() - started, 1)
+    data = assessment or {}
+    receipt.update(year=data.get("year"), previousYear=data.get("previousYear"),
+                   fetchedAt=data.get("fetchedAt"), fresh=receipt["status"] == "refreshed",
+                   vintageChanged=bool(stored and data.get("year") != stored.get("year")))
+    return assessment, receipt
 
 
 # --- soil capacity and the cross-check -------------------------------------------
@@ -768,13 +893,16 @@ def load_json(path):
 def main():
     today = datetime.datetime.now(IST).date()
     previous = load_json(OUT)
+    if "--probe-ingres" in sys.argv[1:]:
+        _, receipt = refresh_assessment(today, previous.get("assessment"))
+        print(json.dumps(receipt, indent=2))
+        return 0 if receipt["fresh"] else 1
     # --only weather,assessment refreshes those sections and keeps the rest as stored.
     only = next((arg.split("=", 1)[1].split(",") for arg in sys.argv[1:] if arg.startswith("--only=")), None)
     print(f"Field signals for {today.isoformat()} (IST)")
     sections, status = {}, {}
     for name, build in (("weather", lambda: build_weather(today)),
-                        ("vegetation", lambda: build_vegetation(today)),
-                        ("assessment", lambda: build_assessment(today))):
+                        ("vegetation", lambda: build_vegetation(today))):
         if only and name not in only:
             sections[name] = previous.get(name)
             status[name] = {"status": "kept" if sections[name] else "unavailable"}
@@ -787,6 +915,10 @@ def main():
             sections[name] = previous.get(name)
             status[name] = {"status": "retained" if sections[name] else "unavailable", "error": str(error)[:240]}
             print(f"  [warn] {name}: {error}")
+    sections["assessment"], status["assessment"] = refresh_assessment(
+        today, previous.get("assessment"), skip=bool(only and "assessment" not in only))
+    if "error" in status["assessment"]:
+        print(f"  [warn] assessment: {status['assessment']['error']}")
     capacity = soil_capacity()
     context = load_json(WATER_CONTEXT)
     payload = {
@@ -820,7 +952,8 @@ def main():
               f"{s['severe']} severe, {s['moderate']} moderate, {s['normal']} normal; {s['fewFields']} with few fields")
     if gw:
         s = gw["state"]
-        print(f"  assessment {gw['year']}: {s['units']} units {s['categories']}; stage {s['stagePct']}%; {s['matched']} mandals matched")
+        print(f"  assessment {gw['year']} ({status['assessment']['status']}): {s['units']} units {s['categories']}; "
+              f"stage {s['stagePct']}%; {s['matched']} mandals matched")
     check = payload["crossCheck"]
     if check and check.get("counts"):
         print(f"  crop water check, soil as of {check['soilAsOf']}: maize mid-season {check['counts']['maize-1']}")

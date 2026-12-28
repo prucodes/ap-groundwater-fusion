@@ -1,0 +1,323 @@
+{
+  "scope": "Exploratory, forecast fall in groundwater over three months. No alerts.",
+  "2": {
+    "prevalence": 0.18876,
+    "averageProbability": 0.18283,
+    "brier": {
+      "probability": 0.107441,
+      "frequency": 0.153868
+    },
+    "10": {
+      "matched": {
+        "probability": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 4476,
+          "hits": 1270,
+          "recallPct": 28.37,
+          "precisionPct": 53.2
+        },
+        "cur": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 4476,
+          "hits": 745,
+          "recallPct": 16.64,
+          "precisionPct": 31.21
+        },
+        "candidateChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 4476,
+          "hits": 1158,
+          "recallPct": 25.87,
+          "precisionPct": 48.51
+        },
+        "directChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 4476,
+          "hits": 1084,
+          "recallPct": 24.22,
+          "precisionPct": 45.41
+        },
+        "fixedShrinkChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 4476,
+          "hits": 1102,
+          "recallPct": 24.62,
+          "precisionPct": 46.17
+        }
+      },
+      "allOrigins": {
+        "probability": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 2395,
+          "selectedAndObserved": 2388,
+          "events": 4476,
+          "hits": 1271,
+          "recallPct": 28.4,
+          "precisionPct": 53.22
+        },
+        "cur": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 2395,
+          "selectedAndObserved": 2383,
+          "events": 4476,
+          "hits": 742,
+          "recallPct": 16.58,
+          "precisionPct": 31.14
+        }
+      }
+    },
+    "20": {
+      "matched": {
+        "probability": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 4476,
+          "hits": 2198,
+          "recallPct": 49.11,
+          "precisionPct": 46.23
+        },
+        "cur": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 4476,
+          "hits": 1403,
+          "recallPct": 31.34,
+          "precisionPct": 29.51
+        },
+        "candidateChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 4476,
+          "hits": 2014,
+          "recallPct": 45.0,
+          "precisionPct": 42.36
+        },
+        "directChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 4476,
+          "hits": 1885,
+          "recallPct": 42.11,
+          "precisionPct": 39.64
+        },
+        "fixedShrinkChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 4476,
+          "hits": 1926,
+          "recallPct": 43.03,
+          "precisionPct": 40.5
+        }
+      },
+      "allOrigins": {
+        "probability": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 4770,
+          "selectedAndObserved": 4758,
+          "events": 4476,
+          "hits": 2200,
+          "recallPct": 49.15,
+          "precisionPct": 46.24
+        },
+        "cur": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 4770,
+          "selectedAndObserved": 4753,
+          "events": 4476,
+          "hits": 1402,
+          "recallPct": 31.32,
+          "precisionPct": 29.5
+        }
+      }
+    }
+  },
+  "5": {
+    "prevalence": 0.04748,
+    "averageProbability": 0.04831,
+    "brier": {
+      "probability": 0.035547,
+      "frequency": 0.045326
+    },
+    "10": {
+      "matched": {
+        "probability": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 1126,
+          "hits": 604,
+          "recallPct": 53.64,
+          "precisionPct": 25.3
+        },
+        "cur": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 1126,
+          "hits": 363,
+          "recallPct": 32.24,
+          "precisionPct": 15.21
+        },
+        "candidateChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 1126,
+          "hits": 461,
+          "recallPct": 40.94,
+          "precisionPct": 19.31
+        },
+        "directChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 1126,
+          "hits": 459,
+          "recallPct": 40.76,
+          "precisionPct": 19.23
+        },
+        "fixedShrinkChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 2387,
+          "selectedAndObserved": 2387,
+          "events": 1126,
+          "hits": 448,
+          "recallPct": 39.79,
+          "precisionPct": 18.77
+        }
+      },
+      "allOrigins": {
+        "probability": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 2395,
+          "selectedAndObserved": 2388,
+          "events": 1126,
+          "hits": 605,
+          "recallPct": 53.73,
+          "precisionPct": 25.34
+        },
+        "cur": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 2395,
+          "selectedAndObserved": 2383,
+          "events": 1126,
+          "hits": 362,
+          "recallPct": 32.15,
+          "precisionPct": 15.19
+        }
+      }
+    },
+    "20": {
+      "matched": {
+        "probability": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 1126,
+          "hits": 886,
+          "recallPct": 78.69,
+          "precisionPct": 18.63
+        },
+        "cur": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 1126,
+          "hits": 589,
+          "recallPct": 52.31,
+          "precisionPct": 12.39
+        },
+        "candidateChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 1126,
+          "hits": 649,
+          "recallPct": 57.64,
+          "precisionPct": 13.65
+        },
+        "directChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 1126,
+          "hits": 649,
+          "recallPct": 57.64,
+          "precisionPct": 13.65
+        },
+        "fixedShrinkChange": {
+          "eligible": 23713,
+          "observed": 23713,
+          "selected": 4755,
+          "selectedAndObserved": 4755,
+          "events": 1126,
+          "hits": 640,
+          "recallPct": 56.84,
+          "precisionPct": 13.46
+        }
+      },
+      "allOrigins": {
+        "probability": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 4770,
+          "selectedAndObserved": 4757,
+          "events": 1126,
+          "hits": 886,
+          "recallPct": 78.69,
+          "precisionPct": 18.63
+        },
+        "cur": {
+          "eligible": 23787,
+          "observed": 23713,
+          "selected": 4770,
+          "selectedAndObserved": 4753,
+          "events": 1126,
+          "hits": 587,
+          "recallPct": 52.13,
+          "precisionPct": 12.35
+        }
+      }
+    }
+  }
+}

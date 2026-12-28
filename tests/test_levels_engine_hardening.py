@@ -132,22 +132,26 @@ def test_the_band_check_agrees_with_the_numbers_it_was_derived_from():
     assert checked > 500
 
 
-def test_verify_means_the_reading_left_the_band_not_a_fixed_number_of_metres():
+def test_verify_requires_a_depth_screen_or_a_substantial_band_disagreement():
     """The old rule fired at a flat 8 m, which says nothing about a model whose
     band is 1 m wide in one mandal and 6 m wide in another."""
     flagged = [r for r in _records() if r["assessment"]["monitoringStatus"] == "verify"]
     assert flagged, "some mandal should need checking"
     for record in flagged:
+        if record["assessment"].get("depthReviewPeriod"):
+            assert "latest_depth_outside_model_range" in record["quality"]["missingFeatures"]
+            assert record["quality"]["confidenceClass"] == "not_assessed"
+            continue
         check = record["assessment"]["observationVsModelBand"]
         if check is None:
             assert record["identity"]["coverageStatus"] == "measured_only"
             continue
         assert check["outsideModelBand"] is True
         assert check["excessAsShareOfBandWidth"] > engine_foundation_threshold()
-    # and nothing inside its band is asked to be verified
+    # An in-band estimate can only be flagged for a more recent, screened depth.
     for record in _records():
         check = record["assessment"]["observationVsModelBand"]
-        if check and not check["outsideModelBand"]:
+        if check and not check["outsideModelBand"] and not record["assessment"].get("depthReviewPeriod"):
             assert record["assessment"]["monitoringStatus"] != "verify"
 
 

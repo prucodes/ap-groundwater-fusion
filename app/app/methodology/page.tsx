@@ -4,6 +4,7 @@ import { MethodFilmPlayer } from "../../components/film/MethodFilm";
 import { methodFilm, methodFilmSeconds } from "../../lib/methodFilm";
 import { DataProvenanceDates } from "../../components/DataProvenanceDates";
 import { WatchEvidenceStatus } from "../../components/WatchEvidenceStatus";
+import monitor from "../../data/forecast_monitor.json";
 import { ForecastLedger, ledgerFoldNote } from "../../components/ForecastLedger";
 import { TrackRecord } from "../../components/TrackRecord";
 import { IconAlert, IconCloudRain, IconDroplet, IconFlow, IconInfo, IconLeaf, IconSatellite } from "../../components/icons";
@@ -18,6 +19,8 @@ import { VERSES } from "../../lib/verses";
 import graceFilm from "../../data/grace_film.json";
 import rainFilm from "../../data/rain_film.json";
 import { sensors } from "../../lib/sensors";
+
+const study = monitor.historical;
 
 const labels = [
   { code: "APWRIMS (AP-GWD)", text: "Recorded mandal depth history. Modelled nowcasts are separate derived values; neither is presented as a certified official output." },
@@ -254,18 +257,14 @@ export default function MethodologyPage() {
             state is NOAA&rsquo;s Oceanic Niño Index.
           </p>
           <p>
-            <strong>ONI groups rainfall-history composites; it does not generate local groundwater predictions.</strong> Adding it to the three-month forecast was tested
-            on rolling origin and made the forecast worse: 1.78 m to 1.85 m mean error, and worse in every aquifer.
-            The groundwater forecast experiment remains research-only. Historical ENSO associations do not establish a local forecast or causation.
+            <strong>ONI groups rainfall-history composites; it does not generate local groundwater predictions.</strong>
+            {" "}The forecast uses earlier seasonal changes and deep soil moisture. It does not use future rainfall.
           </p>
-          <p data-sourced="phase3_levels/experiment_forecast_inputs.py phase3_levels/experiment_soil_moisture.py">
-            <strong>Two inputs added in November 2026, each kept only because it passed the same rolling-origin test.</strong>{" "}Each
-            mandal&rsquo;s own past change over the same months, from earlier years only, took the three-month forecast&rsquo;s mean
-            error from 1.91 m to 1.83 m. The State&rsquo;s soil moisture 150 cm down at the end of the origin month (the NRSC model
-            APWRIMS publishes, back to 2014), water still on its way to the water table, took it to 1.79 m: 19% better than
-            assuming no change, and better in every terrain, most in hard rock (13% to 15%). GRACE storage and the shallower soil
-            layers added little and were left out. With both inputs the six-month forecast clears the release test for the first
-            time, by under 1%; it stays unpublished until it holds over several weekly runs.
+          <p>
+            <strong>How we test three months ahead.</strong> For every test quarter, training ends at the first
+            forecast origin. For example, a January target uses October readings, so November and December
+            outcomes stay out of that fit. We compare against carrying the last reading forward and repeating
+            the same month a year earlier. Only the three-month horizon is published.
           </p>
           <p data-sourced="phase3_levels/data/mandal_rain_history_imd.csv reports/imd_rainfall_experiment.json">
             <strong>Checked against IMD&rsquo;s own rainfall grid.</strong>{" "}The India Meteorological Department&rsquo;s 0.25° grid
@@ -277,34 +276,32 @@ export default function MethodologyPage() {
             weekly nowcast needs this season&rsquo;s rain, so CHIRPS stays the input.
           </p>
           <p>
-            <strong>When the three-month forecast can and cannot be trusted in a dry year.</strong>{" "}Retrained every quarter since
-            2018 and scored on what followed, forecasts whose three months turned out at least 25% drier than normal during the
-            monsoon expected about 1.2 m more recharge than happened (2.26 m mean error against 1.81 m for assuming no change).
-            That happens when the forecast is made before the season fails, as from June for September: nothing measured then
-            says the monsoon will fail. Forecasts made from October, once the season is over, carry no such bias (between
-            &minus;0.3 m and +0.6 m). Shrinking toward no change and correcting by past bias were both tested;
-            neither improved every period, so the released forecast is unchanged. The model was also re-run on the State&rsquo;s
-            official mandal outlines: error moved by under 0.3% (1.80 m either way), so its inputs are unchanged.
-          </p>
-          <p>
-            <strong>Each released forecast says how such forecasts have fared.</strong>{" "}The same backtest, split by the month a
-            forecast is made and by whether the rain over the three months before it ran short, near normal or above, shows where
-            the forecast earns its place: made in June it beat assuming no change by 11&ndash;21% whatever the rain; made in July,
-            after a dry or ordinary spell (24% and 16%) but not after a wet one; made in August or September, after an ordinary
-            spell (19% and 12%), and about as well as no change after a dry or wet one. Every forecast carries the verdict of its own cell, with the error behind it,
-            and &ldquo;lower confidence&rdquo; where it has not beaten no change. A rule built on El Ni&ntilde;o at the forecast
-            date was tested first and rejected: forecasts made while the Pacific was already warm beat no change as often as any
-            others. In October 2026 the rainfall record was rebuilt from 1981 so that mandals drawn in more than one part average
-            rain over every part (seven mandals moved by 1.8&ndash;3.1%); retrained on it, the forecast&rsquo;s error was 1.79 m.
-            Later that month the months the State carried forward in 2021 were taken out as missing (see the caveats below):
-            over the backtest since 2018 the released forecast&rsquo;s error fell from 2.22 m to 2.17 m; over the months since
-            2024 it rose from 1.73 m to 1.81 m, still well under assuming no change (2.22 m).
+            <strong>Local confidence.</strong> A failed monsoon can leave groundwater much deeper than expected.
+            We withhold the point estimate when both the deep groundwater record (at least 30 comparisons
+            starting at 20 m or deeper) and forecasts after similar rain perform worse than repeating the last reading.
+            Held forecasts remain in the audit. These comparisons
+            use historical inputs that can be revised. The separate forecast record below checks what was actually
+            issued before later readings arrived.
           </p>
         </div>
       </section></details>
 
       <details className="foldMore"><summary><span>Independent well-network validation</span><span>How forecasts compare with CGWB observations</span></summary><CrossNetworkCheck /></details>
       <details className="foldMore"><summary><span>Prospective forecast record</span><span>{ledgerFoldNote()}</span></summary><ForecastLedger /></details>
+      <details className="foldMore" id="depth-trial"><summary><span>Depth-specific model trial</span><span>Research only · excluded from published outlooks</span></summary>
+        <section className="card" data-testid="depth-trial">
+          <div className="cardHead"><div className="cardTitle">Does modelling the change help?</div></div>
+          <p className="cardLede">In {study.rolling.candidate.n.toLocaleString("en-IN")} historical comparisons from {study.start} to {study.end},
+            average error was <strong>{study.rolling.candidate.mae.toFixed(2)} m</strong> for the candidate,
+            {" "}{study.rolling.direct.mae.toFixed(2)} m for the direct estimator and {study.rolling.cur.mae.toFixed(2)} m for no change.
+            This trial included measured outcomes even when a later input was missing. The published model has additional adjustments.</p>
+          <p className="cardNote">At starting depths of 20 m or more, average error was {study.depth["20plus"].candidate.mae.toFixed(2)} m.
+            Only {study.depth["20plus"].candidate.coveragePct.toFixed(1)}% of readings fell inside its intended 80% range.
+            A simpler model did better when whole districts were excluded from training.</p>
+          <p className="cardNote">Research forecasts awaiting measurements as of {monitor.asOf} · {Object.entries(monitor.trial.pending).map(([target, count]) => count + " for " + target).join(", ") || "none"}.
+            {" "}The first trial batch used an earlier published forecast. Field validation is separate.</p>
+        </section>
+      </details>
 
       </section>
       <section className="methodGroup" id="planning-guide">
@@ -679,15 +676,14 @@ function CrossNetworkCheck() {
       <div className="cardHead">
         <div className="cardTitle" id="method-cross-network">
           <span className="titleIcon"><IconDroplet /></span>
-          Checked on wells it never saw
+          Comparison with CGWB readings
         </div>
         <span className="cardSub">CGWB &middot; {c.stations.toLocaleString("en-IN")} wells &middot; {first} to {last}</span>
       </div>
       <p className="crossLead">
-        On CGWB&rsquo;s own wells, which the model never trained on, the three-month forecast called whether the water table
-        would rise or fall in <b>{pct(o.direction.forecast)}</b>{" "}of mandal-seasons; the State&rsquo;s own wells agree with
-        CGWB&rsquo;s {pct(o.direction.measured)}{" "}of the time. It keeps pace in an ordinary season and misses most turns when
-        the monsoon breaks the pattern.
+        The historical three-month model got the direction right in <b>{pct(o.direction.forecast)}</b> of clear changes.
+        Its average error in the size of the change was <b>{o.errorM.forecast.toFixed(2)} m</b> against {o.errorM.noChange.toFixed(2)} m
+        for no change. This comparison predates the current forecast adjustment.
       </p>
       <div className="overviewHeadlines headlines3">
         <div className="headlineCard headlineStatic">
@@ -698,27 +694,26 @@ function CrossNetworkCheck() {
         <div className="headlineCard headlineStatic">
           <span className="headlineKicker">The State&rsquo;s own wells</span>
           <strong>{pct(o.direction.measured)}<small>agree with CGWB</small></strong>
-          <span className="headlineText">The ceiling: two networks of different wells do not always move together.</span>
+          <span className="headlineText">The two networks can record different changes within the same mandal.</span>
         </div>
         <div className="headlineCard headlineStatic">
           <span className="headlineKicker">When the season broke the pattern</span>
           <strong>{pct(o.bySeason.broke.forecast)}<small>of turns caught</small></strong>
-          <span className="headlineText">The State&rsquo;s wells caught {pct(o.bySeason.broke.measured)}; in an ordinary season the forecast matched {pct(o.bySeason.usual.forecast)}. After a failing monsoon, read it with care.</span>
+          <span className="headlineText">The State&rsquo;s wells agreed on {pct(o.bySeason.broke.measured)} of these turns. The historical model matched {pct(o.bySeason.usual.forecast)} when the seasonal pattern held.</span>
         </div>
       </div>
       <details className="foldMore">
         <summary><span>How this was checked</span><span>Windows, years, what was left out and why</span></summary>
         <p className="cardNote">
-          CGWB reads its National Hydrograph Network by hand in May, August and November. None of these wells feeds the
-          model, which learns only from the State&rsquo;s APWRIMS series. The rolling backtest retrains the forecast every
-          quarter and scores the three months that follow, and two of its windows line up with CGWB&rsquo;s rounds: May to
-          August and August to November. Each mandal-season compares the forecast&rsquo;s change with the median change of
+          The model trains on the State&rsquo;s APWRIMS series. CGWB manual readings were excluded from training.
+          Physical overlap between networks remains unverified. The backtest refits quarterly using outcomes known by the
+          earliest forecast origin. CGWB rounds cover May to August and August to November. Each mandal-season compares the forecast&rsquo;s change with the median change of
           CGWB&rsquo;s wells inside that mandal&rsquo;s outline.
         </p>
         <p className="cardNote">
-          Depths are not compared. CGWB&rsquo;s wells are mostly shallow dug wells and the State&rsquo;s are piezometers: in
-          metres of change even the State&rsquo;s wells sit {o.errorM.measured.toFixed(1)}{" "}m from CGWB&rsquo;s on average, more
-          than assuming no change ({o.errorM.noChange.toFixed(1)} m). The direction of the change is what the two networks share.
+          We compare changes because the networks sample wells at different depths. Measured changes differed by
+          {" "}{o.errorM.measured.toFixed(2)} m on average. A turn means the direction differed from the expectation
+          based on the target month last year and the current starting depth.
         </p>
         <div className="tableWrap">
           <table className="dataTable compact">

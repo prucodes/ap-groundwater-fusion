@@ -9,8 +9,8 @@ exactly: May to August, the monsoon's rise, and August to November.
 The two networks measure different wells: mostly shallow dug wells for CGWB, deeper
 piezometers for APWRIMS. Their depths are not comparable, so this compares the change
 over each window: did the water table rise or fall, and by how much. The benchmark is the
-State's own measured change for the same mandal and window; the model cannot be expected
-to agree with CGWB more often than APWRIMS itself does.
+State's own measured change for the same mandal and window; this measures agreement between
+networks and places no mathematical upper bound on forecast skill.
 
   direction  share of mandal-windows where the call (rise or fall) matches CGWB's wells,
              counted only where CGWB's median moved at least MIN_MOVE metres
@@ -130,7 +130,7 @@ def score(frame, split=True):
 def season_split(frame):
     """Seasons that went the usual way, and seasons that broke from it.
 
-    "Usual" is the calendar baseline: each mandal's average change over the same window.
+    "Usual" is the calendar baseline using last year's target depth and this year's origin.
     Where CGWB's wells moved against it, only a forecast that read the season could agree.
     """
     clear = frame[frame.cgwb.abs() >= MIN_MOVE]
@@ -162,7 +162,7 @@ def main():
     payload = {
         "contractVersion": "cross-network-v1",
         "source": "CGWB National Hydrograph Network, manual readings, via India Data Portal (ISB)",
-        "forecast": "Released three-month forecast (model blended with the year-ago level), rolling-origin backtest",
+        "forecast": "Historical three-month blend before the November 2026 adjustment, rolling-origin backtest",
         "years": sorted(int(y) for y in joined.year.unique()),
         "mandals": int(joined.boundary.nunique()),
         "stations": int(used.station_code.nunique()),
@@ -171,8 +171,8 @@ def main():
         "overall": overall,
         "windows": windows,
         "caveat": ("CGWB's wells are mostly shallow dug wells and APWRIMS's are piezometers, so depths are not compared, "
-                   "only the change over each window. The State's own measured change is the benchmark: no model can be "
-                   "expected to agree with CGWB more often than the State's wells do."),
+                   "only the change over each window. The State's own measured change is a benchmark. "
+                   "Physical overlap between the networks has not been independently audited."),
     }
     with open(OUT, "w") as handle:
         json.dump(payload, handle, indent=1)

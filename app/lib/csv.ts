@@ -78,7 +78,7 @@ export function mandalsToCsv(rows: MandalGroundwaterView[]): string {
       m.estimate_mbgl,
       m.estimate_band_p10,
       m.estimate_band_p90,
-      m.forecast_mbgl === null || m.forecast_mbgl === undefined ? "not_released" : "released",
+      m.forecast_withheld ? "withheld_for_review" : m.forecast_mbgl == null ? "not_released" : "released",
       m.forecast_horizon_months,
       m.forecast_target_period,
       m.forecast_mbgl,

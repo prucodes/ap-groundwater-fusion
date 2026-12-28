@@ -12,7 +12,8 @@ import os
 import re
 import statistics
 from collections import defaultdict
-from series_quality import history_carried_forward  # noqa: E402
+from refresh_nasa_grace import grace_valid_period
+from series_quality import history_carried_forward, screened  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, "..", "app", "data"))
@@ -48,6 +49,21 @@ def source_fetch_date(manifest_path, column="fetch_date"):
                 if value:
                     return value
     except (OSError, csv.Error):
+        pass
+    return None
+
+
+def rainfall_fetched(context):
+    """Keep the previous fetch date for the exact same climate input on a local rebuild."""
+    date = source_fetch_date(CHIRPS_DOWNLOAD_MANIFEST)
+    if date:
+        return date
+    try:
+        with open(os.path.join(APP, "dataset_manifest.json")) as handle:
+            previous = json.load(handle)
+        if previous["inputHashes"]["climateContext"] == context["inputHashes"]["climateContext"]:
+            return previous["refreshStatus"]["rainfall"]["fetchDate"]
+    except (OSError, KeyError, TypeError, ValueError):
         pass
     return None
 
@@ -189,7 +205,7 @@ def forecast_for(bundle, by_series, nowcast_source, generated_at):
     """The released forecast for this mandal, or None where there is not one.
 
     Only the 3-month horizon is released, and only because rolling-origin
-    validation says it beats both naive rules in every aquifer. The numbers
+    validation beats both naive rules overall and no change in each terrain group. The numbers
     that earned the release travel with every row, so a reader never has to
     take the forecast on trust.
     """
@@ -200,7 +216,7 @@ def forecast_for(bundle, by_series, nowcast_source, generated_at):
         return None
     validation = bundle["validation"]
     return {
-        "issueDate": generated_at[:10],
+        "issueDate": (bundle.get("generatedAt") or generated_at)[:10],
         "targetDate": row["targetPeriod"],
         "horizonMonths": bundle["horizonMonths"],
         "value": row["value"],
@@ -273,6 +289,8 @@ def build_records(generated_at):
     district_geometry = json.load(open(paths["districtSignals"]))
     heat = json.load(open(paths["climateContext"]))
     grace_provenance = json.load(open(paths["graceProvenance"]))
+    grace_period = grace_valid_period(grace_provenance)
+    out_of_range = screened(paths["apwrimsHistory"])
     nowcast_bundle = json.load(open(paths["nowcasts"]))
     evaluations = json.load(open(paths["evaluations"]))
     exact_history, reconciled_history, series_history, raw_series, observation_rows, valid_observation_rows = read_histories(paths["apwrimsHistory"])
@@ -626,7 +644,10 @@ def build_records(generated_at):
         basis_value = nowcast["value"] if nowcast else (
             observation["latestMeasuredValue"] if observation else None
         )
-        if basis_value is None:
+        review_month = max((out_of_range[sid] for sid in series_here if sid in out_of_range), default=None)
+        if review_month:
+            monitoring = "verify"
+        elif basis_value is None:
             monitoring = "insufficient_data"
         elif coverage == "measured_only":
             # Including every mandal whose series stepped too recently to model
@@ -648,6 +669,7 @@ def build_records(generated_at):
             monitoring = "stable"
 
         missing_features = []
+        if review_month: missing_features.append("latest_depth_outside_model_range")
         if observation is None: missing_features.append("groundwater_observation")
         if nowcast is None: missing_features.append("modelled_nowcast")
         if rainfall is None: missing_features.append("rainfall_context")
@@ -661,7 +683,7 @@ def build_records(generated_at):
             completeness = "groundwater_missing"
         else:
             completeness = "partial"
-        if coverage != "modelled":
+        if coverage != "modelled" or review_month:
             confidence_class = "not_assessed"
         elif observation["uniqueObservationMonthCount"] >= 120 and (interval_width or 99) <= 4:
             confidence_class = "high"
@@ -701,7 +723,7 @@ def build_records(generated_at):
                     "groundwaterPercentile": district_context.get("gw_percentile"),
                     "rootZonePercentile": district_context.get("rootzone_percentile"),
                     "surfacePercentile": district_context.get("surface_percentile"),
-                    "validPeriod": None,
+                    "validPeriod": grace_period,
                     "fetchDate": grace_provenance.get("fetch_date"),
                     "spatialLevel": "district_regional_model_assimilated_context",
                 },
@@ -751,6 +773,7 @@ def build_records(generated_at):
                 "contextAgreement": agreement,
                 "observationVsModelBand": band_check,
                 "seriesRegimeStart": regime_start,
+                **({"depthReviewPeriod": review_month} if review_month else {}),
             },
             "provenance": {
                 "sourceNames": [
@@ -760,7 +783,7 @@ def build_records(generated_at):
                     "TerraClimate",
                     "CGWB Dynamic Ground Water Resources Assessment 2024",
                 ],
-                "sourceFilesOrUris": list(paths.values()),
+                "sourceFilesOrUris": [os.path.relpath(path, REPO_ROOT) for path in paths.values()],
                 "authorizationStatus": "APWRIMS-format browser-session sample; authorization pending",
                 "generatedAt": generated_at,
                 "inputHashes": input_hashes,
@@ -1041,7 +1064,7 @@ def build_manifest(context, generated_at, active_paths):
                     latest_targets.count(max(latest_targets)) if latest_targets else 0
                 ),
             },
-            "graceValidPeriod": None,
+            "graceValidPeriod": grace_valid_period(context["graceProvenance"]),
             "graceFetchDate": context["graceProvenance"].get("fetch_date"),
             "rainfallValidPeriod": context["heat"].get("rainfall_period"),
             "etValidPeriod": context["heat"].get("balance_year"),
@@ -1055,7 +1078,7 @@ def build_manifest(context, generated_at, active_paths):
                 context["graceProvenance"].get("fetch_date"), run_date
             ),
             "rainfall": refresh_state(
-                source_fetch_date(CHIRPS_DOWNLOAD_MANIFEST), run_date
+                rainfall_fetched(context), run_date
             ),
             # TerraClimate publishes annually and emits no download manifest;
             # etValidPeriod above carries its real vintage.

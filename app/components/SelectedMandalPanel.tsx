@@ -13,7 +13,7 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
   const meta = statusMeta(mandal.status_bucket);
   const history = depthSeriesFor(mandal);
   const hasOutlook = mandal.forecast_mbgl != null;
-  const trust = hasOutlook ? reliabilityFor(mandal.id, mandal.display_mbgl) : null;
+  const trust = hasOutlook || mandal.forecast_withheld ? reliabilityFor(mandal.id, mandal.display_mbgl) : null;
   const sample = sampleForMandal(mandal);
 
   return (
@@ -25,11 +25,15 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
           <span className="badge" style={{ background: meta.color, color: inkOn(meta.color) }}>
             {meta.label}
           </span>
-          <span className="badge">{mandal.confidence_label} Confidence</span>
+          {!mandal.depth_review_period && <span className="badge">{mandal.confidence_label} Confidence</span>}
           <ExtractionBadge category={mandal.extraction_category} size="sm" />
         </div>
       </div>
 
+      {mandal.depth_review_period && <p className="sideCaveat" data-testid="depth-review">
+        The {mandal.depth_review_period} reading falls outside the model&rsquo;s accepted depth range.
+        The history ends at the last accepted reading. Verify the newer measurement before using this estimate.
+      </p>}
       {history.length >= 2 ? (
         <div className="sideSection">
           <div className="sideSectionTitle">
@@ -129,8 +133,9 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
         )}
         {trust ? (
           <div className={`forecastTrust ${trust.tone}`} data-testid="forecast-trust">
-            <strong>{trust.headline}</strong>
+            <strong>{mandal.forecast_withheld ? "Outlook withheld · deep groundwater" : trust.headline}</strong>
             <span>
+              {mandal.forecast_withheld && "Forecasts also performed worse than no change after similar rain. "}
               {trust.detail}
               {trust.rainPct !== null ? ` Rain here over the three months to the forecast: ${trust.rainPct > 0 ? "+" : ""}${trust.rainPct}% against normal.` : ""}
             </span>
@@ -143,7 +148,7 @@ export function SelectedMandalPanel({ mandal }: { mandal: MandalGroundwaterView 
           </div>
         ) : (
           <div className="sideCaveat">
-            {hasOutlook ? "The outlook is three months from the reading. " : "No future outlook for this edition. "}P10–P90 shows the model range. Actual readings can fall outside it.
+            {hasOutlook ? "The outlook is three months from the reading. " : mandal.forecast_withheld ? "" : "No future outlook for this edition. "}P10–P90 shows the model range. Actual readings can fall outside it.
           </div>
         )}
       </div>

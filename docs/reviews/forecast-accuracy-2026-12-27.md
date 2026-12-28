@@ -1,5 +1,7 @@
 # Mandal groundwater accuracy · 27 December 2026
 
+> Historical snapshot. The [28 December assessment](mandal-model-assessment-2026-12-28.md) updates the forecast cutoffs, error estimates, display rules and GRACE-DA date.
+
 **Use the maps to prioritise field checks. Keep the outlook experimental.** The released model (v1.1.0) has no scored outcomes yet. A mandal estimate represents an aggregate depth below ground. Individual wells in the same mandal can behave differently.
 
 ## Three different questions

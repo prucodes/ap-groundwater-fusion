@@ -11,7 +11,7 @@ Two evaluations are reported per horizon:
   * a fixed temporal hold-out (train before 2024, predict 2024 onward), kept for
     continuity with earlier runs; and
   * ROLLING ORIGIN -- retrain at successive quarterly cuts, each time on targets
-    that fall strictly before the cut, and score the quarter that follows. This
+    known by the earliest forecast origin of each test quarter, and score that quarter. This
     is what the release gate asks for, and it is the only one that reflects a
     model retrained every week.
 
@@ -186,21 +186,32 @@ def beats_both(model_mae, no_change_mae, seasonal_mae):
     return bool(model_mae <= no_change_mae * limit and model_mae <= seasonal_mae * limit)
 
 
+def history_at_origin(frame, window):
+    """A forecast at t can only use labels measured by t, even for a quarterly fit."""
+    if window.empty:
+        raise ValueError("A forecast window must have an origin")
+    return frame[frame.target_date <= window.date.min()]
+
+
 def rolling_origin(frame, h):
-    """Retrain at each quarterly cut on targets strictly before it."""
+    """Block by target quarter, with a horizon-specific gap before its targets."""
     months = sorted(frame.target_date.unique())
     cuts = [m for m in months if m >= ROLL_START][::ROLL_STEP]
     collected, origins = [], []
     for index, cut in enumerate(cuts):
         stop = cuts[index + 1] if index + 1 < len(cuts) else None
-        train = frame[frame.target_date < cut]
         window = frame[frame.target_date >= cut]
         if stop is not None:
             window = window[window.target_date < stop]
-        if len(window) < MIN_ROWS_PER_ORIGIN or train.empty:
+        if len(window) < MIN_ROWS_PER_ORIGIN:
+            continue
+        train = history_at_origin(frame, window)
+        if train.empty:
             continue
         collected.append(score(train, window))
-        origins.append({"cut": cut, "trainRows": int(len(train)), "testRows": int(len(window))})
+        origins.append({"cut": cut, "firstOrigin": str(window.date.min()),
+                        "lastTrainingTarget": str(train.target_date.max()),
+                        "trainRows": int(len(train)), "testRows": int(len(window))})
     if len(origins) < MIN_ORIGINS:
         return {"validated": False, "reason": f"only {len(origins)} usable origins", "originCount": len(origins)}
 
@@ -242,8 +253,8 @@ def evaluate():
     rows = []
     for h in HORIZONS:
         frame = make_horizon(df, h)
-        fixed_train = frame[frame.target_date < FIXED_CUT]
         fixed_test = frame[frame.target_date >= FIXED_CUT]
+        fixed_train = history_at_origin(frame, fixed_test)
         fixed = score(fixed_train, fixed_test)
         rolling = (rolling_origin(frame, h) if h in ROLLING_HORIZONS
                    else {"validated": False, "reason": "not a release candidate; rolling origin not run at this horizon"})
@@ -281,7 +292,8 @@ def evaluate():
     return {
         "task": "direct_multi_horizon_forecast",
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "featureTiming": "features available at forecast origin; no future rainfall",
+        "featureTiming": "features available at forecast origin; no future rainfall. Training outcomes end by the earliest forecast origin in each test block. Historical inputs can include later revisions.",
+        "testScope": "Direct point estimator on the historical archive. Published blends and interval coverage are scored separately in the forecast ledger.",
         "baselineDefinitions": {
             "noChange": "the level at the forecast origin",
             "seasonal": "the level twelve months before the target month, known at the origin; identical to noChange at h=12",
@@ -319,7 +331,7 @@ def main():
             )
         else:
             print(f"  {row['horizonMonths']:>6}mo | {row['model']['maeM']:>9.3f} | {roll.get('reason', 'not run'):>36}")
-    print("\n  Rolling origin retrains at every quarterly cut on targets before it.")
+    print("\n  Each fit stops at the first measured origin of the test quarter.")
     print("  No horizon is released: releasing a forward number is the owner's call.")
     if args.json_out:
         with open(args.json_out, "w") as handle:

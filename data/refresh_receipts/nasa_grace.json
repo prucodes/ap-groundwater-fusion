@@ -1,0 +1,27 @@
+{
+  "time_basis": "NetCDF time coordinate (time: point), checked against begin_date and all three GeoTIFF grids.",
+  "releases": [
+    {
+      "valid_period": "2026-12-22",
+      "checked_at": "2026-12-28T00:08:49+00:00",
+      "time_source_url": "https://nasagrace.unl.edu/globaldata/20261221/GRACEDADM_CLSM025_GL_7D.A20261221.020.nc4",
+      "time_source_sha256": "0726ddd386db79f00d250b2e9b0b2f264cfdf7d3901d04e05bb3f414a87e412e",
+      "raster_sha256": {
+        "gws_perc_025deg_GL.tif": "2c0025c0c201cbdbb945dc477be18d872d09b67a97c5ccf6b359970de07d206b",
+        "rtzsm_perc_025deg_GL.tif": "26777516ab7c983f486439dfe9197d5d8a7ae62dff0a392a4b77c30a04dac4ef",
+        "sfsm_perc_025deg_GL.tif": "609ea190e0a2315b4fcbddf5fde397d8f6f477fcd964b3fe71e535141e9027a8"
+      }
+    },
+    {
+      "valid_period": "2026-12-15",
+      "checked_at": "2026-12-28T00:08:44+00:00",
+      "time_source_url": "https://nasagrace.unl.edu/globaldata/20261214/GRACEDADM_CLSM025_GL_7D.A20261214.020.nc4",
+      "time_source_sha256": "d1e8bc6195a8b51d1df052d3148f5e57a37a9f90ca24512dde0b13b51e11b5f3",
+      "raster_sha256": {
+        "gws_perc_025deg_GL.tif": "9ee2a921a3e385a55f0cb58d5ad79afce2d98b1c5d7b68b4e57562ea832b0ead",
+        "rtzsm_perc_025deg_GL.tif": "362d8923d4fd28b07e67b7a95ec04a1a0e13094f178f36fc19b2b5ae94770f26",
+        "sfsm_perc_025deg_GL.tif": "3f76535dcc7120a3850afbed5e6aca40b988c9714d17de2bf7a4c9e5ca2cf9ad"
+      }
+    }
+  ]
+}

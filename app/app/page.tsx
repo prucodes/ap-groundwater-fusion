@@ -25,11 +25,11 @@ export default function OverviewPage() {
   const droughtWeek = { worse: weeklyChanges.drought.worse.length, better: weeklyChanges.drought.better.length };
   // Findings computed elsewhere on the site, carried here as a few numbers each.
   const tanksBelowPct = tankFill.wetHaUsual ? Math.round(100 * (1 - tankFill.wetHaNow / tankFill.wetHaUsual)) : null;
-  const usual = crossNetwork.overall.bySeason.usual;
+  const network = crossNetwork.overall;
   const proof = {
     tanksBelowPct, tanksEmptier: tankFill.emptier, tanksScored: tankFill.scoredMandals,
     drinkingGroundwaterPct: Math.round(100 * drinking.state.groundwaterShare),
-    crossForecastPct: Math.round(100 * usual.forecast), crossMeasuredPct: Math.round(100 * usual.measured),
+    crossForecastPct: Math.round(100 * network.direction.forecast), crossTurnPct: Math.round(100 * network.bySeason.broke.forecast),
     ledgerTracked: ledger.forecastsTracked, ledgerScored: ledger.scored?.forecasts ?? 0,
   };
   const tg = arnab.together;

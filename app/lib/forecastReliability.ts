@@ -41,6 +41,22 @@ export type Reliability = {
   rainPct: number | null;
 };
 
+function deepLoss(measuredDepth?: number | null) {
+  const deep = ledger.byOriginDepth["20plus"] as {
+    forecasts: number; pairedMaeM?: number; noChangeMaeM?: number; pairedForecasts?: number;
+  } | null;
+  if (measuredDepth == null || measuredDepth < 20 || !deep || (deep.pairedForecasts ?? 0) < 30
+      || deep.pairedMaeM == null || deep.noChangeMaeM == null || deep.pairedMaeM <= deep.noChangeMaeM) return null;
+  return { forecasts: deep.pairedForecasts, error: deep.pairedMaeM, baseline: deep.noChangeMaeM };
+}
+
+/** Conservative display policy. Never remove a prediction from prospective scoring. */
+export function holdOutlook(id: string, depth: number | null | undefined, origin: string) {
+  const key = forecastReliability.mandals[id]?.[1];
+  const cell = key ? forecastReliability.cells[key] : null;
+  return !!deepLoss(depth) && cell?.originMonth === Number(origin.slice(5, 7)) && cell.verdict === "worse";
+}
+
 /** One mandal's forecast, set against how such forecasts have done. */
 export function reliabilityFor(id: string, measuredDepth?: number | null): Reliability | null {
   const entry = forecastReliability.mandals[id];
@@ -51,14 +67,11 @@ export function reliabilityFor(id: string, measuredDepth?: number | null): Relia
     return { verdict: "untested", tone: "muted", rainPct, headline: "Untested conditions",
       detail: "The backtest has too few forecasts made in this month after similar rain to say how far to trust it." };
   }
-  const deep = ledger.byOriginDepth["20plus"] as {
-    forecasts: number; pairedMaeM?: number; noChangeMaeM?: number;
-  } | null;
-  if (measuredDepth != null && measuredDepth >= 20 && deep?.pairedMaeM != null
-    && deep.noChangeMaeM != null && deep.pairedMaeM >= deep.noChangeMaeM) {
+  const deep = deepLoss(measuredDepth);
+  if (deep) {
     return {
       verdict: "worse", tone: "caution", rainPct, headline: "Lower confidence · deep groundwater",
-      detail: `Across ${deep.forecasts} published forecasts starting at 20 m or deeper, average error was ${deep.pairedMaeM.toFixed(2)} m versus ${deep.noChangeMaeM.toFixed(2)} m for no change. Check a local reading.`,
+      detail: `Across ${deep.forecasts} published forecasts starting at 20 m or deeper, average error was ${deep.error.toFixed(2)} m versus ${deep.baseline.toFixed(2)} m for no change. Check a local reading.`,
     };
   }
   const month = MONTHS[cell.originMonth - 1];

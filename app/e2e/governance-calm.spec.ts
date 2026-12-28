@@ -73,12 +73,14 @@ test("the research snapshot is one line until opened, with its caveat in view", 
   await expect(evidence.getByText("Operational release pending")).toBeVisible();
 });
 
-test("Methodology shows the forecast checked on wells it never saw, method folded", async ({ page }) => {
+test("Methodology compares the historical blend with CGWB and no change, method folded", async ({ page }) => {
   await page.goto("/methodology/");
   const section = page.getByTestId("method-cross-network");
   await expect(section).toBeHidden();
   await page.getByText("Independent well-network validation", { exact: true }).click();
-  await expect(section.getByRole("heading", { name: /never saw/ }).or(section.getByText("Checked on wells it never saw"))).toBeVisible();
+  await expect(section.getByText("Comparison with CGWB readings")).toBeVisible();
+  await expect(section).toContainText(crossNetwork.overall.errorM.forecast.toFixed(2) + " m");
+  await expect(section).toContainText(crossNetwork.overall.errorM.noChange.toFixed(2) + " m");
   const share = `${Math.round(crossNetwork.overall.direction.forecast! * 100)}%`;
   await expect(section.locator(".headlineCard").first()).toContainText(share);
   await expect(section.locator(".headlineCard")).toHaveCount(3);

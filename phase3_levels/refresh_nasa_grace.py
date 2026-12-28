@@ -1,92 +1,132 @@
-"""Refresh the NASA GRACE-DA provenance + station samples to the latest rasters.
+"""Validate the NASA/NDMC GRACE-DA release and sample the existing points.
 
-Downloads the current gws/rtzsm/sfsm percentile GeoTIFFs from nasagrace.unl.edu,
-re-samples them at the AP station points, and rewrites:
-  app/data/nasa_provenance.json          (fetch_date + per-raster stats/sha/size)
-  app/data/satellite_station_samples.json (per-station percentiles + date)
-
-Only these two files (read solely by the /nasa page) are touched — safe blast radius.
+The weekly district writer has its own sampling path. Its publisher can call
+grace_valid_period(provenance) to resolve a date without a network request.
 """
-import csv, hashlib, json, os, ssl, datetime, urllib.request, tempfile
-import os as _os, sys as _sys, ssl as _ssl
-def _tls_context():
-    """Verified TLS by default; unverified only with ALLOW_INSECURE_TLS=1 (loud, opt-in)."""
-    if _os.environ.get('ALLOW_INSECURE_TLS') == '1':
-        _sys.stderr.write('WARNING: ALLOW_INSECURE_TLS=1 - using UNVERIFIED TLS.\n')
-        return _ssl._create_unverified_context()
-    return _ssl.create_default_context()
-import rasterio
+import argparse
+import json
+import math
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-APP = os.path.join(HERE, "..", "app", "data")
-BASE = "https://nasagrace.unl.edu/globaldata/current/"
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import download_nasa_grace_da as grace
+
+APP = ROOT / "app/data"
 RASTERS = {
     "gws_perc_025deg_GL.tif": "groundwater_percentile",
     "rtzsm_perc_025deg_GL.tif": "rootzone_percentile",
     "sfsm_perc_025deg_GL.tif": "surface_percentile",
 }
-_ctx = _tls_context()
 
 
-def download(name, dest):
-    req = urllib.request.Request(BASE + name, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=120, context=_ctx) as r:
-        data = r.read()
-        mod = r.headers.get("Last-Modified", "")
-    open(dest, "wb").write(data)
-    return data, mod
+def grace_valid_period(provenance, receipt_path=grace.RECEIPT):
+    """Only a complete, unambiguous hash match can date the published rasters."""
+    try:
+        fetched = date.fromisoformat(provenance["fetch_date"])
+        if fetched > datetime.now(timezone.utc).date():
+            return None
+        rows = provenance["rasters"]
+        if len(rows) != len(RASTERS):
+            return None
+        hashes = {r["raster_name"]: r["sha256_short"] for r in rows}
+        if set(hashes) != set(RASTERS):
+            return None
+        entries = json.loads(Path(receipt_path).read_text())["releases"]
+        dates = {
+            entry["valid_period"] for entry in entries
+            if grace.valid_evidence(entry)
+            and all(entry["raster_sha256"][name][:12] == digest for name, digest in hashes.items())
+        }
+        if len(dates) == 1:
+            period = dates.pop()
+            if period <= fetched.isoformat() and all(
+                row["fetch_date"] == fetched.isoformat()
+                and row.get("source_url", grace.DEFAULT_URLS[row["raster_name"]]) == grace.DEFAULT_URLS[row["raster_name"]]
+                for row in rows
+            ):
+                return period
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return None
+
+
+def sample_release(directory, samples, prov, release):
+    import rasterio
+
+    rows = {r["raster_name"]: r for r in prov["rasters"]}
+    if not samples or set(rows) != set(RASTERS) or len(prov["rasters"]) != len(RASTERS):
+        raise ValueError("Incomplete GRACE-DA sample points or raster metadata")
+    points = [(float(s["longitude"]), float(s["latitude"])) for s in samples]
+    if not all(-180 <= lon < 180 and -60 < lat <= 90 for lon, lat in points):
+        raise ValueError("GRACE-DA sample point outside the raster")
+    today = release["checked_at"][:10]
+    for name, field in RASTERS.items():
+        path = directory / name
+        with rasterio.open(path) as dataset:
+            values = []
+            for sample, pixel in zip(samples, dataset.sample(points, masked=True), strict=True):
+                if pixel.mask.any() or not math.isfinite(pixel[0]) or not 0 <= pixel[0] <= 100:
+                    raise ValueError(f"Missing or invalid {name} sample at {sample['station_id']}")
+                value = round(float(pixel[0]), 1)
+                sample[field] = str(value)
+                values.append(value)
+            rows[name].update(
+                source_url=grace.DEFAULT_URLS[name], fetch_date=today,
+                file_size_kb=round(path.stat().st_size / 1024),
+                sha256_short=release["raster_sha256"][name][:12],
+                min=min(values), mean=round(sum(values) / len(values), 2), max=max(values),
+                count=len(values), width=str(dataset.width), height=str(dataset.height),
+            )
+    for sample in samples:
+        sample["satellite_sample_date_or_fetch_date"] = today
+    prov.update(fetch_date=today, station_points_sampled=len(samples), total_null_or_nodata_samples=0)
+
+
+def refresh(app=APP, receipt_path=grace.RECEIPT, *, check_only=False):
+    sample_path = app / "satellite_station_samples.json"
+    provenance_path = app / "nasa_provenance.json"
+    samples = json.loads(sample_path.read_text())
+    prov = json.loads(provenance_path.read_text())
+    with TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        for name, url in grace.DEFAULT_URLS.items():
+            grace.stream_download(url, directory / name)
+        release = grace.check_current(directory)
+        sample_release(directory, samples, prov, release)
+        print(f"GRACE-DA model valid {release['valid_period']}, checked {release['checked_at']}, "
+              f"{len(samples)} points per raster")
+        if check_only:
+            return
+        # Avoid changing the date for the publisher's still-older district values.
+        geometry = app / "ap_district_geometry.json"
+        if geometry.exists():
+            districts = {d["d"]: d for d in json.loads(geometry.read_text())["districts"]}
+            if len(samples) != len(districts) or {s["district_name"] for s in samples} != set(districts):
+                raise ValueError("Incomplete GRACE-DA district coverage")
+            for sample in samples:
+                district = districts.get(sample["district_name"])
+                if not district or any(
+                    district.get(field.replace("groundwater", "gw")) != float(sample[field])
+                    for field in RASTERS.values()
+                ):
+                    raise ValueError("District values differ. Run the district refresh to update them together.")
+        grace.publish_files({
+            sample_path: json.dumps(samples, indent=2).encode(),
+            provenance_path: json.dumps(prov, indent=2).encode(),
+            receipt_path: grace.receipt_bytes(receipt_path, release),
+        })
 
 
 def main():
-    samples = json.load(open(os.path.join(APP, "satellite_station_samples.json")))
-    prov = json.load(open(os.path.join(APP, "nasa_provenance.json")))
-    pts = [(s, float(s["latitude"]), float(s["longitude"])) for s in samples]
-    today = datetime.date.today().isoformat()
-    tmp = tempfile.mkdtemp()
-    per_raster_vals = {}
-
-    for name, field in RASTERS.items():
-        dest = os.path.join(tmp, name)
-        data, mod = download(name, dest)
-        sha = hashlib.sha256(data).hexdigest()[:12]
-        size_kb = round(len(data) / 1024)
-        with rasterio.open(dest) as ds:
-            nodata = ds.nodata
-            vals = []
-            for s, lat, lon in pts:
-                try:
-                    v = next(ds.sample([(lon, lat)]))[0]
-                except Exception:
-                    v = None
-                if v is None or (nodata is not None and v == nodata) or v < 0 or v > 100:
-                    v = None
-                else:
-                    v = round(float(v), 1)
-                s[field] = "" if v is None else str(v)
-                vals.append(v)
-            valid = [v for v in vals if v is not None]
-            per_raster_vals[name] = valid
-            # update provenance raster row
-            for r in prov["rasters"]:
-                if r["raster_name"] == name:
-                    r["fetch_date"] = today
-                    r["file_size_kb"] = size_kb
-                    r["sha256_short"] = sha
-                    r["min"] = round(min(valid), 2) if valid else None
-                    r["mean"] = round(sum(valid) / len(valid), 2) if valid else None
-                    r["max"] = round(max(valid), 2) if valid else None
-                    r["count"] = len(valid)
-                    r["width"], r["height"] = str(ds.width), str(ds.height)
-        print(f"  {name}: {len(valid)} valid samples, mean {round(sum(valid)/len(valid),2) if valid else 'n/a'}  ({mod})")
-
-    for s in samples:
-        s["satellite_sample_date_or_fetch_date"] = today
-    prov["fetch_date"] = today
-    prov["total_null_or_nodata_samples"] = sum(1 for s in samples if s.get("groundwater_percentile", "") == "")
-
-    json.dump(samples, open(os.path.join(APP, "satellite_station_samples.json"), "w"), indent=2)
-    json.dump(prov, open(os.path.join(APP, "nasa_provenance.json"), "w"), indent=2)
-    print(f"  refreshed NASA provenance + {len(samples)} station samples -> fetch_date {today}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-only", action="store_true", help="Validate and sample without writing files.")
+    refresh(check_only=parser.parse_args().check_only)
 
 
 if __name__ == "__main__":
