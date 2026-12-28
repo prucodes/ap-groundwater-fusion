@@ -136,6 +136,7 @@ STEPS = [
     ("keep the forecast ledger", [PY, os.path.join(HERE, "build_forecast_ledger.py")], True),
     # An independent comparison only. Archived research values never feed the public forecasts.
     ("check mandal forecasts", [PY, os.path.join(HERE, "build_mandal_monitor.py")], False, 900),
+    ("score separate hard-rock trial", [PY, os.path.join(HERE, "build_rock_monitor.py")], False, 900),
     ("import authorised agricultural observations", [PY, os.path.join(HERE, "import_agriculture_inputs.py")], False),
     ("preserve private observations by availability date", [PY, os.path.join(HERE, "agriculture_trial_inputs.py")], False),
     # Whether the State's daily sensors could stand in for the monthly wells: scored each

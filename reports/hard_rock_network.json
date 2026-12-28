@@ -1,0 +1,2228 @@
+{
+  "scope": "Separate retrospective benchmarks only, scores are for review ranking, not alerts.",
+  "files": {
+    "rolling.csv": "3bc8b20f6c91bfc239a4b68dfcd15a90d5c67d637c9e3b0e883cf4af1da97b87",
+    "pooled.csv": "2effec8fd24fa5a10ffd97eb1ea18585e57328264afd23061be6f2ae3dd397b3",
+    "seasonal.csv": "cfbe5a44855ecec5a4c1a15832fb7ef263f877d24bb7745dfd589de7f30e029f",
+    "cgwb.csv": "5bad6d5d4466c1072f3600e7c19d880467a1af3441657238af5dce11197cebdd",
+    "cgwb_local.csv": "3b034258824cd8eaed142e6616a12024d42d6ac83975d357ce6abdc82a38fce0"
+  },
+  "original": {
+    "trainingPairs": 7547,
+    "testPairs": 1944,
+    "trainingThrough": 2020,
+    "rockExpectedAt10": 6.42,
+    "all": {
+      "n": 427,
+      "mandals": 312,
+      "rounds": 2,
+      "clear": 304,
+      "falls2": 31,
+      "large": 100,
+      "noChange": {
+        "mae": 1.5796,
+        "bias": 0.4505,
+        "rmse": 2.6033,
+        "within1": 228,
+        "over5": 24,
+        "directionPct": null,
+        "largeMoveMAE": 4.2747,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "raw": {
+        "mae": 1.9697,
+        "bias": -0.5056,
+        "rmse": 3.0768,
+        "within1": 186,
+        "over5": 42,
+        "directionPct": 68.8,
+        "largeMoveMAE": 3.6333,
+        "fallHits": 5,
+        "falseAlarms": 5
+      },
+      "hybridMove": {
+        "mae": 1.9591,
+        "bias": -0.4888,
+        "rmse": 3.0464,
+        "within1": 187,
+        "over5": 40,
+        "directionPct": 67.1,
+        "largeMoveMAE": 3.6725,
+        "fallHits": 4,
+        "falseAlarms": 7
+      },
+      "midpointMove": {
+        "mae": 1.9532,
+        "bias": -0.4972,
+        "rmse": 3.0502,
+        "within1": 188,
+        "over5": 42,
+        "directionPct": 68.1,
+        "largeMoveMAE": 3.6413,
+        "fallHits": 4,
+        "falseAlarms": 8
+      },
+      "originalLocal": {
+        "mae": 1.3239,
+        "bias": -0.0067,
+        "rmse": 2.2901,
+        "within1": 253,
+        "over5": 18,
+        "directionPct": 71.7,
+        "largeMoveMAE": 3.314,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "augmented": {
+        "mae": 1.3132,
+        "bias": -0.0195,
+        "rmse": 2.2767,
+        "within1": 258,
+        "over5": 18,
+        "directionPct": 74.0,
+        "largeMoveMAE": 3.2771,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtPoint": {
+        "mae": 1.314,
+        "bias": -0.023,
+        "rmse": 2.2677,
+        "within1": 260,
+        "over5": 18,
+        "directionPct": 74.7,
+        "largeMoveMAE": 3.2414,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "10": {
+        "raw": {
+          "selected": 44,
+          "hits": 7,
+          "missed": 24,
+          "falseAlarms": 37,
+          "precision": 0.1591,
+          "recall": 0.2258
+        },
+        "hybridMove": {
+          "selected": 44,
+          "hits": 6,
+          "missed": 25,
+          "falseAlarms": 38,
+          "precision": 0.1364,
+          "recall": 0.1935
+        },
+        "eventScore": {
+          "selected": 44,
+          "hits": 7,
+          "missed": 24,
+          "falseAlarms": 37,
+          "precision": 0.1591,
+          "recall": 0.2258
+        },
+        "hybridRisk": {
+          "selected": 44,
+          "hits": 7,
+          "missed": 24,
+          "falseAlarms": 37,
+          "precision": 0.1591,
+          "recall": 0.2258
+        },
+        "fallRateRank": {
+          "selected": 44,
+          "hits": 6,
+          "missed": 25,
+          "falseAlarms": 38,
+          "precision": 0.1364,
+          "recall": 0.1935
+        },
+        "siteRisk": {
+          "selected": 44,
+          "hits": 3,
+          "missed": 28,
+          "falseAlarms": 41,
+          "precision": 0.0682,
+          "recall": 0.0968
+        },
+        "districtRisk": {
+          "selected": 44,
+          "hits": 5,
+          "missed": 26,
+          "falseAlarms": 39,
+          "precision": 0.1136,
+          "recall": 0.1613
+        },
+        "siteAndState": {
+          "selected": 44,
+          "hits": 7,
+          "missed": 24,
+          "falseAlarms": 37,
+          "precision": 0.1591,
+          "recall": 0.2258
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 86,
+          "hits": 13,
+          "missed": 18,
+          "falseAlarms": 73,
+          "precision": 0.1512,
+          "recall": 0.4194
+        },
+        "hybridMove": {
+          "selected": 86,
+          "hits": 13,
+          "missed": 18,
+          "falseAlarms": 73,
+          "precision": 0.1512,
+          "recall": 0.4194
+        },
+        "eventScore": {
+          "selected": 86,
+          "hits": 11,
+          "missed": 20,
+          "falseAlarms": 75,
+          "precision": 0.1279,
+          "recall": 0.3548
+        },
+        "hybridRisk": {
+          "selected": 86,
+          "hits": 8,
+          "missed": 23,
+          "falseAlarms": 78,
+          "precision": 0.093,
+          "recall": 0.2581
+        },
+        "fallRateRank": {
+          "selected": 86,
+          "hits": 11,
+          "missed": 20,
+          "falseAlarms": 75,
+          "precision": 0.1279,
+          "recall": 0.3548
+        },
+        "siteRisk": {
+          "selected": 86,
+          "hits": 7,
+          "missed": 24,
+          "falseAlarms": 79,
+          "precision": 0.0814,
+          "recall": 0.2258
+        },
+        "districtRisk": {
+          "selected": 86,
+          "hits": 9,
+          "missed": 22,
+          "falseAlarms": 77,
+          "precision": 0.1047,
+          "recall": 0.2903
+        },
+        "siteAndState": {
+          "selected": 86,
+          "hits": 10,
+          "missed": 21,
+          "falseAlarms": 76,
+          "precision": 0.1163,
+          "recall": 0.3226
+        }
+      }
+    },
+    "hard": {
+      "n": 161,
+      "mandals": 114,
+      "rounds": 2,
+      "clear": 106,
+      "falls2": 24,
+      "large": 39,
+      "noChange": {
+        "mae": 1.7226,
+        "bias": -0.3621,
+        "rmse": 2.9123,
+        "within1": 89,
+        "over5": 12,
+        "directionPct": null,
+        "largeMoveMAE": 4.889,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "raw": {
+        "mae": 2.0837,
+        "bias": -0.6393,
+        "rmse": 3.1893,
+        "within1": 69,
+        "over5": 21,
+        "directionPct": 62.3,
+        "largeMoveMAE": 4.4942,
+        "fallHits": 5,
+        "falseAlarms": 3
+      },
+      "hybridMove": {
+        "mae": 2.0555,
+        "bias": -0.5946,
+        "rmse": 3.1108,
+        "within1": 70,
+        "over5": 19,
+        "directionPct": 57.5,
+        "largeMoveMAE": 4.5947,
+        "fallHits": 4,
+        "falseAlarms": 5
+      },
+      "midpointMove": {
+        "mae": 2.0398,
+        "bias": -0.6169,
+        "rmse": 3.1208,
+        "within1": 71,
+        "over5": 21,
+        "directionPct": 60.4,
+        "largeMoveMAE": 4.5146,
+        "fallHits": 4,
+        "falseAlarms": 6
+      },
+      "originalLocal": {
+        "mae": 1.7162,
+        "bias": -0.2061,
+        "rmse": 2.8313,
+        "within1": 87,
+        "over5": 12,
+        "directionPct": 54.7,
+        "largeMoveMAE": 4.7487,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "augmented": {
+        "mae": 1.6946,
+        "bias": -0.2064,
+        "rmse": 2.8178,
+        "within1": 86,
+        "over5": 12,
+        "directionPct": 58.5,
+        "largeMoveMAE": 4.7424,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtPoint": {
+        "mae": 1.7075,
+        "bias": -0.1907,
+        "rmse": 2.8108,
+        "within1": 86,
+        "over5": 11,
+        "directionPct": 59.4,
+        "largeMoveMAE": 4.719,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "10": {
+        "raw": {
+          "selected": 17,
+          "hits": 7,
+          "missed": 17,
+          "falseAlarms": 10,
+          "precision": 0.4118,
+          "recall": 0.2917
+        },
+        "hybridMove": {
+          "selected": 17,
+          "hits": 4,
+          "missed": 20,
+          "falseAlarms": 13,
+          "precision": 0.2353,
+          "recall": 0.1667
+        },
+        "eventScore": {
+          "selected": 17,
+          "hits": 6,
+          "missed": 18,
+          "falseAlarms": 11,
+          "precision": 0.3529,
+          "recall": 0.25
+        },
+        "hybridRisk": {
+          "selected": 17,
+          "hits": 5,
+          "missed": 19,
+          "falseAlarms": 12,
+          "precision": 0.2941,
+          "recall": 0.2083
+        },
+        "fallRateRank": {
+          "selected": 17,
+          "hits": 2,
+          "missed": 22,
+          "falseAlarms": 15,
+          "precision": 0.1176,
+          "recall": 0.0833
+        },
+        "siteRisk": {
+          "selected": 17,
+          "hits": 2,
+          "missed": 22,
+          "falseAlarms": 15,
+          "precision": 0.1176,
+          "recall": 0.0833
+        },
+        "districtRisk": {
+          "selected": 17,
+          "hits": 3,
+          "missed": 21,
+          "falseAlarms": 14,
+          "precision": 0.1765,
+          "recall": 0.125
+        },
+        "siteAndState": {
+          "selected": 17,
+          "hits": 4,
+          "missed": 20,
+          "falseAlarms": 13,
+          "precision": 0.2353,
+          "recall": 0.1667
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 33,
+          "hits": 9,
+          "missed": 15,
+          "falseAlarms": 24,
+          "precision": 0.2727,
+          "recall": 0.375
+        },
+        "hybridMove": {
+          "selected": 33,
+          "hits": 8,
+          "missed": 16,
+          "falseAlarms": 25,
+          "precision": 0.2424,
+          "recall": 0.3333
+        },
+        "eventScore": {
+          "selected": 33,
+          "hits": 8,
+          "missed": 16,
+          "falseAlarms": 25,
+          "precision": 0.2424,
+          "recall": 0.3333
+        },
+        "hybridRisk": {
+          "selected": 33,
+          "hits": 9,
+          "missed": 15,
+          "falseAlarms": 24,
+          "precision": 0.2727,
+          "recall": 0.375
+        },
+        "fallRateRank": {
+          "selected": 33,
+          "hits": 6,
+          "missed": 18,
+          "falseAlarms": 27,
+          "precision": 0.1818,
+          "recall": 0.25
+        },
+        "siteRisk": {
+          "selected": 33,
+          "hits": 4,
+          "missed": 20,
+          "falseAlarms": 29,
+          "precision": 0.1212,
+          "recall": 0.1667
+        },
+        "districtRisk": {
+          "selected": 33,
+          "hits": 5,
+          "missed": 19,
+          "falseAlarms": 28,
+          "precision": 0.1515,
+          "recall": 0.2083
+        },
+        "siteAndState": {
+          "selected": 33,
+          "hits": 7,
+          "missed": 17,
+          "falseAlarms": 26,
+          "precision": 0.2121,
+          "recall": 0.2917
+        }
+      }
+    },
+    "borePresence": {
+      "n": 177,
+      "mandals": 141,
+      "rounds": 2,
+      "clear": 129,
+      "falls2": 28,
+      "large": 51,
+      "noChange": {
+        "mae": 1.899,
+        "bias": -0.262,
+        "rmse": 3.1767,
+        "within1": 89,
+        "over5": 14,
+        "directionPct": null,
+        "largeMoveMAE": 4.7581,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "raw": {
+        "mae": 2.5119,
+        "bias": -0.8975,
+        "rmse": 3.8109,
+        "within1": 59,
+        "over5": 26,
+        "directionPct": 57.4,
+        "largeMoveMAE": 4.6139,
+        "fallHits": 5,
+        "falseAlarms": 3
+      },
+      "hybridMove": {
+        "mae": 2.4881,
+        "bias": -0.8817,
+        "rmse": 3.7789,
+        "within1": 64,
+        "over5": 25,
+        "directionPct": 53.5,
+        "largeMoveMAE": 4.7093,
+        "fallHits": 4,
+        "falseAlarms": 4
+      },
+      "midpointMove": {
+        "mae": 2.4786,
+        "bias": -0.8896,
+        "rmse": 3.7766,
+        "within1": 62,
+        "over5": 26,
+        "directionPct": 55.0,
+        "largeMoveMAE": 4.6403,
+        "fallHits": 4,
+        "falseAlarms": 5
+      },
+      "originalLocal": {
+        "mae": 1.9509,
+        "bias": -0.4049,
+        "rmse": 3.1766,
+        "within1": 81,
+        "over5": 15,
+        "directionPct": 56.6,
+        "largeMoveMAE": 4.5471,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "augmented": {
+        "mae": 1.9304,
+        "bias": -0.4076,
+        "rmse": 3.1726,
+        "within1": 84,
+        "over5": 15,
+        "directionPct": 61.2,
+        "largeMoveMAE": 4.558,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtPoint": {
+        "mae": 1.9435,
+        "bias": -0.4105,
+        "rmse": 3.1674,
+        "within1": 88,
+        "over5": 15,
+        "directionPct": 64.3,
+        "largeMoveMAE": 4.5411,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "10": {
+        "raw": {
+          "selected": 19,
+          "hits": 5,
+          "missed": 23,
+          "falseAlarms": 14,
+          "precision": 0.2632,
+          "recall": 0.1786
+        },
+        "hybridMove": {
+          "selected": 19,
+          "hits": 4,
+          "missed": 24,
+          "falseAlarms": 15,
+          "precision": 0.2105,
+          "recall": 0.1429
+        },
+        "eventScore": {
+          "selected": 19,
+          "hits": 6,
+          "missed": 22,
+          "falseAlarms": 13,
+          "precision": 0.3158,
+          "recall": 0.2143
+        },
+        "hybridRisk": {
+          "selected": 19,
+          "hits": 6,
+          "missed": 22,
+          "falseAlarms": 13,
+          "precision": 0.3158,
+          "recall": 0.2143
+        },
+        "fallRateRank": {
+          "selected": 19,
+          "hits": 3,
+          "missed": 25,
+          "falseAlarms": 16,
+          "precision": 0.1579,
+          "recall": 0.1071
+        },
+        "siteRisk": {
+          "selected": 19,
+          "hits": 4,
+          "missed": 24,
+          "falseAlarms": 15,
+          "precision": 0.2105,
+          "recall": 0.1429
+        },
+        "districtRisk": {
+          "selected": 19,
+          "hits": 3,
+          "missed": 25,
+          "falseAlarms": 16,
+          "precision": 0.1579,
+          "recall": 0.1071
+        },
+        "siteAndState": {
+          "selected": 19,
+          "hits": 6,
+          "missed": 22,
+          "falseAlarms": 13,
+          "precision": 0.3158,
+          "recall": 0.2143
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 37,
+          "hits": 9,
+          "missed": 19,
+          "falseAlarms": 28,
+          "precision": 0.2432,
+          "recall": 0.3214
+        },
+        "hybridMove": {
+          "selected": 37,
+          "hits": 9,
+          "missed": 19,
+          "falseAlarms": 28,
+          "precision": 0.2432,
+          "recall": 0.3214
+        },
+        "eventScore": {
+          "selected": 37,
+          "hits": 9,
+          "missed": 19,
+          "falseAlarms": 28,
+          "precision": 0.2432,
+          "recall": 0.3214
+        },
+        "hybridRisk": {
+          "selected": 37,
+          "hits": 7,
+          "missed": 21,
+          "falseAlarms": 30,
+          "precision": 0.1892,
+          "recall": 0.25
+        },
+        "fallRateRank": {
+          "selected": 37,
+          "hits": 6,
+          "missed": 22,
+          "falseAlarms": 31,
+          "precision": 0.1622,
+          "recall": 0.2143
+        },
+        "siteRisk": {
+          "selected": 37,
+          "hits": 5,
+          "missed": 23,
+          "falseAlarms": 32,
+          "precision": 0.1351,
+          "recall": 0.1786
+        },
+        "districtRisk": {
+          "selected": 37,
+          "hits": 8,
+          "missed": 20,
+          "falseAlarms": 29,
+          "precision": 0.2162,
+          "recall": 0.2857
+        },
+        "siteAndState": {
+          "selected": 37,
+          "hits": 7,
+          "missed": 21,
+          "falseAlarms": 30,
+          "precision": 0.1892,
+          "recall": 0.25
+        }
+      }
+    },
+    "three": {
+      "n": 60,
+      "mandals": 53,
+      "rounds": 2,
+      "clear": 43,
+      "falls2": 2,
+      "large": 8,
+      "noChange": {
+        "mae": 1.0591,
+        "bias": 0.2086,
+        "rmse": 1.4873,
+        "within1": 38,
+        "over5": 0,
+        "directionPct": null,
+        "largeMoveMAE": 3.3131,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "raw": {
+        "mae": 1.3984,
+        "bias": -0.6445,
+        "rmse": 2.023,
+        "within1": 27,
+        "over5": 1,
+        "directionPct": 74.4,
+        "largeMoveMAE": 1.408,
+        "fallHits": 2,
+        "falseAlarms": 1
+      },
+      "hybridMove": {
+        "mae": 1.3124,
+        "bias": -0.6967,
+        "rmse": 1.8222,
+        "within1": 30,
+        "over5": 1,
+        "directionPct": 74.4,
+        "largeMoveMAE": 1.5364,
+        "fallHits": 1,
+        "falseAlarms": 0
+      },
+      "midpointMove": {
+        "mae": 1.3288,
+        "bias": -0.6706,
+        "rmse": 1.9033,
+        "within1": 29,
+        "over5": 1,
+        "directionPct": 76.7,
+        "largeMoveMAE": 1.3364,
+        "fallHits": 1,
+        "falseAlarms": 1
+      },
+      "originalLocal": {
+        "mae": 0.8746,
+        "bias": -0.1699,
+        "rmse": 1.344,
+        "within1": 42,
+        "over5": 0,
+        "directionPct": 72.1,
+        "largeMoveMAE": 2.616,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "augmented": {
+        "mae": 0.8669,
+        "bias": -0.1464,
+        "rmse": 1.333,
+        "within1": 42,
+        "over5": 1,
+        "directionPct": 79.1,
+        "largeMoveMAE": 2.5522,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "districtPoint": {
+        "mae": 0.8619,
+        "bias": -0.1529,
+        "rmse": 1.336,
+        "within1": 42,
+        "over5": 1,
+        "directionPct": 81.4,
+        "largeMoveMAE": 2.6148,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "10": {
+        "raw": {
+          "selected": 7,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 5,
+          "precision": 0.2857,
+          "recall": 1.0
+        },
+        "hybridMove": {
+          "selected": 7,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 5,
+          "precision": 0.2857,
+          "recall": 1.0
+        },
+        "eventScore": {
+          "selected": 7,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 5,
+          "precision": 0.2857,
+          "recall": 1.0
+        },
+        "hybridRisk": {
+          "selected": 7,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 5,
+          "precision": 0.2857,
+          "recall": 1.0
+        },
+        "fallRateRank": {
+          "selected": 7,
+          "hits": 0,
+          "missed": 2,
+          "falseAlarms": 7,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "siteRisk": {
+          "selected": 7,
+          "hits": 1,
+          "missed": 1,
+          "falseAlarms": 6,
+          "precision": 0.1429,
+          "recall": 0.5
+        },
+        "districtRisk": {
+          "selected": 7,
+          "hits": 0,
+          "missed": 2,
+          "falseAlarms": 7,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "siteAndState": {
+          "selected": 7,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 5,
+          "precision": 0.2857,
+          "recall": 1.0
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 13,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 11,
+          "precision": 0.1538,
+          "recall": 1.0
+        },
+        "hybridMove": {
+          "selected": 13,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 11,
+          "precision": 0.1538,
+          "recall": 1.0
+        },
+        "eventScore": {
+          "selected": 13,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 11,
+          "precision": 0.1538,
+          "recall": 1.0
+        },
+        "hybridRisk": {
+          "selected": 13,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 11,
+          "precision": 0.1538,
+          "recall": 1.0
+        },
+        "fallRateRank": {
+          "selected": 13,
+          "hits": 1,
+          "missed": 1,
+          "falseAlarms": 12,
+          "precision": 0.0769,
+          "recall": 0.5
+        },
+        "siteRisk": {
+          "selected": 13,
+          "hits": 1,
+          "missed": 1,
+          "falseAlarms": 12,
+          "precision": 0.0769,
+          "recall": 0.5
+        },
+        "districtRisk": {
+          "selected": 13,
+          "hits": 1,
+          "missed": 1,
+          "falseAlarms": 12,
+          "precision": 0.0769,
+          "recall": 0.5
+        },
+        "siteAndState": {
+          "selected": 13,
+          "hits": 2,
+          "missed": 0,
+          "falseAlarms": 11,
+          "precision": 0.1538,
+          "recall": 1.0
+        }
+      }
+    },
+    "year": {
+      "2022": {
+        "n": 175,
+        "mandals": 175,
+        "rounds": 1,
+        "clear": 119,
+        "falls2": 9,
+        "large": 37,
+        "noChange": {
+          "mae": 1.5934,
+          "bias": 0.7157,
+          "rmse": 2.8575,
+          "within1": 100,
+          "over5": 11,
+          "directionPct": null,
+          "largeMoveMAE": 4.7386,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "raw": {
+          "mae": 2.1452,
+          "bias": -0.5412,
+          "rmse": 3.232,
+          "within1": 70,
+          "over5": 22,
+          "directionPct": 70.6,
+          "largeMoveMAE": 4.1611,
+          "fallHits": 0,
+          "falseAlarms": 2
+        },
+        "hybridMove": {
+          "mae": 2.0881,
+          "bias": -0.3356,
+          "rmse": 3.1662,
+          "within1": 72,
+          "over5": 20,
+          "directionPct": 65.5,
+          "largeMoveMAE": 4.25,
+          "fallHits": 0,
+          "falseAlarms": 2
+        },
+        "midpointMove": {
+          "mae": 2.1116,
+          "bias": -0.4384,
+          "rmse": 3.1892,
+          "within1": 70,
+          "over5": 21,
+          "directionPct": 68.1,
+          "largeMoveMAE": 4.2056,
+          "fallHits": 0,
+          "falseAlarms": 2
+        },
+        "originalLocal": {
+          "mae": 1.3933,
+          "bias": 0.3936,
+          "rmse": 2.6297,
+          "within1": 102,
+          "over5": 9,
+          "directionPct": 69.7,
+          "largeMoveMAE": 3.9198,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "augmented": {
+          "mae": 1.3709,
+          "bias": 0.3725,
+          "rmse": 2.6129,
+          "within1": 107,
+          "over5": 9,
+          "directionPct": 71.4,
+          "largeMoveMAE": 3.859,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "districtPoint": {
+          "mae": 1.3938,
+          "bias": 0.387,
+          "rmse": 2.6205,
+          "within1": 107,
+          "over5": 10,
+          "directionPct": 70.6,
+          "largeMoveMAE": 3.8749,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "10": {
+          "raw": {
+            "selected": 18,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "hybridMove": {
+            "selected": 18,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "eventScore": {
+            "selected": 18,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "hybridRisk": {
+            "selected": 18,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "fallRateRank": {
+            "selected": 18,
+            "hits": 1,
+            "missed": 8,
+            "falseAlarms": 17,
+            "precision": 0.0556,
+            "recall": 0.1111
+          },
+          "siteRisk": {
+            "selected": 18,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "districtRisk": {
+            "selected": 18,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "siteAndState": {
+            "selected": 18,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 18,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "20": {
+          "raw": {
+            "selected": 35,
+            "hits": 3,
+            "missed": 6,
+            "falseAlarms": 32,
+            "precision": 0.0857,
+            "recall": 0.3333
+          },
+          "hybridMove": {
+            "selected": 35,
+            "hits": 2,
+            "missed": 7,
+            "falseAlarms": 33,
+            "precision": 0.0571,
+            "recall": 0.2222
+          },
+          "eventScore": {
+            "selected": 35,
+            "hits": 1,
+            "missed": 8,
+            "falseAlarms": 34,
+            "precision": 0.0286,
+            "recall": 0.1111
+          },
+          "hybridRisk": {
+            "selected": 35,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 35,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "fallRateRank": {
+            "selected": 35,
+            "hits": 3,
+            "missed": 6,
+            "falseAlarms": 32,
+            "precision": 0.0857,
+            "recall": 0.3333
+          },
+          "siteRisk": {
+            "selected": 35,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 35,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "districtRisk": {
+            "selected": 35,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 35,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "siteAndState": {
+            "selected": 35,
+            "hits": 0,
+            "missed": 9,
+            "falseAlarms": 35,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        }
+      },
+      "2023": {
+        "n": 252,
+        "mandals": 252,
+        "rounds": 1,
+        "clear": 185,
+        "falls2": 22,
+        "large": 63,
+        "noChange": {
+          "mae": 1.5701,
+          "bias": 0.2663,
+          "rmse": 2.4111,
+          "within1": 128,
+          "over5": 13,
+          "directionPct": null,
+          "largeMoveMAE": 4.0022,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "raw": {
+          "mae": 1.8479,
+          "bias": -0.4809,
+          "rmse": 2.9642,
+          "within1": 116,
+          "over5": 20,
+          "directionPct": 67.6,
+          "largeMoveMAE": 3.3234,
+          "fallHits": 5,
+          "falseAlarms": 3
+        },
+        "hybridMove": {
+          "mae": 1.8695,
+          "bias": -0.5951,
+          "rmse": 2.9603,
+          "within1": 115,
+          "over5": 20,
+          "directionPct": 68.1,
+          "largeMoveMAE": 3.3334,
+          "fallHits": 4,
+          "falseAlarms": 5
+        },
+        "midpointMove": {
+          "mae": 1.8432,
+          "bias": -0.538,
+          "rmse": 2.9498,
+          "within1": 118,
+          "over5": 21,
+          "directionPct": 68.1,
+          "largeMoveMAE": 3.3099,
+          "fallHits": 4,
+          "falseAlarms": 6
+        },
+        "originalLocal": {
+          "mae": 1.2756,
+          "bias": -0.2846,
+          "rmse": 2.0209,
+          "within1": 151,
+          "over5": 9,
+          "directionPct": 73.0,
+          "largeMoveMAE": 2.9583,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "augmented": {
+          "mae": 1.2732,
+          "bias": -0.2918,
+          "rmse": 2.0103,
+          "within1": 151,
+          "over5": 9,
+          "directionPct": 75.7,
+          "largeMoveMAE": 2.9354,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "districtPoint": {
+          "mae": 1.2586,
+          "bias": -0.3077,
+          "rmse": 1.986,
+          "within1": 153,
+          "over5": 8,
+          "directionPct": 77.3,
+          "largeMoveMAE": 2.8694,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "10": {
+          "raw": {
+            "selected": 26,
+            "hits": 7,
+            "missed": 15,
+            "falseAlarms": 19,
+            "precision": 0.2692,
+            "recall": 0.3182
+          },
+          "hybridMove": {
+            "selected": 26,
+            "hits": 6,
+            "missed": 16,
+            "falseAlarms": 20,
+            "precision": 0.2308,
+            "recall": 0.2727
+          },
+          "eventScore": {
+            "selected": 26,
+            "hits": 7,
+            "missed": 15,
+            "falseAlarms": 19,
+            "precision": 0.2692,
+            "recall": 0.3182
+          },
+          "hybridRisk": {
+            "selected": 26,
+            "hits": 7,
+            "missed": 15,
+            "falseAlarms": 19,
+            "precision": 0.2692,
+            "recall": 0.3182
+          },
+          "fallRateRank": {
+            "selected": 26,
+            "hits": 5,
+            "missed": 17,
+            "falseAlarms": 21,
+            "precision": 0.1923,
+            "recall": 0.2273
+          },
+          "siteRisk": {
+            "selected": 26,
+            "hits": 3,
+            "missed": 19,
+            "falseAlarms": 23,
+            "precision": 0.1154,
+            "recall": 0.1364
+          },
+          "districtRisk": {
+            "selected": 26,
+            "hits": 5,
+            "missed": 17,
+            "falseAlarms": 21,
+            "precision": 0.1923,
+            "recall": 0.2273
+          },
+          "siteAndState": {
+            "selected": 26,
+            "hits": 7,
+            "missed": 15,
+            "falseAlarms": 19,
+            "precision": 0.2692,
+            "recall": 0.3182
+          }
+        },
+        "20": {
+          "raw": {
+            "selected": 51,
+            "hits": 10,
+            "missed": 12,
+            "falseAlarms": 41,
+            "precision": 0.1961,
+            "recall": 0.4545
+          },
+          "hybridMove": {
+            "selected": 51,
+            "hits": 11,
+            "missed": 11,
+            "falseAlarms": 40,
+            "precision": 0.2157,
+            "recall": 0.5
+          },
+          "eventScore": {
+            "selected": 51,
+            "hits": 10,
+            "missed": 12,
+            "falseAlarms": 41,
+            "precision": 0.1961,
+            "recall": 0.4545
+          },
+          "hybridRisk": {
+            "selected": 51,
+            "hits": 8,
+            "missed": 14,
+            "falseAlarms": 43,
+            "precision": 0.1569,
+            "recall": 0.3636
+          },
+          "fallRateRank": {
+            "selected": 51,
+            "hits": 8,
+            "missed": 14,
+            "falseAlarms": 43,
+            "precision": 0.1569,
+            "recall": 0.3636
+          },
+          "siteRisk": {
+            "selected": 51,
+            "hits": 7,
+            "missed": 15,
+            "falseAlarms": 44,
+            "precision": 0.1373,
+            "recall": 0.3182
+          },
+          "districtRisk": {
+            "selected": 51,
+            "hits": 9,
+            "missed": 13,
+            "falseAlarms": 42,
+            "precision": 0.1765,
+            "recall": 0.4091
+          },
+          "siteAndState": {
+            "selected": 51,
+            "hits": 10,
+            "missed": 12,
+            "falseAlarms": 41,
+            "precision": 0.1961,
+            "recall": 0.4545
+          }
+        }
+      }
+    },
+    "earlier": {
+      "aug_nov": {
+        "n": 625,
+        "mandals": 314,
+        "rounds": 3,
+        "clear": 415,
+        "falls2": 27,
+        "large": 192,
+        "raw": {
+          "mae": 2.4404,
+          "bias": -0.349,
+          "rmse": 3.9084,
+          "within1": 226,
+          "over5": 76,
+          "directionPct": 71.3,
+          "largeMoveMAE": 4.049,
+          "fallHits": 0,
+          "falseAlarms": 12
+        },
+        "noChange": {
+          "mae": 2.0911,
+          "bias": 1.4078,
+          "rmse": 4.0192,
+          "within1": 313,
+          "over5": 67,
+          "directionPct": null,
+          "largeMoveMAE": 5.2943,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "10": {
+          "raw": {
+            "selected": 65,
+            "hits": 4,
+            "missed": 23,
+            "falseAlarms": 61,
+            "precision": 0.0615,
+            "recall": 0.1481
+          },
+          "eventScore": {
+            "selected": 65,
+            "hits": 2,
+            "missed": 25,
+            "falseAlarms": 63,
+            "precision": 0.0308,
+            "recall": 0.0741
+          },
+          "fallRateRank": {
+            "selected": 65,
+            "hits": 3,
+            "missed": 24,
+            "falseAlarms": 62,
+            "precision": 0.0462,
+            "recall": 0.1111
+          }
+        },
+        "20": {
+          "raw": {
+            "selected": 127,
+            "hits": 9,
+            "missed": 18,
+            "falseAlarms": 118,
+            "precision": 0.0709,
+            "recall": 0.3333
+          },
+          "eventScore": {
+            "selected": 127,
+            "hits": 5,
+            "missed": 22,
+            "falseAlarms": 122,
+            "precision": 0.0394,
+            "recall": 0.1852
+          },
+          "fallRateRank": {
+            "selected": 127,
+            "hits": 5,
+            "missed": 22,
+            "falseAlarms": 122,
+            "precision": 0.0394,
+            "recall": 0.1852
+          }
+        }
+      },
+      "may_aug": {
+        "n": 612,
+        "mandals": 323,
+        "rounds": 2,
+        "clear": 445,
+        "falls2": 32,
+        "large": 191,
+        "raw": {
+          "mae": 1.8627,
+          "bias": -0.3271,
+          "rmse": 3.043,
+          "within1": 262,
+          "over5": 37,
+          "directionPct": 79.8,
+          "largeMoveMAE": 2.8361,
+          "fallHits": 2,
+          "falseAlarms": 14
+        },
+        "noChange": {
+          "mae": 1.7865,
+          "bias": 1.0512,
+          "rmse": 3.0235,
+          "within1": 271,
+          "over5": 33,
+          "directionPct": null,
+          "largeMoveMAE": 4.0418,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "10": {
+          "raw": {
+            "selected": 62,
+            "hits": 7,
+            "missed": 25,
+            "falseAlarms": 55,
+            "precision": 0.1129,
+            "recall": 0.2188
+          },
+          "eventScore": {
+            "selected": 62,
+            "hits": 10,
+            "missed": 22,
+            "falseAlarms": 52,
+            "precision": 0.1613,
+            "recall": 0.3125
+          },
+          "fallRateRank": {
+            "selected": 62,
+            "hits": 5,
+            "missed": 27,
+            "falseAlarms": 57,
+            "precision": 0.0806,
+            "recall": 0.1562
+          }
+        },
+        "20": {
+          "raw": {
+            "selected": 123,
+            "hits": 13,
+            "missed": 19,
+            "falseAlarms": 110,
+            "precision": 0.1057,
+            "recall": 0.4062
+          },
+          "eventScore": {
+            "selected": 123,
+            "hits": 20,
+            "missed": 12,
+            "falseAlarms": 103,
+            "precision": 0.1626,
+            "recall": 0.625
+          },
+          "fallRateRank": {
+            "selected": 123,
+            "hits": 12,
+            "missed": 20,
+            "falseAlarms": 111,
+            "precision": 0.0976,
+            "recall": 0.375
+          }
+        }
+      }
+    }
+  },
+  "janMay": {
+    "trainingPairs": 9091,
+    "testPairs": 1225,
+    "trainingThrough": 2020,
+    "all": {
+      "n": 772,
+      "mandals": 419,
+      "rounds": 2,
+      "clear": 630,
+      "falls2": 239,
+      "large": 269,
+      "noChange": {
+        "mae": 2.2256,
+        "bias": -1.6663,
+        "rmse": 3.9793,
+        "within1": 296,
+        "over5": 58,
+        "directionPct": null,
+        "largeMoveMAE": 4.6991,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "normal": {
+        "mae": 1.6546,
+        "bias": -0.262,
+        "rmse": 3.5236,
+        "within1": 436,
+        "over5": 46,
+        "directionPct": 88.4,
+        "largeMoveMAE": 3.3241,
+        "fallHits": 63,
+        "falseAlarms": 57
+      },
+      "originalLocal": {
+        "mae": 1.6168,
+        "bias": -0.1839,
+        "rmse": 3.4791,
+        "within1": 448,
+        "over5": 41,
+        "directionPct": 90.5,
+        "largeMoveMAE": 3.2099,
+        "fallHits": 95,
+        "falseAlarms": 74
+      },
+      "augmented": {
+        "mae": 1.6161,
+        "bias": -0.1949,
+        "rmse": 3.4773,
+        "within1": 447,
+        "over5": 40,
+        "directionPct": 90.5,
+        "largeMoveMAE": 3.2082,
+        "fallHits": 89,
+        "falseAlarms": 68
+      },
+      "districtPoint": {
+        "mae": 1.6148,
+        "bias": -0.2165,
+        "rmse": 3.4842,
+        "within1": 453,
+        "over5": 42,
+        "directionPct": 90.8,
+        "largeMoveMAE": 3.2372,
+        "fallHits": 83,
+        "falseAlarms": 62
+      },
+      "10": {
+        "normal": {
+          "selected": 78,
+          "hits": 45,
+          "missed": 194,
+          "falseAlarms": 33,
+          "precision": 0.5769,
+          "recall": 0.1883
+        },
+        "originalLocal": {
+          "selected": 78,
+          "hits": 48,
+          "missed": 191,
+          "falseAlarms": 30,
+          "precision": 0.6154,
+          "recall": 0.2008
+        },
+        "augmented": {
+          "selected": 78,
+          "hits": 50,
+          "missed": 189,
+          "falseAlarms": 28,
+          "precision": 0.641,
+          "recall": 0.2092
+        },
+        "siteRisk": {
+          "selected": 78,
+          "hits": 47,
+          "missed": 192,
+          "falseAlarms": 31,
+          "precision": 0.6026,
+          "recall": 0.1967
+        },
+        "districtRisk": {
+          "selected": 78,
+          "hits": 46,
+          "missed": 193,
+          "falseAlarms": 32,
+          "precision": 0.5897,
+          "recall": 0.1925
+        }
+      },
+      "20": {
+        "normal": {
+          "selected": 155,
+          "hits": 86,
+          "missed": 153,
+          "falseAlarms": 69,
+          "precision": 0.5548,
+          "recall": 0.3598
+        },
+        "originalLocal": {
+          "selected": 155,
+          "hits": 88,
+          "missed": 151,
+          "falseAlarms": 67,
+          "precision": 0.5677,
+          "recall": 0.3682
+        },
+        "augmented": {
+          "selected": 155,
+          "hits": 90,
+          "missed": 149,
+          "falseAlarms": 65,
+          "precision": 0.5806,
+          "recall": 0.3766
+        },
+        "siteRisk": {
+          "selected": 155,
+          "hits": 92,
+          "missed": 147,
+          "falseAlarms": 63,
+          "precision": 0.5935,
+          "recall": 0.3849
+        },
+        "districtRisk": {
+          "selected": 155,
+          "hits": 91,
+          "missed": 148,
+          "falseAlarms": 64,
+          "precision": 0.5871,
+          "recall": 0.3808
+        }
+      }
+    },
+    "hard": {
+      "n": 262,
+      "mandals": 141,
+      "rounds": 2,
+      "clear": 224,
+      "falls2": 125,
+      "large": 133,
+      "noChange": {
+        "mae": 3.1269,
+        "bias": -2.8229,
+        "rmse": 5.42,
+        "within1": 73,
+        "over5": 36,
+        "directionPct": null,
+        "largeMoveMAE": 5.2862,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "normal": {
+        "mae": 2.2301,
+        "bias": -1.1528,
+        "rmse": 4.6649,
+        "within1": 125,
+        "over5": 25,
+        "directionPct": 92.4,
+        "largeMoveMAE": 3.6333,
+        "fallHits": 38,
+        "falseAlarms": 18
+      },
+      "originalLocal": {
+        "mae": 2.2406,
+        "bias": -0.939,
+        "rmse": 4.6117,
+        "within1": 123,
+        "over5": 24,
+        "directionPct": 93.3,
+        "largeMoveMAE": 3.4718,
+        "fallHits": 60,
+        "falseAlarms": 33
+      },
+      "augmented": {
+        "mae": 2.2469,
+        "bias": -0.9516,
+        "rmse": 4.6139,
+        "within1": 124,
+        "over5": 23,
+        "directionPct": 93.3,
+        "largeMoveMAE": 3.4786,
+        "fallHits": 58,
+        "falseAlarms": 32
+      },
+      "districtPoint": {
+        "mae": 2.2566,
+        "bias": -0.9944,
+        "rmse": 4.6247,
+        "within1": 125,
+        "over5": 24,
+        "directionPct": 93.3,
+        "largeMoveMAE": 3.5258,
+        "fallHits": 55,
+        "falseAlarms": 29
+      },
+      "10": {
+        "normal": {
+          "selected": 27,
+          "hits": 21,
+          "missed": 104,
+          "falseAlarms": 6,
+          "precision": 0.7778,
+          "recall": 0.168
+        },
+        "originalLocal": {
+          "selected": 27,
+          "hits": 22,
+          "missed": 103,
+          "falseAlarms": 5,
+          "precision": 0.8148,
+          "recall": 0.176
+        },
+        "augmented": {
+          "selected": 27,
+          "hits": 22,
+          "missed": 103,
+          "falseAlarms": 5,
+          "precision": 0.8148,
+          "recall": 0.176
+        },
+        "siteRisk": {
+          "selected": 27,
+          "hits": 23,
+          "missed": 102,
+          "falseAlarms": 4,
+          "precision": 0.8519,
+          "recall": 0.184
+        },
+        "districtRisk": {
+          "selected": 27,
+          "hits": 21,
+          "missed": 104,
+          "falseAlarms": 6,
+          "precision": 0.7778,
+          "recall": 0.168
+        }
+      },
+      "20": {
+        "normal": {
+          "selected": 53,
+          "hits": 39,
+          "missed": 86,
+          "falseAlarms": 14,
+          "precision": 0.7358,
+          "recall": 0.312
+        },
+        "originalLocal": {
+          "selected": 53,
+          "hits": 37,
+          "missed": 88,
+          "falseAlarms": 16,
+          "precision": 0.6981,
+          "recall": 0.296
+        },
+        "augmented": {
+          "selected": 53,
+          "hits": 37,
+          "missed": 88,
+          "falseAlarms": 16,
+          "precision": 0.6981,
+          "recall": 0.296
+        },
+        "siteRisk": {
+          "selected": 53,
+          "hits": 36,
+          "missed": 89,
+          "falseAlarms": 17,
+          "precision": 0.6792,
+          "recall": 0.288
+        },
+        "districtRisk": {
+          "selected": 53,
+          "hits": 35,
+          "missed": 90,
+          "falseAlarms": 18,
+          "precision": 0.6604,
+          "recall": 0.28
+        }
+      }
+    },
+    "three": {
+      "n": 96,
+      "mandals": 60,
+      "rounds": 2,
+      "clear": 81,
+      "falls2": 21,
+      "large": 21,
+      "noChange": {
+        "mae": 1.4889,
+        "bias": -1.3706,
+        "rmse": 1.8338,
+        "within1": 35,
+        "over5": 0,
+        "directionPct": null,
+        "largeMoveMAE": 3.1488,
+        "fallHits": 0,
+        "falseAlarms": 0
+      },
+      "normal": {
+        "mae": 0.8164,
+        "bias": -0.1264,
+        "rmse": 1.1725,
+        "within1": 67,
+        "over5": 0,
+        "directionPct": 96.3,
+        "largeMoveMAE": 1.6454,
+        "fallHits": 3,
+        "falseAlarms": 6
+      },
+      "originalLocal": {
+        "mae": 0.8042,
+        "bias": -0.0109,
+        "rmse": 1.1227,
+        "within1": 75,
+        "over5": 0,
+        "directionPct": 96.3,
+        "largeMoveMAE": 1.4095,
+        "fallHits": 6,
+        "falseAlarms": 8
+      },
+      "augmented": {
+        "mae": 0.7945,
+        "bias": -0.0116,
+        "rmse": 1.1233,
+        "within1": 73,
+        "over5": 0,
+        "directionPct": 96.3,
+        "largeMoveMAE": 1.3878,
+        "fallHits": 7,
+        "falseAlarms": 7
+      },
+      "districtPoint": {
+        "mae": 0.8066,
+        "bias": -0.0242,
+        "rmse": 1.1349,
+        "within1": 72,
+        "over5": 0,
+        "directionPct": 96.3,
+        "largeMoveMAE": 1.4459,
+        "fallHits": 6,
+        "falseAlarms": 6
+      },
+      "10": {
+        "normal": {
+          "selected": 11,
+          "hits": 4,
+          "missed": 17,
+          "falseAlarms": 7,
+          "precision": 0.3636,
+          "recall": 0.1905
+        },
+        "originalLocal": {
+          "selected": 11,
+          "hits": 6,
+          "missed": 15,
+          "falseAlarms": 5,
+          "precision": 0.5455,
+          "recall": 0.2857
+        },
+        "augmented": {
+          "selected": 11,
+          "hits": 6,
+          "missed": 15,
+          "falseAlarms": 5,
+          "precision": 0.5455,
+          "recall": 0.2857
+        },
+        "siteRisk": {
+          "selected": 11,
+          "hits": 7,
+          "missed": 14,
+          "falseAlarms": 4,
+          "precision": 0.6364,
+          "recall": 0.3333
+        },
+        "districtRisk": {
+          "selected": 11,
+          "hits": 5,
+          "missed": 16,
+          "falseAlarms": 6,
+          "precision": 0.4545,
+          "recall": 0.2381
+        }
+      },
+      "20": {
+        "normal": {
+          "selected": 20,
+          "hits": 9,
+          "missed": 12,
+          "falseAlarms": 11,
+          "precision": 0.45,
+          "recall": 0.4286
+        },
+        "originalLocal": {
+          "selected": 20,
+          "hits": 10,
+          "missed": 11,
+          "falseAlarms": 10,
+          "precision": 0.5,
+          "recall": 0.4762
+        },
+        "augmented": {
+          "selected": 20,
+          "hits": 11,
+          "missed": 10,
+          "falseAlarms": 9,
+          "precision": 0.55,
+          "recall": 0.5238
+        },
+        "siteRisk": {
+          "selected": 20,
+          "hits": 11,
+          "missed": 10,
+          "falseAlarms": 9,
+          "precision": 0.55,
+          "recall": 0.5238
+        },
+        "districtRisk": {
+          "selected": 20,
+          "hits": 11,
+          "missed": 10,
+          "falseAlarms": 9,
+          "precision": 0.55,
+          "recall": 0.5238
+        }
+      }
+    },
+    "year": {
+      "2024": {
+        "n": 404,
+        "mandals": 404,
+        "rounds": 1,
+        "clear": 347,
+        "falls2": 141,
+        "large": 154,
+        "noChange": {
+          "mae": 2.4624,
+          "bias": -1.946,
+          "rmse": 4.4298,
+          "within1": 138,
+          "over5": 36,
+          "directionPct": null,
+          "largeMoveMAE": 4.9208,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "normal": {
+          "mae": 1.729,
+          "bias": -0.5302,
+          "rmse": 3.9253,
+          "within1": 236,
+          "over5": 26,
+          "directionPct": 90.5,
+          "largeMoveMAE": 3.4432,
+          "fallHits": 38,
+          "falseAlarms": 32
+        },
+        "originalLocal": {
+          "mae": 1.6809,
+          "bias": -0.5401,
+          "rmse": 3.866,
+          "within1": 246,
+          "over5": 24,
+          "directionPct": 93.1,
+          "largeMoveMAE": 3.3847,
+          "fallHits": 48,
+          "falseAlarms": 31
+        },
+        "augmented": {
+          "mae": 1.6726,
+          "bias": -0.5428,
+          "rmse": 3.8632,
+          "within1": 246,
+          "over5": 23,
+          "directionPct": 92.8,
+          "largeMoveMAE": 3.3722,
+          "fallHits": 48,
+          "falseAlarms": 30
+        },
+        "districtPoint": {
+          "mae": 1.671,
+          "bias": -0.566,
+          "rmse": 3.8802,
+          "within1": 251,
+          "over5": 24,
+          "directionPct": 93.4,
+          "largeMoveMAE": 3.4029,
+          "fallHits": 42,
+          "falseAlarms": 25
+        },
+        "10": {
+          "normal": {
+            "selected": 41,
+            "hits": 27,
+            "missed": 114,
+            "falseAlarms": 14,
+            "precision": 0.6585,
+            "recall": 0.1915
+          },
+          "originalLocal": {
+            "selected": 41,
+            "hits": 28,
+            "missed": 113,
+            "falseAlarms": 13,
+            "precision": 0.6829,
+            "recall": 0.1986
+          },
+          "augmented": {
+            "selected": 41,
+            "hits": 29,
+            "missed": 112,
+            "falseAlarms": 12,
+            "precision": 0.7073,
+            "recall": 0.2057
+          },
+          "siteRisk": {
+            "selected": 41,
+            "hits": 29,
+            "missed": 112,
+            "falseAlarms": 12,
+            "precision": 0.7073,
+            "recall": 0.2057
+          },
+          "districtRisk": {
+            "selected": 41,
+            "hits": 28,
+            "missed": 113,
+            "falseAlarms": 13,
+            "precision": 0.6829,
+            "recall": 0.1986
+          }
+        },
+        "20": {
+          "normal": {
+            "selected": 81,
+            "hits": 47,
+            "missed": 94,
+            "falseAlarms": 34,
+            "precision": 0.5802,
+            "recall": 0.3333
+          },
+          "originalLocal": {
+            "selected": 81,
+            "hits": 48,
+            "missed": 93,
+            "falseAlarms": 33,
+            "precision": 0.5926,
+            "recall": 0.3404
+          },
+          "augmented": {
+            "selected": 81,
+            "hits": 50,
+            "missed": 91,
+            "falseAlarms": 31,
+            "precision": 0.6173,
+            "recall": 0.3546
+          },
+          "siteRisk": {
+            "selected": 81,
+            "hits": 52,
+            "missed": 89,
+            "falseAlarms": 29,
+            "precision": 0.642,
+            "recall": 0.3688
+          },
+          "districtRisk": {
+            "selected": 81,
+            "hits": 53,
+            "missed": 88,
+            "falseAlarms": 28,
+            "precision": 0.6543,
+            "recall": 0.3759
+          }
+        }
+      },
+      "2025": {
+        "n": 368,
+        "mandals": 368,
+        "rounds": 1,
+        "clear": 283,
+        "falls2": 98,
+        "large": 115,
+        "noChange": {
+          "mae": 1.9656,
+          "bias": -1.3591,
+          "rmse": 3.4171,
+          "within1": 158,
+          "over5": 22,
+          "directionPct": null,
+          "largeMoveMAE": 4.4023,
+          "fallHits": 0,
+          "falseAlarms": 0
+        },
+        "normal": {
+          "mae": 1.5729,
+          "bias": 0.0323,
+          "rmse": 3.0219,
+          "within1": 200,
+          "over5": 20,
+          "directionPct": 85.9,
+          "largeMoveMAE": 3.1646,
+          "fallHits": 25,
+          "falseAlarms": 25
+        },
+        "originalLocal": {
+          "mae": 1.5464,
+          "bias": 0.2071,
+          "rmse": 2.9974,
+          "within1": 202,
+          "over5": 17,
+          "directionPct": 87.3,
+          "largeMoveMAE": 2.9757,
+          "fallHits": 47,
+          "falseAlarms": 43
+        },
+        "augmented": {
+          "mae": 1.5541,
+          "bias": 0.187,
+          "rmse": 2.997,
+          "within1": 201,
+          "over5": 17,
+          "directionPct": 87.6,
+          "largeMoveMAE": 2.9885,
+          "fallHits": 41,
+          "falseAlarms": 38
+        },
+        "districtPoint": {
+          "mae": 1.5532,
+          "bias": 0.1673,
+          "rmse": 2.9898,
+          "within1": 202,
+          "over5": 18,
+          "directionPct": 87.6,
+          "largeMoveMAE": 3.0153,
+          "fallHits": 41,
+          "falseAlarms": 37
+        },
+        "10": {
+          "normal": {
+            "selected": 37,
+            "hits": 18,
+            "missed": 80,
+            "falseAlarms": 19,
+            "precision": 0.4865,
+            "recall": 0.1837
+          },
+          "originalLocal": {
+            "selected": 37,
+            "hits": 20,
+            "missed": 78,
+            "falseAlarms": 17,
+            "precision": 0.5405,
+            "recall": 0.2041
+          },
+          "augmented": {
+            "selected": 37,
+            "hits": 21,
+            "missed": 77,
+            "falseAlarms": 16,
+            "precision": 0.5676,
+            "recall": 0.2143
+          },
+          "siteRisk": {
+            "selected": 37,
+            "hits": 18,
+            "missed": 80,
+            "falseAlarms": 19,
+            "precision": 0.4865,
+            "recall": 0.1837
+          },
+          "districtRisk": {
+            "selected": 37,
+            "hits": 18,
+            "missed": 80,
+            "falseAlarms": 19,
+            "precision": 0.4865,
+            "recall": 0.1837
+          }
+        },
+        "20": {
+          "normal": {
+            "selected": 74,
+            "hits": 39,
+            "missed": 59,
+            "falseAlarms": 35,
+            "precision": 0.527,
+            "recall": 0.398
+          },
+          "originalLocal": {
+            "selected": 74,
+            "hits": 40,
+            "missed": 58,
+            "falseAlarms": 34,
+            "precision": 0.5405,
+            "recall": 0.4082
+          },
+          "augmented": {
+            "selected": 74,
+            "hits": 40,
+            "missed": 58,
+            "falseAlarms": 34,
+            "precision": 0.5405,
+            "recall": 0.4082
+          },
+          "siteRisk": {
+            "selected": 74,
+            "hits": 40,
+            "missed": 58,
+            "falseAlarms": 34,
+            "precision": 0.5405,
+            "recall": 0.4082
+          },
+          "districtRisk": {
+            "selected": 74,
+            "hits": 38,
+            "missed": 60,
+            "falseAlarms": 36,
+            "precision": 0.5135,
+            "recall": 0.3878
+          }
+        }
+      }
+    }
+  }
+}

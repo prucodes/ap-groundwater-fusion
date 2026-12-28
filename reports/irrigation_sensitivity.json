@@ -1,0 +1,62 @@
+{
+  "scope": "Post hoc comparison of residual fits. Irrigated area in 2019-20, no flow data.",
+  "series": 32,
+  "cases": 1117,
+  "months": 35,
+  "mae": {
+    "cur": 2.15787,
+    "candidate": 1.90822,
+    "rock": 1.92181,
+    "without": 2.19359,
+    "withArea": 2.15998
+  },
+  "years": {
+    "2024": {
+      "cur": 2.76145,
+      "candidate": 2.18646,
+      "rock": 2.11795,
+      "without": 2.60629,
+      "withArea": 2.55513
+    },
+    "2025": {
+      "cur": 1.80003,
+      "candidate": 1.59329,
+      "rock": 1.65922,
+      "without": 1.66032,
+      "withArea": 1.65219
+    },
+    "2026": {
+      "cur": 1.89493,
+      "candidate": 1.95063,
+      "rock": 1.99597,
+      "without": 2.32863,
+      "withArea": 2.28621
+    }
+  },
+  "delta": [
+    {
+      "blockMonths": 3,
+      "deltaMaeM": -0.0336,
+      "percentile95M": [
+        -0.0557,
+        -0.0113
+      ]
+    },
+    {
+      "blockMonths": 6,
+      "deltaMaeM": -0.0336,
+      "percentile95M": [
+        -0.0551,
+        -0.0124
+      ]
+    },
+    {
+      "blockMonths": 12,
+      "deltaMaeM": -0.0336,
+      "percentile95M": [
+        -0.0507,
+        -0.0113
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1756 @@
+{
+  "version": "rock-change-1",
+  "scope": "Earlier observations only. No release or alerts.",
+  "rolling": {
+    "n": 8647,
+    "events": 2349,
+    "series": 250,
+    "months": 35,
+    "candidate": {
+      "mae": 2.40477,
+      "bias": -0.13736,
+      "within1": 3471,
+      "over5": 1060,
+      "onFallsMAE": 3.7014,
+      "threshold": {
+        "selected": 1337,
+        "hits": 936,
+        "missed": 1413,
+        "falseAlarms": 401,
+        "precision": 0.7001,
+        "recall": 0.3985
+      }
+    },
+    "cur": {
+      "mae": 2.93844,
+      "bias": -0.40906,
+      "within1": 2595,
+      "over5": 1374,
+      "onFallsMAE": 5.0202,
+      "threshold": {
+        "selected": 0,
+        "hits": 0,
+        "missed": 2349,
+        "falseAlarms": 0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "rock": {
+      "mae": 2.4077,
+      "bias": -0.28854,
+      "within1": 3435,
+      "over5": 1055,
+      "onFallsMAE": 3.8573,
+      "threshold": {
+        "selected": 1173,
+        "hits": 816,
+        "missed": 1533,
+        "falseAlarms": 357,
+        "precision": 0.6957,
+        "recall": 0.3474
+      },
+      "paired": [
+        {
+          "blockMonths": 3,
+          "deltaMaeM": 0.0029,
+          "percentile95M": [
+            -0.0553,
+            0.0485
+          ]
+        },
+        {
+          "blockMonths": 6,
+          "deltaMaeM": 0.0029,
+          "percentile95M": [
+            -0.0408,
+            0.0391
+          ]
+        },
+        {
+          "blockMonths": 12,
+          "deltaMaeM": 0.0029,
+          "percentile95M": [
+            -0.0247,
+            0.0271
+          ]
+        }
+      ]
+    },
+    "midpoint": {
+      "mae": 2.39025,
+      "bias": -0.21295,
+      "within1": 3482,
+      "over5": 1056,
+      "onFallsMAE": 3.7707,
+      "threshold": {
+        "selected": 1245,
+        "hits": 879,
+        "missed": 1470,
+        "falseAlarms": 366,
+        "precision": 0.706,
+        "recall": 0.3742
+      },
+      "paired": [
+        {
+          "blockMonths": 3,
+          "deltaMaeM": -0.0145,
+          "percentile95M": [
+            -0.0475,
+            0.0105
+          ]
+        },
+        {
+          "blockMonths": 6,
+          "deltaMaeM": -0.0145,
+          "percentile95M": [
+            -0.0419,
+            0.0064
+          ]
+        },
+        {
+          "blockMonths": 12,
+          "deltaMaeM": -0.0145,
+          "percentile95M": [
+            -0.0344,
+            0.0004
+          ]
+        }
+      ]
+    },
+    "brier": {
+      "frequency": 0.20006,
+      "eventScore": 0.14865,
+      "fallRateRank": 0.16778
+    },
+    "10": {
+      "candidateMove": {
+        "selected": 875,
+        "hits": 446,
+        "missed": 1903,
+        "falseAlarms": 429,
+        "precision": 0.5097,
+        "recall": 0.1899
+      },
+      "rockMove": {
+        "selected": 875,
+        "hits": 429,
+        "missed": 1920,
+        "falseAlarms": 446,
+        "precision": 0.4903,
+        "recall": 0.1826
+      },
+      "fallRateRank": {
+        "selected": 875,
+        "hits": 405,
+        "missed": 1944,
+        "falseAlarms": 470,
+        "precision": 0.4629,
+        "recall": 0.1724
+      },
+      "eventScore": {
+        "selected": 875,
+        "hits": 462,
+        "missed": 1887,
+        "falseAlarms": 413,
+        "precision": 0.528,
+        "recall": 0.1967
+      }
+    },
+    "20": {
+      "candidateMove": {
+        "selected": 1741,
+        "hits": 802,
+        "missed": 1547,
+        "falseAlarms": 939,
+        "precision": 0.4607,
+        "recall": 0.3414
+      },
+      "rockMove": {
+        "selected": 1741,
+        "hits": 754,
+        "missed": 1595,
+        "falseAlarms": 987,
+        "precision": 0.4331,
+        "recall": 0.321
+      },
+      "fallRateRank": {
+        "selected": 1741,
+        "hits": 748,
+        "missed": 1601,
+        "falseAlarms": 993,
+        "precision": 0.4296,
+        "recall": 0.3184
+      },
+      "eventScore": {
+        "selected": 1741,
+        "hits": 861,
+        "missed": 1488,
+        "falseAlarms": 880,
+        "precision": 0.4945,
+        "recall": 0.3665
+      }
+    }
+  },
+  "unseenDistricts": {
+    "n": 8647,
+    "events": 2349,
+    "series": 250,
+    "months": 35,
+    "candidate": {
+      "mae": 2.63561,
+      "bias": -0.74894,
+      "within1": 3290,
+      "over5": 1226,
+      "onFallsMAE": 4.711,
+      "threshold": {
+        "selected": 644,
+        "hits": 433,
+        "missed": 1916,
+        "falseAlarms": 211,
+        "precision": 0.6724,
+        "recall": 0.1843
+      }
+    },
+    "cur": {
+      "mae": 2.93844,
+      "bias": -0.40906,
+      "within1": 2595,
+      "over5": 1374,
+      "onFallsMAE": 5.0202,
+      "threshold": {
+        "selected": 0,
+        "hits": 0,
+        "missed": 2349,
+        "falseAlarms": 0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "rock": {
+      "mae": 2.49072,
+      "bias": -0.33531,
+      "within1": 3261,
+      "over5": 1113,
+      "onFallsMAE": 4.127,
+      "threshold": {
+        "selected": 840,
+        "hits": 558,
+        "missed": 1791,
+        "falseAlarms": 282,
+        "precision": 0.6643,
+        "recall": 0.2375
+      }
+    },
+    "midpoint": {
+      "mae": 2.53084,
+      "bias": -0.54213,
+      "within1": 3313,
+      "over5": 1136,
+      "onFallsMAE": 4.4164,
+      "threshold": {
+        "selected": 664,
+        "hits": 466,
+        "missed": 1883,
+        "falseAlarms": 198,
+        "precision": 0.7018,
+        "recall": 0.1984
+      }
+    },
+    "brier": {
+      "frequency": 0.20023,
+      "eventScore": 0.16595,
+      "fallRateRank": 0.16777
+    },
+    "10": {
+      "candidateMove": {
+        "selected": 875,
+        "hits": 380,
+        "missed": 1969,
+        "falseAlarms": 495,
+        "precision": 0.4343,
+        "recall": 0.1618
+      },
+      "rockMove": {
+        "selected": 875,
+        "hits": 347,
+        "missed": 2002,
+        "falseAlarms": 528,
+        "precision": 0.3966,
+        "recall": 0.1477
+      },
+      "fallRateRank": {
+        "selected": 875,
+        "hits": 405,
+        "missed": 1944,
+        "falseAlarms": 470,
+        "precision": 0.4629,
+        "recall": 0.1724
+      },
+      "eventScore": {
+        "selected": 875,
+        "hits": 375,
+        "missed": 1974,
+        "falseAlarms": 500,
+        "precision": 0.4286,
+        "recall": 0.1596
+      }
+    },
+    "20": {
+      "candidateMove": {
+        "selected": 1741,
+        "hits": 647,
+        "missed": 1702,
+        "falseAlarms": 1094,
+        "precision": 0.3716,
+        "recall": 0.2754
+      },
+      "rockMove": {
+        "selected": 1741,
+        "hits": 632,
+        "missed": 1717,
+        "falseAlarms": 1109,
+        "precision": 0.363,
+        "recall": 0.2691
+      },
+      "fallRateRank": {
+        "selected": 1741,
+        "hits": 750,
+        "missed": 1599,
+        "falseAlarms": 991,
+        "precision": 0.4308,
+        "recall": 0.3193
+      },
+      "eventScore": {
+        "selected": 1741,
+        "hits": 692,
+        "missed": 1657,
+        "falseAlarms": 1049,
+        "precision": 0.3975,
+        "recall": 0.2946
+      }
+    }
+  },
+  "season": {
+    "Jan-May": {
+      "n": 3720,
+      "events": 1576,
+      "series": 250,
+      "months": 15,
+      "candidate": {
+        "mae": 2.09398,
+        "bias": -0.83532,
+        "within1": 1771,
+        "over5": 351,
+        "onFallsMAE": 3.1403,
+        "threshold": {
+          "selected": 1216,
+          "hits": 878,
+          "missed": 698,
+          "falseAlarms": 338,
+          "precision": 0.722,
+          "recall": 0.5571
+        }
+      },
+      "cur": {
+        "mae": 3.02582,
+        "bias": -2.13252,
+        "within1": 965,
+        "over5": 591,
+        "onFallsMAE": 5.091,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 1576,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 2.14102,
+        "bias": -0.99122,
+        "within1": 1696,
+        "over5": 365,
+        "onFallsMAE": 3.2907,
+        "threshold": {
+          "selected": 1116,
+          "hits": 792,
+          "missed": 784,
+          "falseAlarms": 324,
+          "precision": 0.7097,
+          "recall": 0.5025
+        }
+      },
+      "midpoint": {
+        "mae": 2.10166,
+        "bias": -0.91327,
+        "within1": 1754,
+        "over5": 357,
+        "onFallsMAE": 3.2032,
+        "threshold": {
+          "selected": 1171,
+          "hits": 846,
+          "missed": 730,
+          "falseAlarms": 325,
+          "precision": 0.7225,
+          "recall": 0.5368
+        }
+      },
+      "brier": {
+        "frequency": 0.27685,
+        "eventScore": 0.18415,
+        "fallRateRank": 0.21151
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 375,
+          "hits": 272,
+          "missed": 1304,
+          "falseAlarms": 103,
+          "precision": 0.7253,
+          "recall": 0.1726
+        },
+        "rockMove": {
+          "selected": 375,
+          "hits": 270,
+          "missed": 1306,
+          "falseAlarms": 105,
+          "precision": 0.72,
+          "recall": 0.1713
+        },
+        "fallRateRank": {
+          "selected": 375,
+          "hits": 249,
+          "missed": 1327,
+          "falseAlarms": 126,
+          "precision": 0.664,
+          "recall": 0.158
+        },
+        "eventScore": {
+          "selected": 375,
+          "hits": 277,
+          "missed": 1299,
+          "falseAlarms": 98,
+          "precision": 0.7387,
+          "recall": 0.1758
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 750,
+          "hits": 522,
+          "missed": 1054,
+          "falseAlarms": 228,
+          "precision": 0.696,
+          "recall": 0.3312
+        },
+        "rockMove": {
+          "selected": 750,
+          "hits": 484,
+          "missed": 1092,
+          "falseAlarms": 266,
+          "precision": 0.6453,
+          "recall": 0.3071
+        },
+        "fallRateRank": {
+          "selected": 750,
+          "hits": 474,
+          "missed": 1102,
+          "falseAlarms": 276,
+          "precision": 0.632,
+          "recall": 0.3008
+        },
+        "eventScore": {
+          "selected": 750,
+          "hits": 529,
+          "missed": 1047,
+          "falseAlarms": 221,
+          "precision": 0.7053,
+          "recall": 0.3357
+        }
+      }
+    },
+    "Jun-Sep": {
+      "n": 2954,
+      "events": 608,
+      "series": 250,
+      "months": 12,
+      "candidate": {
+        "mae": 2.42823,
+        "bias": -0.05631,
+        "within1": 1063,
+        "over5": 344,
+        "onFallsMAE": 4.346,
+        "threshold": {
+          "selected": 102,
+          "hits": 54,
+          "missed": 554,
+          "falseAlarms": 48,
+          "precision": 0.5294,
+          "recall": 0.0888
+        }
+      },
+      "cur": {
+        "mae": 2.52777,
+        "bias": 0.01524,
+        "within1": 1068,
+        "over5": 354,
+        "onFallsMAE": 4.681,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 608,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 2.46962,
+        "bias": -0.04365,
+        "within1": 1038,
+        "over5": 348,
+        "onFallsMAE": 4.4711,
+        "threshold": {
+          "selected": 52,
+          "hits": 22,
+          "missed": 586,
+          "falseAlarms": 30,
+          "precision": 0.4231,
+          "recall": 0.0362
+        }
+      },
+      "midpoint": {
+        "mae": 2.43863,
+        "bias": -0.04998,
+        "within1": 1063,
+        "over5": 350,
+        "onFallsMAE": 4.408,
+        "threshold": {
+          "selected": 64,
+          "hits": 30,
+          "missed": 578,
+          "falseAlarms": 34,
+          "precision": 0.4688,
+          "recall": 0.0493
+        }
+      },
+      "brier": {
+        "frequency": 0.16646,
+        "eventScore": 0.15239,
+        "fallRateRank": 0.16682
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 300,
+          "hits": 145,
+          "missed": 463,
+          "falseAlarms": 155,
+          "precision": 0.4833,
+          "recall": 0.2385
+        },
+        "rockMove": {
+          "selected": 300,
+          "hits": 135,
+          "missed": 473,
+          "falseAlarms": 165,
+          "precision": 0.45,
+          "recall": 0.222
+        },
+        "fallRateRank": {
+          "selected": 300,
+          "hits": 124,
+          "missed": 484,
+          "falseAlarms": 176,
+          "precision": 0.4133,
+          "recall": 0.2039
+        },
+        "eventScore": {
+          "selected": 300,
+          "hits": 148,
+          "missed": 460,
+          "falseAlarms": 152,
+          "precision": 0.4933,
+          "recall": 0.2434
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 594,
+          "hits": 232,
+          "missed": 376,
+          "falseAlarms": 362,
+          "precision": 0.3906,
+          "recall": 0.3816
+        },
+        "rockMove": {
+          "selected": 594,
+          "hits": 227,
+          "missed": 381,
+          "falseAlarms": 367,
+          "precision": 0.3822,
+          "recall": 0.3734
+        },
+        "fallRateRank": {
+          "selected": 594,
+          "hits": 214,
+          "missed": 394,
+          "falseAlarms": 380,
+          "precision": 0.3603,
+          "recall": 0.352
+        },
+        "eventScore": {
+          "selected": 594,
+          "hits": 257,
+          "missed": 351,
+          "falseAlarms": 337,
+          "precision": 0.4327,
+          "recall": 0.4227
+        }
+      }
+    },
+    "Oct-Dec": {
+      "n": 1973,
+      "events": 165,
+      "series": 250,
+      "months": 8,
+      "candidate": {
+        "mae": 2.95564,
+        "bias": 1.05728,
+        "within1": 637,
+        "over5": 365,
+        "onFallsMAE": 6.686,
+        "threshold": {
+          "selected": 19,
+          "hits": 4,
+          "missed": 161,
+          "falseAlarms": 15,
+          "precision": 0.2105,
+          "recall": 0.0242
+        }
+      },
+      "cur": {
+        "mae": 3.38854,
+        "bias": 2.20518,
+        "within1": 562,
+        "over5": 429,
+        "onFallsMAE": 5.5933,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 165,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 2.81778,
+        "bias": 0.66969,
+        "within1": 701,
+        "over5": 342,
+        "onFallsMAE": 7.008,
+        "threshold": {
+          "selected": 5,
+          "hits": 2,
+          "missed": 163,
+          "falseAlarms": 3,
+          "precision": 0.4,
+          "recall": 0.0121
+        }
+      },
+      "midpoint": {
+        "mae": 2.86194,
+        "bias": 0.86349,
+        "within1": 665,
+        "over5": 349,
+        "onFallsMAE": 6.843,
+        "threshold": {
+          "selected": 10,
+          "hits": 3,
+          "missed": 162,
+          "falseAlarms": 7,
+          "precision": 0.3,
+          "recall": 0.0182
+        }
+      },
+      "brier": {
+        "frequency": 0.10559,
+        "eventScore": 0.07615,
+        "fallRateRank": 0.08676
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 200,
+          "hits": 29,
+          "missed": 136,
+          "falseAlarms": 171,
+          "precision": 0.145,
+          "recall": 0.1758
+        },
+        "rockMove": {
+          "selected": 200,
+          "hits": 24,
+          "missed": 141,
+          "falseAlarms": 176,
+          "precision": 0.12,
+          "recall": 0.1455
+        },
+        "fallRateRank": {
+          "selected": 200,
+          "hits": 32,
+          "missed": 133,
+          "falseAlarms": 168,
+          "precision": 0.16,
+          "recall": 0.1939
+        },
+        "eventScore": {
+          "selected": 200,
+          "hits": 37,
+          "missed": 128,
+          "falseAlarms": 163,
+          "precision": 0.185,
+          "recall": 0.2242
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 397,
+          "hits": 48,
+          "missed": 117,
+          "falseAlarms": 349,
+          "precision": 0.1209,
+          "recall": 0.2909
+        },
+        "rockMove": {
+          "selected": 397,
+          "hits": 43,
+          "missed": 122,
+          "falseAlarms": 354,
+          "precision": 0.1083,
+          "recall": 0.2606
+        },
+        "fallRateRank": {
+          "selected": 397,
+          "hits": 60,
+          "missed": 105,
+          "falseAlarms": 337,
+          "precision": 0.1511,
+          "recall": 0.3636
+        },
+        "eventScore": {
+          "selected": 397,
+          "hits": 75,
+          "missed": 90,
+          "falseAlarms": 322,
+          "precision": 0.1889,
+          "recall": 0.4545
+        }
+      }
+    }
+  },
+  "depth": {
+    "10to20": {
+      "n": 2455,
+      "events": 782,
+      "series": 163,
+      "months": 35,
+      "candidate": {
+        "mae": 3.18059,
+        "bias": -0.02191,
+        "within1": 627,
+        "over5": 479,
+        "onFallsMAE": 4.2114,
+        "threshold": {
+          "selected": 477,
+          "hits": 334,
+          "missed": 448,
+          "falseAlarms": 143,
+          "precision": 0.7002,
+          "recall": 0.4271
+        }
+      },
+      "cur": {
+        "mae": 3.6886,
+        "bias": -0.20656,
+        "within1": 513,
+        "over5": 626,
+        "onFallsMAE": 5.4775,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 782,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 3.16693,
+        "bias": -0.25334,
+        "within1": 599,
+        "over5": 466,
+        "onFallsMAE": 4.4052,
+        "threshold": {
+          "selected": 369,
+          "hits": 265,
+          "missed": 517,
+          "falseAlarms": 104,
+          "precision": 0.7182,
+          "recall": 0.3389
+        }
+      },
+      "midpoint": {
+        "mae": 3.1584,
+        "bias": -0.13762,
+        "within1": 609,
+        "over5": 469,
+        "onFallsMAE": 4.2979,
+        "threshold": {
+          "selected": 422,
+          "hits": 304,
+          "missed": 478,
+          "falseAlarms": 118,
+          "precision": 0.7204,
+          "recall": 0.3887
+        }
+      },
+      "brier": {
+        "frequency": 0.22414,
+        "eventScore": 0.17346,
+        "fallRateRank": 0.19354
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 263,
+          "hits": 128,
+          "missed": 654,
+          "falseAlarms": 135,
+          "precision": 0.4867,
+          "recall": 0.1637
+        },
+        "rockMove": {
+          "selected": 263,
+          "hits": 116,
+          "missed": 666,
+          "falseAlarms": 147,
+          "precision": 0.4411,
+          "recall": 0.1483
+        },
+        "fallRateRank": {
+          "selected": 263,
+          "hits": 115,
+          "missed": 667,
+          "falseAlarms": 148,
+          "precision": 0.4373,
+          "recall": 0.1471
+        },
+        "eventScore": {
+          "selected": 263,
+          "hits": 129,
+          "missed": 653,
+          "falseAlarms": 134,
+          "precision": 0.4905,
+          "recall": 0.165
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 509,
+          "hits": 221,
+          "missed": 561,
+          "falseAlarms": 288,
+          "precision": 0.4342,
+          "recall": 0.2826
+        },
+        "rockMove": {
+          "selected": 509,
+          "hits": 215,
+          "missed": 567,
+          "falseAlarms": 294,
+          "precision": 0.4224,
+          "recall": 0.2749
+        },
+        "fallRateRank": {
+          "selected": 509,
+          "hits": 210,
+          "missed": 572,
+          "falseAlarms": 299,
+          "precision": 0.4126,
+          "recall": 0.2685
+        },
+        "eventScore": {
+          "selected": 509,
+          "hits": 236,
+          "missed": 546,
+          "falseAlarms": 273,
+          "precision": 0.4637,
+          "recall": 0.3018
+        }
+      }
+    },
+    "20plus": {
+      "n": 731,
+      "events": 221,
+      "series": 75,
+      "months": 35,
+      "candidate": {
+        "mae": 6.40043,
+        "bias": 0.37529,
+        "within1": 91,
+        "over5": 344,
+        "onFallsMAE": 8.113,
+        "threshold": {
+          "selected": 86,
+          "hits": 56,
+          "missed": 165,
+          "falseAlarms": 30,
+          "precision": 0.6512,
+          "recall": 0.2534
+        }
+      },
+      "cur": {
+        "mae": 7.30706,
+        "bias": 2.2709,
+        "within1": 99,
+        "over5": 363,
+        "onFallsMAE": 7.9177,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 221,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 6.43393,
+        "bias": -0.02632,
+        "within1": 105,
+        "over5": 342,
+        "onFallsMAE": 8.505,
+        "threshold": {
+          "selected": 66,
+          "hits": 48,
+          "missed": 173,
+          "falseAlarms": 18,
+          "precision": 0.7273,
+          "recall": 0.2172
+        }
+      },
+      "midpoint": {
+        "mae": 6.38828,
+        "bias": 0.17448,
+        "within1": 97,
+        "over5": 344,
+        "onFallsMAE": 8.2941,
+        "threshold": {
+          "selected": 72,
+          "hits": 51,
+          "missed": 170,
+          "falseAlarms": 21,
+          "precision": 0.7083,
+          "recall": 0.2308
+        }
+      },
+      "brier": {
+        "frequency": 0.21571,
+        "eventScore": 0.18393,
+        "fallRateRank": 0.21499
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 87,
+          "hits": 38,
+          "missed": 183,
+          "falseAlarms": 49,
+          "precision": 0.4368,
+          "recall": 0.1719
+        },
+        "rockMove": {
+          "selected": 87,
+          "hits": 36,
+          "missed": 185,
+          "falseAlarms": 51,
+          "precision": 0.4138,
+          "recall": 0.1629
+        },
+        "fallRateRank": {
+          "selected": 87,
+          "hits": 36,
+          "missed": 185,
+          "falseAlarms": 51,
+          "precision": 0.4138,
+          "recall": 0.1629
+        },
+        "eventScore": {
+          "selected": 87,
+          "hits": 37,
+          "missed": 184,
+          "falseAlarms": 50,
+          "precision": 0.4253,
+          "recall": 0.1674
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 159,
+          "hits": 68,
+          "missed": 153,
+          "falseAlarms": 91,
+          "precision": 0.4277,
+          "recall": 0.3077
+        },
+        "rockMove": {
+          "selected": 159,
+          "hits": 64,
+          "missed": 157,
+          "falseAlarms": 95,
+          "precision": 0.4025,
+          "recall": 0.2896
+        },
+        "fallRateRank": {
+          "selected": 159,
+          "hits": 59,
+          "missed": 162,
+          "falseAlarms": 100,
+          "precision": 0.3711,
+          "recall": 0.267
+        },
+        "eventScore": {
+          "selected": 159,
+          "hits": 69,
+          "missed": 152,
+          "falseAlarms": 90,
+          "precision": 0.434,
+          "recall": 0.3122
+        }
+      }
+    },
+    "5to10": {
+      "n": 3123,
+      "events": 795,
+      "series": 221,
+      "months": 35,
+      "candidate": {
+        "mae": 1.82916,
+        "bias": -0.25236,
+        "within1": 1314,
+        "over5": 182,
+        "onFallsMAE": 3.0692,
+        "threshold": {
+          "selected": 423,
+          "hits": 293,
+          "missed": 502,
+          "falseAlarms": 130,
+          "precision": 0.6927,
+          "recall": 0.3686
+        }
+      },
+      "cur": {
+        "mae": 2.28005,
+        "bias": -0.70608,
+        "within1": 993,
+        "over5": 277,
+        "onFallsMAE": 4.5359,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 795,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 1.81485,
+        "bias": -0.32769,
+        "within1": 1304,
+        "over5": 188,
+        "onFallsMAE": 3.1351,
+        "threshold": {
+          "selected": 440,
+          "hits": 291,
+          "missed": 504,
+          "falseAlarms": 149,
+          "precision": 0.6614,
+          "recall": 0.366
+        }
+      },
+      "midpoint": {
+        "mae": 1.80777,
+        "bias": -0.29002,
+        "within1": 1327,
+        "over5": 186,
+        "onFallsMAE": 3.0989,
+        "threshold": {
+          "selected": 426,
+          "hits": 287,
+          "missed": 508,
+          "falseAlarms": 139,
+          "precision": 0.6737,
+          "recall": 0.361
+        }
+      },
+      "brier": {
+        "frequency": 0.19136,
+        "eventScore": 0.13895,
+        "fallRateRank": 0.1537
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 329,
+          "hits": 164,
+          "missed": 631,
+          "falseAlarms": 165,
+          "precision": 0.4985,
+          "recall": 0.2063
+        },
+        "rockMove": {
+          "selected": 329,
+          "hits": 154,
+          "missed": 641,
+          "falseAlarms": 175,
+          "precision": 0.4681,
+          "recall": 0.1937
+        },
+        "fallRateRank": {
+          "selected": 329,
+          "hits": 145,
+          "missed": 650,
+          "falseAlarms": 184,
+          "precision": 0.4407,
+          "recall": 0.1824
+        },
+        "eventScore": {
+          "selected": 329,
+          "hits": 174,
+          "missed": 621,
+          "falseAlarms": 155,
+          "precision": 0.5289,
+          "recall": 0.2189
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 637,
+          "hits": 288,
+          "missed": 507,
+          "falseAlarms": 349,
+          "precision": 0.4521,
+          "recall": 0.3623
+        },
+        "rockMove": {
+          "selected": 637,
+          "hits": 267,
+          "missed": 528,
+          "falseAlarms": 370,
+          "precision": 0.4192,
+          "recall": 0.3358
+        },
+        "fallRateRank": {
+          "selected": 637,
+          "hits": 262,
+          "missed": 533,
+          "falseAlarms": 375,
+          "precision": 0.4113,
+          "recall": 0.3296
+        },
+        "eventScore": {
+          "selected": 637,
+          "hits": 307,
+          "missed": 488,
+          "falseAlarms": 330,
+          "precision": 0.4819,
+          "recall": 0.3862
+        }
+      }
+    },
+    "under5": {
+      "n": 2338,
+      "events": 551,
+      "series": 171,
+      "months": 35,
+      "candidate": {
+        "mae": 1.10972,
+        "bias": -0.26524,
+        "within1": 1439,
+        "over5": 55,
+        "onFallsMAE": 2.1204,
+        "threshold": {
+          "selected": 351,
+          "hits": 253,
+          "missed": 298,
+          "falseAlarms": 98,
+          "precision": 0.7208,
+          "recall": 0.4592
+        }
+      },
+      "cur": {
+        "mae": 1.66428,
+        "bias": -1.06286,
+        "within1": 990,
+        "over5": 108,
+        "onFallsMAE": 3.9078,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 551,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 1.14353,
+        "bias": -0.35519,
+        "within1": 1427,
+        "over5": 59,
+        "onFallsMAE": 2.2576,
+        "threshold": {
+          "selected": 298,
+          "hits": 212,
+          "missed": 339,
+          "falseAlarms": 86,
+          "precision": 0.7114,
+          "recall": 0.3848
+        }
+      },
+      "midpoint": {
+        "mae": 1.11167,
+        "bias": -0.31022,
+        "within1": 1449,
+        "over5": 57,
+        "onFallsMAE": 2.1776,
+        "threshold": {
+          "selected": 325,
+          "hits": 237,
+          "missed": 314,
+          "falseAlarms": 88,
+          "precision": 0.7292,
+          "recall": 0.4301
+        }
+      },
+      "brier": {
+        "frequency": 0.18149,
+        "eventScore": 0.12455,
+        "fallRateRank": 0.14477
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 249,
+          "hits": 139,
+          "missed": 412,
+          "falseAlarms": 110,
+          "precision": 0.5582,
+          "recall": 0.2523
+        },
+        "rockMove": {
+          "selected": 249,
+          "hits": 144,
+          "missed": 407,
+          "falseAlarms": 105,
+          "precision": 0.5783,
+          "recall": 0.2613
+        },
+        "fallRateRank": {
+          "selected": 249,
+          "hits": 127,
+          "missed": 424,
+          "falseAlarms": 122,
+          "precision": 0.51,
+          "recall": 0.2305
+        },
+        "eventScore": {
+          "selected": 249,
+          "hits": 141,
+          "missed": 410,
+          "falseAlarms": 108,
+          "precision": 0.5663,
+          "recall": 0.2559
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 483,
+          "hits": 244,
+          "missed": 307,
+          "falseAlarms": 239,
+          "precision": 0.5052,
+          "recall": 0.4428
+        },
+        "rockMove": {
+          "selected": 483,
+          "hits": 235,
+          "missed": 316,
+          "falseAlarms": 248,
+          "precision": 0.4865,
+          "recall": 0.4265
+        },
+        "fallRateRank": {
+          "selected": 483,
+          "hits": 217,
+          "missed": 334,
+          "falseAlarms": 266,
+          "precision": 0.4493,
+          "recall": 0.3938
+        },
+        "eventScore": {
+          "selected": 483,
+          "hits": 246,
+          "missed": 305,
+          "falseAlarms": 237,
+          "precision": 0.5093,
+          "recall": 0.4465
+        }
+      }
+    }
+  },
+  "year": {
+    "2024": {
+      "n": 2967,
+      "events": 764,
+      "series": 249,
+      "months": 12,
+      "candidate": {
+        "mae": 2.81423,
+        "bias": 0.37565,
+        "within1": 1078,
+        "over5": 486,
+        "onFallsMAE": 4.0384,
+        "threshold": {
+          "selected": 459,
+          "hits": 303,
+          "missed": 461,
+          "falseAlarms": 156,
+          "precision": 0.6601,
+          "recall": 0.3966
+        }
+      },
+      "cur": {
+        "mae": 3.45198,
+        "bias": 0.14688,
+        "within1": 821,
+        "over5": 618,
+        "onFallsMAE": 5.4881,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 764,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 2.78231,
+        "bias": 0.18237,
+        "within1": 1088,
+        "over5": 465,
+        "onFallsMAE": 4.2044,
+        "threshold": {
+          "selected": 406,
+          "hits": 265,
+          "missed": 499,
+          "falseAlarms": 141,
+          "precision": 0.6527,
+          "recall": 0.3469
+        }
+      },
+      "midpoint": {
+        "mae": 2.77823,
+        "bias": 0.27901,
+        "within1": 1115,
+        "over5": 474,
+        "onFallsMAE": 4.112,
+        "threshold": {
+          "selected": 437,
+          "hits": 292,
+          "missed": 472,
+          "falseAlarms": 145,
+          "precision": 0.6682,
+          "recall": 0.3822
+        }
+      },
+      "brier": {
+        "frequency": 0.1935,
+        "eventScore": 0.14563,
+        "fallRateRank": 0.16861
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 300,
+          "hits": 140,
+          "missed": 624,
+          "falseAlarms": 160,
+          "precision": 0.4667,
+          "recall": 0.1832
+        },
+        "rockMove": {
+          "selected": 300,
+          "hits": 118,
+          "missed": 646,
+          "falseAlarms": 182,
+          "precision": 0.3933,
+          "recall": 0.1545
+        },
+        "fallRateRank": {
+          "selected": 300,
+          "hits": 118,
+          "missed": 646,
+          "falseAlarms": 182,
+          "precision": 0.3933,
+          "recall": 0.1545
+        },
+        "eventScore": {
+          "selected": 300,
+          "hits": 133,
+          "missed": 631,
+          "falseAlarms": 167,
+          "precision": 0.4433,
+          "recall": 0.1741
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 598,
+          "hits": 262,
+          "missed": 502,
+          "falseAlarms": 336,
+          "precision": 0.4381,
+          "recall": 0.3429
+        },
+        "rockMove": {
+          "selected": 598,
+          "hits": 228,
+          "missed": 536,
+          "falseAlarms": 370,
+          "precision": 0.3813,
+          "recall": 0.2984
+        },
+        "fallRateRank": {
+          "selected": 598,
+          "hits": 218,
+          "missed": 546,
+          "falseAlarms": 380,
+          "precision": 0.3645,
+          "recall": 0.2853
+        },
+        "eventScore": {
+          "selected": 598,
+          "hits": 250,
+          "missed": 514,
+          "falseAlarms": 348,
+          "precision": 0.4181,
+          "recall": 0.3272
+        }
+      }
+    },
+    "2025": {
+      "n": 2967,
+      "events": 587,
+      "series": 249,
+      "months": 12,
+      "candidate": {
+        "mae": 2.11528,
+        "bias": 0.686,
+        "within1": 1246,
+        "over5": 287,
+        "onFallsMAE": 2.8578,
+        "threshold": {
+          "selected": 471,
+          "hits": 312,
+          "missed": 275,
+          "falseAlarms": 159,
+          "precision": 0.6624,
+          "recall": 0.5315
+        }
+      },
+      "cur": {
+        "mae": 2.69866,
+        "bias": 0.31918,
+        "within1": 924,
+        "over5": 404,
+        "onFallsMAE": 4.6836,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 587,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 2.14711,
+        "bias": 0.47062,
+        "within1": 1212,
+        "over5": 295,
+        "onFallsMAE": 3.1352,
+        "threshold": {
+          "selected": 389,
+          "hits": 260,
+          "missed": 327,
+          "falseAlarms": 129,
+          "precision": 0.6684,
+          "recall": 0.4429
+        }
+      },
+      "midpoint": {
+        "mae": 2.11458,
+        "bias": 0.57831,
+        "within1": 1222,
+        "over5": 292,
+        "onFallsMAE": 2.9821,
+        "threshold": {
+          "selected": 431,
+          "hits": 290,
+          "missed": 297,
+          "falseAlarms": 141,
+          "precision": 0.6729,
+          "recall": 0.494
+        }
+      },
+      "brier": {
+        "frequency": 0.16215,
+        "eventScore": 0.10917,
+        "fallRateRank": 0.13236
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 300,
+          "hits": 118,
+          "missed": 469,
+          "falseAlarms": 182,
+          "precision": 0.3933,
+          "recall": 0.201
+        },
+        "rockMove": {
+          "selected": 300,
+          "hits": 115,
+          "missed": 472,
+          "falseAlarms": 185,
+          "precision": 0.3833,
+          "recall": 0.1959
+        },
+        "fallRateRank": {
+          "selected": 300,
+          "hits": 104,
+          "missed": 483,
+          "falseAlarms": 196,
+          "precision": 0.3467,
+          "recall": 0.1772
+        },
+        "eventScore": {
+          "selected": 300,
+          "hits": 120,
+          "missed": 467,
+          "falseAlarms": 180,
+          "precision": 0.4,
+          "recall": 0.2044
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 598,
+          "hits": 203,
+          "missed": 384,
+          "falseAlarms": 395,
+          "precision": 0.3395,
+          "recall": 0.3458
+        },
+        "rockMove": {
+          "selected": 598,
+          "hits": 193,
+          "missed": 394,
+          "falseAlarms": 405,
+          "precision": 0.3227,
+          "recall": 0.3288
+        },
+        "fallRateRank": {
+          "selected": 598,
+          "hits": 193,
+          "missed": 394,
+          "falseAlarms": 405,
+          "precision": 0.3227,
+          "recall": 0.3288
+        },
+        "eventScore": {
+          "selected": 598,
+          "hits": 225,
+          "missed": 362,
+          "falseAlarms": 373,
+          "precision": 0.3763,
+          "recall": 0.3833
+        }
+      }
+    },
+    "2026": {
+      "n": 2713,
+      "events": 998,
+      "series": 249,
+      "months": 11,
+      "candidate": {
+        "mae": 2.27357,
+        "bias": -1.59883,
+        "within1": 1147,
+        "over5": 287,
+        "onFallsMAE": 3.9397,
+        "threshold": {
+          "selected": 407,
+          "hits": 321,
+          "missed": 677,
+          "falseAlarms": 86,
+          "precision": 0.7887,
+          "recall": 0.3216
+        }
+      },
+      "cur": {
+        "mae": 2.63904,
+        "bias": -1.81346,
+        "within1": 850,
+        "over5": 352,
+        "onFallsMAE": 4.8599,
+        "threshold": {
+          "selected": 0,
+          "hits": 0,
+          "missed": 998,
+          "falseAlarms": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "rock": {
+        "mae": 2.28299,
+        "bias": -1.63377,
+        "within1": 1135,
+        "over5": 295,
+        "onFallsMAE": 4.0164,
+        "threshold": {
+          "selected": 378,
+          "hits": 291,
+          "missed": 707,
+          "falseAlarms": 87,
+          "precision": 0.7698,
+          "recall": 0.2916
+        }
+      },
+      "midpoint": {
+        "mae": 2.26742,
+        "bias": -1.6163,
+        "within1": 1145,
+        "over5": 290,
+        "onFallsMAE": 3.9733,
+        "threshold": {
+          "selected": 377,
+          "hits": 297,
+          "missed": 701,
+          "falseAlarms": 80,
+          "precision": 0.7878,
+          "recall": 0.2976
+        }
+      },
+      "brier": {
+        "frequency": 0.24869,
+        "eventScore": 0.19514,
+        "fallRateRank": 0.2056
+      },
+      "10": {
+        "candidateMove": {
+          "selected": 275,
+          "hits": 188,
+          "missed": 810,
+          "falseAlarms": 87,
+          "precision": 0.6836,
+          "recall": 0.1884
+        },
+        "rockMove": {
+          "selected": 275,
+          "hits": 196,
+          "missed": 802,
+          "falseAlarms": 79,
+          "precision": 0.7127,
+          "recall": 0.1964
+        },
+        "fallRateRank": {
+          "selected": 275,
+          "hits": 183,
+          "missed": 815,
+          "falseAlarms": 92,
+          "precision": 0.6655,
+          "recall": 0.1834
+        },
+        "eventScore": {
+          "selected": 275,
+          "hits": 209,
+          "missed": 789,
+          "falseAlarms": 66,
+          "precision": 0.76,
+          "recall": 0.2094
+        }
+      },
+      "20": {
+        "candidateMove": {
+          "selected": 545,
+          "hits": 337,
+          "missed": 661,
+          "falseAlarms": 208,
+          "precision": 0.6183,
+          "recall": 0.3377
+        },
+        "rockMove": {
+          "selected": 545,
+          "hits": 333,
+          "missed": 665,
+          "falseAlarms": 212,
+          "precision": 0.611,
+          "recall": 0.3337
+        },
+        "fallRateRank": {
+          "selected": 545,
+          "hits": 337,
+          "missed": 661,
+          "falseAlarms": 208,
+          "precision": 0.6183,
+          "recall": 0.3377
+        },
+        "eventScore": {
+          "selected": 545,
+          "hits": 386,
+          "missed": 612,
+          "falseAlarms": 159,
+          "precision": 0.7083,
+          "recall": 0.3868
+        }
+      }
+    }
+  },
+  "allOrigins": {
+    "10": {
+      "eligible": 8661,
+      "chosen": 875,
+      "evaluated": {
+        "selected": 870,
+        "hits": 460,
+        "missed": 1889,
+        "falseAlarms": 410,
+        "precision": 0.5287,
+        "recall": 0.1958
+      }
+    },
+    "20": {
+      "eligible": 8661,
+      "chosen": 1744,
+      "evaluated": {
+        "selected": 1739,
+        "hits": 859,
+        "missed": 1490,
+        "falseAlarms": 880,
+        "precision": 0.494,
+        "recall": 0.3657
+      }
+    }
+  }
+}

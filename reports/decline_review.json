@@ -1,0 +1,653 @@
+{
+  "scope": "Post hoc, origin roster and matched outcomes. June and July require later observations.",
+  "sameCases": {
+    "n": 427,
+    "events": 31,
+    "mayBore": 198,
+    "boreEvents": 28,
+    "juneKnown": 426,
+    "julyKnown": 427,
+    "10": {
+      "raw": {
+        "selected": 44,
+        "hits": 7,
+        "missed": 24,
+        "falseAlarms": 37,
+        "precision": 0.1591,
+        "recall": 0.2258
+      },
+      "boreFirst": {
+        "selected": 44,
+        "hits": 10,
+        "missed": 21,
+        "falseAlarms": 34,
+        "precision": 0.2273,
+        "recall": 0.3226
+      },
+      "june": {
+        "selected": 44,
+        "hits": 6,
+        "missed": 25,
+        "falseAlarms": 38,
+        "precision": 0.1364,
+        "recall": 0.1935
+      },
+      "juneBore": {
+        "selected": 44,
+        "hits": 7,
+        "missed": 24,
+        "falseAlarms": 37,
+        "precision": 0.1591,
+        "recall": 0.2258
+      },
+      "july": {
+        "selected": 44,
+        "hits": 7,
+        "missed": 24,
+        "falseAlarms": 37,
+        "precision": 0.1591,
+        "recall": 0.2258
+      },
+      "julyBore": {
+        "selected": 44,
+        "hits": 11,
+        "missed": 20,
+        "falseAlarms": 33,
+        "precision": 0.25,
+        "recall": 0.3548
+      }
+    },
+    "20": {
+      "raw": {
+        "selected": 86,
+        "hits": 13,
+        "missed": 18,
+        "falseAlarms": 73,
+        "precision": 0.1512,
+        "recall": 0.4194
+      },
+      "boreFirst": {
+        "selected": 86,
+        "hits": 15,
+        "missed": 16,
+        "falseAlarms": 71,
+        "precision": 0.1744,
+        "recall": 0.4839
+      },
+      "june": {
+        "selected": 86,
+        "hits": 8,
+        "missed": 23,
+        "falseAlarms": 78,
+        "precision": 0.093,
+        "recall": 0.2581
+      },
+      "juneBore": {
+        "selected": 86,
+        "hits": 12,
+        "missed": 19,
+        "falseAlarms": 74,
+        "precision": 0.1395,
+        "recall": 0.3871
+      },
+      "july": {
+        "selected": 86,
+        "hits": 11,
+        "missed": 20,
+        "falseAlarms": 75,
+        "precision": 0.1279,
+        "recall": 0.3548
+      },
+      "julyBore": {
+        "selected": 86,
+        "hits": 16,
+        "missed": 15,
+        "falseAlarms": 70,
+        "precision": 0.186,
+        "recall": 0.5161
+      }
+    }
+  },
+  "earlier": {
+    "n": 612,
+    "events": 32,
+    "mayBore": 117,
+    "boreEvents": 19,
+    "juneKnown": 612,
+    "julyKnown": 612,
+    "10": {
+      "raw": {
+        "selected": 62,
+        "hits": 7,
+        "missed": 25,
+        "falseAlarms": 55,
+        "precision": 0.1129,
+        "recall": 0.2188
+      },
+      "boreFirst": {
+        "selected": 62,
+        "hits": 11,
+        "missed": 21,
+        "falseAlarms": 51,
+        "precision": 0.1774,
+        "recall": 0.3438
+      },
+      "june": {
+        "selected": 62,
+        "hits": 6,
+        "missed": 26,
+        "falseAlarms": 56,
+        "precision": 0.0968,
+        "recall": 0.1875
+      },
+      "juneBore": {
+        "selected": 62,
+        "hits": 10,
+        "missed": 22,
+        "falseAlarms": 52,
+        "precision": 0.1613,
+        "recall": 0.3125
+      },
+      "july": {
+        "selected": 62,
+        "hits": 7,
+        "missed": 25,
+        "falseAlarms": 55,
+        "precision": 0.1129,
+        "recall": 0.2188
+      },
+      "julyBore": {
+        "selected": 62,
+        "hits": 12,
+        "missed": 20,
+        "falseAlarms": 50,
+        "precision": 0.1935,
+        "recall": 0.375
+      }
+    },
+    "20": {
+      "raw": {
+        "selected": 123,
+        "hits": 13,
+        "missed": 19,
+        "falseAlarms": 110,
+        "precision": 0.1057,
+        "recall": 0.4062
+      },
+      "boreFirst": {
+        "selected": 123,
+        "hits": 20,
+        "missed": 12,
+        "falseAlarms": 103,
+        "precision": 0.1626,
+        "recall": 0.625
+      },
+      "june": {
+        "selected": 123,
+        "hits": 8,
+        "missed": 24,
+        "falseAlarms": 115,
+        "precision": 0.065,
+        "recall": 0.25
+      },
+      "juneBore": {
+        "selected": 123,
+        "hits": 19,
+        "missed": 13,
+        "falseAlarms": 104,
+        "precision": 0.1545,
+        "recall": 0.5938
+      },
+      "july": {
+        "selected": 123,
+        "hits": 13,
+        "missed": 19,
+        "falseAlarms": 110,
+        "precision": 0.1057,
+        "recall": 0.4062
+      },
+      "julyBore": {
+        "selected": 123,
+        "hits": 19,
+        "missed": 13,
+        "falseAlarms": 104,
+        "precision": 0.1545,
+        "recall": 0.5938
+      }
+    }
+  },
+  "years": {
+    "2018": {
+      "n": 304,
+      "events": 23,
+      "mayBore": 61,
+      "boreEvents": 14,
+      "juneKnown": 304,
+      "julyKnown": 304,
+      "10": {
+        "raw": {
+          "selected": 31,
+          "hits": 6,
+          "missed": 17,
+          "falseAlarms": 25,
+          "precision": 0.1935,
+          "recall": 0.2609
+        },
+        "boreFirst": {
+          "selected": 31,
+          "hits": 8,
+          "missed": 15,
+          "falseAlarms": 23,
+          "precision": 0.2581,
+          "recall": 0.3478
+        },
+        "june": {
+          "selected": 31,
+          "hits": 6,
+          "missed": 17,
+          "falseAlarms": 25,
+          "precision": 0.1935,
+          "recall": 0.2609
+        },
+        "juneBore": {
+          "selected": 31,
+          "hits": 8,
+          "missed": 15,
+          "falseAlarms": 23,
+          "precision": 0.2581,
+          "recall": 0.3478
+        },
+        "july": {
+          "selected": 31,
+          "hits": 6,
+          "missed": 17,
+          "falseAlarms": 25,
+          "precision": 0.1935,
+          "recall": 0.2609
+        },
+        "julyBore": {
+          "selected": 31,
+          "hits": 8,
+          "missed": 15,
+          "falseAlarms": 23,
+          "precision": 0.2581,
+          "recall": 0.3478
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 61,
+          "hits": 10,
+          "missed": 13,
+          "falseAlarms": 51,
+          "precision": 0.1639,
+          "recall": 0.4348
+        },
+        "boreFirst": {
+          "selected": 61,
+          "hits": 14,
+          "missed": 9,
+          "falseAlarms": 47,
+          "precision": 0.2295,
+          "recall": 0.6087
+        },
+        "june": {
+          "selected": 61,
+          "hits": 8,
+          "missed": 15,
+          "falseAlarms": 53,
+          "precision": 0.1311,
+          "recall": 0.3478
+        },
+        "juneBore": {
+          "selected": 61,
+          "hits": 14,
+          "missed": 9,
+          "falseAlarms": 47,
+          "precision": 0.2295,
+          "recall": 0.6087
+        },
+        "july": {
+          "selected": 61,
+          "hits": 10,
+          "missed": 13,
+          "falseAlarms": 51,
+          "precision": 0.1639,
+          "recall": 0.4348
+        },
+        "julyBore": {
+          "selected": 61,
+          "hits": 14,
+          "missed": 9,
+          "falseAlarms": 47,
+          "precision": 0.2295,
+          "recall": 0.6087
+        }
+      }
+    },
+    "2019": {
+      "n": 308,
+      "events": 9,
+      "mayBore": 56,
+      "boreEvents": 5,
+      "juneKnown": 308,
+      "julyKnown": 308,
+      "10": {
+        "raw": {
+          "selected": 31,
+          "hits": 1,
+          "missed": 8,
+          "falseAlarms": 30,
+          "precision": 0.0323,
+          "recall": 0.1111
+        },
+        "boreFirst": {
+          "selected": 31,
+          "hits": 3,
+          "missed": 6,
+          "falseAlarms": 28,
+          "precision": 0.0968,
+          "recall": 0.3333
+        },
+        "june": {
+          "selected": 31,
+          "hits": 0,
+          "missed": 9,
+          "falseAlarms": 31,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "juneBore": {
+          "selected": 31,
+          "hits": 2,
+          "missed": 7,
+          "falseAlarms": 29,
+          "precision": 0.0645,
+          "recall": 0.2222
+        },
+        "july": {
+          "selected": 31,
+          "hits": 1,
+          "missed": 8,
+          "falseAlarms": 30,
+          "precision": 0.0323,
+          "recall": 0.1111
+        },
+        "julyBore": {
+          "selected": 31,
+          "hits": 4,
+          "missed": 5,
+          "falseAlarms": 27,
+          "precision": 0.129,
+          "recall": 0.4444
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 62,
+          "hits": 3,
+          "missed": 6,
+          "falseAlarms": 59,
+          "precision": 0.0484,
+          "recall": 0.3333
+        },
+        "boreFirst": {
+          "selected": 62,
+          "hits": 6,
+          "missed": 3,
+          "falseAlarms": 56,
+          "precision": 0.0968,
+          "recall": 0.6667
+        },
+        "june": {
+          "selected": 62,
+          "hits": 0,
+          "missed": 9,
+          "falseAlarms": 62,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "juneBore": {
+          "selected": 62,
+          "hits": 5,
+          "missed": 4,
+          "falseAlarms": 57,
+          "precision": 0.0806,
+          "recall": 0.5556
+        },
+        "july": {
+          "selected": 62,
+          "hits": 3,
+          "missed": 6,
+          "falseAlarms": 59,
+          "precision": 0.0484,
+          "recall": 0.3333
+        },
+        "julyBore": {
+          "selected": 62,
+          "hits": 5,
+          "missed": 4,
+          "falseAlarms": 57,
+          "precision": 0.0806,
+          "recall": 0.5556
+        }
+      }
+    },
+    "2022": {
+      "n": 175,
+      "events": 9,
+      "mayBore": 70,
+      "boreEvents": 8,
+      "juneKnown": 174,
+      "julyKnown": 175,
+      "10": {
+        "raw": {
+          "selected": 18,
+          "hits": 0,
+          "missed": 9,
+          "falseAlarms": 18,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "boreFirst": {
+          "selected": 18,
+          "hits": 3,
+          "missed": 6,
+          "falseAlarms": 15,
+          "precision": 0.1667,
+          "recall": 0.3333
+        },
+        "june": {
+          "selected": 18,
+          "hits": 0,
+          "missed": 9,
+          "falseAlarms": 18,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "juneBore": {
+          "selected": 18,
+          "hits": 0,
+          "missed": 9,
+          "falseAlarms": 18,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "july": {
+          "selected": 18,
+          "hits": 1,
+          "missed": 8,
+          "falseAlarms": 17,
+          "precision": 0.0556,
+          "recall": 0.1111
+        },
+        "julyBore": {
+          "selected": 18,
+          "hits": 3,
+          "missed": 6,
+          "falseAlarms": 15,
+          "precision": 0.1667,
+          "recall": 0.3333
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 35,
+          "hits": 3,
+          "missed": 6,
+          "falseAlarms": 32,
+          "precision": 0.0857,
+          "recall": 0.3333
+        },
+        "boreFirst": {
+          "selected": 35,
+          "hits": 5,
+          "missed": 4,
+          "falseAlarms": 30,
+          "precision": 0.1429,
+          "recall": 0.5556
+        },
+        "june": {
+          "selected": 35,
+          "hits": 0,
+          "missed": 9,
+          "falseAlarms": 35,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "juneBore": {
+          "selected": 35,
+          "hits": 2,
+          "missed": 7,
+          "falseAlarms": 33,
+          "precision": 0.0571,
+          "recall": 0.2222
+        },
+        "july": {
+          "selected": 35,
+          "hits": 3,
+          "missed": 6,
+          "falseAlarms": 32,
+          "precision": 0.0857,
+          "recall": 0.3333
+        },
+        "julyBore": {
+          "selected": 35,
+          "hits": 6,
+          "missed": 3,
+          "falseAlarms": 29,
+          "precision": 0.1714,
+          "recall": 0.6667
+        }
+      }
+    },
+    "2023": {
+      "n": 252,
+      "events": 22,
+      "mayBore": 128,
+      "boreEvents": 20,
+      "juneKnown": 252,
+      "julyKnown": 252,
+      "10": {
+        "raw": {
+          "selected": 26,
+          "hits": 7,
+          "missed": 15,
+          "falseAlarms": 19,
+          "precision": 0.2692,
+          "recall": 0.3182
+        },
+        "boreFirst": {
+          "selected": 26,
+          "hits": 7,
+          "missed": 15,
+          "falseAlarms": 19,
+          "precision": 0.2692,
+          "recall": 0.3182
+        },
+        "june": {
+          "selected": 26,
+          "hits": 6,
+          "missed": 16,
+          "falseAlarms": 20,
+          "precision": 0.2308,
+          "recall": 0.2727
+        },
+        "juneBore": {
+          "selected": 26,
+          "hits": 7,
+          "missed": 15,
+          "falseAlarms": 19,
+          "precision": 0.2692,
+          "recall": 0.3182
+        },
+        "july": {
+          "selected": 26,
+          "hits": 6,
+          "missed": 16,
+          "falseAlarms": 20,
+          "precision": 0.2308,
+          "recall": 0.2727
+        },
+        "julyBore": {
+          "selected": 26,
+          "hits": 8,
+          "missed": 14,
+          "falseAlarms": 18,
+          "precision": 0.3077,
+          "recall": 0.3636
+        }
+      },
+      "20": {
+        "raw": {
+          "selected": 51,
+          "hits": 10,
+          "missed": 12,
+          "falseAlarms": 41,
+          "precision": 0.1961,
+          "recall": 0.4545
+        },
+        "boreFirst": {
+          "selected": 51,
+          "hits": 10,
+          "missed": 12,
+          "falseAlarms": 41,
+          "precision": 0.1961,
+          "recall": 0.4545
+        },
+        "june": {
+          "selected": 51,
+          "hits": 8,
+          "missed": 14,
+          "falseAlarms": 43,
+          "precision": 0.1569,
+          "recall": 0.3636
+        },
+        "juneBore": {
+          "selected": 51,
+          "hits": 10,
+          "missed": 12,
+          "falseAlarms": 41,
+          "precision": 0.1961,
+          "recall": 0.4545
+        },
+        "july": {
+          "selected": 51,
+          "hits": 8,
+          "missed": 14,
+          "falseAlarms": 43,
+          "precision": 0.1569,
+          "recall": 0.3636
+        },
+        "julyBore": {
+          "selected": 51,
+          "hits": 10,
+          "missed": 12,
+          "falseAlarms": 41,
+          "precision": 0.1961,
+          "recall": 0.4545
+        }
+      }
+    }
+  }
+}
