@@ -1,23 +1,23 @@
 {
   "research_only": true,
   "logger": {
-    "seen_utc": "2026-12-31T21:24:36.013633+00:00",
-    "sha256": "dfcd082b7dbb5bd3d8d7c37aa8e92651ea4722e6d9e08d1be1724411cceb41b9",
+    "seen_utc": "2027-01-01T21:42:31.522879+00:00",
+    "sha256": "0fb0ec89510abf32fd4755dd5ecf4c0ab5c3ca93b506561e7aa0f1f43740414d",
     "key": "cg-telemetry/1c162dd4-5376-412a-bcaa-135eecdece94",
     "status": "review",
     "flags": [
       "step_over_3m",
       "possible_limit_near_49m"
     ],
-    "latest_observation_local": "2026-12-30 00:00:00",
+    "latest_observation_local": "2026-12-31 00:00:00",
     "observed": 53,
     "expected": 53,
-    "near_limit_count": 8,
+    "near_limit_count": 11,
     "band_detail": {
-      "longest_run_slots": 2,
-      "current_run_slots": 0,
+      "longest_run_slots": 3,
+      "current_run_slots": 3,
       "isolated_peaks": 6,
-      "latest_band_slot_local": "2026-12-29 18:00:00",
+      "latest_band_slot_local": "2026-12-31 00:00:00",
       "following_slots": "pending",
       "band_min_m": 48.9,
       "band_max_m": 49.12
@@ -25,14 +25,14 @@
     "manual_confirmation": false
   },
   "manual": {
-    "seen_utc": "2026-12-31T21:24:29.952025+00:00",
+    "seen_utc": "2027-01-01T21:42:25.614770+00:00",
     "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6",
     "key": "cg-manual/1bd14e55-0fc9-4e01-9a44-2e268ae0ae99",
     "status": "header_only"
   },
   "electricity": [
     {
-      "seen_utc": "2026-12-31T21:24:49.516284+00:00",
+      "seen_utc": "2027-01-01T21:42:46.446644+00:00",
       "sha256": "45019739e096673cf3a124bb82f253789463c01723424d246aac064f2575de48",
       "key": "energy/3302e63334f9a8d0abeb",
       "quarter": "2026-06",
@@ -76,7 +76,7 @@
       "status": "reported"
     },
     {
-      "seen_utc": "2026-12-31T21:24:52.884494+00:00",
+      "seen_utc": "2027-01-01T21:42:50.418504+00:00",
       "sha256": "5ef36a2687e04332dabcf874f072f3309fc185fd1d3f7e2485fbefa1eb0d65ef",
       "key": "energy/2f9b39e5145cc3d27ecd",
       "quarter": "2026-09",
@@ -122,8 +122,8 @@
   ],
   "yerrabalem": {
     "logger": {
-      "seen_utc": "2026-12-31T21:24:36.013633+00:00",
-      "sha256": "dfcd082b7dbb5bd3d8d7c37aa8e92651ea4722e6d9e08d1be1724411cceb41b9",
+      "seen_utc": "2027-01-01T21:42:31.522879+00:00",
+      "sha256": "0fb0ec89510abf32fd4755dd5ecf4c0ab5c3ca93b506561e7aa0f1f43740414d",
       "key": "cg-telemetry/1c162dd4-5376-412a-bcaa-135eecdece94",
       "status": "review",
       "flags": [
@@ -131,15 +131,15 @@
         "sustained_near_49m",
         "possible_limit_near_49m"
       ],
-      "latest_observation_local": "2026-12-30 00:00:00",
+      "latest_observation_local": "2026-12-31 00:00:00",
       "observed": 53,
       "expected": 53,
-      "near_limit_count": 39,
+      "near_limit_count": 42,
       "band_detail": {
         "longest_run_slots": 39,
-        "current_run_slots": 39,
+        "current_run_slots": 3,
         "isolated_peaks": 0,
-        "latest_band_slot_local": "2026-12-30 00:00:00",
+        "latest_band_slot_local": "2026-12-31 00:00:00",
         "following_slots": "pending",
         "band_min_m": 48.91,
         "band_max_m": 49.09
@@ -147,11 +147,11 @@
       "manual_confirmation": false
     },
     "manual": {
-      "seen_utc": "2026-12-31T21:24:29.952025+00:00",
+      "seen_utc": "2027-01-01T21:42:25.614770+00:00",
       "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6",
       "key": "cg-manual/1bd14e55-0fc9-4e01-9a44-2e268ae0ae99",
       "status": "header_only"
     }
   },
-  "poll": "20261231T212412857821Z.json"
+  "poll": "20270101T214206882743Z.json"
 }
